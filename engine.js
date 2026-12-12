@@ -491,19 +491,35 @@ const BRUNCH=[[7,.5],[8,.8],[8.75,.97],[10,.92],[11,.75],[12,.66],[13,.6],[14,.5
 const US_HOL=/New Year's Day|MLK|Presidents|Memorial|Juneteenth|Independence|Labor Day|Veterans|Thanksgiving$|Thanksgiving weekend/;
 function usHoliday(y,m,d){if(m===7&&d===4)return "july4";if(m===12&&d===25)return "us";
   const cr=crowdFor(y,m,d);return cr.hol&&US_HOL.test(cr.reason)?"us":null}
+/* Elemental Harbor is free to walk into, so its crowd follows the clock differently: a light lunch,
+   then it fills after dark as park guests come out for dinner, shows and bars. Busier on Fridays and
+   Saturdays and on big park days. Bars run past midnight (close 26 = 2 AM). */
+const HARBOR_DAY=[[0,.4],[1,.25],[2,.08],[3,0],[7,.04],[9,.1],[11,.25],[12.5,.45],[14,.38],[16,.42],[18,.72],[19.5,1],[21,.95],[22.5,.78],[24,.5]];
+function harborGuests(c,h){const cr=crowdFor(c.y,c.m,c.d),dow=dowOf(c.y,c.m,c.d);
+  return interp([[1,6000],[5,11000],[8,16000],[10,22000]],cr.score)*(dow===5||dow===6?1.25:1)*interp(HARBOR_DAY,h)}
+function harborHours(c){const dow=dowOf(c.y,c.m,c.d),late=dow===5||dow===6||crowdFor(c.y,c.m,c.d).score>=9.5;
+  return {open:7,close:late?26:25,shops:[10,late?24:23],luxury:[10,22]}}
+const HCURVE={
+  dine:[[11,.4],[12.5,.7],[14,.45],[16,.4],[17.5,.6],[19,.95],[20,1],[21,.75],[22.5,.45],[24,.25]],
+  fine:[[17,.5],[18.5,.85],[19.5,1],[20.5,.85],[22,.4],[24,.2]],
+  counter:[[9,.2],[11,.35],[12.5,.75],[14,.5],[17,.5],[19,.85],[20.5,.9],[22,.6],[24,.35]],
+  coffee:[[7,.85],[8,1],[9.5,.85],[11,.55],[14,.6],[16,.5],[19,.4],[23,.25]],
+  sweets:[[11,.25],[14,.5],[16,.55],[19,.8],[21,1],[22.5,.85],[24,.4]],
+  bar:[[15,.2],[17,.4],[19,.6],[21,.85],[22.5,1],[24,.85],[25,.6],[26,.3]]};
+function venueOpen(r,h){const cl=r.close==null?24:r.close;return cl>24?(h>=r.open||h<cl-24):(h>=r.open&&h<cl)}
 const dineCache={};
 function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cached
   const ck=r.id+"|"+c.key;if(dineCache[ck])return dineCache[ck];
-  const park=RES.parks.find(p=>p.id===r.park),hours=hoursFor(park,c.y,c.m,c.d),di=dayIndex(c),hol=usHoliday(c.y,c.m,c.d);
+  const harbor=r.park==="harbor",park=harbor?null:RES.parks.find(p=>p.id===r.park),hours=harbor?{close:24}:hoursFor(park,c.y,c.m,c.d),di=dayIndex(c),hol=usHoliday(c.y,c.m,c.d);
   const perSlot=r.seats/(r.turn/15),curve=r.id==="maple-ridge"?BRUNCH:MEAL;  // guests seated per 15 minutes
-  const ref=31000*.95;                                                       // guests in park at lunch on an average day
+  const ref=harbor?9000:31000*.95;                                           // guests around at lunch on an average day
   const pull=r.util*(r.holPull&&hol?r.holPull[hol]:1);
   const cap=r.holCap&&hol?r.holCap[hol]:45,patience=r.holCap&&hol?40:20;    // minutes before most people walk away
   const out=[];let q=0;
   for(let s=0;s<96;s++){const h=s/4;
-    if(h<r.open||h>=(r.close==null?hours.close:Math.min(r.close,hours.close))){q=0;out.push(null);continue}
-    const g=guests(park,c,h).now,w=wxDay(di)[s];
-    let arr=perSlot*pull*Math.pow(g/ref,.75)*interp(curve,h)*(w&&w.rain>=1?1.12:1)*(1+.1*smoothNoise(r.id,di*96+s));
+    if(harbor?!venueOpen(r,h):(h<r.open||h>=(r.close==null?hours.close:Math.min(r.close,hours.close)))){q=0;out.push(null);continue}
+    const g=harbor?harborGuests(c,h):guests(park,c,h).now,w=wxDay(di)[s];
+    let arr=harbor?perSlot*pull*Math.pow(harborGuests(c,19.5)/11000,.6)*interp(HCURVE[r.curve||"dine"],h<3?h+24:h)*(w&&w.rain>=1?1.1:1)*(1+.1*smoothNoise(r.id,di*96+s)):perSlot*pull*Math.pow(g/ref,.75)*interp(curve,h)*(w&&w.rain>=1?1.12:1)*(1+.1*smoothNoise(r.id,di*96+s));
     const wait0=q/perSlot*15;arr*=Math.max(.3,1-Math.max(0,wait0-patience*.5)/patience); // long lines turn people away
     q=Math.max(0,q+arr-perSlot);
     const rho=Math.min(1,(arr+Math.min(q,perSlot))/perSlot);
@@ -512,6 +528,10 @@ function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cache
   return dineCache[ck]=out;
 }
 function diningStatus(r,c){
+  if(r.park==="harbor"){const h=c.h,on=venueOpen(r,h),lbl=r.service==="counter"?"min line":"min wait",cl=r.close>24?r.close-24:r.close;
+    if(!on)return {st:"closed",label:h<r.open&&!(r.close>24&&h<r.close-24)?"Opens "+fmtShort(r.open):"Closed",close:cl};
+    const raw=dineDay(r,c)[slotOf(h)]||0,wait=raw<3?0:Math.max(5,Math.round(raw/5)*5);
+    return !wait?{st:"open",wait:0,label:r.service==="counter"?"No line":"Walk in",close:cl}:{st:"open",wait,label:lbl,close:cl}}
   const park=RES.parks.find(p=>p.id===r.park),hours=hoursFor(park,c.y,c.m,c.d),close=r.close==null?hours.close:Math.min(r.close,hours.close),h=c.h;
   if(h<r.open)return {st:"closed",label:"Opens "+fmtShort(r.open),close};
   if(h>=close)return {st:"closed",label:r.close?"Closed for today":"Closed",close};
@@ -525,8 +545,8 @@ function hotelOccupancy(ht,c){ // tonight
   if(ht.id==="gearline"&&c.m>=6&&c.m<=8)o+=.05;                         // Elemental Explorers Camp season
   if(dow===5||dow===6)o+=.03;
   o=Math.min(1,Math.max(.4,o+(rnd("occ|"+ht.id+"|"+(c.y*10000+c.m*100+c.d))-.5)*.04));
-  const pct=Math.round(o*100);
-  return {pct,label:pct>=99?"Sold out":pct>=94?"Nearly full":pct>=85?"Busy":"Rooms available"};
+  let pct=Math.round(o*100);if(pct>=99)pct=100;                          // 99% means a handful of held rooms: it's sold out
+  return {pct,label:pct>=100?"Sold out":pct>=94?"Nearly full":pct>=85?"Busy":"Rooms available"};
 }
 
 /* ── 10 RIDE STATUS ───────────────────────────────────────────────────
@@ -565,7 +585,7 @@ window.EA_CORE={TUNING,RES,C,
   hash,rng,rnd,dowOf,shift,keyOf,dayIndex,fromIndex,clockIn,DOW,DOW1,MON,fmtTime,fmtShort,minsSince,dayName,slotOf,
   crowdFor,crowdLabel,crowdColor,horrorNight,hoursFor,
   wxDay,simDay,wxNow,condOf,wxBlock,wxSource,feedLive,feedRows,feedError,LIVE,
-  weatherDay,retention,guests,daySummary,seasonOf,newMult,hypeMult,ageDays,
+  weatherDay,retention,guests,daySummary,seasonOf,sunsetOf,harborGuests,harborHours,venueOpen,newMult,hypeMult,ageDays,
   severeFor,maintFor,delaysFor,downIds,
   diningStatus,hotelOccupancy,showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,parkOf};
 })();
