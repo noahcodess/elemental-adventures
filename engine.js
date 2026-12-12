@@ -30,7 +30,7 @@ const JAX=RES.id==="jacksonville",SOCAL=RES.weather==="socal";
 const TUNING={
   // Guests. Annual attendance is about avg × 365. For scale, in 2024 Magic Kingdom drew 17.8M
   // (~49k a day) and Universal Studios Florida 9.5M (~26k a day), per TEA/AECOM.
-  parks:{ lands:{avg:33000,cap:80000}, beta:{avg:15000,cap:34000}, universe:{avg:30000,cap:62000} },
+  parks:{ lands:{avg:33000,cap:80000}, beta:{avg:15000,cap:34000}, universe:{avg:24000,cap:44000} },
   attendanceByScore:[[1,.5],[3,.72],[5,.95],[7,1.25],[8,1.45],[9,1.7],[10,2.0]],
   // Delays
   delaysPerDay:1.5, maxDelays:2, thirdDelayChance:.07, morningFaultShare:.3,
@@ -644,6 +644,7 @@ return {TUNING,RES,C,
 window.EA_CORE=makeCore("jacksonville",D0);
 if(D0.resorts&&D0.resorts.la&&D0.la){
   const LA=D0.la,laRides=LA.rides.map(r=>Object.assign({park:"universe",area:r.world,land:(LA.worlds.find(w=>w.id===r.world)||{}).name||""},r));
-  window.EA_CORE_LA=makeCore("la",Object.assign({},D0,{rides:laRides,shows:[],dining:[],hotels:[],comingSoon:[]}));
+  const laShows=(LA.shows||[]).map(x=>Object.assign({park:"universe",area:x.world,land:(LA.worlds.find(w=>w.id===x.world)||{}).name||""},x));
+  window.EA_CORE_LA=makeCore("la",Object.assign({},D0,{rides:laRides,shows:laShows,dining:[],hotels:[],comingSoon:[]}));
 }
 })();

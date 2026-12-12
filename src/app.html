@@ -432,6 +432,31 @@ section .sh button{color:var(--sc2,var(--brand))}
 .lawt.big b{font-size:clamp(26px,7vw,36px)}
 .ladist{display:grid;gap:3px;padding:12px 0;border-bottom:1px solid var(--line)}
 .ladist b{font-size:16px}.ladist span{font-size:14px;color:var(--muted);line-height:1.45}
+/* L.A. part 2 */
+#app[data-tab=universe],#hub[data-tab=universe]{--acc:#6d3fd6}
+#app[data-tab=lawaits],#hub[data-tab=lawaits]{--acc:#0b63f6}
+#app[data-tab=lashows],#hub[data-tab=lashows]{--acc:#d6336c}
+#app[data-tab=laorbit],#hub[data-tab=laorbit]{--acc:#0e9f8e}
+.orbitcard{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;margin-top:24px;padding:12px;border-radius:18px;background:color-mix(in srgb,#0e9f8e 12%,var(--bg))}
+.orbitcard .ob-ic{width:44px;height:44px;border-radius:12px;background:#0e9f8e;color:#fff;display:grid;place-items:center}.orbitcard .ob-ic svg{width:24px;height:24px}
+.orbitcard b{display:block;font-size:16px}.orbitcard small{display:block;font-size:13px;color:var(--muted)}.orbitcard>svg{width:18px;height:18px;color:var(--faint)}
+.oline{position:relative;margin-top:14px;padding-left:6px}
+.oline::before{content:"";position:absolute;left:14px;top:18px;bottom:18px;width:4px;border-radius:4px;background:#0e9f8e}
+.ostop{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0}
+.odot{width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid #0e9f8e;z-index:1}
+.ostop b{display:block;font-size:16px}.ostop small{display:block;font-size:13px;color:var(--muted)}
+.onext{display:grid;justify-items:end;gap:2px}.onext i{font:800 16px/1.1 "Sofia Sans Condensed",system-ui,sans-serif;font-style:normal;color:#0e9f8e}.onext i.o2{font-size:13px;color:var(--faint);font-weight:700}
+.lashow{padding:12px 0;border-bottom:1px solid var(--line)}
+.lashh{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left}
+.lashh .lsa{position:relative;height:64px;border-radius:12px;overflow:hidden}.lashh .lsa svg{position:absolute;inset:0;width:100%;height:100%}
+.lashh b{display:block;font-size:17px;line-height:1.2}.lashh small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.lashow .times{margin-top:10px}
+/* Wait tiles close and reopen when the 15-minute refresh lands */
+#view.wclose .badge,#sheet.wclose .wt{transform:scaleY(.06);opacity:.35;transition:transform .2s cubic-bezier(.55,0,.8,.2),opacity .2s}
+#view.wopen .badge{animation:wOpen .5s cubic-bezier(.2,.9,.25,1.25) backwards;animation-delay:calc(var(--i,0)*28ms)}
+@keyframes wOpen{from{transform:scaleY(.06);opacity:.35}}
+.ring.reset svg{animation:ringReset .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes ringReset{from{transform:rotate(-360deg) scale(.85)}60%{transform:rotate(8deg) scale(1.06)}}
 /* Sheet */
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(4,12,26,.45);opacity:0;pointer-events:none;transition:opacity .25s}
 .scrim.on{opacity:1;pointer-events:auto}
@@ -620,12 +645,15 @@ const SCREENS={
   universe:{t:"Elemental Universe",sub:"Elemental L.A."},
   lawaits:{t:"Wait Times",sub:"Elemental L.A."},
   lahotels:{t:"Hotels",sub:"Elemental L.A."},
+  lashows:{t:"Shows",sub:"Elemental Universe"},
+  laorbit:{t:"The Orbit Line",sub:"Monorail"},
+  lastellar:{t:"Stellar Landing",sub:"Elemental L.A."},
   laworld:{t:p=>D.la.worlds.find(w=>w.id===p.w).name.replace("Minecraft Universe: ","").replace("Star Wars: ",""),sub:"Elemental Universe"},
   crowds:{t:"Crowd Calendar"}
 };
 /* One bottom bar everywhere. Buttons never move; a highlight slides to the section you're in. */
-const NAV=["parks","waits","shows","dining"],NAV_LA=["universe","lawaits","lahotels","laweather"],
-  TAB={parks:"parks",area:"parks",waits:"waits",shows:"shows",dining:"dining",universe:"universe",laworld:"universe",lawaits:"lawaits",lahotels:"lahotels"};
+const NAV=["parks","waits","shows","dining"],NAV_LA=["universe","lawaits","lashows","laorbit"],
+  TAB={parks:"parks",area:"parks",waits:"waits",shows:"shows",dining:"dining",universe:"universe",laworld:"universe",lawaits:"lawaits",lashows:"lashows",laorbit:"laorbit"};
 const isLA=()=>S.stack[0]&&S.stack[0].s==="la";
 const NAVI={
   parks:["Parks",'<path pathLength="1" d="M2 15.5c2.6 0 3.6-9.5 7-9.5s3.6 7.5 6.5 7.5S19 8 22 8"/><path pathLength="1" d="M5 20v-6M9 20V8M14.5 20v-5.5M19 20V10M2 20h20"/>'],
@@ -633,6 +661,8 @@ const NAVI={
   shows:["Shows",'<path pathLength="1" d="M2 3h20M3 3.5q3 3.5 6 0q3 3.5 6 0q3 3.5 6 0"/><path pathLength="1" d="M3.5 6V21h4.5c-1.4-2.2-1.9-4.6-1.7-7 1.3-1.8 2.3-4 2.7-6.6"/><path pathLength="1" d="M20.5 6V21H16c1.4-2.2 1.9-4.6 1.7-7-1.3-1.8-2.3-4-2.7-6.6"/>'],
   universe:["Universe",'<circle pathLength="1" cx="12" cy="12" r="4.5"/><path pathLength="1" d="M3.5 15.5c-2-3.4 3-8 9.5-10.4S22 4.6 20.5 8 15 15.5 8.6 18 1.8 18.6 3.5 15.5z"/>'],
   lawaits:["Waits",'<circle pathLength="1" cx="12" cy="13" r="8"/><path class="hand" pathLength="1" d="M12 9v4l3 2"/><path pathLength="1" d="M9 2.5h6"/>'],
+  lashows:["Shows",'<path pathLength="1" d="M2 3h20M3 3.5q3 3.5 6 0q3 3.5 6 0q3 3.5 6 0"/><path pathLength="1" d="M3.5 6V21h4.5c-1.4-2.2-1.9-4.6-1.7-7 1.3-1.8 2.3-4 2.7-6.6"/><path pathLength="1" d="M20.5 6V21H16c1.4-2.2 1.9-4.6 1.7-7-1.3-1.8-2.3-4-2.7-6.6"/>'],
+  laorbit:["Monorail",'<rect pathLength="1" x="5" y="4" width="14" height="13" rx="4"/><path pathLength="1" d="M5 11h14M9 20l-2 2M15 20l2 2M8 17l-1 3M16 17l1 3"/><path pathLength="1" d="M9 14h.01M15 14h.01"/>'],
   lahotels:["Hotels",'<path pathLength="1" d="M4 21V6l8-3 8 3v15"/><path pathLength="1" d="M9 21v-5h6v5M8 9h2M14 9h2M8 13h2M14 13h2"/>'],
   laweather:["Weather",'<circle pathLength="1" cx="9" cy="9" r="3.6"/><path pathLength="1" d="M9 2v1.6M2 9h1.6M4 4l1.1 1.1M14 4l-1.1 1.1"/><path pathLength="1" d="M8.5 20h9a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6 1.4A2.8 2.8 0 0 0 8.5 20z"/>'],
   dining:["Dining",'<path pathLength="1" d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10"/><path pathLength="1" d="M17 3c-2 2-3 5-3 8h3v10"/>'],
@@ -685,7 +715,7 @@ function renderResort(){
   const c=C(),scr=top(),key=JSON.stringify(scr)+(scr.s==="shows"||scr.s==="parks"?S.park:"")+(scr.s==="harbor"?S.hTab+S.hF:""),same=S.lastKey===key;
   if(app.dataset.mode!=="resort"){app.dataset.mode="resort";app.className="";app.innerHTML='<div id="bar"></div><div id="view" class="gut"></div>';S.barKey=S.wxKey=S.lastKey=null}
   updateBar(c);
-  const V={hub:hubView,parks:parksView,area:areaView,waits:waitsView,shows:showsView,dining:diningView,hotels:hotelsView,crowds:crowdView,harbor:harborView,la:laView,laworld:laWorldView,universe:universeView,lawaits:laWaitsView,lahotels:laHotelsView}[scr.s]||hubView;
+  const V={hub:hubView,parks:parksView,area:areaView,waits:waitsView,shows:showsView,dining:diningView,hotels:hotelsView,crowds:crowdView,harbor:harborView,la:laView,laworld:laWorldView,universe:universeView,lawaits:laWaitsView,lahotels:laHotelsView,lashows:laShowsView,laorbit:laOrbitView,lastellar:stellarView}[scr.s]||hubView;
   const view=$("#view"),y=window.scrollY,html=V(c,scr);
   if(html!==view._h){const xs=same?[...view.querySelectorAll(".rail,.scroller,.wtags")].map(r=>r.scrollLeft):[];view.innerHTML=html;view._h=html;view.querySelectorAll(".rail,.scroller,.wtags").forEach((r,i)=>{if(xs[i])r.scrollLeft=xs[i]})}
   const wt=view.querySelector(".wtag.on"),wr=wt&&wt.parentNode;if(wr){const x=wt.offsetLeft-wr.offsetLeft;if(x<wr.scrollLeft||x+wt.offsetWidth>wr.scrollLeft+wr.clientWidth-24)wr.scrollTo({left:x-8,behavior:same?"smooth":"auto"})}
@@ -773,8 +803,84 @@ function menuCard(r,money){
     '<div class="mfoot">Prices before tax</div></div>';
 }
 /* ── Elemental L.A. (first slice) ── */
-function laArt(w,big){let st="";for(let i=0;i<(big?40:18);i++){const x=(i*61)%400,y=(i*29)%200;st+='<circle class="bulb" cx="'+x+'" cy="'+y+'" r="'+(i%4?0.9:1.6)+'" fill="#fff" opacity=".75" style="animation-delay:'+(-i*.41).toFixed(2)+'s"/>'}
-  return '<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lg'+w.id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+w.col+'"/><stop offset="1" stop-color="'+w.col2+'"/></linearGradient></defs><rect width="400" height="200" fill="url(#lg'+w.id+')"/>'+st+'<circle cx="330" cy="40" r="70" fill="#fff" opacity=".07"/><circle cx="330" cy="40" r="40" fill="#fff" opacity=".07"/></svg>'}
+/* Drawn scenes for Elemental L.A. (flat, same style as the Jacksonville land scenes) */
+function laScene(id){
+  const sky=(a,b,c)=>'<defs><linearGradient id="ls'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset=".7" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient></defs><rect width="400" height="200" fill="url(#ls'+id+')"/>';
+  const stars=n=>{let o="";for(let i=0;i<n;i++)o+='<circle class="bulb" cx="'+((i*67)%400)+'" cy="'+((i*23)%90+6)+'" r="'+(i%3?0.8:1.3)+'" fill="#fff" opacity=".8" style="animation-delay:'+(-i*.37).toFixed(2)+'s"/>';return o};
+  let g="";
+  if(id==="celestial")g=sky("#1b1446","#5b3a9e","#e08bb0")+stars(18)+'<path d="M300 22a26 26 0 1 0 18 44 22 22 0 1 1-18-44z" fill="#ffe7b0"/>'+
+    '<path d="M0 160 L40 160 L40 120 L52 104 L64 120 L64 160 L110 160 L110 96 Q130 70 150 96 L150 160 L190 160 L190 128 L200 100 L210 128 L210 160 L250 160 L250 110 Q275 86 300 110 L300 160 L340 160 L340 124 L352 112 L364 124 L364 160 L400 160 L400 200 L0 200Z" fill="#2a1f5a"/>'+
+    '<g fill="#ffd77a" opacity=".85"><rect x="120" y="110" width="4" height="6"/><rect x="134" y="110" width="4" height="6"/><rect x="262" y="120" width="4" height="6"/><rect x="278" y="120" width="4" height="6"/><rect x="196" y="134" width="8" height="8" rx="4"/></g>'+
+    '<ellipse cx="200" cy="178" rx="120" ry="10" fill="#7d5fd0" opacity=".45"/>';
+  else if(id==="galaxys-edge")g=sky("#f2a25c","#f7c88a","#f3dcb0")+'<circle cx="320" cy="48" r="16" fill="#fff4d9" opacity=".9"/><circle cx="350" cy="70" r="7" fill="#fff4d9" opacity=".7"/>'+
+    '<path d="M20 200 L34 60 L48 54 L62 200Z M70 200 L86 92 L100 88 L112 200Z M300 200 L314 74 L330 70 L344 200Z M350 200 L362 104 L374 100 L388 200Z" fill="#9b5a35"/>'+
+    '<path d="M0 170 Q100 150 200 166 T400 160 L400 200 L0 200Z" fill="#c98a55"/><g fill="#e9c79a"><path d="M150 168 a26 22 0 0 1 52 0Z"/><path d="M210 170 a18 15 0 0 1 36 0Z"/></g><rect x="174" y="150" width="4" height="12" fill="#6b3b22"/>';
+  else if(id==="hawkins")g=sky("#0c1d2b","#1f3b4d","#3d5a63")+stars(10)+'<path d="M250 30 L285 48 L262 52 L300 70" stroke="#ff3b3b" stroke-width="3" fill="none" opacity=".8"/>'+
+    '<rect x="170" y="70" width="40" height="100" fill="#5b3a2e"/><path d="M164 70 L190 44 L216 70Z" fill="#3e2a22"/><circle cx="190" cy="92" r="11" fill="#fff2c4"/><path d="M190 92 L190 85 M190 92 L195 95" stroke="#3e2a22" stroke-width="2"/>'+
+    '<g fill="#2b3b44"><rect x="20" y="120" width="60" height="50"/><rect x="86" y="130" width="70" height="40"/><rect x="224" y="126" width="72" height="44"/><rect x="302" y="116" width="80" height="54"/></g>'+
+    '<g fill="#ffd36b" opacity=".85"><rect x="30" y="134" width="10" height="8"/><rect x="100" y="142" width="12" height="8"/><rect x="240" y="138" width="12" height="8"/><rect x="320" y="130" width="10" height="8"/><rect x="350" y="130" width="10" height="8"/></g><rect y="170" width="400" height="30" fill="#18262d"/>';
+  else if(id==="minecraft")g=sky("#6fb7ff","#a6d6ff","#d6efff")+'<rect x="300" y="28" width="34" height="34" fill="#fff3a6"/>'+
+    '<path d="M0 140 H60 V120 H120 V136 H180 V110 H240 V128 H300 V100 H360 V124 H400 V200 H0Z" fill="#5aa83c"/><path d="M0 156 H400 V200 H0Z" fill="#7a5233"/>'+
+    '<g fill="#2f6b23"><rect x="70" y="80" width="30" height="30"/><rect x="250" y="62" width="34" height="34"/></g><g fill="#6b4a2a"><rect x="80" y="110" width="10" height="12"/><rect x="262" y="96" width="10" height="32"/></g>'+
+    '<g fill="#8a8a8a"><rect x="150" y="160" width="20" height="20"/><rect x="170" y="170" width="20" height="20" fill="#6f6f6f"/><rect x="340" y="166" width="20" height="20"/></g>';
+  else if(id==="eldermore")g=sky("#0e1534","#24356e","#4f5f9c")+stars(16)+'<path d="M0 150 L70 90 L130 140 L200 80 L270 140 L330 96 L400 150 L400 200 L0 200Z" fill="#1b2550"/>'+
+    '<g fill="#2c3a72"><rect x="160" y="80" width="80" height="80"/><rect x="146" y="60" width="18" height="100"/><rect x="236" y="60" width="18" height="100"/><rect x="190" y="44" width="20" height="40"/></g>'+
+    '<g fill="#3a4b8a"><path d="M144 60 L155 38 L166 60Z"/><path d="M234 60 L245 38 L256 60Z"/><path d="M188 44 L200 18 L212 44Z"/></g><g fill="#ffd77a"><rect x="196" y="56" width="8" height="10" rx="4"/><rect x="176" y="100" width="8" height="12" rx="4"/><rect x="216" y="100" width="8" height="12" rx="4"/><circle cx="90" cy="168" r="3"/><circle cx="310" cy="170" r="3"/></g>';
+  else g=sky("#2b1d4a","#8a4c6a","#f0a06a")+stars(8)+'<circle cx="300" cy="50" r="22" fill="#f6c58f"/><ellipse cx="300" cy="50" rx="40" ry="7" fill="none" stroke="#f6c58f" stroke-width="3"/>'+
+    '<path d="M0 160 Q90 130 180 156 T400 150 L400 200 L0 200Z" fill="#c9764a"/><g fill="#e6d6c2"><path d="M70 160 a24 20 0 0 1 48 0Z"/><path d="M130 162 a16 14 0 0 1 32 0Z"/></g><rect x="92" y="126" width="3" height="18" fill="#e6d6c2"/>';
+  return '<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">'+g+'</svg>';
+}
+function laArt(w){return laScene(w.id)}
+const laShowList=()=>D.la.shows.map(x=>Object.assign({park:"universe",area:x.world,land:(D.la.worlds.find(w=>w.id===x.world)||{}).name},x));
+function laSeat(sh,p,lc){const st=LAC.seatState(sh,p,lc,lc.h),mins=Math.max(1,Math.ceil((st.start-lc.h)*60));
+  if(st.k==="past")return {k:"past",t:"Ended",col:"var(--faint)"};if(st.k==="now")return {k:"now",t:"Now playing",col:"var(--w1)"};
+  if(st.k==="before")return {k:"before",t:"Doors open "+fmtShort(Math.round(st.doors*12)/12),col:"var(--brand)"};
+  if(st.k==="full")return {k:"full",t:"Show full · starts in "+mins+" min",col:"var(--w5)",short:"Full"};
+  return {k:st.k,t:(st.k==="open"?"Seats still open":"Now seating")+" · starts in "+mins+" min",col:st.k==="open"?"var(--w1)":"var(--w2)",short:st.k==="open"?"Seats open":"Seating"}}
+function laNext(sh,lc){const day=LAC.showDay(sh,lc);if(day.dark)return {tag:"Dark today",line:day.dark};const nx=day.perf.find(p=>LAC.perfState(p,sh,lc.h)!=="past");
+  if(!nx)return {tag:"Done for today",line:"Back tomorrow"};const si=laSeat(sh,nx,lc);return {tag:si.k==="now"?'<span class="dot live" style="background:var(--w1)"></span>Playing now':"Next "+fmtShort(nx.t+nx.delay/60),line:si.k==="before"?si.t:si.short||si.t,nx}}
+function meetStatus(m,lc){const cr=LAC.crowdFor(lc.y,lc.m,lc.d),h=lc.h;if(h<m.from)return {st:"closed",label:"From "+fmtShort(m.from)};if(h>=m.to)return {st:"closed",label:"Done today"};
+  const x=cr.score,cf=x<=5?.4+.6*(x-1)/4:x<=8?1+.4*(x-5)/3:1.4+.4*(x-8)/2;
+  const tod=h<11?.7:h<16?1:.8,w=Math.round(m.base*cf*tod*(0.9+0.2*Core.rnd(m.id+lc.key+Math.floor(h*4)))/5)*5;return {st:"open",wait:Math.max(5,w),label:"Until "+fmtShort(m.to)}}
+function meetRow(m,lc){const s=meetStatus(m,lc),w=D.la.worlds.find(x=>x.id===m.world);return '<div class="ride"><span class="thumb" style="background:'+w.col+';color:#fff">'+esc(initials(m.name)||m.name.slice(0,2))+'</span><span><div class="nm">'+esc(m.name)+'</div><div class="ld">'+esc(m.where)+' · '+esc(s.label)+'</div></span>'+(s.st==="open"?'<span class="badge" style="--wc:'+waitColor(s.wait)+'"><b class="num">'+s.wait+'</b><small>min</small></span>':'<span class="badge txt" style="--wc:var(--faint)"><b>Closed</b><small>now</small></span>')+'</div>'}
+/* The Orbit Line: one loop, trains every 3 to 6 minutes depending on the crowd and the hour */
+function orbit(lc){const M=D.la.monorail,P=LAP(),hrs=LAC.hoursFor(P,lc.y,lc.m,lc.d),cr=LAC.crowdFor(lc.y,lc.m,lc.d),start=7,end=hrs.close+1;
+  const head=h=>h<8.5||h>hrs.close?6:cr.score>=8?3.5:cr.score>=5?4.5:5.5,cum=[0];M.hop.forEach((x,i)=>cum.push(cum[i]+x));
+  const delay=Core.rnd("orbit|"+lc.key+"|"+Math.floor(lc.h*4))<.015;
+  const next=i=>{if(lc.h>=end)return [];const out=[];let t=start;while(t<=end&&out.length<2){const a=t+cum[i]/60+(delay?5/60:0);if(a>=lc.h-1/120)out.push(a);t+=head(t)/60}return out};
+  return {M,open:lc.h>=start&&lc.h<end,start,end,head:head(lc.h),delay,stops:M.stops.map((st,i)=>({st,next:next(i)}))}}
+function orbitMins(a,lc){const m=Math.ceil((a-lc.h)*60-.25);return m<=0?"Arriving":m+" min"}
+function laShowCard(sh,lc){const n=laNext(sh,lc);return '<button class="hc press" data-lash="'+sh.id+'"><span class="hca">'+laScene(sh.world)+'<span class="tag">'+n.tag+'</span><span class="ttl">'+esc(sh.name)+'</span></span><span class="hcb"><b>'+esc(sh.land)+'</b><span>'+sh.length+' min · '+esc(n.line||"")+'</span></span></button>'}
+function laView(c){
+  const L=D.la,lc=LAC.C(),lh=lc.h,greet=lh<5||lh>=17?"Good evening":lh<12?"Good morning":"Good afternoon",w=LAC.wxNow(lc),ps=laStatusLine(lc),ob=orbit(lc);
+  const sh=(t,to)=>'<div class="sh"><h3>'+t+'</h3>'+(to?'<button data-to="'+to+'">See all'+I.next+'</button>':'')+'</div>';
+  const byW=id=>laRides().filter(r=>r.world===id).map(r=>LAC.statusOf(r,lc)).filter(s=>s.st==="open");
+  return '<div class="stag"><div class="hello"><h2>'+greet+'</h2><div class="sub">There’s a lot to do today at Elemental L.A. It’s '+fmtTime(lh)+' in Los Angeles.</div>'+
+    '<div class="hchips"><button class="chip press" data-act="lawx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+ps.cr.color+'"></span>'+ps.cr.label+'</span><span class="chip"><span class="dot'+(ps.open?" live":"")+'" style="background:'+(ps.open?"var(--w1)":"var(--faint)")+'"></span>'+ps.st+'</span></div></div>'+
+    '<section class="sec-shows">'+sh("Shows","lashows")+'<div class="rail">'+laShowList().map(x=>laShowCard(x,lc)).join("")+'</div></section>'+
+    '<section class="sec-ent">'+sh("Elemental Universe","universe")+'<div class="rail">'+L.worlds.map(wd=>{const o=byW(wd.id),hi=o.length?Math.max(...o.map(s=>s.wait)):null;return '<button class="hc press" data-law="'+wd.id+'"><span class="hca">'+laScene(wd.id)+(hi?'<span class="tag"><span class="dot" style="background:'+waitColor(hi)+'"></span>Up to '+hi+' min</span>':'')+'<span class="ttl" style="'+fontCss(wd.font)+'">'+esc(wd.name)+'</span></span><span class="hcb"><b>'+(wd.hub?"Free to enter":laRides().filter(r=>r.world===wd.id).length+" rides")+'</b><span>'+esc(wd.desc.split(". ")[0])+'</span></span></button>'}).join("")+'</div></section>'+
+    '<section class="sec-dining">'+sh("Characters","lashows")+'<div class="rail">'+L.meets.map(m=>{const s=meetStatus(m,lc),wd=L.worlds.find(x=>x.id===m.world);return '<div class="hc"><span class="hca">'+laScene(m.world)+'<span class="tag">'+(s.st==="open"?'<span class="dot" style="background:'+waitColor(s.wait)+'"></span>'+s.wait+' min':esc(s.label))+'</span><span class="ttl">'+esc(m.name)+'</span></span><span class="hcb"><b>'+esc(wd.name)+'</b><span>'+esc(m.where)+'</span></span></div>'}).join("")+'</div></section>'+
+    '<button class="orbitcard press" data-to="laorbit"><span class="ob-ic">'+NAVSVG("laorbit")+'</span><span><b>'+esc(ob.M.name)+'</b><small>'+(ob.open?(ob.delay?"Running a few minutes behind":"Next train at Celestial City in "+orbitMins(ob.stops[0].next[0],lc)):"Trains start at 7 AM")+'</small></span>'+I.next+'</button>'+
+    '<div class="qlinks"><button class="ql press" data-to="lahotels">'+NAVSVG("lahotels")+'Hotels<small>5 on property</small></button><button class="ql press" data-law="stellar-landing">'+NAVSVG("universe")+'Stellar Landing<small>Desert district</small></button></div></div>';
+}
+function laShowsView(c){const lc=LAC.C();let out='<div style="height:6px"></div>';
+  laShowList().forEach(sh=>{const day=LAC.showDay(sh,lc);let nextDone=false;
+    out+='<div class="lashow"><button class="lashh press" data-lash="'+sh.id+'"><span class="lsa">'+laScene(sh.world)+'</span><span><b>'+esc(sh.name)+'</b><small>'+esc(sh.land)+' · '+sh.length+' min · '+esc(sh.type)+'</small></span></button>'+
+      (day.dark?'<div class="times"><span class="tm late">Not performing today</span></div>':'<div class="times">'+day.perf.map(p=>{const ps=LAC.perfState(p,sh,lc.h);let cls="tm";if(ps==="past")cls+=" past";else if(ps==="now")cls+=" now";else if(!nextDone){cls+=" next";nextDone=true}return '<span class="'+cls+'">'+(ps==="now"?"Now · ":"")+fmtShort(p.t+p.delay/60)+'</span>'}).join("")+'</div>')+'</div>'});
+  out+='<h3 class="sech">Meet the characters</h3>'+D.la.meets.map(m=>meetRow(m,lc)).join("");
+  return out}
+function sheetLAShow(sh){const lc=LAC.C(),day=LAC.showDay(sh,lc),nx=day.dark?null:day.perf.find(p=>LAC.perfState(p,sh,lc.h)!=="past"),si=nx?laSeat(sh,nx,lc):null,now=nx&&LAC.perfState(nx,sh,lc.h)==="now";
+  const wt=day.dark?'<div class="wt txt" style="--wc:var(--faint)"><b>Dark</b><small>today</small></div>':nx?'<div class="wt txt" style="--wc:'+(now?"var(--w1)":"var(--brand)")+'"><b>'+(now?"Now":fmtShort(nx.t+nx.delay/60))+'</b><small>'+(now?"playing":si.short||"next show")+'</small></div>':'<div class="wt txt" style="--wc:var(--faint)"><b>Done</b><small>for today</small></div>';
+  const rows=day.dark?"":'<div class="stimes">'+day.perf.map(p=>{const ps=LAC.perfState(p,sh,lc.h),q=laSeat(sh,p,lc);return '<div class="srow'+(ps==="past"?" past":"")+'"><span style="color:'+(q.k==="before"?"inherit":q.col)+'">'+esc(q.t)+'</span><b>'+fmtShort(p.t+p.delay/60)+'</b></div>'}).join("")+'</div>';
+  return '<div class="banner"><span class="art">'+laScene(sh.world)+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland">'+esc(sh.land)+' · Elemental Universe</div><div class="stitle"><h2>'+esc(sh.name)+'</h2>'+wt+'</div>'+rows+
+    '<div class="desc">'+sh.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Length",sh.length+" min")+tile("Shows today",day.dark?"0":String(day.perf.length))+tile("Seats","About "+sh.seats.toLocaleString())+tile("Show type",esc(sh.type),1)+'</div></div>'}
+function laOrbitView(c){const lc=LAC.C(),ob=orbit(lc);
+  return '<div class="today"><h2>'+(ob.open?(ob.delay?"Running a few minutes behind":"Trains every "+Math.round(ob.head)+" minutes"):"Trains start at 7 AM")+'</h2><div class="sub">'+esc(ob.M.desc)+'</div></div>'+
+    '<div class="oline">'+ob.stops.map((x,i)=>'<div class="ostop"><span class="odot"></span><div><b>'+esc(x.st.name)+'</b>'+(x.st.note?'<small>'+esc(x.st.note)+'</small>':'')+'</div><span class="onext">'+(x.next.length?x.next.map((a,k)=>'<i'+(k?' class="o2"':'')+'>'+orbitMins(a,lc)+'</i>').join(""):'<i class="o2">No more trains</i>')+'</span></div>').join("")+'</div>'+
+    '<p class="affn" style="margin-top:12px">The loop takes about '+D.la.monorail.hop.reduce((a,b)=>a+b,0)+' minutes. Last train leaves an hour after the park closes.</p>'}
+function stellarView(){const d=D.la.districts.find(x=>x.id==="stellar-landing"),lc=LAC.C(),ob=orbit(lc),st=ob.stops.find(x=>x.st.id==="stellar");
+  return '<div class="labanner">'+laScene("stellar")+'<div class="lawt big"><b>Stellar Landing</b><small>Elemental L.A.</small></div></div><p class="hb-about">'+esc(d.desc)+'</p>'+
+    '<div class="ladist"><b>Orbit Line stop</b><span>'+(st.next.length?"Next train in "+orbitMins(st.next[0],lc):"Trains start at 7 AM")+'</span></div><div class="ladist"><b>Stellar Dunes Resort</b><span>The value hotel right next door.</span></div><div class="soon">Dining and shops here are coming in the next update.</div>'}
 const LAC=window.EA_CORE_LA;
 const LAP=()=>LAC.RES.parks[0];
 const laRide=id=>{const r=D.la.rides.find(x=>x.id===id);return r&&Object.assign({park:"universe",area:r.world,land:(D.la.worlds.find(w=>w.id===r.world)||{}).name},r)};
@@ -783,18 +889,6 @@ function laThumb(r){const w=D.la.worlds.find(x=>x.id===r.world);return '<span cl
 function laRow(r,lc){const s=LAC.statusOf(r,lc);return '<button class="ride press" data-lar="'+r.id+'">'+laThumb(r)+'<span><div class="nm">'+esc(r.name)+'</div><div class="ld">'+esc(r.land)+(s.st==="open"&&s.ee?' · <em>Early entry</em>':'')+'</div></span>'+badge(s)+'</button>'}
 function laStatusLine(lc){const P=LAP(),h=LAC.hoursFor(P,lc.y,lc.m,lc.d),cr=LAC.crowdFor(lc.y,lc.m,lc.d);
   const st=lc.h<h.ee?"Opens "+fmtShort(h.ee)+" for hotel guests":lc.h<h.open?"Early entry until "+fmtShort(h.open):lc.h<h.close?"Open until "+fmtShort(h.close):"Closed for the night";return {st,cr,h,open:lc.h>=h.ee&&lc.h<h.close}}
-function laView(c){
-  const L=D.la,lc=LAC.C(),lh=lc.h,greet=lh<5||lh>=17?"Good evening":lh<12?"Good morning":"Good afternoon",w=LAC.wxNow(lc),ps=laStatusLine(lc);
-  const live=laRides().map(r=>({r,s:LAC.statusOf(r,lc)})),open=live.filter(x=>x.s.st==="open").sort((a,b)=>b.s.wait-a.s.wait);
-  let out='<div class="hello"><h2>'+greet+'</h2><div class="sub">Welcome to Elemental L.A. It’s '+fmtTime(lh)+' in Los Angeles.</div>'+
-    '<div class="hchips"><button class="chip press" data-act="lawx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+ps.cr.color+'"></span>'+ps.cr.label+'</span><span class="chip"><span class="dot'+(ps.open?" live":"")+'" style="background:'+(ps.open?"var(--w1)":"var(--faint)")+'"></span>'+ps.st+'</span></div></div>';
-  if(open.length)out+='<section class="sec-shows"><div class="sh"><h3>Longest waits right now</h3><button data-to="lawaits">All waits'+I.next+'</button></div>'+open.slice(0,3).map(x=>laRow(x.r,lc)).join("")+'</section>';
-  out+='<section class="sec-ent"><div class="sh"><h3>'+esc(L.park.name)+'</h3><button data-to="universe">Explore'+I.next+'</button></div><p class="hb-about" style="margin-top:0">'+esc(L.park.about)+'</p>'+laWorldGrid(lc)+'</section>';
-  out+='<section class="sec-dining"><div class="sh"><h3>Hotels</h3><button data-to="lahotels">See all'+I.next+'</button></div><div class="rail">'+L.hotels.map(h=>'<button class="hc press" data-lah="'+h.id+'"><span class="hca">'+scene("hotel",tierCol[h.tier])+'<span class="tag">'+esc(h.tier)+'</span></span><span class="hcb"><b>'+esc(h.name)+'</b><span>'+esc(h.perk)+'</span></span></button>').join("")+'</div></section>';
-  out+='<section><div class="sh"><h3>Districts</h3></div>'+L.districts.map(d=>'<div class="ladist"><b>'+esc(d.name)+'</b><span>'+esc(d.desc)+'</span></div>').join("")+'</section>';
-  out+='<p class="hb-about">'+esc(L.about)+'</p>';
-  return out;
-}
 function laWorldGrid(lc){const by=id=>laRides().filter(r=>r.world===id);
   return '<div class="laworlds stag">'+D.la.worlds.map(w=>{const rs=by(w.id),op=rs.map(r=>LAC.statusOf(r,lc)).filter(s=>s.st==="open"),hi=op.length?Math.max(...op.map(s=>s.wait)):null;
     return '<button class="law press'+(w.hub?' hubw':'')+'" data-law="'+w.id+'">'+laArt(w)+'<span class="lawt"><b style="'+fontCss(w.font)+'">'+esc(w.name)+'</b><small>'+rs.length+(rs.length===1?' attraction':' attractions')+(hi?' · up to '+hi+' min':'')+(w.hub?' · free to enter':'')+'</small></span></button>'}).join("")+'</div>'}
@@ -803,8 +897,11 @@ function universeView(c){const lc=LAC.C(),ps=laStatusLine(lc);
 function laWorldView(c,scr){
   const w=D.la.worlds.find(x=>x.id===scr.w),lc=LAC.C(),rides=laRides().filter(r=>r.world===w.id).map(r=>({r,s:LAC.statusOf(r,lc)}));
   return '<div class="labanner">'+laArt(w,1)+'<div class="lawt big"><b style="'+fontCss(w.font)+'">'+esc(w.name)+'</b><small>Elemental Universe · Elemental L.A.</small></div></div>'+
-    '<p class="hb-about">'+esc(w.desc)+'</p><div class="group stag" style="margin-top:12px">'+rides.map(x=>laRow(x.r,lc)).join("")+'</div>'+
-    (w.id==="hawkins"?'<div class="soon">A brand-new Stranger Things show is coming to Hawkins Square.</div>':'');
+    '<p class="hb-about">'+esc(w.desc)+'</p>'+(rides.length?'<h3 class="sech">Rides</h3><div class="group stag">'+rides.map(x=>laRow(x.r,lc)).join("")+'</div>':'')+
+    (()=>{const ss=laShowList().filter(x=>x.world===w.id);return ss.length?'<h3 class="sech">Shows</h3><div class="rail">'+ss.map(x=>laShowCard(x,lc)).join("")+'</div>':''})()+
+    (()=>{const t=(D.la.todo[w.id]||[]);return t.length?'<h3 class="sech">Things to do</h3>'+t.map(x=>'<div class="ladist"><b>'+esc(x.name)+'</b><span>'+esc(x.what)+'</span></div>').join(""):''})()+
+    (()=>{const ms=D.la.meets.filter(m=>m.world===w.id);return ms.length?'<h3 class="sech">Characters</h3>'+ms.map(m=>meetRow(m,lc)).join(""):''})()+
+    (()=>{const st=orbit(lc).stops.find(x=>x.st.id===w.id);return st?'<button class="orbitcard press" data-to="laorbit"><span class="ob-ic">'+NAVSVG("laorbit")+'</span><span><b>Orbit Line · '+esc(st.st.name)+'</b><small>'+(st.next.length?"Next train in "+orbitMins(st.next[0],lc):"Trains start at 7 AM")+'</small></span>'+I.next+'</button>':''})();
 }
 function laWaitsView(c){
   const lc=LAC.C(),tag=S.latag||"all",di=LAC.dayIndex(lc),wx=LAC.wxNow(lc),ps=laStatusLine(lc),al=[];
@@ -1055,7 +1152,7 @@ function banner(x,kind){
 }
 function fillSheet(){
   if(!S.sheet)return;const c=C(),[t,id]=S.sheet,top=sheet.scrollTop;let h="";
-  if(t==="ride")h=sheetRide(D.rides.find(r=>r.id===id),c);else if(t==="show")h=sheetShow(D.shows.find(s=>s.id===id),c);else if(t==="hotel")h=sheetHotel(D.hotels.find(x=>x.id===id));else if(t==="la-soon")h=sheetLA();else if(t==="dine")h=sheetDine(D.dining.find(x=>x.id===id),c);else if(t==="dist")h=sheetDist(D.districts.find(x=>x.id===id),c);else if(t==="shop")h=sheetShop(D.shops.find(x=>x.id===id),c);else if(t==="la-ride")h=sheetLARide(laRide(id));else if(t==="la-wx")h=sheetLAWx();else if(t==="la-hotel")h=sheetLAHotel(D.la.hotels.find(x=>x.id===id));else if(t==="wx")h=sheetWx(c);else h=sheetDubai();
+  if(t==="ride")h=sheetRide(D.rides.find(r=>r.id===id),c);else if(t==="show")h=sheetShow(D.shows.find(s=>s.id===id),c);else if(t==="hotel")h=sheetHotel(D.hotels.find(x=>x.id===id));else if(t==="la-soon")h=sheetLA();else if(t==="dine")h=sheetDine(D.dining.find(x=>x.id===id),c);else if(t==="dist")h=sheetDist(D.districts.find(x=>x.id===id),c);else if(t==="shop")h=sheetShop(D.shops.find(x=>x.id===id),c);else if(t==="la-ride")h=sheetLARide(laRide(id));else if(t==="la-wx")h=sheetLAWx();else if(t==="la-show")h=sheetLAShow(laShowList().find(x=>x.id===id));else if(t==="la-hotel")h=sheetLAHotel(D.la.hotels.find(x=>x.id===id));else if(t==="wx")h=sheetWx(c);else h=sheetDubai();
   if(h!==sheet._h){sheet.innerHTML=h;sheet._h=h;syncAnims(sheet)}sheet.scrollTop=top;tick(true);
 }
 function openSheet(t,id){S.sheet=[t,id];sheet._h=null;fillSheet();sheet.scrollTop=0;requestAnimationFrame(()=>{sheet.classList.add("on");scrim.classList.add("on")});document.body.style.overflow="hidden"}
@@ -1068,7 +1165,7 @@ function tweenNumbers(){
     if(from==null||from===to)return;el.parentNode.classList.add("flash");const t0=performance.now();
     const step=t=>{const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
 }
-function sigOf(c){if(S.view==="home")return "h"+Math.floor(c.h*4);const scr=top(),perMin=scr.s==="lawaits"||scr.s==="universe"||scr.s==="laworld"||scr.s==="shows"||scr.s==="parks"||scr.s==="area"||(S.sheet&&S.sheet[0]==="show");
+function sigOf(c){if(S.view==="home")return "h"+Math.floor(c.h*4);const scr=top(),perMin=scr.s==="la"||scr.s==="lashows"||scr.s==="laorbit"||scr.s==="lawaits"||scr.s==="universe"||scr.s==="laworld"||scr.s==="shows"||scr.s==="parks"||scr.s==="area"||(S.sheet&&S.sheet[0]==="show");
   const rides=scr.s==="waits"?D.rides.filter(r=>r.park===S.park):D.rides;
   return (perMin?Math.floor(c.h*60):"")+JSON.stringify(scr)+S.park+wxNow(c).cond+wxNow(c).temp+rides.map(r=>{const s=statusOf(r,c);return s.st+(s.wait||"")}).join(",")+Math.floor(c.h*60/5)}
 function tick(only){
@@ -1077,12 +1174,15 @@ function tick(only){
   if(ra){ra.setAttribute("stroke-dashoffset",ringOff(c));rt.textContent=ringTxt(c)}
   document.querySelectorAll("[data-since]").forEach(el=>{const t=minsSince(+el.dataset.since,c);if(el.textContent!==t)el.textContent=t});
   if(only)return;
+  const q4=Math.floor(c.h*4);if(S.lastQ!=null&&q4!==S.lastQ){S.lastQ=q4;S.sig=sigOf(c);const rg=$(".ring");if(rg)replay(rg,"reset");const v=$("#view");
+    if(S.view==="resort"&&v&&v.querySelector(".badge")){v.classList.add("wclose");setTimeout(()=>{render();fillSheet();v.classList.remove("wclose");v.querySelectorAll(".badge").forEach((b,i)=>b.style.setProperty("--i",Math.min(i,14)));replay(v,"wopen");setTimeout(()=>v.classList.remove("wopen"),1200)},230)}else{render();fillSheet()}return}
+  S.lastQ=q4;
   const sig=sigOf(c);if(sig!==S.sig){const first=!S.sig;S.sig=sig;if(!first){const q=document.activeElement&&document.activeElement.id==="q";render();if(q){const i=$("#q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}fillSheet()}}
 }
 
 /* ── Events ── */
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-latag],[data-to-harbor],[data-htab],[data-hf],[data-shop]");if(!t)return;
+  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-latag],[data-lash],[data-to-harbor],[data-htab],[data-hf],[data-shop]");if(!t)return;
   const d=t.dataset;
   if(d.back){if(S.sheet)closeSheet();back();return}
   if(d.to==="laweather"){openSheet("la-wx");return}
@@ -1106,7 +1206,8 @@ document.addEventListener("click",e=>{
   if(d.wtag){S.wtag=d.wtag;render();return}
   if(d.act==="lawx"){openSheet("la-wx");return}
   if(d.latag){S.latag=d.latag;render();return}
-  if(d.law){go("laworld",{w:d.law},true);return}
+  if(d.law){if(d.law==="stellar-landing")go("lastellar",{},true);else go("laworld",{w:d.law},true);return}
+  if(d.lash){openSheet("la-show",d.lash);return}
   if(d.lar){openSheet("la-ride",d.lar);return}
   if(d.lah){openSheet("la-hotel",d.lah);return}
   if(d.ride){openSheet("ride",d.ride);return}
