@@ -625,54 +625,57 @@ dining: [
       "Dry-aged steaks, whole Maine lobster and a towering raw bar make it the most upscale table at Elemental Jacksonville. Dress is smart casual."
     ],
     menu: [
-      { group: "Raw Bar", items: [["East Coast Oysters", "Half dozen, mignonette, lemon", 24], ["Grand Seafood Tower", "Lobster, king crab, shrimp, oysters, for two to four", 145, "sig"], ["Tuna Tartare", "Avocado, citrus soy, crisp wonton", 26]] },
-      { group: "Starters", items: [["Lobster Bisque", "Cognac cream, chive", 18], ["Captain's Crab Cake", "Jumbo lump crab, remoulade", 24], ["Wedge Salad", "Bacon, blue cheese, tomato", 16]] },
-      { group: "From the Galley", items: [["Filet Mignon", "8 oz, red wine demi", 58], ["Dry-Aged Ribeye", "18 oz, aged 45 days", 74], ["Whole Maine Lobster", "Drawn butter, lemon", 69], ["Chilean Sea Bass", "Miso glaze, bok choy", 52], ["Surf & Turf", "Filet and lobster tail", 92]] },
-      { group: "Sides", items: [["Truffle Mashed Potatoes", "", 14], ["Creamed Spinach", "", 12], ["Lobster Mac & Cheese", "", 22]] },
-      { group: "Dessert", items: [["Baked Alaska", "Flamed at the table", 19], ["Crème Brûlée", "", 14]] }
+      { group: "Raw Bar", items: [["East Coast Oysters", "Half dozen, mignonette, horseradish, lemon", 24], ["West Coast Oysters", "Half dozen, cucumber mignonette", 26], ["Jumbo Shrimp Cocktail", "Four shrimp, house cocktail sauce", 26], ["Grand Seafood Tower", "Maine lobster, Alaskan king crab, shrimp, oysters, ceviche; for two to four", 145, "sig"], ["Osetra Caviar Service", "1 oz, blinis, crème fraîche, chives", 165]] },
+      { group: "Starters", items: [["Lobster Bisque", "Cognac cream, chive oil", 18], ["Captain's Crab Cake", "Jumbo lump crab, Old Bay remoulade", 26], ["Tuna Tartare", "Avocado, citrus soy, crisp wonton", 26], ["Wedge Salad", "Applewood bacon, Maytag blue cheese, heirloom tomato", 16], ["Caesar Salad", "Prepared tableside", 17]] },
+      { group: "From the Galley", items: [["Filet Mignon", "8 oz, center cut, red wine demi", 58], ["Dry-Aged Ribeye", "18 oz, aged 45 days", 74], ["Tomahawk for Two", "40 oz, carved tableside", 165], ["Whole Maine Lobster", "2 lb, drawn butter, lemon", 69], ["Chilean Sea Bass", "Miso glaze, baby bok choy", 52], ["Surf & Turf", "8 oz filet and a cold-water lobster tail", 92], ["Seared Scallops", "Sweet corn purée, brown butter", 48]] },
+      { group: "Sides", items: [["Truffle Mashed Potatoes", "Yukon gold, black truffle butter", 14], ["Creamed Spinach", "Parmesan cream, nutmeg", 12], ["Lobster Mac & Cheese", "Cavatappi, gruyère, Maine lobster", 22], ["Charred Broccolini", "Garlic, chili", 12], ["Hand-Cut Fries", "Parmesan, herbs", 11]] },
+      { group: "Dessert", items: [["Baked Alaska", "Flamed tableside", 19], ["Crème Brûlée", "Tahitian vanilla", 14], ["Chocolate Lava Cake", "Salted caramel ice cream", 15], ["Key Lime Pie", "Toasted meringue", 13]] }
     ] },
   { id: "nobu", hot: 1.15, curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · Lighthouse Point", name: "Nobu Elemental Harbor", font: "Shippori Mincho:700", col: "#141414", brand: true,
     theme: { bg: "#111113", ink: "#f2efe8", accent: "#b08d57" }, service: "host", kind: "table", cuisine: "Japanese", price: "$$$$", opened: "2025", open: 17, close: [23, 24], seats: 220, turn: 90, util: .97,
     desc: ["Nobu's Harbor location sits at the foot of the lighthouse with a glass dining room over the water, so every table watches the Harbor Lights fountain show. Guests are seated by a host."],
     menu: [
-      { group: "Cold", items: [["Yellowtail Jalapeño", "Ponzu, cilantro", 32, "sig"], ["Tiradito", "Whitefish, cilantro, rocoto", 29], ["Toro Tartare", "Caviar, wasabi soy", 44]] },
-      { group: "Hot", items: [["Black Cod Miso", "", 48, "sig"], ["Rock Shrimp Tempura", "Creamy spicy sauce", 29], ["Wagyu Tacos", "Two", 26]] },
-      { group: "Sushi", items: [["Nigiri Selection", "Chef's choice of eight", 58], ["Spicy Tuna Roll", "", 18], ["Toro Roll", "", 32]] },
-      { group: "Omakase", items: [["Nobu Omakase", "Chef's tasting menu, per guest", 185]] }
+      { group: "Cold", items: [["Yellowtail Jalapeño", "Ponzu, cilantro", 32, "sig"], ["Tiradito", "Whitefish, cilantro, rocoto", 29], ["Toro Tartare", "Caviar, wasabi soy", 44], ["Fluke Sashimi New Style", "Hot sesame and olive oil", 28], ["Seaweed Salad", "Wakame, sesame, rice vinegar", 14]] },
+      { group: "Hot", items: [["Black Cod Miso", "Nobu's signature", 48, "sig"], ["Rock Shrimp Tempura", "Creamy spicy or butter ponzu", 29], ["Wagyu Tacos", "Two", 26], ["Chicken Teriyaki", "Free-range chicken, house teriyaki, rice", 34], ["Wagyu Beef Toban Yaki", "A5 wagyu seared on a hot clay plate, wild mushrooms", 68]] },
+      { group: "Sushi & Rolls", items: [["Nigiri Selection", "Chef's choice of eight", 58], ["Spicy Tuna Roll", "Bigeye tuna, chili mayo, scallion", 18], ["Toro Scallion Roll", "Fatty tuna, fresh scallion", 32], ["Yellowtail Scallion Roll", "Hamachi, scallion, sesame", 16], ["Vegetable Spring Roll", "Seasonal vegetables, ponzu", 14]] },
+      { group: "Omakase & Dessert", items: [["Nobu Omakase", "Chef's tasting menu, per guest", 185], ["Bento Box", "Chocolate fondant, green tea ice cream", 16], ["Mochi Trio", "Matcha, mango and strawberry", 12]] }
     ] },
   { id: "hard-rock-cafe", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "Hard Rock Cafe", font: "Oswald:600", col: "#1b1b1b", brand: true,
     theme: { bg: "#151515", ink: "#f4f4f4", accent: "#d4a017" }, service: "qr", kind: "table", cuisine: "American", price: "$$", opened: "2025", open: 11, close: [23, 24], seats: 600, turn: 55, util: .92,
     desc: ["Three floors of rock memorabilia built into the hull of an old steel freighter, with a stage for live bands every night. Grab a table, scan to order."],
     menu: [
-      { group: "Starters", items: [["Classic Nachos", "Cheese, jalapeños, pico, sour cream", 18.95], ["Wings", "Buffalo or barbecue, ten", 19.95], ["Onion Ring Tower", "", 14.95]] },
-      { group: "Burgers", items: [["Original Legendary Burger", "Cheddar, bacon, onion ring, lettuce, tomato", 21.95, "sig"], ["Smokehouse Burger", "Pulled pork, barbecue sauce, cheddar", 23.45], ["Veggie Burger", "", 18.95]] },
-      { group: "Mains", items: [["Twisted Mac & Cheese", "Chicken, peppers, parmesan", 21.95], ["Smokehouse Ribs", "Full rack, fries, slaw", 31.95], ["Grilled Salmon", "Rice, vegetables", 26.95]] },
-      { group: "Sweets & Drinks", items: [["Hot Fudge Brownie", "", 12.95], ["Milkshake", "Chocolate, vanilla or strawberry", 9.95], ["Hurricane", "21+", 15.95]] }
+      { group: "Starters", items: [["Classic Nachos", "Cheese, jalapeños, pico, sour cream", 18.95], ["Wings", "Buffalo or barbecue, ten", 19.95], ["Onion Ring Tower", "Beer-battered rings, chipotle ranch", 14.95], ["Tupelo Chicken Tenders", "Honey mustard, barbecue sauce", 17.95], ["Moxie Mac Bites", "Fried mac and cheese, marinara", 13.95]] },
+      { group: "Burgers", items: [["Original Legendary Burger", "Cheddar, bacon, onion ring, lettuce, tomato", 21.95, "sig"], ["Smokehouse Burger", "Pulled pork, barbecue sauce, cheddar", 23.45], ["Big Cheeseburger", "Double patty, American, pickles", 20.95], ["Moving Mushroom Swiss", "Sautéed mushrooms, Swiss, garlic aioli", 21.45], ["Veggie Burger", "House black bean patty, avocado, pickled onion", 18.95]] },
+      { group: "Mains", items: [["Twisted Mac & Cheese", "Chicken, peppers, parmesan", 21.95], ["Smokehouse Ribs", "Full rack, fries, slaw", 31.95], ["Grilled Salmon", "Rice, vegetables", 26.95], ["Fajitas", "Chicken or steak, sizzling", 27.95], ["Hickory-Smoked Chicken Sandwich", "Smoked chicken, bacon, cheddar, barbecue mayo", 18.95]] },
+      { group: "Sweets & Drinks", items: [["Hot Fudge Brownie", "Warm brownie, vanilla ice cream, hot fudge, whipped cream", 12.95], ["New York Cheesecake", "Strawberry sauce", 11.95], ["Milkshake", "Chocolate, vanilla or strawberry", 9.95], ["Hurricane", "21+", 15.95], ["Rock Star Lemonade", "Fresh lemonade with strawberry or mango", 6.95]] }
     ] },
   { id: "cheesecake-factory", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "The Cheesecake Factory", font: "Playfair Display:700", col: "#6b3e26", brand: true,
     theme: { bg: "#fbf3e6", ink: "#3b2414", accent: "#8a5a2b" }, service: "qr", kind: "table", cuisine: "American", price: "$$", opened: "2025", open: 11, close: [23, 24], seats: 520, turn: 60, util: .9,
     desc: ["A two-level dining room with a wraparound deck over the water and the famous giant menu. Grab a table, scan to order."],
     menu: [
-      { group: "Small Plates", items: [["Avocado Egg Rolls", "", 15.95], ["Fried Mac & Cheese", "", 13.95], ["Crispy Brussels Sprouts", "", 11.95]] },
-      { group: "Pasta", items: [["Pasta Carbonara", "", 23.95], ["Louisiana Chicken Pasta", "", 24.95]] },
-      { group: "Favorites", items: [["Chicken Madeira", "Mushrooms, asparagus, mashed potatoes", 26.95, "sig"], ["Shrimp Scampi", "", 27.95], ["Fish Tacos", "", 21.95]] },
-      { group: "Cheesecake", items: [["Original Cheesecake", "", 10.95], ["Ultimate Red Velvet", "", 12.95], ["Fresh Strawberry", "", 11.95]] }
+      { group: "Small Plates & Snacks", items: [["Avocado Egg Rolls", "Avocado, sun-dried tomato, cilantro, tamarind-cashew dip", 15.95, "sig"], ["Fried Mac & Cheese", "Crisp mac and cheese balls, marinara", 13.95], ["Crispy Brussels Sprouts", "Bacon, lemon, parmesan", 11.95], ["Buffalo Blasts", "Spicy chicken and cheese bites, blue cheese", 15.95], ["Factory Nachos", "Cheese, black beans, jalapeños, guacamole, sour cream", 16.95]] },
+      { group: "Pasta", items: [["Pasta Carbonara", "Bacon, peas, garlic, parmesan cream", 23.95], ["Louisiana Chicken Pasta", "Parmesan-crusted chicken, peppers, mushrooms, spicy cream", 24.95], ["Shrimp with Angel Hair", "Garlic, tomato, basil, lemon butter", 26.95], ["Four Cheese Pasta", "Penne, ricotta, mozzarella, parmesan, romano", 19.95]] },
+      { group: "Favorites", items: [["Chicken Madeira", "Mushrooms, asparagus, mashed potatoes", 26.95, "sig"], ["Shrimp Scampi", "Garlic white wine butter, linguine", 27.95], ["Fish Tacos", "Crisp fish, cabbage, chipotle cream, rice and beans", 21.95], ["Orange Chicken", "Crispy chicken, sweet orange glaze, white rice", 23.45], ["Factory Burrito Grande", "Chicken, cheese, peppers, black beans, salsa", 21.95], ["Steak Diane", "Medallions, mushroom wine sauce, mashed potatoes", 32.95]] },
+      { group: "Salads & Burgers", items: [["Chinese Chicken Salad", "Crispy wontons, peanuts, sesame dressing", 19.95], ["Cobb Salad", "Chicken, bacon, egg, avocado, blue cheese", 20.45], ["Classic Burger", "Lettuce, tomato, onion, pickles, fries", 19.95]] },
+      { group: "Cheesecake", items: [["Original Cheesecake", "Sour cream topping, graham crust", 10.95], ["Ultimate Red Velvet", "Layers of red velvet cake and cheesecake", 12.95], ["Fresh Strawberry", "Original cheesecake topped with glazed strawberries", 11.95], ["Godiva Chocolate", "Flourless Godiva chocolate cake and cheesecake", 12.95], ["Salted Caramel", "Caramel swirl, salted caramel mousse", 12.45]] }
     ] },
   { id: "anchor-ember", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Anchor & Ember", font: "Rye", col: "#9a3412",
     theme: { bg: "#fff4ea", ink: "#3a1c0e", accent: "#c2410c" }, service: "qr", kind: "table", cuisine: "Wood-fired pizza & Italian", price: "$$", opened: "2025", open: 11, close: [23, 24], seats: 340, turn: 45, util: .9,
     desc: ["An Elemental original in a converted dockside boathouse, built around two wood-fired ovens. Grab a table on the dock, scan to order."],
     menu: [
-      { group: "Pizza", items: [["Margherita", "San Marzano, fior di latte, basil", 17.49], ["The Anchor", "Pepperoni, hot honey, ricotta", 19.49, "sig"], ["Harbor White", "Garlic cream, clams, lemon", 21.49], ["Funghi", "Wild mushrooms, truffle", 19.99]] },
-      { group: "Pasta", items: [["Rigatoni Vodka", "", 19.99], ["Lobster Ravioli", "", 27.49], ["Cacio e Pepe", "", 17.99]] },
-      { group: "Dolci", items: [["Tiramisu", "", 9.99], ["Nutella Calzone", "For two", 12.99]] }
+      { group: "Antipasti", items: [["Garlic Knots", "Parmesan, marinara", 8.99], ["Burrata", "Heirloom tomato, basil, olive oil", 15.99], ["Calamari Fritti", "Lemon aioli", 14.99], ["Meatballs al Forno", "Three, ricotta", 13.99]] },
+      { group: "Wood-Fired Pizza", items: [["Margherita", "San Marzano, fior di latte, basil", 17.49], ["The Anchor", "Pepperoni, hot honey, ricotta", 19.49, "sig"], ["Harbor White", "Garlic cream, clams, lemon", 21.49], ["Funghi", "Wild mushrooms, truffle", 19.99], ["Diavola", "Spicy salami, chili oil", 19.49], ["Prosciutto & Arugula", "Prosciutto di Parma, arugula, shaved parmesan", 21.99]] },
+      { group: "Pasta", items: [["Rigatoni Vodka", "Tomato cream, parmesan, basil", 19.99], ["Lobster Ravioli", "Brown butter, sage, cherry tomato", 27.49], ["Cacio e Pepe", "Spaghetti, pecorino, cracked pepper", 17.99], ["Bolognese", "Pappardelle", 21.49]] },
+      { group: "Dolci & Drinks", items: [["Tiramisu", "Espresso-soaked ladyfingers, mascarpone, cocoa", 9.99], ["Nutella Calzone", "For two", 12.99], ["Cannoli", "Two", 8.99], ["Italian Soda", "Raspberry, peach or blood orange", 4.99]] }
     ] },
   { id: "shake-shack", curve: "counter", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "Shake Shack", font: "Bebas Neue", col: "#1f7a3f", brand: true,
     theme: { bg: "#f6fbf4", ink: "#1b2a1f", accent: "#1f7a3f" }, service: "counter", kind: "quick", cuisine: "Burgers", price: "$", opened: "2025", open: 11, close: [23, 24], seats: 70, turn: 15, util: 1.1,
     desc: ["Order at the counter or the kiosks and grab a seat on the harbor-side patio."],
     menu: [
-      { group: "Burgers", items: [["ShackBurger", "", 8.99, "sig"], ["Double SmokeShack", "", 13.49], ["'Shroom Burger", "", 10.49]] },
-      { group: "Chicken & Fries", items: [["Chicken Shack", "", 9.99], ["Crinkle Cut Fries", "", 4.79], ["Cheese Fries", "", 5.79]] },
-      { group: "Shakes", items: [["Chocolate Shake", "", 6.99], ["Harbor Sea Salt Caramel", "Harbor exclusive", 7.49]] }
+      { group: "Burgers", items: [["ShackBurger", "Cheeseburger, lettuce, tomato, ShackSauce", 8.99, "sig"], ["Double ShackBurger", "Two patties, cheese, lettuce, tomato, ShackSauce", 13.29], ["SmokeShack", "Bacon, chopped cherry peppers", 10.49], ["'Shroom Burger", "Crisp portobello, cheese", 10.49], ["Hamburger", "Single patty, lettuce, tomato, pickles, onion", 7.79]] },
+      { group: "Chicken & Dogs", items: [["Chicken Shack", "Crispy chicken, pickles, buttermilk herb mayo", 9.99], ["Chicken Bites", "Six", 7.29], ["Shack-cago Dog", "Relish, onion, cucumber, pickle, peppers, celery salt", 7.49]] },
+      { group: "Fries", items: [["Crinkle Cut Fries", "Classic crinkle cut, sea salt", 4.79], ["Cheese Fries", "Crinkle fries, cheddar and American cheese sauce", 5.79], ["Bacon Cheese Fries", "Cheese fries, chopped applewood bacon", 7.29]] },
+      { group: "Shakes & Drinks", items: [["Chocolate Shake", "Hand-spun frozen custard", 6.99], ["Harbor Sea Salt Caramel Shake", "Harbor exclusive", 7.49], ["Concrete", "Frozen custard with mix-ins", 7.29], ["Fresh Lemonade", "Made fresh daily", 4.29]] }
     ] },
   { id: "starbucks", curve: "coffee", park: "harbor", area: "harbor", land: "Elemental Harbor · Harbor Gate", name: "Starbucks", font: "Josefin Sans:700", col: "#00704a", brand: true,
     theme: { bg: "#f2f8f5", ink: "#13261e", accent: "#00704a" }, service: "counter", kind: "quick", cuisine: "Coffee", price: "$", opened: "2025", open: 11, close: [22, 22], seats: 80, turn: 6, util: .75,
@@ -686,122 +689,144 @@ dining: [
     theme: { bg: "#f3f7fd", ink: "#13254a", accent: "#1c4d9c" }, service: "counter", kind: "quick", cuisine: "Pretzels", price: "$", opened: "2025", open: 11, close: [23, 23], seats: 60, turn: 5, util: .9,
     desc: ["Hand-rolled pretzels baked fresh all day, right on the boardwalk."],
     menu: [
-      { group: "Pretzels", items: [["Original Pretzel", "", 5.49, "sig"], ["Cinnamon Sugar Pretzel", "", 5.99], ["Pepperoni Pretzel", "", 6.99]] },
-      { group: "Nuggets & Dips", items: [["Pretzel Nuggets", "", 6.49], ["Cheese Dip", "", 1.29], ["Sweet Glaze Dip", "", 1.29]] },
-      { group: "Drinks", items: [["Lemonade", "", 4.29], ["Frozen Mixed Lemonade", "", 5.49]] }
+      { group: "Pretzels", items: [["Original Pretzel", "Hand-rolled, buttered, salted", 5.49, "sig"], ["Cinnamon Sugar Pretzel", "Buttered and rolled in cinnamon sugar", 5.99], ["Pepperoni Pretzel", "Wrapped around pepperoni slices", 6.99], ["Jalapeño Pretzel", "Topped with jalapeño slices", 5.99], ["Pretzel Dog", "All-beef hot dog wrapped in pretzel dough", 6.49]] },
+      { group: "Nuggets & Bites", items: [["Original Pretzel Nuggets", "Bite-size, salted, buttered", 6.49], ["Cinnamon Sugar Nuggets", "Bite-size, cinnamon sugar", 6.49], ["Mini Pretzel Dogs", "Ten mini dogs", 7.49]] },
+      { group: "Dips", items: [["Cheese Dip", "Warm cheddar cheese sauce", 1.29], ["Sweet Glaze Dip", "Vanilla icing", 1.29], ["Marinara", "Warm tomato dipping sauce", 1.29]] },
+      { group: "Drinks", items: [["Lemonade", "Fresh, in a souvenir cup", 4.29], ["Frozen Mixed Lemonade", "Strawberry or blue raspberry", 5.49]] }
     ] },
   { id: "ben-jerrys", curve: "sweets", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Ben & Jerry’s", font: "Chewy", col: "#2b6cb0", brand: true,
     theme: { bg: "#f2f7fd", ink: "#1a2b44", accent: "#2b6cb0" }, service: "counter", kind: "quick", cuisine: "Ice cream", price: "$", opened: "2025", open: 11, close: [23, 23], seats: 70, turn: 5, util: .9,
     desc: ["Scoops, sundaes and shakes on the boardwalk. Lines grow on hot nights."],
     menu: [
-      { group: "Scoops", items: [["One Scoop", "Cherry Garcia, Phish Food, Half Baked and more", 5.99], ["Two Scoops", "", 7.99], ["Waffle Cone", "Add", 1.5]] },
-      { group: "Sundaes & Shakes", items: [["Vermonster", "20 scoops, for the table", 39.99, "sig"], ["Brownie Sundae", "", 9.99], ["Milkshake", "", 8.49]] }
+      { group: "Scoops", items: [["One Scoop", "Cherry Garcia, Phish Food, Half Baked, Chunky Monkey and more", 5.99], ["Two Scoops", "Mix any two flavors", 7.99], ["Waffle Cone", "Add", 1.5]] },
+      { group: "Sundaes & Shakes", items: [["Vermonster", "20 scoops, for the table", 39.99, "sig"], ["Brownie Sundae", "Warm brownie, two scoops, hot fudge, whipped cream", 9.99], ["Banana Split", "Three scoops, banana, toppings", 10.49], ["Milkshake", "Any flavor", 8.49]] },
+      { group: "Pints", items: [["Take-Home Pint", "Any flavor in the freezer", 9.49]] }
     ] },
   { id: "compass-rose", hot: 1.05, curve: "bar", park: "harbor", area: "harbor", land: "Elemental Harbor · The Mariner", name: "Compass Rose Rooftop", font: "Josefin Sans:600", col: "#1e3a5f",
     theme: { bg: "#13233b", ink: "#eef2f7", accent: "#d6b36a" }, service: "host", kind: "bar", cuisine: "Rooftop bar & small plates", price: "$$$", opened: "2025", open: 16, close: [26, 26], seats: 240, turn: 70, util: .88,
     desc: ["A rooftop lounge on the top deck of The Mariner with the best view of the Harbor Lights show and Elemental Lands on the horizon. Hosts seat you at the rail when space opens. 21+ after 9 PM, open until 2 AM."],
     menu: [
-      { group: "Cocktails", items: [["Compass Rose Spritz", "Aperol, prosecco, blood orange", 16, "sig"], ["Harbor Old Fashioned", "Bourbon, smoked maple", 17], ["Lighthouse Martini", "", 18]] },
-      { group: "Wine & Champagne", items: [["Champagne", "Glass", 22], ["Rosé", "Glass", 15]] },
-      { group: "Small Plates", items: [["Truffle Fries", "", 12], ["Tuna Crudo", "", 19], ["Wagyu Sliders", "Three", 21]] }
+      { group: "Signature Cocktails", items: [["Compass Rose Spritz", "Aperol, prosecco, blood orange", 16, "sig"], ["Harbor Old Fashioned", "Bourbon, smoked maple", 17], ["Lighthouse Martini", "Gin or vodka, lemon twist", 18], ["North Star Margarita", "Tequila, prickly pear", 16], ["Sunset Paloma", "Tequila, grapefruit, lime, soda", 15]] },
+      { group: "Wine & Champagne", items: [["Champagne", "Glass", 22], ["Rosé", "Glass", 15], ["Sauvignon Blanc", "Glass", 14], ["Bottle of Champagne", "Veuve Clicquot", 120]] },
+      { group: "Small Plates", items: [["Truffle Fries", "Parmesan, white truffle oil", 12], ["Tuna Crudo", "Citrus, chili, olive oil", 19], ["Wagyu Sliders", "Three", 21], ["Shrimp Tacos", "Two", 17], ["Charcuterie Board", "Cured meats, cheeses, honeycomb, crostini", 26]] },
+      { group: "Zero-Proof", items: [["Garden Spritz", "Cucumber, elderflower, soda", 9], ["Citrus Tonic", "Grapefruit, rosemary, tonic", 8]] }
     ] },
   { id: "rum-room", curve: "bar", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "The Rum Room", font: "Kaushan Script", col: "#065f46",
     theme: { bg: "#0e2a22", ink: "#f2ece0", accent: "#f2a93b" }, service: "qr", kind: "bar", cuisine: "Tiki bar", price: "$$", opened: "2025", open: 15, close: [26, 26], seats: 160, turn: 60, util: .88,
     desc: ["A shipwrecked tiki bar in the hold of a sunken galleon, with storms that roll through the room every half hour. Find a seat and scan to order. 21+ after 9 PM, open until 2 AM."],
     menu: [
-      { group: "Tiki", items: [["Mai Tai", "", 15, "sig"], ["Painkiller", "", 14], ["Zombie", "Limit two", 16]] },
-      { group: "Rum Flights", items: [["Caribbean Flight", "Three pours", 22]] },
-      { group: "Bites", items: [["Coconut Shrimp", "", 14], ["Kalua Pork Sliders", "", 15], ["Spam Musubi", "", 9]] }
+      { group: "Tiki Classics", items: [["Mai Tai", "Aged rum, orgeat, lime, curaçao", 15, "sig"], ["Painkiller", "Rum, pineapple, orange, coconut, nutmeg", 14], ["Zombie", "Limit two", 16], ["Jungle Bird", "Dark rum, Campari, pineapple, lime", 14], ["Navy Grog", "Rum, grapefruit, honey, lime", 15]] },
+      { group: "Rum Flights", items: [["Caribbean Flight", "Three pours", 22], ["Aged Rum Flight", "Three pours", 28]] },
+      { group: "Bites", items: [["Coconut Shrimp", "Coconut crust, sweet chili mango sauce", 14], ["Kalua Pork Sliders", "Smoked pork, pineapple slaw", 15], ["Spam Musubi", "Grilled Spam, rice, nori, teriyaki", 9], ["Pineapple Fried Rice", "Served in half a pineapple", 13]] },
+      { group: "No Rum", items: [["Virgin Piña Colada", "Pineapple, coconut, no rum", 8], ["Passion Fruit Cooler", "Passion fruit, lime, soda", 7]] }
     ] }
 ,
   { id: "bubba-gump", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Bubba Gump Shrimp Co.", font: "Oswald:600", col: "#1d5f8a", brand: true, close: [23, 24],
     theme: { bg: "#f1f7fb", ink: "#12283a", accent: "#1d5f8a" }, service: "qr", kind: "table", cuisine: "Seafood", price: "$$", opened: "2025", open: 11, seats: 380, turn: 55, util: .9,
     desc: ["Shrimp every way you can think of, in a shrimp-boat dock house with a deck right on the lagoon. Grab a table, scan to order."],
     menu: [
-      { group: "Shrimp", items: [["Shrimper's Net Catch", "Peel-and-eat shrimp, Cajun spice", 22.99, "sig"], ["Bubba's Far Out Dip", "Spinach, shrimp, cheese", 16.99], ["Coconut Shrimp", "Mango sauce", 21.99]] },
-      { group: "Mains", items: [["Shrimp Mac & Cheese", "", 22.99], ["Fish & Chips", "", 21.49], ["Dixie Fried Chicken", "", 20.99]] },
-      { group: "Sweets & Drinks", items: [["Strawberry Shortcake", "", 10.99], ["Lemonade", "Souvenir cup", 7.99]] }
+      { group: "Shrimp", items: [["Shrimper's Net Catch", "Peel-and-eat shrimp, Cajun spice", 22.99, "sig"], ["Bubba's Far Out Dip", "Spinach, shrimp, cheese", 16.99], ["Coconut Shrimp", "Mango sauce", 21.99], ["Shrimp Po' Boy", "Fried shrimp, lettuce, tomato, remoulade", 19.49], ["Scampi Shrimp", "Garlic butter, white wine, linguine", 23.99]] },
+      { group: "Mains", items: [["Shrimp Mac & Cheese", "Cavatappi, three cheeses, sautéed shrimp", 22.99], ["Fish & Chips", "Beer-battered cod, fries, tartar sauce", 21.49], ["Dixie Fried Chicken", "Buttermilk fried, mashed potatoes, gravy", 20.99], ["Mama Blue's Shrimp & Chicken", "Grilled shrimp and chicken, rice, Cajun butter", 24.49], ["Bourbon Street Mahi", "Blackened mahi, bourbon glaze, rice", 26.99]] },
+      { group: "Sweets & Drinks", items: [["Strawberry Shortcake", "Fresh strawberries, whipped cream", 10.99], ["Chocolate Chip Cookie Sundae", "Warm skillet cookie, vanilla ice cream", 10.99], ["Lemonade", "Souvenir cup", 7.99]] }
     ] },
   { id: "margaritaville", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "Jimmy Buffett’s Margaritaville", font: "Kaushan Script", col: "#0e8f8a", brand: true, close: [24, 26],
     theme: { bg: "#effaf8", ink: "#103a38", accent: "#0e8f8a" }, service: "qr", kind: "table", cuisine: "Island American", price: "$$", opened: "2025", open: 11, seats: 520, turn: 60, util: .9,
     desc: ["A three-level island party with a volcano that erupts margaritas, live music every night and dancing late. Grab a table, scan to order. Stays open until 2 AM on Fridays and Saturdays."],
     menu: [
-      { group: "Island Eats", items: [["Cheeseburger in Paradise", "", 19.99, "sig"], ["Jerk Chicken Bowl", "", 21.49], ["Fish Tacos", "", 19.99], ["Volcano Nachos", "", 18.49]] },
-      { group: "Drinks", items: [["Who's to Blame Margarita", "21+", 15.99], ["Frozen Rum Runner", "21+", 14.99], ["Virgin Piña Colada", "", 8.99]] }
+      { group: "Island Eats", items: [["Cheeseburger in Paradise", "American cheese, lettuce, tomato, Heinz 57", 19.99, "sig"], ["Jerk Chicken Bowl", "Jerk chicken, rice and beans, mango salsa", 21.49], ["Fish Tacos", "Crisp fish, cabbage, chipotle cream, rice and beans", 19.99], ["Volcano Nachos", "Chips, queso, jalapeños, pico, sour cream", 18.49], ["Coconut Shrimp", "Coconut crust, sweet chili mango sauce", 19.49], ["Key West Chicken Sandwich", "Grilled chicken, key lime mayo, avocado", 18.49]] },
+      { group: "Drinks", items: [["Who's to Blame Margarita", "21+", 15.99], ["Frozen Rum Runner", "21+", 14.99], ["Landshark Lager", "21+", 9.49], ["Virgin Piña Colada", "Pineapple, coconut, no rum", 8.99]] },
+      { group: "Dessert", items: [["Key Lime Pie", "Graham crust, toasted meringue", 9.99], ["Chocolate Volcano", "Molten chocolate cake, vanilla ice cream", 10.49]] }
     ] },
   { id: "fogo", hot: 1.0, curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · Lighthouse Point", name: "Fogo de Chão", font: "Cinzel:700", col: "#7a1f1f", brand: true, close: [22, 23],
     theme: { bg: "#1f1111", ink: "#f6ece4", accent: "#d9a35b" }, service: "host", kind: "table", cuisine: "Brazilian steakhouse", price: "$$$$", opened: "2025", open: 11.5, seats: 300, turn: 95, util: .93,
     desc: ["A Brazilian churrascaria where gaucho chefs carve fire-roasted meats tableside until you flip your card to red. Guests are seated by a host."],
     menu: [
-      { group: "Full Churrasco", items: [["Full Churrasco Experience", "Unlimited tableside meats and the Market Table, per guest", 64.95, "sig"], ["Lunch Churrasco", "Weekdays until 3 PM", 44.95]] },
-      { group: "Add-ons", items: [["Wagyu Ribeye", "", 39], ["Seafood Tower", "", 79]] },
-      { group: "Dessert", items: [["Papaya Cream", "", 11], ["Tres Leches", "", 12]] }
+      { group: "Full Churrasco", items: [["Full Churrasco Experience", "Unlimited tableside meats and the Market Table, per guest", 64.95, "sig"], ["Lunch Churrasco", "Weekdays until 3 PM", 44.95], ["Market Table Only", "Salads, cheeses, cured meats, feijoada", 34.95]] },
+      { group: "Featured Cuts", items: [["Picanha", "Prime part of the top sirloin", 0], ["Fraldinha", "Bottom sirloin", 0], ["Cordeiro", "Lamb chops", 0], ["Frango", "Bacon-wrapped chicken", 0]] },
+      { group: "Add-ons", items: [["Wagyu Ribeye", "Carved tableside", 39], ["Seafood Tower", "Lobster, shrimp, crab, oysters", 79], ["Lobster Tail", "Cold-water tail, drawn butter", 29]] },
+      { group: "Dessert & Drinks", items: [["Papaya Cream", "Fresh papaya blended with vanilla ice cream, cassis", 11], ["Tres Leches", "Three-milk sponge cake", 12], ["Caipirinha", "21+", 15]] }
     ] },
   { id: "saltwater", hot: 0.95, curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Saltwater Oyster House", font: "Playfair Display:700", col: "#244c5a", close: [22, 23],
     theme: { bg: "#f2f6f7", ink: "#12262d", accent: "#244c5a" }, service: "host", kind: "table", cuisine: "Oysters & seafood", price: "$$$", opened: "2025", open: 16, seats: 180, turn: 75, util: .93,
     desc: ["An Elemental original in a white-tiled fish market at the end of the docks. Oysters from both coasts, whole fish and an ice-cold martini bar. Seated by a host."],
     menu: [
-      { group: "Raw Bar", items: [["Oyster Dozen", "Chef's mix of six varieties", 39, "sig"], ["Shrimp Cocktail", "", 21], ["Crudo of the Day", "", 24]] },
-      { group: "Mains", items: [["Whole Grilled Branzino", "", 44], ["Lobster Roll", "Hot or cold", 36], ["Seafood Linguine", "", 34]] }
+      { group: "Raw Bar", items: [["Oyster Dozen", "Chef's mix of six varieties", 39, "sig"], ["Shrimp Cocktail", "Jumbo shrimp, cocktail sauce", 21], ["Crudo of the Day", "Chef's pick from the morning catch", 24], ["Littleneck Clams", "Half dozen", 18]] },
+      { group: "Starters", items: [["New England Clam Chowder", "Cream, potato, bacon, oyster crackers", 12], ["Fried Ipswich Clams", "Whole-belly clams, tartar sauce", 19], ["Crab Louie", "Dungeness crab, egg, avocado, Louie dressing", 24]] },
+      { group: "Mains", items: [["Whole Grilled Branzino", "Lemon, herbs", 44], ["Lobster Roll", "Hot with butter or cold with mayo", 36], ["Seafood Linguine", "Shrimp, clams, mussels, white wine", 34], ["Fish & Chips", "Beer-battered cod", 27]] },
+      { group: "Martini Bar", items: [["Classic Martini", "21+", 17], ["Dirty Martini", "21+", 17], ["Espresso Martini", "21+", 18]] }
     ] },
   { id: "cantina", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "Cantina del Puerto", font: "Rye", col: "#b45309", close: [24, 26],
     theme: { bg: "#fff6ea", ink: "#3b1f08", accent: "#b45309" }, service: "qr", kind: "table", cuisine: "Coastal Mexican", price: "$$", opened: "2025", open: 11, seats: 300, turn: 50, util: .9,
     desc: ["An Elemental original port cantina with a mezcal bar, mariachi on weekends and the Harbor's busiest patio after dark. Scan to order. Open until 2 AM on Fridays and Saturdays."],
     menu: [
-      { group: "Tacos", items: [["Baja Shrimp Tacos", "", 17.49, "sig"], ["Carnitas Tacos", "", 15.99], ["Grilled Fish Tacos", "", 16.99]] },
-      { group: "Plates", items: [["Ceviche Tostadas", "", 15.99], ["Carne Asada Platter", "", 26.99], ["Queso Fundido", "", 12.99]] },
-      { group: "Drinks", items: [["Mezcal Margarita", "21+", 15], ["Horchata", "", 5.49]] }
+      { group: "Tacos", items: [["Baja Shrimp Tacos", "Beer-battered shrimp, cabbage, chipotle crema", 17.49, "sig"], ["Carnitas Tacos", "Slow-cooked pork, onion, cilantro, salsa verde", 15.99], ["Grilled Fish Tacos", "Mahi, cabbage, chipotle crema", 16.99], ["Birria Tacos", "Consommé", 17.99]] },
+      { group: "Plates", items: [["Ceviche Tostadas", "Lime-cured shrimp, avocado, chile", 15.99], ["Carne Asada Platter", "Grilled steak, rice, beans, tortillas", 26.99], ["Queso Fundido", "Melted Oaxaca cheese, chorizo, tortillas", 12.99], ["Enchiladas Verdes", "Chicken, tomatillo salsa, crema", 18.99], ["Chips & Guacamole", "Made to order", 11.99]] },
+      { group: "Drinks", items: [["Mezcal Margarita", "21+", 15], ["Michelada", "21+", 12], ["Horchata", "Rice, cinnamon, vanilla", 5.49], ["Jamaica Agua Fresca", "Hibiscus, lime", 5.49]] }
     ] },
   { id: "galley", curve: "counter", park: "harbor", area: "harbor", land: "Elemental Harbor · Harbor Market", name: "The Galley Food Hall", font: "Bebas Neue", col: "#374151", close: [23, 24],
     theme: { bg: "#f6f5f2", ink: "#1f2328", accent: "#b45309" }, service: "counter", kind: "quick", cuisine: "Food hall", price: "$", opened: "2025", open: 11, seats: 520, turn: 12, util: .85,
     desc: ["Ten stalls under one roof in an old ship-repair shed: ramen, poke, Greek, Korean barbecue, Indian, rotisserie chicken and more. Order at any counter and grab a seat at the long tables."],
     menu: [
-      { group: "Stalls", items: [["Tonkotsu Ramen", "Anchor Ramen", 16.99, "sig"], ["Salmon Poke Bowl", "Tide Poke", 16.49], ["Chicken Gyro Plate", "Aegean Grill", 15.99], ["Korean BBQ Bowl", "Seoul Port", 16.99], ["Butter Chicken", "Spice Route", 16.49], ["Half Rotisserie Chicken", "Rotisserie Row", 17.49]] }
+      { group: "Anchor Ramen", items: [["Tonkotsu Ramen", "Pork broth, chashu, soft egg, scallion", 16.99, "sig"], ["Spicy Miso Ramen", "Miso broth, ground pork, chili oil, corn", 16.99]] },
+      { group: "Tide Poke", items: [["Salmon Poke Bowl", "Salmon, rice, avocado, edamame, ponzu", 16.49], ["Ahi Poke Bowl", "Ahi tuna, rice, cucumber, spicy mayo", 17.49]] },
+      { group: "Aegean Grill", items: [["Chicken Gyro Plate", "Rice, salad, pita, tzatziki", 15.99], ["Falafel Wrap", "Hummus, tahini, pickled vegetables", 13.49]] },
+      { group: "Seoul Port", items: [["Korean BBQ Bowl", "Bulgogi beef, rice, kimchi, egg", 16.99], ["Korean Fried Chicken", "Sweet and spicy glaze, pickled radish", 15.49]] },
+      { group: "Spice Route", items: [["Butter Chicken", "Tomato cream sauce, basmati rice, naan", 16.49], ["Chana Masala", "Chickpea curry, rice, naan", 13.99]] },
+      { group: "Rotisserie Row", items: [["Half Rotisserie Chicken", "Herb-roasted, two sides", 17.49], ["Rotisserie Chicken Sandwich", "Pulled chicken, garlic aioli, arugula", 14.49]] },
+      { group: "Sweets", items: [["Churro Bites", "Cinnamon sugar, chocolate sauce", 6.99], ["Gelato", "Two flavors", 6.49]] }
     ] },
   { id: "raising-canes", curve: "counter", park: "harbor", area: "harbor", land: "Elemental Harbor · Harbor Gate", name: "Raising Cane’s", font: "Oswald:600", col: "#c8102e", brand: true, close: [24, 26],
     theme: { bg: "#fff5f5", ink: "#3a0b13", accent: "#c8102e" }, service: "counter", kind: "quick", cuisine: "Chicken fingers", price: "$", opened: "2025", open: 11, seats: 120, turn: 12, util: .85,
     desc: ["Chicken fingers, Cane's sauce and Texas toast. Open late for the after-party crowd."],
     menu: [
-      { group: "Combos", items: [["The Box Combo", "4 fingers, fries, slaw, toast, drink", 13.29, "sig"], ["3 Finger Combo", "", 11.49], ["Caniac Combo", "6 fingers", 16.49]] }
+      { group: "Combos", items: [["The Box Combo", "4 fingers, fries, slaw, Texas toast, Cane's sauce, drink", 13.29, "sig"], ["3 Finger Combo", "Three fingers, fries, Texas toast, Cane's sauce, drink", 11.49], ["Caniac Combo", "6 fingers, fries, slaw, toast, 2 sauces, large drink", 16.49], ["Kids Combo", "Two fingers, fries, Cane's sauce, kids drink", 7.49]] },
+      { group: "Extras", items: [["Chicken Finger", "Single", 2.49], ["Cane's Sauce", "Extra", 0.79], ["Fresh-Squeezed Lemonade", "Squeezed in house daily", 3.99]] }
     ] },
   { id: "voodoo", curve: "sweets", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Voodoo Doughnut", font: "Permanent Marker", col: "#d6336c", brand: true, close: [26, 26],
     theme: { bg: "#fff1f6", ink: "#3d0d1f", accent: "#d6336c" }, service: "counter", kind: "quick", cuisine: "Doughnuts", price: "$", opened: "2025", open: 11, seats: 70, turn: 6, util: .85,
     desc: ["Weird and wonderful doughnuts, open right up until the Harbor closes at 2 AM."],
     menu: [
-      { group: "Doughnuts", items: [["Voodoo Doll", "", 4.75, "sig"], ["Bacon Maple Bar", "", 4.95], ["Captain My Captain", "Harbor exclusive", 4.95], ["Dozen", "Mixed", 28]] }
+      { group: "Doughnuts", items: [["Voodoo Doll", "Raspberry filling, chocolate, pretzel stake", 4.75, "sig"], ["Bacon Maple Bar", "Maple frosting, two strips of bacon", 4.95], ["Captain My Captain", "Harbor exclusive, Cap'n Crunch", 4.95], ["Old Dirty Bastard", "Chocolate, Oreos, peanut butter", 4.95], ["Grape Ape", "Vanilla frosting, grape powder", 4.25], ["Classic Glazed", "Raised and glazed", 2.75]] },
+      { group: "Boxes", items: [["Half Dozen", "Mixed", 16], ["Dozen", "Mixed", 28]] }
     ] },
   { id: "cinnabon", curve: "sweets", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "Cinnabon", font: "Pacifico", col: "#5b2c83", brand: true, close: [23, 23],
     theme: { bg: "#f7f2fb", ink: "#2a1340", accent: "#5b2c83" }, service: "counter", kind: "quick", cuisine: "Cinnamon rolls", price: "$", opened: "2025", open: 11, seats: 60, turn: 5, util: .85,
     desc: ["Warm cinnamon rolls and BonBites next to the fountain lagoon."],
     menu: [
-      { group: "Rolls", items: [["Classic Roll", "", 5.99, "sig"], ["Caramel PecanBon", "", 6.99], ["BonBites", "Four", 5.49]] },
-      { group: "Drinks", items: [["Chillatta", "", 5.99], ["Coffee", "", 3.49]] }
+      { group: "Rolls", items: [["Classic Roll", "Cinnamon roll with cream cheese frosting", 5.99, "sig"], ["Caramel PecanBon", "Caramel frosting, roasted pecans", 6.99], ["Chocobon", "Chocolate sauce over a classic roll", 6.49], ["MiniBon", "A smaller classic roll", 4.49]] },
+      { group: "Bites", items: [["BonBites", "Four", 5.49], ["Center of the Roll", "Just the gooey middle", 6.99]] },
+      { group: "Drinks", items: [["Chillatta", "Frozen blended coffee drink", 5.99], ["Cold Brew", "Slow-steeped, over ice", 4.49], ["Coffee", "Fresh brewed", 3.49]] }
     ] },
   { id: "crumbl", curve: "sweets", park: "harbor", area: "harbor", land: "Elemental Harbor · Harbor Market", name: "Crumbl", font: "Chewy", col: "#ef5da8", brand: true, close: [23, 24],
     theme: { bg: "#fff3f9", ink: "#3d1027", accent: "#d63f8c" }, service: "counter", kind: "quick", cuisine: "Cookies", price: "$", opened: "2025", open: 11, seats: 50, turn: 4, util: .85,
-    desc: ["The weekly rotating cookie lineup, plus a Harbor-only sea salt caramel cookie."],
+    desc: ["Warm and chilled cookies in Crumbl's pink boxes. The Harbor keeps one set four-cookie lineup, including a Harbor-only sea salt caramel cookie."],
     menu: [
-      { group: "Cookies", items: [["Milk Chocolate Chip", "", 4.99], ["Harbor Sea Salt Caramel", "Only at the Harbor", 5.49, "sig"], ["4-Pack", "", 18.99]] }
+      { group: "The Weekly Lineup", items: [["Milk Chocolate Chip", "Warm, with milk chocolate chips", 4.99, "sig"], ["Pink Sugar", "Chilled almond sugar cookie with pink frosting", 4.99], ["Harbor Sea Salt Caramel", "Only at the Harbor", 5.49], ["Cookies & Cream", "Chilled, crushed Oreo frosting", 4.99]] },
+      { group: "Boxes", items: [["4-Pack", "Any four from this week's lineup", 18.99], ["6-Pack", "Any six", 26.99], ["Party Box", "12 cookies", 49.99]] },
+      { group: "Drinks", items: [["Ice-Cold Milk", "Whole or chocolate", 2.99]] }
     ] },
   { id: "tidepool-tea", curve: "sweets", park: "harbor", area: "harbor", land: "Elemental Harbor · Harbor Market", name: "Tidepool Tea Co.", font: "Fredoka:700", col: "#0f766e", close: [23, 24],
     theme: { bg: "#effbf9", ink: "#0d2f2b", accent: "#0f766e" }, service: "counter", kind: "quick", cuisine: "Boba & tea", price: "$", opened: "2025", open: 11, seats: 50, turn: 5, util: .85,
     desc: ["An Elemental original boba bar with drinks layered to look like tidepools."],
     menu: [
-      { group: "Drinks", items: [["Tidepool Brown Sugar Milk Tea", "", 7.49, "sig"], ["Mango Passion Fruit Tea", "", 6.99], ["Ube Latte", "", 7.29]] }
+      { group: "Milk Teas", items: [["Tidepool Brown Sugar Milk Tea", "Layered to look like a tidepool", 7.49, "sig"], ["Classic Black Milk Tea", "Assam black tea, milk", 5.99], ["Taro Milk Tea", "Creamy taro, jasmine tea", 6.49], ["Ube Latte", "Purple yam, milk, a little sweet", 7.29]] },
+      { group: "Fruit Teas", items: [["Mango Passion Fruit Tea", "Green tea, mango, passion fruit", 6.99], ["Strawberry Lychee Tea", "Jasmine tea, strawberry, lychee", 6.99]] },
+      { group: "Toppings", items: [["Boba", "Brown sugar tapioca pearls", 0.75], ["Lychee Jelly", "Sweet lychee cubes", 0.75], ["Cheese Foam", "Salty-sweet cream cap", 1.25]] }
     ] },
   { id: "brass-anchor", curve: "bar", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "The Brass Anchor", font: "Cinzel:700", col: "#8a6d1c", close: [26, 26],
     theme: { bg: "#1b1509", ink: "#f6eedc", accent: "#d9b44a" }, service: "qr", kind: "bar", cuisine: "Dueling piano bar", price: "$$", opened: "2025", open: 17, seats: 260, turn: 80, util: .88,
     desc: ["Two grand pianos, nonstop requests and the loudest sing-alongs at the resort. 21+ after 9 PM. Open until 2 AM."],
     menu: [
-      { group: "Drinks", items: [["Anchor Hurricane", "21+", 15, "sig"], ["Draft Beer", "21+", 9], ["Bucket of Five", "21+", 32]] },
-      { group: "Bites", items: [["Soft Pretzel", "", 11], ["Wings", "", 15]] }
+      { group: "Drinks", items: [["Anchor Hurricane", "21+", 15, "sig"], ["Draft Beer", "21+", 9], ["Bucket of Five", "21+", 32], ["Long Island Iced Tea", "21+", 15], ["Request Ticket", "Tip the pianists to play your song", 5]] },
+      { group: "Bites", items: [["Soft Pretzel", "Beer cheese", 11], ["Wings", "Buffalo or garlic parmesan, ten", 15], ["Loaded Tots", "Cheese, bacon, sour cream, scallion", 12], ["Sliders", "Three", 14]] }
     ] },
   { id: "mainsail", curve: "club", park: "harbor", area: "harbor", land: "Elemental Harbor · Lighthouse Point", name: "Mainsail", font: "Bebas Neue", col: "#4c1d95", close: [26, 26],
     theme: { bg: "#140a26", ink: "#efe9ff", accent: "#c084fc" }, service: "host", kind: "bar", cuisine: "Nightclub", price: "$$$", opened: "2025", open: 21, seats: 900, turn: 150, util: .9,
     desc: ["The Harbor's nightclub, built inside a giant sail-shaped hall on the water with world-famous DJs on weekends. 21+, cover charge after 10 PM, doors close at 2 AM."],
     menu: [
-      { group: "Bottle Service", items: [["Champagne Bottle", "", 225, "sig"], ["Premium Vodka Bottle", "", 350]] },
-      { group: "Bar", items: [["Cocktails", "", 18], ["Cover", "Fri and Sat after 10 PM", 30]] }
+      { group: "Bottle Service", items: [["Champagne Bottle", "Moët & Chandon", 225, "sig"], ["Premium Vodka Bottle", "Grey Goose with mixers", 350], ["Tequila Bottle", "Don Julio 1942 with mixers", 375]] },
+      { group: "Bar", items: [["Cocktails", "House cocktails", 18], ["Beer", "Domestic and import", 10], ["Energy Drink", "Red Bull or sugar-free", 8], ["Water", "Bottled", 5]] },
+      { group: "Entry", items: [["Cover", "Fri and Sat after 10 PM", 30], ["Table Reservation", "Minimum spend applies", 500]] }
     ] }
 
 ],
@@ -900,38 +925,150 @@ la: {
   ],
   /* Characters: popular ones meet all day; others come out for a few sets of about 90 minutes */
   meets: [
-    { id: "chewie", world: "galaxys-edge", name: "Chewbacca", where: "Outside the Docking Bay hangar", allDay: [10, 18], popular: true, base: 28 },
+    { id: "chewie", world: "galaxys-edge", name: "Chewbacca", where: "Outside the Docking Bay hangar", rotation: [10, 18], popular: true, base: 28 },
     { id: "rey", world: "galaxys-edge", name: "Rey and BB-8", where: "Resistance outpost", sets: 3, len: 1.5, base: 18 },
     { id: "kylo", world: "galaxys-edge", name: "Kylo Ren", where: "First Order checkpoint", sets: 2, len: 1, base: 20 },
     { id: "troopers", world: "galaxys-edge", name: "Stormtrooper Patrol", where: "Black Spire Outpost market", sets: 3, len: 1, base: 5 },
-    { id: "eleven", world: "hawkins", name: "Eleven", where: "Hawkins Middle School steps", allDay: [10.5, 17.5], popular: true, base: 26 },
-    { id: "dustin-steve", world: "hawkins", name: "Dustin and Steve", where: "Scoops Ahoy", sets: 3, len: 1.5, base: 18 },
-    { id: "hopper", world: "hawkins", name: "Chief Hopper", where: "Hawkins Police Station", sets: 2, len: 1.5, base: 12 },
+    { id: "dustin-steve", world: "hawkins", name: "Dustin and Steve", where: "Scoops Ahoy", fixed: [[11, 13], [14.5, 16.5], [17.25, 18.5]], popular: true, base: 24 },
     { id: "eddie", world: "hawkins", name: "Eddie Munson", where: "Outside the Hellfire Club", sets: 2, len: 1.5, base: 15 },
-    { id: "vecna", world: "hawkins", name: "Vecna", where: "The Creel House", sets: 3, len: 1, base: 24 },
-    { id: "steve-alex", world: "minecraft", name: "Steve and Alex", where: "Outside the crafting barn", allDay: [10, 18], popular: true, base: 22 },
-    { id: "creeper-meet", world: "minecraft", name: "A Creeper", where: "Village square", sets: 3, len: 1.5, base: 10 },
-    { id: "villager", world: "minecraft", name: "The Villager", where: "Village trading post", sets: 2, len: 1.5, base: 8 },
-    { id: "hagrid-meet", world: "eldermore", name: "Hagrid", where: "Outside his motorcycle workshop", allDay: [10, 17.5], popular: true, base: 24 },
-    { id: "elyria", world: "eldermore", name: "Queen Elyria", where: "Eldermore Castle courtyard", sets: 3, len: 1.5, base: 15 },
-    { id: "instructor", world: "eldermore", name: "Academy Flight Instructor", where: "Flight Trials yard", sets: 2, len: 1.5, base: 6 },
+    { id: "vecna", world: "hawkins", name: "Vecna", where: "The Creel House", sets: 4, len: 1, base: 24, note: "Full prosthetic makeup with live effects" },
+    { id: "steve-alex", world: "minecraft", name: "Steve and Alex", where: "Outside the crafting barn", rotation: [10, 18], popular: true, base: 22 },
+    { id: "creeper-meet", world: "minecraft", name: "A Creeper", where: "Village square", animatronic: true, base: 8 },
+    { id: "villager", world: "minecraft", name: "The Villager", where: "Village trading post", animatronic: true, base: 6 },
+    { id: "elyria", world: "eldermore", name: "Queen Elyria", where: "Eldermore Castle courtyard", sets: [2, 3], len: 1, offP: .15, base: 18 },
+    { id: "instructor", world: "eldermore", name: "Academy Flight Instructor", where: "Flight Trials yard", sets: 3, len: 1.25, offP: .04, base: 6 },
     { id: "cosmos", world: "celestial", name: "The Cosmos", where: "By Cosmo Carousel", allDay: [9.5, 20], base: 8 }
   ],
-  monorail: { name: "The Orbit Line", desc: "A monorail loop that ties the whole resort together: Celestial City, every universe and all five hotels. Trains come every few minutes, from 7 AM until an hour after the park closes.",
+  monorail: { name: "The Orbit Line", desc: "A monorail that ties the whole resort together. Local trains circle the full loop and stop at every station: Celestial City, a stop outside each universe's portal, all five hotels, Stellar Landing and the parking areas. A second, faster track runs two express services, one that only stops at the hotels and one that only stops at the portals. Trains run from 7 AM until an hour after the park closes.",
     stops: [
-      { id: "celestial", name: "Celestial City Central", note: "Celestia Grand Resort" },
-      { id: "galaxys-edge", name: "Galaxy’s Edge", note: "Blackspire Resort" },
-      { id: "hawkins", name: "Hawkins Square", note: "" },
-      { id: "minecraft", name: "Minecraft Universe", note: "Overworld Lodge" },
-      { id: "eldermore", name: "Eldermore", note: "Eldermore Academy Resort" },
-      { id: "stellar", name: "Stellar Landing", note: "Stellar Dunes Resort" }
-    ], hop: [3.5, 2.5, 3, 4, 4.5, 3.5] },
+      { id: "celestial", kind: "hub", name: "Celestial City Central", note: "Celestia Grand Resort · every line" },
+      { id: "galaxys-edge", kind: "portal", name: "Galaxy’s Edge Portal", note: "" },
+      { id: "blackspire", kind: "hotel", name: "Blackspire Resort", note: "" },
+      { id: "hawkins", kind: "portal", name: "Hawkins Square Portal", note: "" },
+      { id: "lot-a", kind: "parking", name: "Starport Parking", note: "Lots A to D" },
+      { id: "minecraft", kind: "portal", name: "Minecraft Universe Portal", note: "" },
+      { id: "overworld", kind: "hotel", name: "Overworld Lodge", note: "" },
+      { id: "eldermore", kind: "portal", name: "Eldermore Portal", note: "" },
+      { id: "academy", kind: "hotel", name: "Eldermore Academy Resort", note: "" },
+      { id: "lot-e", kind: "parking", name: "Comet Parking", note: "Lots E to H and RV parking" },
+      { id: "stellar", kind: "hotel", name: "Stellar Landing", note: "Stellar Dunes Resort · district" },
+      { id: "transit", kind: "parking", name: "Main Gate Transit Center", note: "Parking garage, buses and rideshare" }
+    ], hop: [2.5, 2, 2, 2.5, 2, 2, 2.5, 2, 3, 2.5, 3, 3],
+    express: [
+      { id: "hotel", name: "Hotel Express", stops: ["celestial", "blackspire", "overworld", "academy", "stellar"] },
+      { id: "portal", name: "Portal Express", stops: ["celestial", "galaxys-edge", "hawkins", "minecraft", "eldermore"] }
+    ] },
   todo: {
     celestial: [
       { name: "Celestial Skydive", what: "Indoor skydiving in a glass wind tunnel. Book a flight time when you arrive.", base: 30 },
       { name: "Starlight Play Dome", what: "A family activity center with climbing nets, a soft-play galaxy and interactive star maps.", base: 0 }
     ]
   },
+  dining: [
+{ id: "black-spire-market", where: "galaxys-edge", name: "Black Spire Market", font: "Oswald:600", service: "counter", kind: "quick", cuisine: "Batuu street food", price: "$", open: 9, seats: 260, turn: 6, util: 0.72, scene: "market", theme: {"bg":"#f1e4cf","ink":"#2b1a12","accent":"#b5541e"}, desc: ["A covered outpost market under the spires, built from old cargo crates, canvas awnings and salvaged starship parts. Four stalls serve the classic Batuu street foods, and you can walk between them and eat anywhere in the market.","The Milk Stand is the one everyone comes for: frozen blue milk and green milk, blended to order and poured into souvenir-ready cups. It's the most photographed snack in the whole park."], menu: [
+      { group: "Milk Stand", items: [["Blue Milk", "Frozen, creamy and fruity, with a hint of tropical spice", 8.49, "sig"], ["Green Milk", "Frozen citrus and floral, a little tart", 8.49, "sig"], ["Milk Flight", "Small blue and green side by side", 10.99], ["Souvenir Milk Canteen", "Refillable, either milk", 24.99]] },
+      { group: "Spit-Fire Roasters", items: [["Roast Beast Wrap", "Grilled pork sausage and roasted meat in pita, peppercorn sauce, slaw", 14.49], ["Plant-Based Wrap", "Grilled plant-based sausage, roasted veggies, slaw", 13.99], ["Outpost Skewer", "Grilled chicken and peppers, spiced glaze", 12.99], ["Spice Fries", "Crisp fries, smoked spice blend", 5.99]] },
+      { group: "Kettle Cart", items: [["Batuu Kettle Corn", "Sweet, salty and a little spicy", 7.49], ["Sweet Purple Kettle Corn", "Colored with berry dust", 7.99], ["Popcorn Bucket", "Refillable droid-shaped bucket", 29.99]] },
+      { group: "Ration Packs", items: [["Endor Jerky Pack", "Smoked beef jerky in a ration tin", 9.49], ["Bantha Bites", "Fruit and nut snack mix", 6.49], ["Fizzing Blue Soda", "Raspberry lemonade with popping candy", 5.99]] }
+    ] },
+{ id: "hangar-9", where: "galaxys-edge", name: "Hangar 9 Galley", font: "Oswald:600", service: "qr", kind: "quick", cuisine: "Galactic comfort food", price: "$$", open: 10.5, seats: 620, turn: 32, util: 0.6, scene: "hangar", theme: {"bg":"#eef0f2","ink":"#1d2630","accent":"#c2551f"}, desc: ["A working repair hangar with a full-size freighter parked overhead. Grab any open table, scan the code and a droid-runner brings your tray. It's the biggest restaurant in Galaxy's Edge, so there's almost always a seat."], menu: [
+      { group: "Mains", items: [["Smoked Ribs & Bantha Mac", "Half rack, barbecue glaze, mac and cheese, slaw", 22.99, "sig"], ["Fried Endorian Chicken", "Buttermilk fried, mashed potatoes, gravy", 19.49], ["Hangar Burger", "Double patty, smoked cheddar, onion jam", 17.99], ["Shrimp & Noodle Bowl", "Spicy shrimp, noodles, vegetables, peanut sauce", 20.49], ["Felucian Garden Bowl", "Grains, roasted vegetables, hummus, herbs", 16.49]] },
+      { group: "Kids", items: [["Youngling Chicken Bites", "Fruit, milk or juice", 9.99], ["Youngling Mac", "Mac and cheese, fruit", 8.99]] },
+      { group: "Sweets & Drinks", items: [["Galactic Lava Cake", "Molten chocolate, blue whipped cream", 8.49], ["Ice Planet Cheesecake", "White chocolate, blue raspberry", 8.49], ["Coolant Lemonade", "Frozen, berry and lemon", 6.49], ["Fountain Drink", "", 4.29]] }
+    ] },
+{ id: "outpost-cantina", where: "galaxys-edge", name: "Outpost Cantina", font: "Oswald:600", service: "host", kind: "table", cuisine: "Bar & bites", price: "$$$", open: 11, hot: 1.05, seats: 150, turn: 55, util: 0.85, scene: "cantina", theme: {"bg":"#1f1612","ink":"#f0e2c8","accent":"#e0893a"}, desc: ["A smoky little bar tucked into the rock walls of Black Spire Outpost, with a droid DJ spinning in the corner. A host seats every party and stays are limited to about 45 minutes.","It's small and very popular, so on busy nights it can go reservations only. Kids are welcome until 8 PM."], menu: [
+      { group: "Cocktails", items: [["Fuzzy Tauntaun", "Peach vodka and a numbing citrus foam", 17, "sig"], ["Jedi Mind Trick", "Gin, blue curaçao, lime", 17], ["Dark Side Smoke", "Bourbon, blackberry, smoked glass", 18], ["Bespin Fizz", "Rum, white grape, cloud foam", 17]] },
+      { group: "Zero-Proof", items: [["Blue Bantha Float", "Blue cream soda, vanilla", 9], ["Moogan Tea", "Passion fruit, black tea, lemon", 8]] },
+      { group: "Bites", items: [["Batuu Bits", "Crispy bites with spicy dipping sauce", 12], ["Smuggler's Wings", "Spiced glaze, cooling dip", 14], ["Outpost Flatbread", "Roasted peppers, cheese, herbs", 13], ["Cantina Board", "Cured meats, cheese, pickles, crisps", 19]] }
+    ] },
+{ id: "spire-dining", where: "blackspire", name: "Spire Dining Hall", font: "Oswald:600", service: "host", kind: "table", cuisine: "Batuu feast", price: "$$$", open: 7, close: 22, ownHours: true, hot: 1, seats: 340, turn: 70, util: 0.8, curve: "brunch", scene: "hall", theme: {"bg":"#17202b","ink":"#ece3d1","accent":"#d0a24c"}, desc: ["Blackspire Resort's main restaurant, a high-ceilinged dining hall carved into the hotel's rock spire with windows looking straight into Galaxy's Edge. A host seats you, and characters from the outpost stop by tables at breakfast and dinner.","Breakfast is a big family-style platter; dinner is a family-style Batuu feast for the table. Hotel guests get first pick of times, but anyone can eat here."], menu: [
+      { group: "Breakfast Feast (until 11 AM)", items: [["Outpost Sunrise Platter", "Eggs, bacon, sausage, potatoes, blue-milk pancakes, fruit, per guest", 34, "sig"], ["Youngling Breakfast", "Per child 3 to 9", 19]] },
+      { group: "Lunch", items: [["Spire Burger", "Wagyu, smoked cheddar, crispy onion", 21], ["Roasted Chicken Salad", "Greens, citrus, toasted seeds", 19], ["Bantha Grilled Cheese", "Short rib, three cheeses, tomato soup", 20]] },
+      { group: "Dinner Feast", items: [["Batuu Family Feast", "Roasted meats, smoked fish, salads, breads and sides for the table, per guest", 58, "sig"], ["Youngling Feast", "Per child 3 to 9", 28], ["Plant-Based Feast", "Per guest", 54]] },
+      { group: "Dessert & Drinks", items: [["Blue Milk Panna Cotta", "", 11], ["Kyber Crystal Cake", "Chocolate, raspberry, glowing sugar crystal", 13], ["Hot Chai", "", 5]] }
+    ] },
+{ id: "bennys-burgers", where: "hawkins", name: "Benny's Burgers", font: "Bebas Neue", service: "qr", kind: "quick", cuisine: "Diner", price: "$$", open: 10.5, seats: 360, turn: 30, util: 0.78, scene: "diner", theme: {"bg":"#fff6e5","ink":"#2a1513","accent":"#c1272d"}, desc: ["A 1980s small-town diner with checkered floors, vinyl booths and a jukebox stuck on the decade's biggest hits. Grab a booth, scan the code on the napkin holder and your food comes out on a tray."], menu: [
+      { group: "Burgers", items: [["Benny's Classic", "Quarter-pound, American cheese, lettuce, tomato, pickles", 15.49, "sig"], ["Double Hawkins", "Two patties, bacon, cheddar, special sauce", 18.49], ["Mushroom Swiss", "Sautéed mushrooms, Swiss, onions", 16.49], ["Veggie Burger", "Black bean patty, avocado", 14.99]] },
+      { group: "Diner Plates", items: [["Chicken Fried Steak", "Mashed potatoes, gravy, green beans", 19.99], ["Hawkins Club", "Turkey, ham, bacon, triple-decker", 15.99], ["Waffle Fries Basket", "", 6.49], ["Onion Rings", "", 6.99]] },
+      { group: "Kids", items: [["Kid's Cheeseburger", "Fries or fruit, drink", 9.99], ["Kid's Grilled Cheese", "Fries or fruit, drink", 8.99]] },
+      { group: "Shakes & Drinks", items: [["Chocolate Shake", "", 7.99], ["Strawberry Shake", "", 7.99], ["New Coke-Style Cola", "A nod to 1985", 4.49], ["Cherry Lime Rickey", "", 5.49]] }
+    ] },
+{ id: "scoops-ahoy", where: "hawkins", name: "Scoops Ahoy", font: "Bebas Neue", service: "counter", kind: "quick", cuisine: "Ice cream", price: "$", open: 10.5, seats: 120, turn: 5, util: 0.6, scene: "scoops", theme: {"bg":"#e8f6ff","ink":"#0b2747","accent":"#d9322b"}, desc: ["The mall ice cream shop, sailor hats and all, rebuilt down to the striped counters. Servers in sailor uniforms scoop and sing."], menu: [
+      { group: "Scoops", items: [["One Scoop", "Vanilla, chocolate, strawberry, mint chip, cookies and cream and more", 5.49], ["Two Scoops", "", 7.49], ["Waffle Cone", "Add", 1.49]] },
+      { group: "Sundaes", items: [["USS Butterscotch", "Butterscotch, whipped cream, cherry", 9.99, "sig"], ["Banana Split", "Three scoops", 10.49], ["Hot Fudge Sundae", "", 8.99]] },
+      { group: "Floats & Shakes", items: [["Root Beer Float", "", 6.99], ["Upside Down Shake", "Chocolate and cherry, served in a tipped cup", 8.99]] }
+    ] },
+{ id: "surfer-boy-pizza", where: "hawkins", name: "Surfer Boy Pizza", font: "Bebas Neue", service: "qr", kind: "quick", cuisine: "Pizza", price: "$$", open: 10.5, seats: 280, turn: 28, util: 0.68, scene: "pizza", theme: {"bg":"#fffbe6","ink":"#1e1e2a","accent":"#ef7c1a"}, desc: ["The California surf pizza place, with a van parked out front and boards hanging from the ceiling. Find a table and scan to order whole pies or slices."], menu: [
+      { group: "Pizza", items: [["Cheese Slice", "", 6.99], ["Pepperoni Slice", "", 7.49], ["Surfer Supreme Pie", "Pepperoni, sausage, peppers, onions, olives", 29.99, "sig"], ["Hawaiian Pie", "Ham and pineapple", 27.99], ["Veggie Pie", "Mushrooms, peppers, onion, tomato", 26.99]] },
+      { group: "Sides", items: [["Garlic Knots", "Parmesan, marinara", 7.49], ["Caesar Salad", "", 9.99], ["Mozzarella Sticks", "", 8.49]] },
+      { group: "Drinks", items: [["Fountain Drink", "", 4.29], ["Lemonade", "", 4.99]] }
+    ] },
+{ id: "crafting-table", where: "minecraft", name: "Crafting Table Kitchen", font: "Press Start 2P", service: "qr", kind: "quick", cuisine: "Family comfort food", price: "$$", open: 10.5, seats: 650, turn: 30, util: 0.66, scene: "blocks", theme: {"bg":"#eef7e7","ink":"#1f2b14","accent":"#3f8f3a"}, desc: ["A huge block-built village hall with a giant crafting table in the middle of the room. Everything on the menu is named after a Minecraft recipe, and the bread really is shaped like a loaf of blocks."], menu: [
+      { group: "Recipes", items: [["Cooked Porkchop Plate", "Grilled pork chop, potatoes, apple slaw", 19.49, "sig"], ["Steve's Steak Bowl", "Steak, rice, roasted carrots, gravy", 20.99], ["Chicken Drumstick Bucket", "Four drumsticks, fries", 17.49], ["Mushroom Stew", "In a bread bowl", 14.99], ["Baked Potato Bar", "Loaded with cheese, bacon, sour cream", 12.49]] },
+      { group: "Kids", items: [["Kid's Chicken Nuggets", "Block-shaped, fruit, drink", 9.49], ["Kid's Mac", "Fruit, drink", 8.99]] },
+      { group: "Sweets & Drinks", items: [["Pixel Cake Slice", "Vanilla cake with a block-pattern top", 7.99], ["Cookie", "Giant chocolate chip", 4.99], ["Potion of Swiftness", "Blue raspberry lemonade", 5.99]] }
+    ] },
+{ id: "golden-apple", where: "minecraft", name: "Golden Apple Treats", font: "Press Start 2P", service: "counter", kind: "quick", cuisine: "Snacks & sweets", price: "$", open: 10, seats: 90, turn: 5, util: 0.55, scene: "blocks", theme: {"bg":"#fff8dc","ink":"#3a2a00","accent":"#d4a017"}, desc: ["A little gold-trimmed stand known for its caramel golden apples and the most-photographed snack in the land, the Creeper cupcake."], menu: [
+      { group: "Treats", items: [["Golden Caramel Apple", "Gold-dusted caramel apple", 8.99, "sig"], ["Creeper Cupcake", "Green velvet with a fondant Creeper face", 6.99], ["TNT Rice Crispy", "Red and white block", 5.99], ["Glow Berry Cotton Candy", "", 5.49]] },
+      { group: "Drinks", items: [["Frozen Apple Slush", "", 5.99], ["Milk", "", 2.99]] }
+    ] },
+{ id: "lantern-crown", where: "eldermore", name: "The Lantern & Crown Tavern", font: "Uncial Antiqua", service: "qr", kind: "quick", cuisine: "Hearty tavern fare", price: "$$", open: 10.5, seats: 520, turn: 35, util: 0.7, scene: "tavern", theme: {"bg":"#f4ecdc","ink":"#24180c","accent":"#7c3a12"}, desc: ["A great timber tavern lit by hundreds of hanging lanterns, with long wooden tables and a fireplace you can stand inside. Scan the parchment at your table and your food comes out on pewter plates."], menu: [
+      { group: "From the Hearth", items: [["Kingdom Roast Platter", "Roast chicken, ribs, potatoes, corn", 24.99, "sig"], ["Shepherd's Pie", "Lamb and beef, mashed potato crust", 18.49], ["Fish & Chips", "Ale-battered, mushy peas", 19.49], ["Lantern Stew", "Beef and root vegetables, bread", 16.99], ["Ploughman's Plate", "Cheeses, ham, pickles, crusty bread", 15.49]] },
+      { group: "Kids", items: [["Squire's Chicken Strips", "Fruit, drink", 9.49], ["Squire's Mac", "Fruit, drink", 8.99]] },
+      { group: "Sweets & Drinks", items: [["Sticky Toffee Pudding", "Warm, with cream", 8.99], ["Elyria's Starlight Cream", "Frozen vanilla-butterscotch drink", 8.49, "sig"], ["Hot Cider", "", 5.49]] }
+    ] },
+{ id: "tea-garden", where: "eldermore", name: "Elyria's Tea Garden", font: "Uncial Antiqua", service: "host", kind: "table", cuisine: "Afternoon tea", price: "$$$", open: 11, close: 18, seats: 120, turn: 75, util: 0.75, scene: "garden", theme: {"bg":"#f2f5ee","ink":"#1e2b1a","accent":"#a3793b"}, desc: ["A glass conservatory in the queen's private garden, full of floating lanterns and enchanted flowers. A host seats you for a proper three-tier afternoon tea. Queen Elyria sometimes walks through the garden in the afternoon."], menu: [
+      { group: "Afternoon Tea", items: [["Queen's Afternoon Tea", "Finger sandwiches, scones with clotted cream, pastries, a pot of tea, per guest", 42, "sig"], ["Young Royal's Tea", "For kids 3 to 9", 24]] },
+      { group: "Light Plates", items: [["Cucumber & Herb Sandwiches", "", 11], ["Garden Quiche", "", 14], ["Scone Basket", "Jam, clotted cream", 10]] },
+      { group: "Teas", items: [["Starlight Earl Grey", "", 6], ["Moonflower Herbal", "", 6], ["Royal Breakfast", "", 6]] }
+    ] },
+{ id: "stardust-hall", where: "celestial", name: "Stardust Food Hall", font: "Cinzel:700", service: "qr", kind: "quick", cuisine: "Food hall", price: "$$", open: 10, close: [22,23], ownHours: true, seats: 900, turn: 30, util: 0.8, bigHall: true, scene: "hall", theme: {"bg":"#f1edfb","ink":"#1b1340","accent":"#6b3fd1"}, desc: ["A huge glass food hall under a ceiling of drifting constellations, right in the middle of Celestial City. Six kitchens share one dining room: sit anywhere, scan the code and order from any of them on one tab. Because Celestial City is free to enter, it stays open after the park closes."], menu: [
+      { group: "Comet Tacos", items: [["Birria Tacos", "Three, consommé", 15.99], ["Al Pastor Tacos", "Three, pineapple", 14.49]] },
+      { group: "Orbit Ramen", items: [["Shoyu Ramen", "Chashu, egg, scallion", 16.49], ["Spicy Miso Ramen", "", 16.99]] },
+      { group: "Supernova Burgers", items: [["Stardust Burger", "Smash burger, cheese, sauce", 14.99, "sig"], ["Crispy Chicken Sandwich", "", 13.99]] },
+      { group: "Galaxy Greens", items: [["Harvest Bowl", "Grains, roasted vegetables, feta", 14.49], ["Cobb Salad", "", 15.49]] },
+      { group: "Moonstone Pizza", items: [["Margherita Pizza", "Personal", 13.99], ["Pepperoni Pizza", "Personal", 14.49]] },
+      { group: "Sweets & Drinks", items: [["Galaxy Cheesecake", "Swirled purple and blue", 7.99], ["Nebula Lemonade", "Color-changing", 6.49], ["Draft Beer", "21+", 11]] }
+    ] },
+{ id: "cosmo-creamery", where: "celestial", name: "Cosmo Creamery", font: "Cinzel:700", service: "counter", kind: "quick", cuisine: "Ice cream & shakes", price: "$", open: 10, close: [22,23], ownHours: true, seats: 110, turn: 5, util: 0.6, scene: "scoops", theme: {"bg":"#fff0fb","ink":"#3b0f3a","accent":"#d63fa3"}, desc: ["Soft-serve and shakes beside Cosmo Carousel, with every flavor named after a Cosmo. The swirled galaxy cone is the one you see in everyone's photos."], menu: [
+      { group: "Soft-Serve", items: [["Galaxy Swirl Cone", "Blueberry and vanilla, star sprinkles", 6.99, "sig"], ["Cosmo Cup", "Any flavor, two toppings", 6.49], ["Dipped Cone", "Chocolate or purple shell", 7.49]] },
+      { group: "Shakes & Sundaes", items: [["Stardust Shake", "Vanilla, cotton candy, popping candy", 8.99], ["Meteor Sundae", "Brownie, two scoops, fudge", 9.49]] },
+      { group: "Drinks", items: [["Bottled Water", "", 3.99]] }
+    ] },
+{ id: "nebula-coffee", where: "celestial", name: "Nebula Coffee Co.", font: "Cinzel:700", service: "counter", kind: "quick", cuisine: "Coffee & bakery", price: "$", open: 7, close: [21,22], ownHours: true, curve: "brunch", seats: 80, turn: 5, util: 0.75, scene: "coffee", theme: {"bg":"#f6efe6","ink":"#2a1b10","accent":"#6b3fd1"}, desc: ["The first thing open every morning in Celestial City, a little glass coffee bar under the carousel's lights. Pastries are baked overnight in the Celestia Grand kitchens."], menu: [
+      { group: "Coffee", items: [["Nebula Latte", "Lavender and vanilla, galaxy foam", 6.99, "sig"], ["Cold Brew", "", 5.49], ["Cappuccino", "", 5.49], ["Hot Chocolate", "", 4.99]] },
+      { group: "Bakery", items: [["Butter Croissant", "", 4.49], ["Star Bun", "Cinnamon roll shaped like a star", 5.99], ["Breakfast Sandwich", "Egg, cheese, bacon, brioche", 8.99], ["Fruit Cup", "", 5.49]] }
+    ] },
+{ id: "zenith", where: "celestia", name: "The Zenith", font: "Cinzel:700", service: "host", kind: "table", cuisine: "California fine dining", price: "$$$$", open: 17, close: [22,23], ownHours: true, hot: 1.15, seats: 180, turn: 105, util: 0.95, scene: "tower", theme: {"bg":"#0d1230","ink":"#efe9da","accent":"#c9a227"}, desc: ["The rooftop restaurant on the top floor of Omni's Celestia Grand, with glass walls looking over every universe in the park. A host seats you, and window tables are timed for sunset.","It's the hardest table at Elemental L.A. On busy nights and holidays it often goes reservations only. Dress is smart casual."], menu: [
+      { group: "To Start", items: [["Oysters", "Half dozen, yuzu mignonette", 26], ["Hamachi Crudo", "Citrus, chili, avocado", 24], ["Burrata", "Heirloom tomato, basil oil", 19]] },
+      { group: "Mains", items: [["Dry-Aged New York Strip", "14 oz, bordelaise", 68, "sig"], ["Miso Black Cod", "Bok choy, ginger", 52], ["Lobster Risotto", "Maine lobster, saffron", 58], ["Roasted Half Chicken", "Herbs, jus, potatoes", 38]] },
+      { group: "Tasting Menu", items: [["Zenith Tasting", "Seven courses, per guest", 165]] },
+      { group: "Dessert", items: [["Celestial Soufflé", "Chocolate or Grand Marnier", 18], ["Lemon Tart", "Torched meringue", 14]] }
+    ] },
+{ id: "outpost-grill", where: "stellar", name: "Outpost Grill", font: "Oswald:600", service: "qr", kind: "quick", cuisine: "Grill", price: "$$", open: 10.5, close: [22,23], ownHours: true, seats: 300, turn: 30, util: 0.6, scene: "desert", theme: {"bg":"#fbf0e4","ink":"#2c1a0d","accent":"#d0661d"}, desc: ["A desert research outpost turned grill house, next to the Orbit Line station. Scan to order and eat under the shade sails or inside the cool domed hall."], menu: [
+      { group: "Grill", items: [["Dune Burger", "Chili-rubbed, pepper jack", 16.49, "sig"], ["Grilled Chicken Plate", "Rice, beans, salsa", 17.49], ["Smoked Brisket Sandwich", "", 17.99], ["Carne Asada Fries", "", 15.49]] },
+      { group: "Kids", items: [["Kid's Burger", "Fries, drink", 9.49]] },
+      { group: "Drinks", items: [["Prickly Pear Lemonade", "", 5.99], ["Fountain Drink", "", 4.29]] }
+    ] },
+{ id: "dune-brew", where: "stellar", name: "Dune Brew Coffee", font: "Oswald:600", service: "counter", kind: "quick", cuisine: "Coffee", price: "$", open: 6.5, close: [21,22], ownHours: true, curve: "brunch", seats: 60, turn: 5, util: 0.65, scene: "coffee", theme: {"bg":"#f6ecdf","ink":"#2c1a0d","accent":"#a8541a"}, desc: ["Coffee and grab-and-go breakfast for Stellar Dunes guests heading to the train."], menu: [
+      { group: "Coffee", items: [["Sandstorm Latte", "Cinnamon, brown sugar", 6.49, "sig"], ["Iced Coffee", "", 4.99], ["Chai Latte", "", 5.49]] },
+      { group: "Grab & Go", items: [["Breakfast Burrito", "Egg, potato, cheese, chorizo", 9.49], ["Blueberry Muffin", "", 4.29], ["Overnight Oats", "", 6.49]] }
+    ] }
+  ],
+  shops: [
+{ id: "droid-workshop", where: "galaxys-edge", name: "Spire Droid Workshop", font: "Oswald:600", col: "#8a4b2a", cat: "Experiences", desc: "Build your own astromech droid from scrap parts at a workbench. Each droid is a real working remote-control toy. Book a time slot when you arrive." },
+{ id: "batuu-outfitters", where: "galaxys-edge", name: "Batuu Outfitters", font: "Oswald:600", col: "#6b4a2e", cat: "Gifts", desc: "Robes, scarves, satchels and outpost gear for dressing like a local, plus Galaxy's Edge souvenirs and blue milk mugs." },
+{ id: "palace-arcade", where: "hawkins", name: "The Palace Arcade", font: "Bebas Neue", col: "#a4161a", cat: "Games", desc: "A real working 1980s arcade full of classic cabinets. Play with tokens and trade tickets for prizes and Hawkins merch." },
+{ id: "starcourt-gifts", where: "hawkins", name: "Starcourt Gifts", font: "Bebas Neue", col: "#c1272d", cat: "Gifts", desc: "The mall gift shop: Hellfire Club shirts, Scoops Ahoy hats, walkie-talkies, VHS-style keepsakes and Hawkins souvenirs." },
+{ id: "trading-post", where: "minecraft", name: "Villager Trading Post", font: "Press Start 2P", col: "#3f8f3a", cat: "Gifts", desc: "A village market of plush mobs, foam swords and pickaxes, block-shaped snacks and Minecraft Universe souvenirs." },
+{ id: "build-a-block", where: "minecraft", name: "Build-a-Block Workshop", font: "Press Start 2P", col: "#2f6e2b", cat: "Experiences", desc: "Pick your mob, stuff it and give it a name. Every plush comes with its own block-shaped carrying box." },
+{ id: "wand-lantern", where: "eldermore", name: "Wand & Lantern Shop", font: "Uncial Antiqua", col: "#2c3e7a", cat: "Experiences", desc: "A dusty shop of glowing lanterns and handmade wands. A shopkeeper matches each guest to a wand in a short little show." },
+{ id: "academy-supply", where: "eldermore", name: "Academy Supply Co.", font: "Uncial Antiqua", col: "#3b4f8f", cat: "Gifts", desc: "Robes, scarves and crests for every Eldermore Academy house, plus books, quills and Eldermore souvenirs." },
+{ id: "universe-emporium", where: "celestial", name: "Elemental Universe Emporium", font: "Cinzel:700", col: "#4c2a9a", cat: "Elemental", elemental: true, sig: true, desc: "The park's biggest store: merch from every universe under one celestial dome, Elemental L.A. apparel, ride collectibles and park exclusives." },
+{ id: "cosmos-gifts", where: "celestial", name: "Cosmos Gifts", font: "Cinzel:700", col: "#6b3fd1", cat: "Gifts", elemental: true, desc: "Plush Cosmos of every kind, star globes, night lights and Cosmo Carousel keepsakes." },
+{ id: "celestial-sundries", where: "celestial", name: "Celestial Sundries", font: "Cinzel:700", col: "#2a3a7a", cat: "Essentials", desc: "Sunscreen, ponchos, phone chargers, strollers to rent and lockers. Open late, after the park closes." },
+{ id: "landing-bay", where: "stellar", name: "Landing Bay Supply", font: "Oswald:600", col: "#b5541e", cat: "Gifts", elemental: true, desc: "Snacks, drinks, essentials and Elemental L.A. souvenirs next to the Stellar Landing Orbit Line station." }
+  ],
   districts: [
     { id: "celestial-city", name: "Celestial City", desc: "The central hub of the park and the resort, free to enter, with restaurants, shops, indoor skydiving, family activity centers and seasonal events." },
     { id: "stellar-landing", name: "Stellar Landing", desc: "A smaller space-exploration district beside Stellar Dunes Resort with extra dining, shops and transportation connections." }

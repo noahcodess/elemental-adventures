@@ -453,6 +453,7 @@ section .sh button{color:var(--sc2,var(--brand))}
 .orbitcard b{display:block;font-size:16px}.orbitcard small{display:block;font-size:13px;color:var(--muted)}.orbitcard>svg{width:18px;height:18px;color:var(--faint)}
 .oline{position:relative;margin-top:14px;padding-left:6px}
 .oline::before{content:"";position:absolute;left:14px;top:18px;bottom:18px;width:4px;border-radius:4px;background:#0e9f8e}
+.oline.ox::before{background:#7c3aed}.oline.ox .odot{border-color:#7c3aed}.oline.ox .onext i{color:#7c3aed}
 .ostop{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0}
 .odot{width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid #0e9f8e;z-index:1}
 .ostop b{display:block;font-size:16px}.ostop small{display:block;font-size:13px;color:var(--muted)}
@@ -547,10 +548,10 @@ section .sh button{color:var(--sc2,var(--brand))}
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></section>
 
-<script src="data.js?v=ac5eda836f"></script>
-<script src="engine.js?v=ac5eda836f"></script>
-<script src="config.js?v=ac5eda836f"></script>
-<script src="live.js?v=ac5eda836f"></script>
+<script src="data.js?v=d078dfc465"></script>
+<script src="engine.js?v=d078dfc465"></script>
+<script src="config.js?v=d078dfc465"></script>
+<script src="live.js?v=d078dfc465"></script>
 <script>
 {
 "use strict";
@@ -668,6 +669,9 @@ const SCREENS={
   lashows:{t:"Entertainment",sub:"Shows and characters"},
   laorbit:{t:"The Orbit Line",sub:"Monorail"},
   lastellar:{t:"Stellar Landing",sub:"Elemental L.A."},
+  ladining:{t:"Dining",sub:"Elemental L.A."},
+  lashops:{t:"Shops",sub:"Elemental L.A."},
+  lacrowds:{t:"Crowd Calendar",sub:"Elemental L.A."},
   laworld:{t:p=>D.la.worlds.find(w=>w.id===p.w).name.replace("Minecraft Universe: ","").replace("Star Wars: ",""),sub:"Elemental Universe"},
   crowds:{t:"Crowd Calendar"}
 };
@@ -688,6 +692,7 @@ const NAVI={
   dining:["Dining",'<path pathLength="1" d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10"/><path pathLength="1" d="M17 3c-2 2-3 5-3 8h3v10"/>'],
   hotels:["Hotels",'<path pathLength="1" d="M4 21V5l8-3 8 3v16"/><path pathLength="1" d="M9 21v-5h6v5M3 21h18"/>'],
   fun:["Fun",'<circle pathLength="1" cx="12" cy="10" r="7"/><path pathLength="1" d="M12 3v14M5 10h14"/><circle pathLength="1" cx="12" cy="10" r="1.6"/><path pathLength="1" d="M8.5 21l3.5-11 3.5 11M6.5 21h11"/>'],
+  shop:["Shops",'<path pathLength="1" d="M4 8h16l-1.2 12.5H5.2z"/><path pathLength="1" d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/>'],
   crowds:["Crowds",'<rect pathLength="1" x="3" y="5" width="18" height="16" rx="3"/><path pathLength="1" d="M3 10h18M8 3v4M16 3v4"/>'],
   back:["Back",'<path pathLength="1" d="M15 18l-6-6 6-6"/>']
 };
@@ -735,7 +740,7 @@ function renderResort(){
   const c=C(),scr=top(),key=JSON.stringify(scr)+(scr.s==="shows"||scr.s==="parks"?S.park:"")+(scr.s==="harbor"?S.hTab+S.hF:""),same=S.lastKey===key;
   if(app.dataset.mode!=="resort"){app.dataset.mode="resort";app.className="";app.innerHTML='<div id="bar"></div><div id="view" class="gut"></div>';S.barKey=S.wxKey=S.lastKey=null}
   updateBar(c);
-  const V={hub:hubView,parks:parksView,area:areaView,waits:waitsView,shows:showsView,dining:diningView,hotels:hotelsView,crowds:crowdView,harbor:harborView,la:laView,laworld:laWorldView,universe:universeView,lawaits:laWaitsView,lahotels:laHotelsView,lashows:laShowsView,laorbit:laOrbitView,lastellar:stellarView}[scr.s]||hubView;
+  const V={hub:hubView,parks:parksView,area:areaView,waits:waitsView,shows:showsView,dining:diningView,hotels:hotelsView,crowds:crowdView,harbor:harborView,la:laView,laworld:laWorldView,universe:universeView,lawaits:laWaitsView,lahotels:laHotelsView,lashows:laShowsView,laorbit:laOrbitView,lastellar:stellarView,ladining:ladiningView,lashops:lashopsView,lacrowds:lacrowdsView}[scr.s]||hubView;
   const view=$("#view"),y=window.scrollY,html=isLA()&&!LAC?'<div class="empty" style="padding-top:40px"><b>Elemental L.A. is still loading.</b><br>Your browser kept part of an older version. <button class="linkrow press" style="margin-top:14px" onclick="location.reload()"><b>Refresh the app</b></button></div>':V(c,scr);
   if(html!==view._h){const xs=same?[...view.querySelectorAll(".rail,.scroller,.wtags")].map(r=>r.scrollLeft):[];view.innerHTML=html;view._h=html;view.querySelectorAll(".rail,.scroller,.wtags").forEach((r,i)=>{if(xs[i])r.scrollLeft=xs[i]})}
   view.querySelectorAll(".tscroll").forEach(r=>{const n=r.querySelector(".next,.now");if(n&&!r._s){r.scrollLeft=Math.max(0,n.offsetLeft-r.offsetLeft-8);r._s=1}});
@@ -815,13 +820,13 @@ function sheetDine(r,c){
   return banner(r,r.park==="harbor"?"harbor":r.scene)+'<div class="sb gut"><div class="sland"><span class="dot" style="background:'+cvar(a.color)+'"></span>'+esc(r.land)+' · '+esc(a.name)+'</div><div class="stitle"><h2 style="'+fontCss(r.font)+'">'+esc(r.name)+'</h2>'+wt+'</div>'+
     '<div class="desc">'+r.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+
     menuCard(r,money)+
-    '<div class="tiles" style="margin-top:16px">'+tile("Service",r.service==="host"?"Seated by a host":"Scan to order at your table")+tile("Price",r.price)+tile("Hours",fmtShort(r.open)+" to "+fmtShort(d.close))+tile("Cuisine",esc(r.cuisine))+tile("Opened","Since "+esc(r.opened),1)+'</div></div>';
+    '<div class="tiles" style="margin-top:16px">'+tile("Service",svcText(r))+tile("Price",r.price)+tile("Hours",fmtShort(r.open)+" to "+fmtShort(d.close))+tile("Cuisine",esc(r.cuisine))+tile("Opened","Since "+esc(r.opened),1)+'</div></div>';
 }
 function menuCard(r,money){
   const t=r.theme||{bg:"#f7f4ee",ink:"#1d2433",accent:cvar(areaOf(r).color)},f=fontCss(r.font);
-  return '<div class="menu" style="--mbg:'+t.bg+';--mink:'+t.ink+';--macc:'+t.accent+'"><div class="mhead"><small>Menu</small><b style="'+f+'">'+esc(r.name)+'</b><span class="mrule"><i></i>'+(r.service==="host"?"Seated by a host":"Find a table · scan to order")+'<i></i></span></div>'+
+  return '<div class="menu" style="--mbg:'+t.bg+';--mink:'+t.ink+';--macc:'+t.accent+'"><div class="mhead"><small>Menu</small><b style="'+f+'">'+esc(r.name)+'</b><span class="mrule"><i></i>'+svcText(r)+'<i></i></span></div>'+
     '<div class="mjump">'+r.menu.map((g,i)=>'<button data-mj="'+i+'">'+esc(g.group)+'</button>').join("")+'</div>'+
-    r.menu.map((g,i)=>'<section class="msec" id="mg'+i+'"><h3 style="'+f+'">'+esc(g.group)+'</h3>'+g.items.map(it=>'<div class="mitem'+(it[3]==="sig"?" sig":"")+'"><div class="mline"><b>'+esc(it[0])+'</b><span class="dots"></span><span class="mp num">'+money(it[2])+'</span></div>'+(it[3]==="sig"?'<em class="msig">Signature</em>':'')+(it[1]?'<small>'+esc(it[1])+'</small>':'')+'</div>').join("")+'</section>').join("")+
+    r.menu.map((g,i)=>'<section class="msec" id="mg'+i+'"><h3 style="'+f+'">'+esc(g.group)+'</h3>'+g.items.map(it=>'<div class="mitem'+(it[3]==="sig"?" sig":"")+'"><div class="mline"><b>'+esc(it[0])+'</b><span class="dots"></span><span class="mp num">'+(it[2]?money(it[2]):"Included")+'</span></div>'+(it[3]==="sig"?'<em class="msig">Signature</em>':'')+(it[1]?'<small>'+esc(it[1])+'</small>':'')+'</div>').join("")+'</section>').join("")+
     '<div class="mfoot">Prices before tax</div></div>';
 }
 /* ── Elemental L.A. (first slice) ── */
@@ -867,23 +872,35 @@ function laNext(sh,lc){const day=LAC.showDay(sh,lc);if(day.dark)return {tag:"Dar
   if(!nx)return {tag:"Done for today",line:"Back tomorrow"};const si=laSeat(sh,nx,lc);return {tag:si.k==="now"?'<span class="dot live" style="background:var(--w1)"></span>Playing now':"Next "+fmtShort(nx.t+nx.delay/60),line:si.k==="before"?si.t:si.short||si.t,nx}}
 /* Character schedules: popular characters meet all day; others come out for 2 or 3 sets of about
    90 minutes (Vecna three short sets). Now and then a character doesn't appear at all that day. */
-function meetDay(m,lc){const k=m.id+"|"+lc.key;if(Core.rnd("meetoff|"+k)<.015)return {off:true,sets:[]};
-  if(m.allDay)return {sets:[m.allDay]};const R=Core.rng("meet|"+k),base=m.sets===3?[10.5,13.75,17]:[11,15.5];
-  return {sets:base.map(t=>{const a=Math.round((t+R()*.75)*4)/4;return [a,a+m.len]})}}
-function meetStatus(m,lc){const day=meetDay(m,lc),h=lc.h;if(day.off)return {st:"closed",label:"Not appearing today",day};
+/* Character schedules. Costumed characters come out in sets (popular ones rotate in and out most of the day,
+   with short breaks to swap performers); animatronics are there all day; a few characters skip some days. */
+function meetDay(m,lc){const k=m.id+"|"+lc.key,P=LAP(),hrs=LAC.hoursFor(P,lc.y,lc.m,lc.d);
+  if(m.animatronic)return Core.rnd("meetoff|"+k)<.01?{off:true,why:"maintenance",sets:[]}:{sets:[[hrs.open,hrs.close]]};
+  if(Core.rnd("meetoff|"+k)<(m.offP||.015))return {off:true,sets:[]};
+  if(m.fixed)return {sets:m.fixed.map(x=>x.slice())};
+  if(m.allDay)return {sets:[m.allDay]};
+  const R=Core.rng("meet|"+k);
+  if(m.rotation){const [a0,b0]=m.rotation,out=[];let t=a0;while(t<b0-.5){const len=1.25+Math.round(R()*2)/4,e=Math.min(b0,t+len);out.push([t,e]);t=e+.25+Math.round(R())/4}return {sets:out}}
+  const n=Array.isArray(m.sets)?m.sets[R()<.5?0:1]:m.sets,first=10.5,last=Math.max(first+1,hrs.close-1.5-m.len),gap=n>1?(last-first)/(n-1):0;
+  return {sets:Array.from({length:n},(_,i)=>{const a=Math.round((first+gap*i+(R()-.5)*.5)*4)/4;return [a,a+m.len]})}}
+function meetStatus(m,lc){const day=meetDay(m,lc),h=lc.h;if(day.off)return {st:"closed",label:day.why==="maintenance"?"Down for maintenance":"Not appearing today",day};
   const cur=day.sets.find(x=>h>=x[0]&&h<x[1]),nx=day.sets.find(x=>h<x[0]);
   if(!cur)return {st:"closed",label:nx?"Next at "+fmtShort(nx[0]):"Done for today",day,next:nx};
   const cr=LAC.crowdFor(lc.y,lc.m,lc.d),x=cr.score,cf=x<=5?.5+.5*(x-1)/4:x<=8?1+.35*(x-5)/3:1.35+.35*(x-8)/2;
-  const tod=h<11?.75:h<16?1:.85,cap=m.popular?45:30,w=Math.min(cap,Math.round(m.base*cf*tod*(.9+.2*Core.rnd(m.id+lc.key+Math.floor(h*4)))/5)*5);
+  const tod=h<11?.75:h<16?1:.85,cap=m.popular?45:m.animatronic?15:30,w=Math.min(cap,Math.round(m.base*cf*tod*(.9+.2*Core.rnd(m.id+lc.key+Math.floor(h*4)))/5)*5);
   return {st:"open",wait:Math.max(5,w),label:"Until "+fmtShort(cur[1]),day}}
-function meetTimes(st){return st.day.off?"Not appearing today":st.day.sets.map(x=>fmtShort(x[0]).replace(" PM","").replace(" AM","")+"–"+fmtShort(x[1])).join(" · ")}
-function meetRow(m,lc){const s=meetStatus(m,lc),w=D.la.worlds.find(x=>x.id===m.world);return '<div class="ride"><span class="thumb" style="background:'+w.col+';color:#fff">'+esc(initials(m.name)||m.name.slice(0,2))+'</span><span><div class="nm">'+esc(m.name)+(m.popular?'<i class="newt" style="background:#d6336c">Popular</i>':'')+'</div><div class="ld">'+esc(m.where)+'</div><div class="ld mt">'+esc(meetTimes(s))+'</div></span>'+(s.st==="open"?'<span class="badge" style="--wc:'+waitColor(s.wait)+'"><b class="num">'+s.wait+'</b><small>min</small></span>':'<span class="badge txt" style="--wc:var(--faint)"><b>'+(s.day.off?"Off":s.next?fmtShort(s.next[0]):"Done")+'</b><small>'+(s.day.off?"today":s.next?"next set":"today")+'</small></span>')+'</div>'}
-/* The Orbit Line: one loop, trains every 3 to 6 minutes depending on the crowd and the hour */
-function orbit(lc){const M=D.la.monorail,P=LAP(),hrs=LAC.hoursFor(P,lc.y,lc.m,lc.d),cr=LAC.crowdFor(lc.y,lc.m,lc.d),start=7,end=hrs.close+1;
-  const head=h=>h<8.5||h>hrs.close?6:cr.score>=8?3.5:cr.score>=5?4.5:5.5,cum=[0];M.hop.forEach((x,i)=>cum.push(cum[i]+x));
-  const delay=Core.rnd("orbit|"+lc.key+"|"+Math.floor(lc.h*4))<.015;
-  const next=i=>{if(lc.h>=end)return [];const out=[];let t=start;while(t<=end&&out.length<2){const a=t+cum[i]/60+(delay?5/60:0);if(a>=lc.h-1/120)out.push(a);t+=head(t)/60}return out};
-  return {M,open:lc.h>=start&&lc.h<end,start,end,head:head(lc.h),delay,stops:M.stops.map((st,i)=>({st,next:next(i)}))}}
+function meetTimes(st){if(st.day.off)return st.label;const f=(a,b)=>{const A=fmtShort(a),B=fmtShort(b);return ((a<12)===(b<12)?A.replace(" PM","").replace(" AM",""):A)+"–"+B};return st.day.sets.map(x=>f(x[0],x[1])).join(" · ")}
+function meetRow(m,lc){const s=meetStatus(m,lc),w=D.la.worlds.find(x=>x.id===m.world);return '<div class="ride"><span class="thumb" style="background:'+w.col+';color:#fff">'+esc(initials(m.name)||m.name.slice(0,2))+'</span><span><div class="nm">'+esc(m.name)+(m.popular?'<i class="newt" style="background:#d6336c">Popular</i>':'')+'</div><div class="ld">'+esc(m.where)+(m.animatronic?' · Animatronic':m.note?' · '+esc(m.note):'')+'</div><div class="ld mt">'+esc(meetTimes(s))+'</div></span>'+(s.st==="open"?'<span class="badge" style="--wc:'+waitColor(s.wait)+'"><b class="num">'+s.wait+'</b><small>min</small></span>':'<span class="badge txt" style="--wc:var(--faint)"><b>'+(s.day.off?"Off":s.next?fmtShort(s.next[0]):"Done")+'</b><small>'+(s.day.off?"today":s.next?"next set":"today")+'</small></span>')+'</div>'}
+/* The Orbit Line. Local trains run the full loop and stop everywhere; the express track runs a Hotel Express
+   and a Portal Express that skip everything else and move about 40% faster between their stops. */
+function orbit(lc,lineId){const M=D.la.monorail,P=LAP(),hrs=LAC.hoursFor(P,lc.y,lc.m,lc.d),cr=LAC.crowdFor(lc.y,lc.m,lc.d),start=7,end=hrs.close+1;
+  const X=lineId&&lineId!=="local"?M.express.find(e=>e.id===lineId):null,cumL=[0];M.hop.forEach((x,i)=>cumL.push(cumL[i]+x));
+  const idx=X?X.stops.map(id=>M.stops.findIndex(s=>s.id===id)):M.stops.map((_,i)=>i),cum=idx.map(i=>X?cumL[i]*.6:cumL[i]);
+  const head=X?(h=>h<8.5||h>hrs.close?12:cr.score>=8?6:cr.score>=5?7.5:9):(h=>h<8.5||h>hrs.close?6:cr.score>=8?3.5:cr.score>=5?4.5:5.5);
+  const delay=Core.rnd("orbit|"+(X?X.id:"l")+"|"+lc.key+"|"+Math.floor(lc.h*4))<.015,off=X?(X.id==="hotel"?1.5:3)/60:0;
+  const next=i=>{if(lc.h>=end)return [];const out=[];let t=start+off;while(t<=end&&out.length<2){const a=t+cum[i]/60+(delay?5/60:0);if(a>=lc.h-1/120)out.push(a);t+=head(t)/60}return out};
+  return {M,X,name:X?X.name:"Local",open:lc.h>=start&&lc.h<end,start,end,head:head(lc.h),delay,loop:X?Math.round(cumL[M.stops.length]*.6):cumL[M.stops.length],stops:idx.map((si,i)=>({st:M.stops[si],next:next(i)}))}}
+function nextTrain(a,lc){const m=orbitMins(a,lc);return m==="Arriving"?"Train arriving now":"Next train in "+m}
 function orbitMins(a,lc){const m=Math.ceil((a-lc.h)*60-.25);return m<=0?"Arriving":m+" min"}
 function laShowCard(sh,lc){const n=laNext(sh,lc),dn=sh.stages&&stageDownNow(sh,lc).some(x=>lc.h>=x.d.a);return '<button class="hc press" data-lash="'+sh.id+'"><span class="hca">'+laScene(sh.world)+'<span class="tag">'+n.tag+'</span>'+(dn?'<span class="tag" style="top:auto;bottom:44px;background:#fde7c7;color:#8a4b00">One theater down</span>':'')+'<span class="ttl">'+esc(sh.name)+'</span></span><span class="hcb"><b>'+esc(sh.land)+'</b><span>'+sh.length+' min · '+esc(n.line||"")+'</span></span></button>'}
 function laView(c){
@@ -895,8 +912,9 @@ function laView(c){
     '<section class="sec-shows">'+sh("Shows","lashows")+'<div class="rail">'+laShowList().map(x=>laShowCard(x,lc)).join("")+'</div></section>'+
     '<section class="sec-ent">'+sh("Elemental Universe","universe")+'<div class="rail">'+L.worlds.map(wd=>{const o=byW(wd.id),hi=o.length?Math.max(...o.map(s=>s.wait)):null;return '<button class="hc press" data-law="'+wd.id+'"><span class="hca">'+laScene(wd.id)+(hi?'<span class="tag"><span class="dot" style="background:'+waitColor(hi)+'"></span>Up to '+hi+' min</span>':'')+'<span class="ttl" style="'+fontCss(wd.font)+'">'+esc(wd.name)+'</span></span><span class="hcb"><b>'+(wd.hub?"Free to enter":laRides().filter(r=>r.world===wd.id).length+" rides")+'</b><span>'+esc(wd.desc.split(". ")[0])+'</span></span></button>'}).join("")+'</div></section>'+
     '<section class="sec-dining">'+sh("Characters","lashows")+'<div class="rail">'+L.meets.slice().sort((a,b)=>(meetStatus(b,lc).st==="open")-(meetStatus(a,lc).st==="open")).map(m=>{const s=meetStatus(m,lc),wd=L.worlds.find(x=>x.id===m.world);return '<div class="hc"><span class="hca">'+laScene(m.world)+'<span class="tag">'+(s.st==="open"?'<span class="dot" style="background:'+waitColor(s.wait)+'"></span>'+s.wait+' min':esc(s.label))+'</span><span class="ttl">'+esc(m.name)+'</span></span><span class="hcb"><b>'+esc(wd.name)+'</b><span>'+esc(m.where)+'</span></span></div>'}).join("")+'</div></section>'+
-    '<button class="orbitcard press" data-to="laorbit"><span class="ob-ic">'+NAVSVG("laorbit")+'</span><span><b>'+esc(ob.M.name)+'</b><small>'+(ob.open?(ob.delay?"Running a few minutes behind":"Next train at Celestial City in "+orbitMins(ob.stops[0].next[0],lc)):"Trains start at 7 AM")+'</small></span>'+I.next+'</button>'+
-    '<div class="qlinks"><button class="ql press" data-to="lahotels">'+NAVSVG("lahotels")+'Hotels<small>5 on property</small></button><button class="ql press" data-law="stellar-landing">'+NAVSVG("universe")+'Stellar Landing<small>Desert district</small></button></div></div>';
+    (()=>{const ds=laDines().map(r=>({r,d:LAC.diningStatus(r,lc)})).sort((a,b)=>(b.d.st==="open")-(a.d.st==="open"));return '<section class="sec-dining">'+sh("Dining","ladining")+'<div class="rail">'+ds.map(x=>laDineCard(x.r,lc)).join("")+'</div></section>'})()+
+    '<button class="orbitcard press" data-to="laorbit"><span class="ob-ic">'+NAVSVG("laorbit")+'</span><span><b>'+esc(ob.M.name)+'</b><small>'+(ob.open?(ob.delay?"Running a few minutes behind":(orbitMins(ob.stops[0].next[0],lc)==="Arriving"?"A train is arriving at Celestial City":"Next train at Celestial City in "+orbitMins(ob.stops[0].next[0],lc))):"Trains start at 7 AM")+'</small></span>'+I.next+'</button>'+
+    '<div class="qlinks"><button class="ql press" data-to="ladining">'+NAVSVG("dining")+'Dining<small>'+D.la.dining.length+' places to eat</small></button><button class="ql press" data-to="lashops">'+NAVSVG("shop")+'Shops<small>'+D.la.shops.length+' shops</small></button><button class="ql press" data-to="lahotels">'+NAVSVG("lahotels")+'Hotels<small>5 on property</small></button><button class="ql press" data-to="lacrowds">'+NAVSVG("crowds")+'Crowd Calendar<small>Plan your days</small></button><button class="ql press" data-law="stellar-landing">'+NAVSVG("universe")+'Stellar Landing<small>Desert district</small></button><button class="ql press" data-act="lawx">'+NAVSVG("laweather")+'Weather<small>Los Angeles</small></button></div></div>';
 }
 function laShowsView(c){const lc=LAC.C();let out='<div style="height:6px"></div>';
   laShowList().forEach(sh=>{const day=LAC.showDay(sh,lc);let nextDone=false;
@@ -912,13 +930,71 @@ function sheetLAShow(sh){const lc=LAC.C(),day=LAC.showDay(sh,lc),nx=day.dark?nul
   const rows=day.dark?"":(sh.stages?stageNote(sh,lc):'')+(nx&&nx.delay?'<div class="note" style="--wc:var(--w3)"><b>'+fmtShort(nx.t)+' show delayed '+nx.delay+' minutes</b>'+esc(nx.reason)+'.</div>':'')+'<div class="stimes'+(sh.stages?' sscroll':'')+'">'+list.map(p=>{const ps=LAC.perfState(p,sh,lc.h),q=laSeat(sh,p,lc);return '<div class="srow'+(ps==="past"||p.down?" past":"")+'"><span style="color:'+(p.down?"var(--w3)":q.k==="before"?"inherit":q.col)+'">'+(sh.stages?'Theater '+"AB"[p.stage]+' · ':'')+esc(p.down?"Canceled, theater down":q.t)+'</span><b>'+fmtShort(p.t+p.delay/60)+'</b></div>'}).join("")+'</div>';
   return '<div class="banner"><span class="art">'+laScene(sh.world)+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland">'+esc(sh.land)+' · Elemental Universe</div><div class="stitle"><h2>'+esc(sh.name)+'</h2>'+wt+'</div>'+rows+
     '<div class="desc">'+sh.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Length",sh.length+" min")+tile("Shows today",day.dark?"0":String(day.perf.length))+tile("Seats",sh.stages?"Two theaters, about "+sh.seats.toLocaleString()+" each":"About "+sh.seats.toLocaleString())+tile("Show type",esc(sh.type),1)+'</div></div>'}
-function laOrbitView(c){const lc=LAC.C(),ob=orbit(lc);
-  return '<div class="today"><h2>'+(ob.open?(ob.delay?"Running a few minutes behind":"Trains every "+Math.round(ob.head)+" minutes"):"Trains start at 7 AM")+'</h2><div class="sub">'+esc(ob.M.desc)+'</div></div>'+
-    '<div class="oline">'+ob.stops.map((x,i)=>'<div class="ostop"><span class="odot"></span><div><b>'+esc(x.st.name)+'</b>'+(x.st.note?'<small>'+esc(x.st.note)+'</small>':'')+'</div><span class="onext">'+(x.next.length?x.next.map((a,k)=>'<i'+(k?' class="o2"':'')+'>'+orbitMins(a,lc)+'</i>').join(""):'<i class="o2">No more trains</i>')+'</span></div>').join("")+'</div>'+
-    '<p class="affn" style="margin-top:12px">The loop takes about '+D.la.monorail.hop.reduce((a,b)=>a+b,0)+' minutes. Last train leaves an hour after the park closes.</p>'}
+const OKIND={hub:"Hub",portal:"Portal",hotel:"Hotel",parking:"Parking"};
+function laOrbitView(c){const lc=LAC.C(),line=S.orbitLine||"local",ob=orbit(lc,line);
+  const tabs=[["local","Local"]].concat(D.la.monorail.express.map(e=>[e.id,e.name]));
+  return '<div class="today"><h2>'+(ob.open?(ob.delay?ob.name+" running a few minutes behind":ob.name+" trains every "+Math.round(ob.head)+" minutes"):"Trains start at 7 AM")+'</h2><div class="sub">'+esc(ob.M.desc)+'</div></div>'+
+    '<div class="wbar"><div class="wtags">'+tabs.map(([k,l])=>'<button class="wtag'+(line===k?" on":"")+'" data-oline="'+k+'">'+esc(l)+'</button>').join("")+'</div></div>'+
+    '<div class="oline'+(ob.X?' ox':'')+'">'+ob.stops.map(x=>'<div class="ostop"><span class="odot"></span><div><b>'+esc(x.st.name)+'</b><small>'+OKIND[x.st.kind]+(x.st.note?' · '+esc(x.st.note):'')+'</small></div><span class="onext">'+(x.next.length?x.next.map((a,k)=>'<i'+(k?' class="o2"':'')+'>'+orbitMins(a,lc)+'</i>').join(""):'<i class="o2">No more trains</i>')+'</span></div>').join("")+'</div>'+
+    '<p class="affn" style="margin-top:12px">'+(ob.X?'The '+esc(ob.name)+' only stops at the stations above and takes about '+ob.loop+' minutes around. ':'A full loop takes about '+ob.loop+' minutes. ')+'Last train leaves an hour after the park closes.</p>'}
 function stellarView(){const d=D.la.districts.find(x=>x.id==="stellar-landing"),lc=LAC.C(),ob=orbit(lc),st=ob.stops.find(x=>x.st.id==="stellar");
   return '<div class="labanner">'+laScene("stellar")+'<div class="lawt big"><b>Stellar Landing</b><small>Elemental L.A.</small></div></div><p class="hb-about">'+esc(d.desc)+'</p>'+
-    '<div class="ladist"><b>Orbit Line stop</b><span>'+(st.next.length?"Next train in "+orbitMins(st.next[0],lc):"Trains start at 7 AM")+'</span></div><div class="ladist"><b>Stellar Dunes Resort</b><span>The value hotel right next door.</span></div><div class="soon">Dining and shops here are coming in the next update.</div>'}
+    '<div class="ladist"><b>Orbit Line stop</b><span>'+(st.next.length?nextTrain(st.next[0],lc):"Trains start at 7 AM")+'</span></div><div class="ladist"><b>Stellar Dunes Resort</b><span>The value hotel right next door.</span></div>'+
+    '<h3 class="sech">Places to eat</h3><div class="group">'+laDines().filter(r=>r.where==="stellar").map(r=>laDineRow(r,lc)).join("")+'</div><h3 class="sech">Shops</h3><div class="shopgrid">'+D.la.shops.filter(x=>x.where==="stellar").map(x=>laShopCard(x,lc)).join("")+'</div>'}
+/* ── Elemental L.A. dining, shops, hotels and crowd calendar ── */
+const laDines=()=>D.la.dining.map(r=>Object.assign({park:"universe"},r));
+const laDine=id=>laDines().find(r=>r.id===id);
+function laWhere(r){const w=D.la.worlds.find(x=>x.id===r.where);if(w)return {name:w.name,col:w.col,scene:w.id};
+  if(r.where==="stellar")return {name:"Stellar Landing",col:"#d0661d",scene:"stellar"};
+  const h=D.la.hotels.find(x=>x.id===r.where)||{name:"Elemental L.A."};return {name:h.name,col:"#b08d57",scene:r.where==="blackspire"?"galaxys-edge":"celestial",hotel:1}}
+const LA_GROUPS=[["galaxys-edge"],["hawkins"],["minecraft"],["eldermore"],["celestial"],["celestia","blackspire"],["stellar"]];
+function laGroupName(g){return g[0]==="celestia"?"Hotel restaurants":g[0]==="stellar"?"Stellar Landing":D.la.worlds.find(w=>w.id===g[0]).name}
+function laGroupCol(g){return g[0]==="celestia"?"#b08d57":g[0]==="stellar"?"#d0661d":D.la.worlds.find(w=>w.id===g[0]).col}
+function svcText(r){return r.service==="host"?"Seated by a host":r.service==="counter"?"Order at the counter":"Find a table · scan to order"}
+function laDineThumb(r){const t=r.theme||{};return '<span class="thumb" style="background:linear-gradient(135deg,'+(t.accent||"#555")+','+(t.bg&&t.bg[1]<"8"?t.bg:t.ink||"#222")+');color:#fff;'+fontCss(r.font)+'">'+esc(initials(r.name)||r.name.slice(0,2))+'</span>'}
+function laDineRow(r,lc){const d=LAC.diningStatus(r,lc);return '<button class="ride press" data-ladine="'+r.id+'">'+laDineThumb(r)+'<span><div class="nm">'+esc(r.name)+'</div><div class="ld">'+esc(r.cuisine)+' · '+r.price+(r.service==="host"?' · Host seated':r.service==="counter"?' · Counter':'')+'</div></span>'+dineBadge(d)+'</button>'}
+function laDineCard(r,lc){const d=LAC.diningStatus(r,lc),wh=laWhere(r);return '<button class="hc press" data-ladine="'+r.id+'"><span class="hca">'+laScene(wh.scene)+'<span class="tag">'+dineTag(d)+'</span><span class="ttl" style="'+fontCss(r.font)+'">'+esc(r.name)+'</span></span><span class="hcb"><b>'+esc(r.cuisine)+' · '+r.price+'</b><span>'+esc(wh.name)+'</span></span></button>'}
+function ladiningView(c){const lc=LAC.C(),tag=S.ladtag||"all";
+  const tags=[["all","All"],["table","Sit-down"],["quick","Quick service"],["open","Open now"]];
+  let out='<p class="dnote">Most places work like Jacksonville: grab any open table, scan the code and your food comes to you. Counters and snack stands take your order at the window, and the nicer restaurants seat you with a host.</p>'+
+    '<div class="wbar"><div class="wtags">'+tags.map(([k,l])=>'<button class="wtag'+(tag===k?" on":"")+'" data-ladtag="'+k+'">'+l+'</button>').join("")+'</div></div>';
+  let any=false;
+  LA_GROUPS.forEach(g=>{let rs=laDines().filter(r=>g.includes(r.where));
+    if(tag==="table")rs=rs.filter(r=>r.service==="host");else if(tag==="quick")rs=rs.filter(r=>r.service!=="host");else if(tag==="open")rs=rs.filter(r=>LAC.diningStatus(r,lc).st==="open");
+    if(!rs.length)return;any=true;out+='<div class="group"><div class="gh"><span class="dot" style="background:'+laGroupCol(g)+'"></span>'+esc(laGroupName(g))+'</div>'+rs.map(r=>laDineRow(r,lc)).join("")+'</div>'});
+  return out+(any?'':'<div class="empty">Nothing open right now.</div>')}
+function sheetLADine(r){const lc=LAC.C(),d=LAC.diningStatus(r,lc),wh=laWhere(r);
+  const wt=d.st==="resv"?'<div class="wt txt" style="--wc:#7c3aed"><b>Reserved</b><small>reservations only tonight</small></div>':d.st==="open"&&!d.wait?'<div class="wt txt" style="--wc:var(--w1)"><b>'+(r.service==="counter"?"No line":"Walk in")+'</b><small>'+(r.service==="counter"?"order now":"no wait now")+'</small></div>':d.st==="open"?'<div class="wt" style="--wc:'+waitColor(d.wait)+'"><b class="num">'+d.wait+'</b><small>'+esc(d.label)+'</small></div>':'<div class="wt txt" style="--wc:var(--faint)"><b>Closed</b><small>'+esc(d.label.replace("Closed","").trim()||"now")+'</small></div>';
+  const money=v=>"$"+(v%1?v.toFixed(2):v);
+  const note=d.st==="resv"?'<div class="note" style="--wc:#7c3aed"><b>Reservations only tonight</b>It’s a busy night, so from 5 PM the host is only seating guests with a reservation.</div>':"";
+  return '<div class="banner"><span class="art">'+laScene(wh.scene)+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland"><span class="dot" style="background:'+wh.col+'"></span>'+esc(wh.name)+(wh.hotel?'':' · Elemental L.A.')+'</div><div class="stitle"><h2 style="'+fontCss(r.font)+'">'+esc(r.name)+'</h2>'+wt+'</div>'+note+
+    '<div class="desc">'+r.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+menuCard(r,money)+
+    '<div class="tiles" style="margin-top:16px">'+tile("Service",svcText(r))+tile("Price",r.price)+tile("Hours",fmtShort(r.open)+" to "+fmtShort(d.close))+tile("Cuisine",esc(r.cuisine))+tile("Where",esc(wh.name),1)+'</div></div>'}
+/* Shops: the ones inside the worlds keep park hours; Celestial City and Stellar Landing stay open late. */
+function laShopOpen(sh,lc){const P=LAP(),h=LAC.hoursFor(P,lc.y,lc.m,lc.d),dow=LAC.dowOf(lc.y,lc.m,lc.d),late=dow===5||dow===6;
+  const own=sh.where==="celestial"||sh.where==="stellar",o=own?8:h.open,cl=own?(late?24:23):h.close+.5;return {on:lc.h>=o&&lc.h<cl,o,cl}}
+function laShopCard(sh,lc){const o=laShopOpen(sh,lc);return '<button class="shop press'+(o.on?'':' closedS')+'" data-lashop="'+sh.id+'" style="--sc:'+sh.col+'">'+(sh.elemental?'<span class="eb">Elemental</span>':'')+'<b style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</b><small>'+esc(sh.cat)+' · '+(o.on?'Open until '+fmtShort(o.cl%24||24).replace("12 AM","midnight"):'Opens '+fmtShort(o.o))+'</small></button>'}
+function lashopsView(c){const lc=LAC.C();let out='<p class="dnote">Every universe has its own shops, and Celestial City has the biggest Elemental store in L.A. Shops in Celestial City and Stellar Landing stay open after the park closes.</p>';
+  LA_GROUPS.forEach(g=>{const ss=D.la.shops.filter(s=>g.includes(s.where));if(!ss.length)return;out+='<div class="group"><div class="gh"><span class="dot" style="background:'+laGroupCol(g)+'"></span>'+esc(laGroupName(g))+'</div></div><div class="shopgrid">'+ss.map(s=>laShopCard(s,lc)).join("")+'</div>'});
+  return out}
+function sheetLAShop(sh){const lc=LAC.C(),o=laShopOpen(sh,lc),wh=laWhere(sh),cl=fmtShort(o.cl%24||24).replace("12 AM","midnight");
+  return '<div class="banner"><span class="art" style="display:grid;place-items:center;background:'+sh.col+';color:#fff"><b style="'+fontCss(sh.font)+';font-size:clamp(28px,8vw,42px);font-weight:400;padding:0 24px;text-align:center;line-height:1.1">'+esc(sh.name)+'</b></span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div>'+
+    '<div class="sb gut"><div class="sland"><span class="dot" style="background:'+wh.col+'"></span>'+esc(wh.name)+' · '+esc(sh.cat)+'</div><div class="stitle"><h2 style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</h2><div class="wt txt" style="--wc:'+(o.on?"var(--w1)":"var(--faint)")+'"><b>'+(o.on?"Open":"Closed")+'</b><small>'+(o.on?"until "+cl:"opens "+fmtShort(o.o))+'</small></div></div>'+
+    '<div class="desc"><p>'+esc(sh.desc)+'</p></div><div class="tiles">'+tile("Category",esc(sh.cat))+tile("Hours",fmtShort(o.o)+" to "+cl)+tile("Where",esc(wh.name),1)+'</div></div>'}
+/* Crowd calendar, built on L.A.'s own calendar */
+function lacrowdsView(c){const lc=LAC.C();
+  if(!S.calM)S.calM={y:lc.y,m:lc.m};
+  const {y,m}=S.calM,first=LAC.dowOf(y,m,1),days=new Date(Date.UTC(y,m,0)).getUTCDate(),todayKey=lc.y*10000+lc.m*100+lc.d;
+  let g='<div class="calhead"><button class="iconbtn press" data-cal="-1" aria-label="Previous month">'+I.prev+'</button><h2>'+MON[m-1]+' '+y+'</h2><button class="iconbtn press" data-cal="1" aria-label="Next month">'+I.next+'</button></div><div class="cal">'+DOW1.map(d=>'<div class="dw">'+d+'</div>').join("");
+  for(let i=0;i<first;i++)g+='<div class="cday pad"></div>';
+  for(let d=1;d<=days;d++){const k=y*10000+m*100+d,cr=LAC.crowdFor(y,m,d);
+    g+='<button class="cday press'+(k===todayKey?" today":"")+(S.calSel===k?" sel":"")+'" style="--cc:'+cr.color+'" data-day="'+k+'"><span>'+d+'</span><span class="sc">'+Math.round(cr.score)+'</span></button>'}
+  g+='</div><div class="legend">'+[["var(--w1)","Quiet"],["var(--w2)","Moderate"],["var(--w3)","Busy"],["var(--w4)","Very busy"],["var(--w5)","Packed"]].map(l=>'<span><span class="dot" style="background:'+l[0]+'"></span>'+l[1]+'</span>').join("")+'</div>';
+  const sk=S.calSel||todayKey,sy=Math.floor(sk/10000),sm=Math.floor(sk/100)%100,sd=sk%100,cr=LAC.crowdFor(sy,sm,sd),hl=LAC.hoursFor(LAP(),sy,sm,sd);
+  const ht=laShowList().find(x=>x.id==="hawkins-tapes"),day=ht?LAC.showDay(ht,{y:sy,m:sm,d:sd,key:sk,h:0}):null;
+  g+='<div class="daycard"><h3>'+DOW[LAC.dowOf(sy,sm,sd)]+', '+MON[sm-1]+' '+sd+'</h3><div><b style="color:'+cr.color+'">'+cr.label+'</b> · '+esc(cr.reason)+'</div><div>Elemental Universe '+fmtShort(hl.open)+' to '+fmtShort(hl.close)+(hl.ee?' · early entry '+fmtShort(hl.ee):'')+'</div>'+
+    (day?'<div>The Hawkins Tapes: '+(day.mode==="one"?"one theater all day":day.mode==="late"?"Theater B opens at "+fmtShort(day.bStart):"both theaters")+'</div>':'')+'</div>';
+  return g}
 const LAC=window.EA_CORE_LA;
 const LAP=()=>LAC.RES.parks[0];
 const laRide=id=>{const r=D.la.rides.find(x=>x.id===id);return r&&Object.assign({park:"universe",area:r.world,land:(D.la.worlds.find(w=>w.id===r.world)||{}).name},r)};
@@ -939,7 +1015,9 @@ function laWorldView(c,scr){
     (()=>{const ss=laShowList().filter(x=>x.world===w.id);return ss.length?'<h3 class="sech">Shows</h3><div class="rail">'+ss.map(x=>laShowCard(x,lc)).join("")+'</div>':''})()+
     (()=>{const t=(D.la.todo[w.id]||[]);return t.length?'<h3 class="sech">Things to do</h3>'+t.map(x=>'<div class="ladist"><b>'+esc(x.name)+'</b><span>'+esc(x.what)+'</span></div>').join(""):''})()+
     (()=>{const ms=D.la.meets.filter(m=>m.world===w.id);return ms.length?'<h3 class="sech">Characters</h3>'+ms.map(m=>meetRow(m,lc)).join(""):''})()+
-    (()=>{const st=orbit(lc).stops.find(x=>x.st.id===w.id);return st?'<button class="orbitcard press" data-to="laorbit"><span class="ob-ic">'+NAVSVG("laorbit")+'</span><span><b>Orbit Line · '+esc(st.st.name)+'</b><small>'+(st.next.length?"Next train in "+orbitMins(st.next[0],lc):"Trains start at 7 AM")+'</small></span>'+I.next+'</button>':''})();
+    (()=>{const ds=laDines().filter(r=>r.where===w.id);return ds.length?'<h3 class="sech">Places to eat</h3><div class="group">'+ds.map(r=>laDineRow(r,lc)).join("")+'</div>':''})()+
+    (()=>{const ss=D.la.shops.filter(x=>x.where===w.id);return ss.length?'<h3 class="sech">Shops</h3><div class="shopgrid">'+ss.map(x=>laShopCard(x,lc)).join("")+'</div>':''})()+
+    (()=>{const st=orbit(lc).stops.find(x=>x.st.id===w.id);return st?'<button class="orbitcard press" data-to="laorbit"><span class="ob-ic">'+NAVSVG("laorbit")+'</span><span><b>Orbit Line · '+esc(st.st.name)+'</b><small>'+(st.next.length?nextTrain(st.next[0],lc):"Trains start at 7 AM")+'</small></span>'+I.next+'</button>':''})();
 }
 function laWaitsView(c){
   const lc=LAC.C(),tag=S.latag||"all",di=LAC.dayIndex(lc),wx=LAC.wxNow(lc),ps=laStatusLine(lc),al=[];
@@ -958,7 +1036,7 @@ function laWaitsView(c){
   D.la.worlds.forEach(w=>{const g=list.filter(x=>x.r.world===w.id);if(!g.length)return;out+='<div class="group"><div class="gh"><span class="dot" style="background:'+w.col+'"></span>'+esc(w.name)+'</div>'+g.map(x=>laRow(x.r,lc)).join("")+'</div>'});
   return out;
 }
-function laHotelsView(){return '<div style="height:10px"></div>'+D.la.hotels.map(h=>'<button class="hotel press" data-lah="'+h.id+'"><span class="tile">'+scene("hotel",tierCol[h.tier])+'</span><span><div class="hn">'+esc(h.name)+'</div><div class="hm">'+esc(h.tier)+' · '+esc(h.rooms)+' rooms</div><div class="hm" style="color:var(--acc)">'+esc(h.perk)+'</div></span></button>').join("")}
+function laHotelsView(){const lc=LAC.C();return '<div style="height:10px"></div>'+D.la.hotels.map(h=>{const o=LAC.hotelOccupancy(h,lc);return '<button class="hotel press" data-lah="'+h.id+'"><span class="tile">'+scene("hotel",tierCol[h.tier])+(o&&o.pct>=100?'<span class="so-stamp">SOLD OUT</span>':'')+'</span><span><div class="hn">'+esc(h.name)+'</div><div class="hm">'+esc(h.tier)+' · '+esc(h.rooms)+' rooms</div><div class="hm" style="color:var(--acc)">'+esc(h.perk)+'</div>'+(o?occBar(o):'')+'</span></button>'}).join("")}
 function sheetLARide(r){const w=D.la.worlds.find(x=>x.id===r.world),lc=LAC.C(),s=LAC.statusOf(r,lc);
   let wt,note="";
   if(s.st==="open")wt='<div class="wt" style="--wc:'+waitColor(s.wait)+'"><b class="num">'+s.wait+'</b><small>'+(s.ee?"min · early entry":"min wait")+'</small></div>';
@@ -974,7 +1052,7 @@ function sheetLAWx(){const lc=LAC.C(),w=LAC.wxNow(lc),sum=LAC.daySummary(LAC.day
     '<h3 class="affh">Rides affected right now</h3>'+(paused.length?'<div class="aff">'+paused.map(r=>'<button class="affc press" data-lar="'+r.id+'">'+laThumb(r)+'<span><b>'+esc(r.name)+'</b><small>'+esc(LAC.wxBlock(r,w.di,w.s))+'</small></span></button>').join("")+'</div>':'<p class="affn">None.</p>')+
     '<p class="affn" style="margin-top:14px">'+esc(src.label)+'</p></div>'}
 function sheetLAHotel(h){
-  return '<div class="banner"><span class="art">'+scene("hotel",tierCol[h.tier])+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland">Elemental L.A. Resort · '+esc(h.tier)+'</div><div class="stitle"><h2>'+esc(h.name)+'</h2></div><div class="desc"><p>'+esc(h.desc)+'</p></div><div class="tiles">'+tile("Level",esc(h.tier))+tile("Rooms",esc(h.rooms))+tile("Perk",esc(h.perk),1)+'</div></div>'}
+  return '<div class="banner"><span class="art">'+scene("hotel",tierCol[h.tier])+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland">Elemental L.A. Resort · '+esc(h.tier)+'</div><div class="stitle"><h2>'+esc(h.name)+'</h2></div>'+(()=>{const o=LAC.hotelOccupancy(h,LAC.C());return o?occBar(o):''})()+'<div class="desc"><p>'+esc(h.desc)+'</p></div><div class="tiles">'+tile("Level",esc(h.tier))+tile("Rooms",esc(h.rooms))+tile("Perk",esc(h.perk),1)+'</div>'+(()=>{const ds=laDines().filter(r=>r.where===h.id);return ds.length?'<h3 class="sech">Restaurants</h3><div class="group">'+ds.map(r=>laDineRow(r,LAC.C())).join("")+'</div>':''})()+'</div>'}
 function harborScene(){
   let st="";for(let i=0;i<22;i++){const x=(i*73)%400,y=(i*37)%70+6;st+='<circle class="bulb" cx="'+x+'" cy="'+y+'" r="'+(i%3?0.8:1.2)+'" fill="#fff" opacity=".7" style="animation-delay:'+(-i*.37).toFixed(2)+'s"/>'}
   let lights="";for(let i=0;i<13;i++){const x=58+i*10.5,y=95+Math.sin(i/12*Math.PI)*-14+14;lights+='<circle class="bulb" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="1.4" fill="#ffd77a" style="animation-delay:'+(-i*.29).toFixed(2)+'s"/>'}
@@ -1188,7 +1266,7 @@ function banner(x,kind){
 }
 function fillSheet(){
   if(!S.sheet)return;const c=C(),[t,id]=S.sheet,top=sheet.scrollTop;let h="";
-  if(t==="ride")h=sheetRide(D.rides.find(r=>r.id===id),c);else if(t==="show")h=sheetShow(D.shows.find(s=>s.id===id),c);else if(t==="hotel")h=sheetHotel(D.hotels.find(x=>x.id===id));else if(t==="la-soon")h=sheetLA();else if(t==="dine")h=sheetDine(D.dining.find(x=>x.id===id),c);else if(t==="dist")h=sheetDist(D.districts.find(x=>x.id===id),c);else if(t==="shop")h=sheetShop(D.shops.find(x=>x.id===id),c);else if(t==="la-ride")h=sheetLARide(laRide(id));else if(t==="la-wx")h=sheetLAWx();else if(t==="la-show")h=sheetLAShow(laShowList().find(x=>x.id===id));else if(t==="la-hotel")h=sheetLAHotel(D.la.hotels.find(x=>x.id===id));else if(t==="wx")h=sheetWx(c);else h=sheetDubai();
+  if(t==="ride")h=sheetRide(D.rides.find(r=>r.id===id),c);else if(t==="show")h=sheetShow(D.shows.find(s=>s.id===id),c);else if(t==="hotel")h=sheetHotel(D.hotels.find(x=>x.id===id));else if(t==="la-soon")h=sheetLA();else if(t==="dine")h=sheetDine(D.dining.find(x=>x.id===id),c);else if(t==="dist")h=sheetDist(D.districts.find(x=>x.id===id),c);else if(t==="shop")h=sheetShop(D.shops.find(x=>x.id===id),c);else if(t==="la-ride")h=sheetLARide(laRide(id));else if(t==="la-wx")h=sheetLAWx();else if(t==="la-show")h=sheetLAShow(laShowList().find(x=>x.id===id));else if(t==="la-hotel")h=sheetLAHotel(D.la.hotels.find(x=>x.id===id));else if(t==="la-dine")h=sheetLADine(laDine(id));else if(t==="la-shop")h=sheetLAShop(D.la.shops.find(x=>x.id===id));else if(t==="wx")h=sheetWx(c);else h=sheetDubai();
   if(h!==sheet._h){const ss=sheet.querySelector(".sscroll"),keep=ss?ss.scrollTop:null;sheet.innerHTML=h;sheet._h=h;syncAnims(sheet);const n2=sheet.querySelector(".sscroll");if(n2){if(keep!=null)n2.scrollTop=keep;else{const r=[...n2.children].find(x=>!x.classList.contains("past"));if(r)n2.scrollTop=r.offsetTop-n2.offsetTop-4}}}sheet.scrollTop=top;tick(true);
 }
 function openSheet(t,id){S.sheet=[t,id];sheet._h=null;fillSheet();sheet.scrollTop=0;requestAnimationFrame(()=>{sheet.classList.add("on");scrim.classList.add("on")});document.body.style.overflow="hidden"}
@@ -1218,7 +1296,7 @@ function tick(only){
 
 /* ── Events ── */
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-latag],[data-lash],[data-to-harbor],[data-htab],[data-hf],[data-shop]");if(!t)return;
+  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-latag],[data-lash],[data-ladine],[data-lashop],[data-ladtag],[data-oline],[data-to-harbor],[data-htab],[data-hf],[data-shop]");if(!t)return;
   const d=t.dataset;
   if(d.back){if(S.sheet)closeSheet();back();return}
   if(d.to==="laweather"){openSheet("la-wx");return}
@@ -1244,6 +1322,10 @@ document.addEventListener("click",e=>{
   if(d.latag){S.latag=d.latag;render();return}
   if(d.law){if(d.law==="stellar-landing")go("lastellar",{},true);else go("laworld",{w:d.law},true);return}
   if(d.lash){openSheet("la-show",d.lash);return}
+  if(d.ladine){openSheet("la-dine",d.ladine);return}
+  if(d.lashop){openSheet("la-shop",d.lashop);return}
+  if(d.ladtag){S.ladtag=d.ladtag;render();return}
+  if(d.oline){S.orbitLine=d.oline;render();return}
   if(d.lar){openSheet("la-ride",d.lar);return}
   if(d.lah){openSheet("la-hotel",d.lah);return}
   if(d.ride){openSheet("ride",d.ride);return}

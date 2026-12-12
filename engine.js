@@ -584,22 +584,23 @@ function venueOpen(r,h,c){const cl=c?venueClose(r,c):(Array.isArray(r.close)?r.c
 function resvOnly(r,c){const n=nightOf(c),dem=harborNight(c)*(r.hot||1),hol=crowdFor(n.y,n.m,n.d).hol;
   const p=Math.max(0,Math.min(.95,(dem-1.1)*1.3+(hol?.15:0)));return rnd("resv|"+r.id+"|"+keyOf(n))<p}
 const dineCache={};
+function closeOf(r,c,hours){return r.ownHours?venueClose(r,c):r.close==null?hours.close:Math.min(r.close,hours.close)}
 function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cached
   const ck=r.id+"|"+c.key;if(dineCache[ck])return dineCache[ck];
   const harbor=r.park==="harbor",park=harbor?null:RES.parks.find(p=>p.id===r.park),hours=harbor?{close:24}:hoursFor(park,c.y,c.m,c.d),di=dayIndex(c),hol=usHoliday(c.y,c.m,c.d);
-  const perSlot=r.seats/(r.turn/15),curve=r.id==="maple-ridge"?BRUNCH:MEAL;  // guests seated per 15 minutes
-  const ref=harbor?9000:31000*.95;                                           // guests around at lunch on an average day
+  const perSlot=r.seats/(r.turn/15),curve=r.id==="maple-ridge"||r.curve==="brunch"?BRUNCH:MEAL;  // guests seated per 15 minutes
+  const ref=harbor?9000:SOCAL?TUNING.parks[park.id].avg*.95:31000*.95;                                           // guests around at lunch on an average day
   const pull=r.util*(r.holPull&&hol?r.holPull[hol]:1);
   const cap=r.holCap&&hol?r.holCap[hol]:45,patience=r.holCap&&hol?40:20;    // minutes before most people walk away
   const out=[];let q=0;
   for(let s=0;s<96;s++){const h=s/4;
-    if(harbor?!venueOpen(r,h,c):(h<r.open||h>=(r.close==null?hours.close:Math.min(r.close,hours.close)))){q=0;out.push(null);continue}
-    const g=harbor?harborGuests(c,h):guests(park,c,h).now,w=wxDay(di)[s];
+    if(harbor?!venueOpen(r,h,c):(h<r.open||h>=closeOf(r,c,hours))){q=0;out.push(null);continue}
+    const g=harbor?harborGuests(c,h):r.ownHours?Math.max(guests(park,c,h).now,ref*.3):guests(park,c,h).now,w=wxDay(di)[s];
     let arr=harbor?perSlot*pull*harborNight(c)*interp(HCURVE[r.curve||"dine"],h<3?h+24:h)*(w&&w.rain>=1?1.1:1)*(1+.1*smoothNoise(r.id,di*96+s)):perSlot*pull*Math.pow(g/ref,.75)*interp(curve,h)*(w&&w.rain>=1?1.12:1)*(1+.1*smoothNoise(r.id,di*96+s));
     const wait0=q/perSlot*15;arr*=Math.max(.3,1-Math.max(0,wait0-patience*.5)/patience); // long lines turn people away
     q=Math.max(0,q+arr-perSlot);
     const rho=Math.min(1,(arr+Math.min(q,perSlot))/perSlot);
-    const seat=harbor||r.bigHall?(rho<.8?0:10*Math.min(1,(rho-.8)/.2)):rho<.32?0:4+8*Math.min(1,(rho-.32)/.68);  // a huge hall almost always has an open table                       // hunting for an open table
+    const lo=SOCAL?.5:.32,seat=harbor||r.bigHall?(rho<.8?0:10*Math.min(1,(rho-.8)/.2)):rho<lo?0:4+8*Math.min(1,(rho-lo)/(1-lo));  // a huge hall almost always has an open table                       // hunting for an open table
     out.push(harbor&&r.service==="host"&&rho>=.98&&q>perSlot*.5?-1:Math.min(cap,seat+q/perSlot*15))}  // -1: booked solid
   return dineCache[ck]=out;
 }
@@ -611,11 +612,12 @@ function diningStatus(r,c){
     if(raw<0)return {st:"full",label:"Fully booked",close:clTxt};
     const wait=raw<5?0:Math.max(5,Math.round(raw/5)*5);
     return !wait?{st:"open",wait:0,label:r.service==="counter"?"No line":"Walk in",close:clTxt}:{st:"open",wait,label:r.service==="counter"?"min line":"min wait",close:clTxt}}
-  const park=RES.parks.find(p=>p.id===r.park),hours=hoursFor(park,c.y,c.m,c.d),close=r.close==null?hours.close:Math.min(r.close,hours.close),h=c.h;
+  const park=RES.parks.find(p=>p.id===r.park),hours=hoursFor(park,c.y,c.m,c.d),close=closeOf(r,c,hours),h=c.h,ctr=r.service==="counter";
   if(h<r.open)return {st:"closed",label:"Opens "+fmtShort(r.open),close};
   if(h>=close)return {st:"closed",label:r.close?"Closed for today":"Closed",close};
+  if(r.service==="host"&&r.hot&&h>=17&&resvOnly(r,c))return {st:"resv",label:"Reservations only",close};
   const raw=dineDay(r,c)[slotOf(h)]||0,wait=raw<3?0:Math.max(5,Math.round(raw/5)*5);
-  return !wait?{st:"open",wait:0,label:"Walk in",close}:{st:"open",wait,label:"min wait",close};
+  return !wait?{st:"open",wait:0,label:ctr?"No line":"Walk in",close}:{st:"open",wait,label:ctr?"min line":"min wait",close};
 }
 function hotelOccupancy(ht,c){ // tonight
   if(ht.closed)return null;
@@ -672,6 +674,8 @@ window.EA_CORE=makeCore("jacksonville",D0);
 if(D0.resorts&&D0.resorts.la&&D0.la){
   const LA=D0.la,laRides=LA.rides.map(r=>Object.assign({park:"universe",area:r.world,land:(LA.worlds.find(w=>w.id===r.world)||{}).name||""},r));
   const laShows=(LA.shows||[]).map(x=>Object.assign({park:"universe",area:x.world,land:(LA.worlds.find(w=>w.id===x.world)||{}).name||""},x));
-  window.EA_CORE_LA=makeCore("la",Object.assign({},D0,{rides:laRides,shows:laShows,dining:[],hotels:[],comingSoon:[]}));
+    const inPark=x=>LA.worlds.some(w=>w.id===x.where),hotelName=id=>(LA.hotels.find(h=>h.id===id)||{}).name;
+  const laDining=(LA.dining||[]).map(r=>Object.assign({park:"universe",area:inPark(r)?r.where:"celestial",la:true,land:inPark(r)?(LA.worlds.find(w=>w.id===r.where)||{}).name:r.where==="stellar"?"Stellar Landing":hotelName(r.where)||""},r));
+  window.EA_CORE_LA=makeCore("la",Object.assign({},D0,{rides:laRides,shows:laShows,dining:laDining,hotels:LA.hotels||[],comingSoon:[]}));
 }
 })();
