@@ -195,12 +195,12 @@ function readLog(di){let log={};try{log=JSON.parse(localStorage.getItem(logKey(d
 function writeLog(di,log){try{localStorage.setItem(logKey(di),JSON.stringify(log))}catch(e){}}
 const THUNDER=[15,16,17,41,42],SHOWERS=[12,13,14,39,40],WINTRY=[19,20,21,22,23,24,25,26,29,43,44];
 const CLOUDY=[6,7,8,38],PARTLY=[3,4,35,36],FOGGY=[11];
-function fromAccu(icon,temp,gust,rainIn,tProb,cloudPct,precip){ // one AccuWeather reading → one weather slot
+function fromAccu(icon,temp,gust,rainIn,tProb,cloudPct,precip,feels,hum){ // one AccuWeather reading → one weather slot
   let rain=0;if(rainIn>=.3)rain=3;else if(rainIn>=.1)rain=2;else if(rainIn>0||SHOWERS.includes(icon)||WINTRY.includes(icon)||icon===18)rain=Math.max(1,icon===18?2:1);
   if(precip===false&&rainIn===0&&!SHOWERS.includes(icon)&&icon!==18&&!THUNDER.includes(icon))rain=0;
   const lt=THUNDER.includes(icon)||(tProb!=null&&tProb>=60);
   const cloud=cloudPct!=null?cloudPct/100:CLOUDY.includes(icon)?.9:PARTLY.includes(icon)?.5:.1;
-  return {temp:Math.round(temp),rain:lt?Math.max(rain,2):rain,lt,gust:Math.round(gust||0),wind:Math.round((gust||0)*.6),cloud,fog:FOGGY.includes(icon),live:1};
+  return {temp:Math.round(temp),rain:lt?Math.max(rain,2):rain,lt,gust:Math.round(gust||0),wind:Math.round((gust||0)*.6),cloud,fog:FOGGY.includes(icon),live:1,feels:feels==null?null:Math.round(feels),hum:hum==null?null:Math.round(hum)};
 }
 function num(v){const n=parseFloat(String(v==null?"":v));return isNaN(n)?0:n}
 function feedLive(kind,payload){
@@ -209,13 +209,13 @@ function feedLive(kind,payload){
   const c=C(),di=dayIndex(c);
   if(kind==="current"&&payload.currentConditions){
     const x=payload.currentConditions,e=x.extended||{},ps=e.precipSummary||{};
-    const w=fromAccu(x.iconCode,x.temperatureValue,num(e.gusts),num(ps.pastHour),null,num(e.cloudCover),null);
+    const w=fromAccu(x.iconCode,x.temperatureValue,num(e.gusts),num(ps.pastHour),null,num(e.cloudCover),null,x.realFeelValue,e.humidityValue);
     w.phrase=x.phrase;LIVE.current=w;LIVE.currentAt=c.ms;LIVE.source="AccuWeather";
     const log=readLog(di);log[slotOf(c.h)]=w;writeLog(di,log);
   }else if(kind==="hourly"&&Array.isArray(payload.hourlyForecast)){
     const fmt=new Intl.DateTimeFormat("en-US",{timeZone:RES.tz,year:"numeric",month:"numeric",day:"numeric",hour:"numeric",hourCycle:"h23"});
     LIVE.hourly=payload.hourlyForecast.map(h=>{const e=h.extended||{},q={};fmt.formatToParts(new Date(h.epoch*1000)).forEach(x=>q[x.type]=x.value);
-      const w=fromAccu(h.icon,h.temperatureValue,e.gustsValue,e.rainValue,num(e.thunderstormProbability),e.cloudCoverValue,h.hasPrecip);
+      const w=fromAccu(h.icon,h.temperatureValue,e.gustsValue,e.rainValue,num(e.thunderstormProbability),e.cloudCoverValue,h.hasPrecip,h.realFeelValue,num(e.humidity));
       w.phrase=h.phrase;w.hour=(+q.hour)%24;w.di=dayIndex({y:+q.year,m:+q.month,d:+q.day});return w});
   }else return false;
   LIVE.error=null;LIVE.version++;delete wxCache[di];return true;
@@ -225,7 +225,7 @@ function feedError(code){LIVE.error=code||"unavailable"}
    from the National Weather Service by the weather-sync function. */
 const tzParts=(ms)=>{const q={};new Intl.DateTimeFormat("en-US",{timeZone:RES.tz,year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date(ms)).forEach(x=>q[x.type]=x.value);
   return {di:dayIndex({y:+q.year,m:+q.month,d:+q.day}),h:(+q.hour%24)+(+q.minute)/60}};
-function rowToSlot(r){const n=v=>v==null?null:+v;return {temp:Math.round(n(r.temp_f)??70),rain:+r.rain||0,lt:!!r.lightning,gust:Math.round(n(r.gust_mph)??n(r.wind_mph)??0),wind:Math.round(n(r.wind_mph)??0),cloud:r.cloud==null?.3:+r.cloud,fog:!!r.fog,live:1,phrase:r.phrase||""}}
+function rowToSlot(r){const n=v=>v==null?null:+v;return {temp:Math.round(n(r.temp_f)??70),rain:+r.rain||0,lt:!!r.lightning,gust:Math.round(n(r.gust_mph)??n(r.wind_mph)??0),wind:Math.round(n(r.wind_mph)??0),cloud:r.cloud==null?.3:+r.cloud,fog:!!r.fog,live:1,phrase:r.phrase||"",feels:n(r.feels_f)==null?null:Math.round(n(r.feels_f)),hum:n(r.humidity)==null?null:Math.round(n(r.humidity))}}
 function feedRows(source,obs,forecast){
   const di=dayIndex(C());obs=(obs||[]).slice().sort((a,b)=>Date.parse(a.observed_at)-Date.parse(b.observed_at));
   if(!obs.length)return false;
@@ -258,6 +258,18 @@ function wxDay(di){ // the weather for any day: live today when available, the m
 function condOf(w,h){if(w.lt)return "Thunderstorms";if(w.rain>=2)return "Rain";if(w.rain===1)return "Light rain";if(w.fog)return "Fog";if(w.gust>=30)return "Windy";
   if(w.cloud>.75)return "Cloudy";const night=h<7||h>=18;if(w.cloud>.35)return night?"Partly cloudy night":"Partly cloudy";return night?"Clear":"Sunny"}
 function wxNow(c,h){const di=dayIndex(c),s=slotOf(h==null?c.h:h),w=wxDay(di)[s];return Object.assign({cond:condOf(w,s/4),s,di},w)}
+function daySummary(di){ // park-hours weather for any day (live forecast when it covers it)
+  let slots=null;
+  if(LIVE.hourly){const hrs=LIVE.hourly.filter(x=>x.di===di&&x.hour>=9&&x.hour<=21);if(hrs.length>=6)slots=hrs}
+  if(!slots)slots=(liveActive(di)?wxDay(di):simDay(di)).slice(36,84);
+  const temps=slots.map(w=>w.temp),lt=slots.some(w=>w.lt),rainy=slots.filter(w=>w.rain>=1).length/slots.length,cloud=slots.reduce((a,w)=>a+w.cloud,0)/slots.length;
+  const cond=lt?"Thunderstorms":rainy>.25?"Rain":rainy>0?"Light rain":cloud>.75?"Cloudy":cloud>.35?"Partly cloudy":"Sunny";
+  return {hi:Math.max(...temps),lo:Math.min(...temps),cond}}
+function seasonOf(c){ // decorations: Horror Nights season and the holidays
+  const key=c.y*10000+c.m*100+c.d,hhnStart=c.y*10000+900+nthDow(c.y,9,5,1);
+  if(key>=hhnStart&&key<=c.y*10000+1031)return {id:"halloween",hhnTonight:horrorNight(c.y,c.m,c.d),msg:c.m===10?"Happy Halloween from Elemental":"Horror Nights season is here"};
+  if((c.m===11&&c.d>=20)||c.m===12||(c.m===1&&c.d===1))return {id:"holiday",msg:c.m===12&&(c.d===24||c.d===25)?"Merry Christmas from Elemental":c.m===1||c.d===31?"Happy New Year from Elemental":"Happy Holidays from Elemental"};
+  return null}
 function wxSource(){const c=C();return liveActive(dayIndex(c))?{live:true,label:"Live from "+(LIVE.source||"AccuWeather"),at:LIVE.currentAt}:{live:false,label:"Elemental weather model",error:LIVE.error}}
 
 /* ── 6 GUESTS ─────────────────────────────────────────────────────────
@@ -361,7 +373,7 @@ function downIds(park,c,h){ // rides not running at hour h (no wait math here, s
 
 /* ── 8 SHOWS ──────────────────────────────────────────────────────── */
 const showCache={};
-function showDay(sh,c){
+function rawShowDay(sh,c){
   const ck=sh.id+"|"+c.key;if(showCache[ck])return showCache[ck];
   const park=RES.parks.find(p=>p.id===sh.park),hours=hoursFor(park,c.y,c.m,c.d),cr=crowdFor(c.y,c.m,c.d),R=rng("show|"+ck);
   if(R()<sh.darkP)return showCache[ck]={dark:sh.dark,perf:[]};
@@ -380,6 +392,20 @@ function showDay(sh,c){
   for(let i=0;i<n;i++){const t=Math.round((first+i*step)*4)/4,late=R()<sh.delayP;
     perf.push({t,delay:late?10+Math.floor(R()*3)*5:0,reason:late?sh.delays[Math.floor(R()*sh.delays.length)]:null})}
   return showCache[ck]={dark:null,perf};
+}
+/* Shows in the same park never start within 15 minutes of each other, so guests aren't
+   forced to pick one; a clashing performance slides 15 or 30 minutes. */
+const parkShowCache={};
+function showDay(sh,c){
+  const pk=sh.park+"|"+c.key;
+  if(!parkShowCache[pk]){const out={},taken=[],park=RES.parks.find(p=>p.id===sh.park),hours=hoursFor(park,c.y,c.m,c.d);
+    D.shows.filter(x=>x.park===sh.park).forEach(x=>{
+      const raw=rawShowDay(x,c),d={dark:raw.dark,perf:raw.perf.map(p=>Object.assign({},p))};
+      d.perf.forEach(p=>{const ok=t=>t>=x.first&&t+x.length/60<=hours.close&&!taken.some(u=>Math.abs(u-t)<.25);
+        if(!ok(p.t)){for(const dlt of [.25,-.25,.5,-.5,.75]){if(ok(p.t+dlt)){p.t+=dlt;break}}}taken.push(p.t)});
+      out[x.id]=d});
+    parkShowCache[pk]=out}
+  return parkShowCache[pk][sh.id];
 }
 /* Seating: doors open 15 minutes before a show (30 for Icebound's arena). How fast it fills depends on
    how many guests are in the park at showtime and how much of the crowd wants this show. A packed
@@ -409,13 +435,15 @@ function spikeRides(park,c){const flag=D.rides.filter(r=>r.park===park.id&&r.fla
   for(let i=0;i<n&&pool.length;i++)out.push(pool.splice(Math.floor(R()*pool.length),1)[0].id);return out}
 function baseByCrowd(r,s){const top=Math.min(r.max,r.w8*1.35),pts=[[1,r.w5*.45],[5,r.w5],[8,r.w8],[10,top]];
   for(let i=1;i<pts.length;i++){if(s<=pts[i][0]){const a=pts[i-1],b=pts[i];return a[1]+(b[1]-a[1])*(s-a[0])/(b[0]-a[0])}}return top}
-function seasonMult(r,m){return r.seasonal!=="water"?1:[0,.45,.45,.6,.8,1.1,1.15,1.15,1.15,1.05,.75,.5,.45][m]}
+// Water rides live and die by the temperature: near-empty on a 69° day, 2-hour lines on a 92° July afternoon.
+const WATER_HEAT=[[50,.15],[60,.18],[68,.22],[74,.35],[80,.65],[86,.9],[90,1.05],[95,1.2],[100,1.3]];
+function waterMult(r,di,s){if(r.seasonal!=="water")return 1;const w=wxDay(di)[s];return interp(WATER_HEAT,w?w.temp:80)}
 function smoothNoise(id,idx){const seg=Math.floor(idx/3),f=(idx%3)/3,e=f*f*(3-2*f),a=rnd(id+"|n|"+seg)*2-1,b=rnd(id+"|n|"+(seg+1))*2-1;return a+(b-a)*e}
 
 function waitAt(r,park,c,h,o){
   o=o||{};const hours=hoursFor(park,c.y,c.m,c.d),cr=crowdFor(c.y,c.m,c.d),wk=c.dow===5||c.dow===6||c.dow===0,di=dayIndex(c),s=slotOf(h);
-  if(h<9&&hours.ee&&r.ee&&r.area!=="fire"){let v=(wk?r.eeWe:r.eeWd)||r.w5*.5;if(r.eeSummer&&c.m>=6&&c.m<=8)v+=r.eeSummer;v*=.85+(cr.score-5)*.05;v*=weatherDay(di).f;return Math.max(5,Math.round(v/5)*5)}
-  let v=baseByCrowd(r,cr.score)*seasonMult(r,c.m);
+  if(h<9&&hours.ee&&r.ee&&r.area!=="fire"){let v=(wk?r.eeWe:r.eeWd)||r.w5*.5;if(r.eeSummer&&c.m>=6&&c.m<=8)v+=r.eeSummer;v*=.85+(cr.score-5)*.05;if(r.seasonal==="water")v*=Math.min(1.2,waterMult(r,di,s)/.7);v*=weatherDay(di).f;return Math.max(5,Math.round(v/5)*5)}
+  let v=baseByCrowd(r,cr.score)*waterMult(r,di,s);
   if(spikeRides(park,c).includes(r.id)&&cr.score<9.5)v*=1.12;          // one or two headliners run hot today
   v*=todMult(r,h,hours,c.dow);                                          // shape of the day
   v*=Math.pow(weatherDay(di).f,1.2)*Math.pow(retention(di,s),1.1);      // who came, and who stayed through the weather
@@ -466,7 +494,7 @@ window.EA_CORE={TUNING,RES,C,
   hash,rng,rnd,dowOf,shift,keyOf,dayIndex,fromIndex,clockIn,DOW,DOW1,MON,fmtTime,fmtShort,minsSince,dayName,slotOf,
   crowdFor,crowdLabel,crowdColor,horrorNight,hoursFor,
   wxDay,simDay,wxNow,condOf,wxBlock,wxSource,feedLive,feedRows,feedError,LIVE,
-  weatherDay,retention,guests,
+  weatherDay,retention,guests,daySummary,seasonOf,
   severeFor,maintFor,delaysFor,downIds,
-  showDay,perfState,seating,seatState,waitAt,statusOf,parkOf};
+  showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,parkOf};
 })();

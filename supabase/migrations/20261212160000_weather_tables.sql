@@ -26,3 +26,7 @@ create index if not exists weather_obs_observed_at_idx on public.weather_obs (ob
 
 -- Scheduled separately with cron.schedule('weather-sync-every-15-min', '*/15 * * * *', ...)
 -- calling https://ixbyvrwrjdxsdxjjrhzj.supabase.co/functions/v1/weather-sync
+
+-- 2026-12-12: humidity and feels-like for the weather screen
+alter table public.weather_obs add column if not exists humidity numeric, add column if not exists feels_f numeric;
+alter table public.weather_forecast add column if not exists humidity numeric, add column if not exists feels_f numeric;

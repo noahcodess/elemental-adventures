@@ -42,7 +42,7 @@ function readForecast(p: any) {
   const cloud = /mostly cloudy/.test(low) ? 0.75 : /cloudy|overcast/.test(low) ? 0.95 : /partly/.test(low) ? 0.5 : /mostly sunny|mostly clear/.test(low) ? 0.25 : 0.1;
   const speeds = String(p.windSpeed || "").match(/\d+/g)?.map(Number) || [];
   const wind = speeds.length ? Math.max(...speeds) : null;
-  return { temp_f: p.temperature, wind_mph: wind, gust_mph: wind == null ? null : Math.round(wind * 1.5), rain, lightning, cloud, pop, phrase: f };
+  return { temp_f: p.temperature, wind_mph: wind, gust_mph: wind == null ? null : Math.round(wind * 1.5), rain, lightning, cloud, pop, phrase: f, humidity: p.relativeHumidity?.value ?? null, feels_f: null };
 }
 
 Deno.serve(async () => {
@@ -56,12 +56,13 @@ Deno.serve(async () => {
     const obs = await nws(`https://api.weather.gov/stations/${station}/observations?limit=8`);
     const obsRows = (obs.features || []).map((f: any) => {
       const p = f.properties, r = readObservation(p);
-      return { observed_at: p.timestamp, station, temp_f: c2f(p.temperature?.value), wind_mph: kmh2mph(p.windSpeed?.value), gust_mph: kmh2mph(p.windGust?.value) ?? kmh2mph(p.windSpeed?.value), rain: r.rain, lightning: r.lightning, cloud: r.cloud, fog: r.fog, phrase: p.textDescription || null };
+      return { observed_at: p.timestamp, station, temp_f: c2f(p.temperature?.value), wind_mph: kmh2mph(p.windSpeed?.value), gust_mph: kmh2mph(p.windGust?.value) ?? kmh2mph(p.windSpeed?.value), rain: r.rain, lightning: r.lightning, cloud: r.cloud, fog: r.fog, phrase: p.textDescription || null,
+        humidity: p.relativeHumidity?.value == null ? null : Math.round(p.relativeHumidity.value), feels_f: c2f(p.heatIndex?.value ?? p.windChill?.value ?? p.temperature?.value) };
     }).filter((r: any) => r.temp_f != null);
     if (obsRows.length) { const { error } = await db.from("weather_obs").upsert(obsRows, { onConflict: "observed_at" }); if (error) throw error; }
 
     const fc = await nws(point.properties.forecastHourly);
-    const fcRows = (fc.properties?.periods || []).slice(0, 30).map((p: any) => ({ hour: p.startTime, ...readForecast(p), updated_at: new Date().toISOString() }));
+    const fcRows = (fc.properties?.periods || []).slice(0, 48).map((p: any) => ({ hour: p.startTime, ...readForecast(p), updated_at: new Date().toISOString() }));
     if (fcRows.length) { const { error } = await db.from("weather_forecast").upsert(fcRows, { onConflict: "hour" }); if (error) throw error; }
 
     await db.from("weather_forecast").delete().lt("hour", new Date(Date.now() - 2 * 3600e3).toISOString());

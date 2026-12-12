@@ -10,8 +10,8 @@
     try{
       const since=new Date(Date.now()-30*3600e3).toISOString();
       const [obs,fc]=await Promise.all([
-        get("weather_obs?select=observed_at,temp_f,wind_mph,gust_mph,rain,lightning,cloud,fog,phrase&observed_at=gte."+encodeURIComponent(since)+"&order=observed_at.asc"),
-        get("weather_forecast?select=hour,temp_f,wind_mph,gust_mph,rain,lightning,cloud,pop,phrase&order=hour.asc")
+        get("weather_obs?select=observed_at,temp_f,wind_mph,gust_mph,rain,lightning,cloud,fog,phrase,humidity,feels_f&observed_at=gte."+encodeURIComponent(since)+"&order=observed_at.asc"),
+        get("weather_forecast?select=hour,temp_f,wind_mph,gust_mph,rain,lightning,cloud,pop,phrase,humidity,feels_f&order=hour.asc")
       ]);
       if(Core.feedRows(cfg.weatherSource,obs,fc)&&window.EA_APP)window.EA_APP.refresh();
     }catch(e){Core.feedError("offline")}

@@ -111,7 +111,7 @@ rides: [
 { id: "blackwater-expedition", name: "Blackwater Expedition", font: "Pirata One", park: "lands", area: "water", land: "Blackwater Bay",
   type: "Story-based water dark ride", system: "Guided water boat ride system",
   kind: "family", opened: "Early 2024", ee: false, outdoor: true, family: true, wind: 40,
-  w5: 15, w8: 22, min: 5, max: 40, height: "Any height", duration: "8 min", thr: 2, fam: 5,
+  w5: 15, w8: 32, min: 5, max: 70, height: "Any height", duration: "8 min", thr: 2, fam: 5,
   desc: [
     "Blackwater Expedition is a slow-moving pirate-themed boat ride located within Blackwater Bay. The attraction takes guests through cursed ports, hidden caverns, pirate villages, storm environments, and large-scale practical sets connected to the mythology of the bay.",
     "The experience focuses heavily on environmental storytelling, practical scenery, atmospheric lighting, sound design, and large animatronic pirate sequences rather than thrill elements. The attraction acts as the emotional centerpiece of Blackwater Bay and is considered one of the resort’s most visually detailed family attractions.",
@@ -178,7 +178,7 @@ rides: [
 { id: "tempest-rapids", name: "Tempest River Rapids", font: "Bungee", park: "lands", area: "water", land: "Tempest Ridge",
   type: "River rapids attraction", system: "River rapids ride system",
   kind: "family", opened: "Early 2024", img: "images/tempest-rapids.jpg", ee: true, outdoor: true, family: false, seasonal: "water", minTemp: 50, wind: 40,
-  w5: 55, w8: 75, min: 10, max: 100, eeWd: 15, eeWe: 25, eeSummer: 15, height: "42 in", duration: "6 min", thr: 3.5, fam: 4,
+  w5: 60, w8: 95, min: 5, max: 120, eeWd: 15, eeWe: 25, eeSummer: 15, height: "42 in", duration: "6 min", thr: 3.5, fam: 4,
   desc: [
     "Tempest River Rapids is a large-scale raft ride attraction themed to dangerous floodwaters moving through unstable desert canyons. Guests board circular expedition rafts and travel through rushing rapids, collapsing structures, canyon waterfalls, and storm environments, with some dark ride parts.",
     "Tempest River Rapids is considered one of the most physically intense water rides at the resort and is known for soaking riders during peak operating conditions."
@@ -343,7 +343,7 @@ rides: [
 { id: "puppet-parade", name: "Puppet Parade River Run", font: "Luckiest Guy", park: "beta", area: "puppets", land: "Puppet’s Paradise",
   type: "Indoor/outdoor musical flume ride", system: "Advanced audio-animatronic log flume system",
   kind: "family", opened: "Mid 2020", ee: false, outdoor: true, family: true, seasonal: "water", minTemp: 50,
-  w5: 45, w8: 75, min: 15, max: 100, height: "42 in", duration: "8 min", thr: 3, fam: 5,
+  w5: 45, w8: 85, min: 5, max: 100, height: "42 in", duration: "8 min", thr: 3, fam: 5,
   desc: [
     "Puppet Parade River Run is a family water attraction located within Puppets Paradise, one of Elemental BETA’s fictional districts. The attraction follows a group of energetic puppets as they prepare for the annual “Parade of Smiles,” a massive celebration held deep within the hidden valleys of Puppet’s Paradise.",
     "The experience begins with guests entering a lively puppet workshop where the puppets introduce visitors to a newly created shrinking device built to allow humans to experience the world from a puppet’s perspective. Shortly after departure, riders unexpectedly descend a steep 25-foot drop that launches the boats directly into the experimental machine. Guests then emerge “smaller than a puppet,” suddenly surrounded by massive scenery, oversized furniture, giant lanterns, towering puppet homes, and enormous animatronic figures that now appear far larger than life.",
@@ -450,7 +450,7 @@ shows: [
 ],
 
 hotels: [
-  { id: "azure", name: "Azure Palms Resort", font: "Yeseva One", tier: "Deluxe", rooms: "About 1,500", opened: "Mid 2015",
+  { id: "azure", name: "Azure Palms Resort", font: "Yeseva One", img: "images/azure-palms.jpg", tier: "Deluxe", rooms: "About 1,500", opened: "Mid 2015",
     perk: "Water taxis to Elemental Lands, Element Water, Element Fire and Elemental Harbor",
     desc: [
       "Azure Palms Resort is a large tropical luxury resort hotel located along the central resort waterways between Ironworks Factory Resort and Lunar Dunes Resort. The property is themed to upscale Caribbean coastal destinations and features lush landscaping, white-sand environments, open-air architecture, waterfalls, tropical gardens, and waterfront pathways throughout the resort.",
@@ -492,11 +492,6 @@ hotels: [
     desc: [
       "Elemental ESPN Sports Resort is a large value-category resort developed through a partnership with ESPN. Guest rooms and public areas feature themes, memorabilia, artwork, and displays inspired by athletes from a variety of professional sports, along with interactive recreation spaces and sports-themed dining venues.",
       "Adjacent to the resort is ESPN Stadium, a modern multi-purpose venue capable of hosting football, soccer, lacrosse, field hockey, track and field competitions, concerts, and other large-scale events."
-    ] },
-  { id: "hardrock", name: "Hard Rock Hotel Jacksonville", font: "Permanent Marker", tier: "Deluxe", rooms: "About 700", opened: "Late 2006", closed: "July 21, 2026",
-    perk: "Closed for a luxury redevelopment",
-    desc: [
-      "Hard Rock Hotel Jacksonville was a large music-themed deluxe resort hotel featuring music memorabilia, upscale dining, large pool environments and nightlife. It permanently closed on July 21, 2026, and will be replaced by what Elemental Adventures calls a “new luxury mind-blowing hotel.”"
     ] }
 ],
 
