@@ -109,6 +109,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);flex:none}
 .bar h1{flex:1;margin:0;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+@media(max-width:420px){.bar .row{gap:6px}.bar h1{font-size:16px;letter-spacing:-.01em}.bar .clock{font-size:13px}.bar .wxpill{padding:0 8px 0 5px}}
 .wxpill{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 10px 0 7px;border-radius:99px;background:var(--bg2);flex:none}
 .wxpill b{font:700 16px/1 "Sofia Sans Condensed",sans-serif}
 .wxi{width:24px;height:24px;flex:none;color:var(--muted);--cl:light-dark(#fff,#1c2a40);overflow:visible}
@@ -471,6 +472,9 @@ section .sh button{color:var(--sc2,var(--brand))}
 #hub[data-res=la] .hb[data-to=lashows] span{font-size:9.5px;letter-spacing:-.02em}
 .ride .ld.mt{font-size:12.5px;color:var(--faint);margin-top:1px}
 .tm .stg{font-style:normal;font-size:11px;opacity:.7;margin-left:3px}
+.times.tscroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;margin-right:calc(-1*max(4.5vw,16px));padding-right:max(4.5vw,16px)}
+.times.tscroll::-webkit-scrollbar{display:none}.times.tscroll .tm{flex:none;scroll-snap-align:start}
+.stimes.sscroll{max-height:330px;overflow-y:auto;overscroll-behavior:contain;border-radius:14px;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent);padding-bottom:20px}
 /* Sheet */
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(4,12,26,.45);opacity:0;pointer-events:none;transition:opacity .25s}
 .scrim.on{opacity:1;pointer-events:auto}
@@ -543,10 +547,10 @@ section .sh button{color:var(--sc2,var(--brand))}
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></section>
 
-<script src="data.js?v=ff0a216c29"></script>
-<script src="engine.js?v=ff0a216c29"></script>
-<script src="config.js?v=ff0a216c29"></script>
-<script src="live.js?v=ff0a216c29"></script>
+<script src="data.js?v=ac5eda836f"></script>
+<script src="engine.js?v=ac5eda836f"></script>
+<script src="config.js?v=ac5eda836f"></script>
+<script src="live.js?v=ac5eda836f"></script>
 <script>
 {
 "use strict";
@@ -734,6 +738,7 @@ function renderResort(){
   const V={hub:hubView,parks:parksView,area:areaView,waits:waitsView,shows:showsView,dining:diningView,hotels:hotelsView,crowds:crowdView,harbor:harborView,la:laView,laworld:laWorldView,universe:universeView,lawaits:laWaitsView,lahotels:laHotelsView,lashows:laShowsView,laorbit:laOrbitView,lastellar:stellarView}[scr.s]||hubView;
   const view=$("#view"),y=window.scrollY,html=isLA()&&!LAC?'<div class="empty" style="padding-top:40px"><b>Elemental L.A. is still loading.</b><br>Your browser kept part of an older version. <button class="linkrow press" style="margin-top:14px" onclick="location.reload()"><b>Refresh the app</b></button></div>':V(c,scr);
   if(html!==view._h){const xs=same?[...view.querySelectorAll(".rail,.scroller,.wtags")].map(r=>r.scrollLeft):[];view.innerHTML=html;view._h=html;view.querySelectorAll(".rail,.scroller,.wtags").forEach((r,i)=>{if(xs[i])r.scrollLeft=xs[i]})}
+  view.querySelectorAll(".tscroll").forEach(r=>{const n=r.querySelector(".next,.now");if(n&&!r._s){r.scrollLeft=Math.max(0,n.offsetLeft-r.offsetLeft-8);r._s=1}});
   const wt=view.querySelector(".wtag.on"),wr=wt&&wt.parentNode;if(wr){const x=wt.offsetLeft-wr.offsetLeft;if(x<wr.scrollLeft||x+wt.offsetWidth>wr.scrollLeft+wr.clientWidth-24)wr.scrollTo({left:x-8,behavior:same?"smooth":"auto"})}
   if(!same&&S.navDir){view.className="gut";void view.offsetWidth;view.classList.add(S.navDir==="b"?"in-b":S.navDir==="u"?"in-u":"in-f")}
   else if(same)window.scrollTo(0,y);
@@ -855,7 +860,9 @@ function laSeat(sh,p,lc){const st=LAC.seatState(sh,p,lc,lc.h),mins=Math.max(1,Ma
   if(st.k==="full")return {k:"full",t:"Show full · starts in "+mins+" min",col:"var(--w5)",short:"Full"};
   return {k:st.k,t:(st.k==="open"?"Seats still open":"Now seating")+" · starts in "+mins+" min",col:st.k==="open"?"var(--w1)":"var(--w2)",short:st.k==="open"?"Seats open":"Seating"}}
 function stageDownNow(sh,lc){const day=LAC.showDay(sh,lc);return (day.down||[]).map((d,k)=>d&&lc.h<d.b&&lc.h>=d.a-1?{k,d}:null).filter(Boolean)}
-function stageNote(sh,lc){return stageDownNow(sh,lc).map(x=>'<div class="note" style="--wc:var(--w3)"><b>'+(lc.h>=x.d.a?"Theater "+"AB"[x.k]+" is down":"Theater "+"AB"[x.k]+" closes at "+fmtShort(x.d.a))+'</b>'+esc(x.d.why)+'. Theater '+"BA"[x.k]+' keeps running as normal'+(lc.h>=x.d.a?', and theater '+"AB"[x.k]+' should be back around '+fmtShort(Math.ceil(x.d.b*4)/4):'')+'.</div>').join("")}
+function stageMode(sh,lc){const day=LAC.showDay(sh,lc);if(day.mode==="one")return '<div class="note" style="--wc:var(--brand)"><b>One theater today</b>It\'s a quieter day, so only Theater A is running. Shows start about every 50 minutes.</div>';
+  if(day.mode==="late"&&lc.h<day.bStart)return '<div class="note" style="--wc:var(--brand)"><b>Theater B opens at '+fmtShort(day.bStart)+'</b>Only Theater A is running this morning. Once both are open, a show starts about every 25 minutes.</div>';return ""}
+function stageNote(sh,lc){return stageMode(sh,lc)+stageDownNow(sh,lc).map(x=>'<div class="note" style="--wc:var(--w3)"><b>'+(lc.h>=x.d.a?"Theater "+"AB"[x.k]+" is down":"Theater "+"AB"[x.k]+" closes at "+fmtShort(x.d.a))+'</b>'+esc(x.d.why)+'. Theater '+"BA"[x.k]+' keeps running as normal'+(lc.h>=x.d.a?', and theater '+"AB"[x.k]+' should be back around '+fmtShort(Math.ceil(x.d.b*4)/4):'')+'.</div>').join("")}
 function laNext(sh,lc){const day=LAC.showDay(sh,lc);if(day.dark)return {tag:"Dark today",line:day.dark};const nx=day.perf.find(p=>!p.down&&LAC.perfState(p,sh,lc.h)!=="past");
   if(!nx)return {tag:"Done for today",line:"Back tomorrow"};const si=laSeat(sh,nx,lc);return {tag:si.k==="now"?'<span class="dot live" style="background:var(--w1)"></span>Playing now':"Next "+fmtShort(nx.t+nx.delay/60),line:si.k==="before"?si.t:si.short||si.t,nx}}
 /* Character schedules: popular characters meet all day; others come out for 2 or 3 sets of about
@@ -895,14 +902,14 @@ function laShowsView(c){const lc=LAC.C();let out='<div style="height:6px"></div>
   laShowList().forEach(sh=>{const day=LAC.showDay(sh,lc);let nextDone=false;
     out+='<div class="lashow"><button class="lashh press" data-lash="'+sh.id+'"><span class="lsa">'+laScene(sh.world)+'</span><span><b>'+esc(sh.name)+'</b><small>'+esc(sh.land)+' · '+sh.length+' min · '+esc(sh.type)+'</small></span></button>'+
       (sh.stages?stageNote(sh,lc):'')+
-      (day.dark?'<div class="times"><span class="tm late">Not performing today</span></div>':'<div class="times">'+(sh.stages?day.perf.filter(p=>LAC.perfState(p,sh,lc.h)!=="past").slice(0,7):day.perf).map(p=>{const ps=LAC.perfState(p,sh,lc.h);let cls="tm";if(p.down)cls+=" late";else if(ps==="past")cls+=" past";else if(ps==="now")cls+=" now";else if(!nextDone){cls+=" next";nextDone=true}return '<span class="'+cls+'">'+(p.down?"Off · ":ps==="now"?"Now · ":"")+fmtShort(p.t+p.delay/60)+(sh.stages?' <em class="stg">'+"AB"[p.stage]+'</em>':'')+'</span>'}).join("")+(sh.stages?'<span class="tm" style="opacity:.7">Every ~25 min until '+fmtShort(day.perf[day.perf.length-1].t)+'</span>':'')+'</div>')+'</div>'});
+      (day.dark?'<div class="times"><span class="tm late">Not performing today</span></div>':'<div class="times'+(sh.stages?' tscroll':'')+'">'+day.perf.map(p=>{const ps=LAC.perfState(p,sh,lc.h);let cls="tm";if(p.down)cls+=" late";else if(ps==="past")cls+=" past";else if(ps==="now")cls+=" now";else if(!nextDone){cls+=" next";nextDone=true}return '<span class="'+cls+'">'+(p.down?"Off · ":ps==="now"?"Now · ":"")+fmtShort(p.t+p.delay/60)+(sh.stages?' <em class="stg">'+"AB"[p.stage]+'</em>':'')+'</span>'}).join("")+'</div>')+'</div>'});
   out+='<h3 class="sech">Meet the characters</h3>';
   D.la.worlds.forEach(w=>{const ms=D.la.meets.filter(m=>m.world===w.id);if(!ms.length)return;out+='<div class="group"><div class="gh"><span class="dot" style="background:'+w.col+'"></span>'+esc(w.name)+'</div>'+ms.map(m=>meetRow(m,lc)).join("")+'</div>'});
   return out}
 function sheetLAShow(sh){const lc=LAC.C(),day=LAC.showDay(sh,lc),nx=day.dark?null:day.perf.find(p=>!p.down&&LAC.perfState(p,sh,lc.h)!=="past"),si=nx?laSeat(sh,nx,lc):null,now=nx&&LAC.perfState(nx,sh,lc.h)==="now";
   const wt=day.dark?'<div class="wt txt" style="--wc:var(--faint)"><b>Dark</b><small>today</small></div>':nx?'<div class="wt txt" style="--wc:'+(now?"var(--w1)":"var(--brand)")+'"><b>'+(now?"Now":fmtShort(nx.t+nx.delay/60))+'</b><small>'+(now?"playing":si.short||"next show")+'</small></div>':'<div class="wt txt" style="--wc:var(--faint)"><b>Done</b><small>for today</small></div>';
-  const list=sh.stages?day.perf.filter(p=>LAC.perfState(p,sh,lc.h)!=="past").slice(0,8):day.perf;
-  const rows=day.dark?"":(sh.stages?stageNote(sh,lc):'')+(nx&&nx.delay?'<div class="note" style="--wc:var(--w3)"><b>'+fmtShort(nx.t)+' show delayed '+nx.delay+' minutes</b>'+esc(nx.reason)+'.</div>':'')+'<div class="stimes">'+list.map(p=>{const ps=LAC.perfState(p,sh,lc.h),q=laSeat(sh,p,lc);return '<div class="srow'+(ps==="past"||p.down?" past":"")+'"><span style="color:'+(p.down?"var(--w3)":q.k==="before"?"inherit":q.col)+'">'+(sh.stages?'Theater '+"AB"[p.stage]+' · ':'')+esc(p.down?"Canceled, theater down":q.t)+'</span><b>'+fmtShort(p.t+p.delay/60)+'</b></div>'}).join("")+'</div>';
+  const list=day.perf;
+  const rows=day.dark?"":(sh.stages?stageNote(sh,lc):'')+(nx&&nx.delay?'<div class="note" style="--wc:var(--w3)"><b>'+fmtShort(nx.t)+' show delayed '+nx.delay+' minutes</b>'+esc(nx.reason)+'.</div>':'')+'<div class="stimes'+(sh.stages?' sscroll':'')+'">'+list.map(p=>{const ps=LAC.perfState(p,sh,lc.h),q=laSeat(sh,p,lc);return '<div class="srow'+(ps==="past"||p.down?" past":"")+'"><span style="color:'+(p.down?"var(--w3)":q.k==="before"?"inherit":q.col)+'">'+(sh.stages?'Theater '+"AB"[p.stage]+' · ':'')+esc(p.down?"Canceled, theater down":q.t)+'</span><b>'+fmtShort(p.t+p.delay/60)+'</b></div>'}).join("")+'</div>';
   return '<div class="banner"><span class="art">'+laScene(sh.world)+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland">'+esc(sh.land)+' · Elemental Universe</div><div class="stitle"><h2>'+esc(sh.name)+'</h2>'+wt+'</div>'+rows+
     '<div class="desc">'+sh.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Length",sh.length+" min")+tile("Shows today",day.dark?"0":String(day.perf.length))+tile("Seats",sh.stages?"Two theaters, about "+sh.seats.toLocaleString()+" each":"About "+sh.seats.toLocaleString())+tile("Show type",esc(sh.type),1)+'</div></div>'}
 function laOrbitView(c){const lc=LAC.C(),ob=orbit(lc);
@@ -1182,7 +1189,7 @@ function banner(x,kind){
 function fillSheet(){
   if(!S.sheet)return;const c=C(),[t,id]=S.sheet,top=sheet.scrollTop;let h="";
   if(t==="ride")h=sheetRide(D.rides.find(r=>r.id===id),c);else if(t==="show")h=sheetShow(D.shows.find(s=>s.id===id),c);else if(t==="hotel")h=sheetHotel(D.hotels.find(x=>x.id===id));else if(t==="la-soon")h=sheetLA();else if(t==="dine")h=sheetDine(D.dining.find(x=>x.id===id),c);else if(t==="dist")h=sheetDist(D.districts.find(x=>x.id===id),c);else if(t==="shop")h=sheetShop(D.shops.find(x=>x.id===id),c);else if(t==="la-ride")h=sheetLARide(laRide(id));else if(t==="la-wx")h=sheetLAWx();else if(t==="la-show")h=sheetLAShow(laShowList().find(x=>x.id===id));else if(t==="la-hotel")h=sheetLAHotel(D.la.hotels.find(x=>x.id===id));else if(t==="wx")h=sheetWx(c);else h=sheetDubai();
-  if(h!==sheet._h){sheet.innerHTML=h;sheet._h=h;syncAnims(sheet)}sheet.scrollTop=top;tick(true);
+  if(h!==sheet._h){const ss=sheet.querySelector(".sscroll"),keep=ss?ss.scrollTop:null;sheet.innerHTML=h;sheet._h=h;syncAnims(sheet);const n2=sheet.querySelector(".sscroll");if(n2){if(keep!=null)n2.scrollTop=keep;else{const r=[...n2.children].find(x=>!x.classList.contains("past"));if(r)n2.scrollTop=r.offsetTop-n2.offsetTop-4}}}sheet.scrollTop=top;tick(true);
 }
 function openSheet(t,id){S.sheet=[t,id];sheet._h=null;fillSheet();sheet.scrollTop=0;requestAnimationFrame(()=>{sheet.classList.add("on");scrim.classList.add("on")});document.body.style.overflow="hidden"}
 function closeSheet(){S.sheet=null;sheet.classList.remove("on");scrim.classList.remove("on");document.body.style.overflow=""}

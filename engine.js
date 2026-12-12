@@ -443,11 +443,15 @@ const showCache={};
 function stagedDay(sh,c,hours,R){
   const di=dayIndex(c),boost=parkBoost(di),len=sh.length/60,out=[],last=hours.close-len-.25;
   const down=[0,1].map(k=>{const D=rng("stage|"+sh.id+"|"+c.key+"|"+k);if(D()>.07*boost)return null;const a=11+D()*7;return {a,b:a+.75+D()*1.25,why:sh.stageDown[Math.floor(D()*sh.stageDown.length)]}});
-  [0,1].forEach(k=>{let t=sh.first+k*((len*60+17.5)/2)/60;
+  // How many theaters run: on the quietest days only one runs all day; fairly often the second one
+  // only opens in the afternoon once crowds build; busy days run both from the first show.
+  const cr=crowdFor(c.y,c.m,c.d),M=rng("stagemode|"+sh.id+"|"+c.key),mode=cr.score<4?"one":M()<(cr.score<6.5?.55:cr.score<8.5?.3:.1)?"late":"both";
+  const bStart=mode==="late"?12+Math.floor(M()*9)/4:null;
+  [0,1].forEach(k=>{if(k===1&&mode==="one")return;let t=k===1&&bStart?bStart:sh.first+k*((len*60+17.5)/2)/60;
     while(t<=last){const T=Math.round(t*12)/12,dn=down[k]&&T+len>down[k].a&&T<down[k].b,late=!dn&&R()<sh.delayP*boost;
       out.push({t:T,stage:k,delay:late?5+Math.floor(R()*2)*5:0,reason:late?sh.delays[Math.floor(R()*sh.delays.length)]:null,down:dn?down[k]:null});
       t+=len+(15+R()*5)/60}});
-  out.sort((a,b)=>a.t-b.t);return {dark:null,perf:out,down};
+  out.sort((a,b)=>a.t-b.t);return {dark:null,perf:out,down,mode,bStart};
 }
 function rawShowDay(sh,c){
   const ck=sh.id+"|"+c.key;if(showCache[ck])return showCache[ck];
@@ -477,7 +481,7 @@ function showDay(sh,c){
   const pk=sh.park+"|"+c.key;
   if(!parkShowCache[pk]){const out={},taken=[],park=RES.parks.find(p=>p.id===sh.park),hours=hoursFor(park,c.y,c.m,c.d);
     D.shows.filter(x=>x.park===sh.park).forEach(x=>{
-      const raw=rawShowDay(x,c),d={dark:raw.dark,perf:raw.perf.map(p=>Object.assign({},p)),down:raw.down||null};
+      const raw=rawShowDay(x,c),d={dark:raw.dark,perf:raw.perf.map(p=>Object.assign({},p)),down:raw.down||null,mode:raw.mode,bStart:raw.bStart};
       if(!x.stages)d.perf.forEach(p=>{const ok=t=>t>=x.first&&t+x.length/60<=hours.close&&!taken.some(u=>Math.abs(u-t)<.25);
         if(!ok(p.t)){for(const dlt of [.25,-.25,.5,-.5,.75]){if(ok(p.t+dlt)){p.t+=dlt;break}}}taken.push(p.t)});
       out[x.id]=d});

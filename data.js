@@ -884,12 +884,12 @@ la: {
     { id: "stellar", name: "Stellar Dunes Resort", tier: "Value", rooms: "About 2,000", perk: "Next to Stellar Landing", desc: "A smaller sister to Lunar Dunes in Florida: off-world desert outposts, glowing accents and big value." }
   ],
   shows: [
-    { id: "hawkins-tapes", world: "hawkins", name: "Stranger Things: The Hawkins Tapes", type: "Two-stage animatronic show", length: 30, seats: 1600, draw: .03, doors: 10, opened: "Early 2026", first: 10, gap: 25, counts: [9,9,9,9,9], stages: 2,
+    { id: "hawkins-tapes", world: "hawkins", name: "Stranger Things: The Hawkins Tapes", type: "Two-stage animatronic show", length: 30, seats: 900, draw: .012, doors: 10, opened: "Early 2026", first: 10, gap: 25, counts: [9,9,9,9,9], stages: 2,
       delayP: .03, darkP: .003, delays: ["Effects check ran long", "Moving set reset"], dark: "Show systems maintenance",
       stageDown: ["The animatronics failed their between-show check", "A moving set didn't reset", "Effects systems are being repaired"],
       desc: [
         "A 30-minute show inside the Hawkins Square movie house that retells the whole Stranger Things story, without spoilers. Two identical theaters run side by side, so a show starts about every 25 minutes. There are no live actors at all: every character is a full-size animatronic, and entire sets roll in, rise and collapse around the audience.",
-        "Worn VHS tapes and old home video stitch the story together between huge effects scenes. It's loud, it's intense, and by the final minutes most of the room is in tears. After each show a janitor runs through the room while crews check the animatronics and effects, which takes 15 to 20 minutes before that theater runs again. With two big theaters it almost never fills."
+        "Worn VHS tapes and old home video stitch the story together between huge effects scenes. It's loud, it's intense, and by the final minutes most of the room is in tears. After each show a janitor runs through the room while crews check the animatronics and effects, which takes 15 to 20 minutes before that theater runs again. With two 900-seat theaters it fills slowly, and only on the busiest afternoons. On quiet days just one theater runs, and some mornings the second one doesn't open until the afternoon."
       ] },
     { id: "big-build", world: "minecraft", name: "The Big Build with Steve & Alex", type: "Live kids’ show with a pre-show", length: 25, seats: 800, draw: .035, doors: 15, opened: "Early 2026", first: 10.25, gap: 55, counts: [5,6,6,7,7], family: true,
       delayP: .015, darkP: .004, delays: ["Pre-show room running long"], dark: "Stage maintenance",
