@@ -1,6 +1,6 @@
 -- Applied to the elemental-adventures Supabase project on 2026-12-12.
 create extension if not exists pg_cron;
-create extension if not exists pg_net;
+create extension if not exists pg_net with schema extensions;
 
 create table if not exists public.weather_obs (
   id bigint generated always as identity primary key,
