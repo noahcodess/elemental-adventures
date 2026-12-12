@@ -558,7 +558,7 @@ dining: [
       { group: "Breakfast Plates", items: [["Great North Breakfast", "Two eggs, peameal bacon, maple sausage, potatoes, one pancake", 18.99], ["Breakfast Poutine", "Fries, cheese curds, gravy, sausage, fried egg", 16.49], ["Montreal Bagel & Lox", "Wood-fired bagel, smoked salmon, cream cheese, capers", 15.99], ["Maple French Toast", "Thick-cut brioche, maple custard", 15.49]] },
       { group: "Treats & Drinks", items: [["Butter Tarts", "Two, classic Canadian", 6.99], ["Hot Chocolate", "", 5.49], ["Fresh Brewed Coffee", "", 3.99], ["Orange Juice", "", 4.79]] }
     ] },
-  { id: "the-capitol", name: "The Capitol", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
+  { id: "the-capitol", draw: .75, name: "The Capitol", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
     kind: "table", cuisine: "American barbecue", price: "$$$", opened: "Mid 2017", open: 11.5, close: null, scene: "earth",
     desc: [
       "An upscale barbecue restaurant inside a grand Capitol-style building in Liberty Square, with marble halls, presidential portraits and an open smokehouse kitchen.",
@@ -571,7 +571,7 @@ dining: [
       { group: "Sides & Desserts", items: [["Mac & Cheese, Baked Beans, Collard Greens or Coleslaw", "Each", 7], ["Pecan Pie", "Bourbon caramel", 11], ["Banana Pudding", "", 10]] },
       { group: "Drinks", items: [["Sweet Tea", "", 4.79], ["Fresh Lemonade", "", 5.49]] }
     ] },
-  { id: "timberline", name: "Timberline Wok & Grill", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
+  { id: "timberline", draw: .85, name: "Timberline Wok & Grill", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
     kind: "quick", cuisine: "Chinese wok & grill", price: "$$", opened: "Late 2006", open: 10.5, close: null, scene: "earth",
     desc: [
       "A timber-framed ranger lodge in Tundra Forest serving Chinese favorites cooked over roaring woks and an open-flame grill.",

@@ -460,22 +460,23 @@ function waitAt(r,park,c,h,o){
 }
 
 /* ── 9b DINING & HOTELS ──────────────────────────────────────────────
-   Restaurant lines follow mealtimes, the crowd, and the weather (rain sends people inside to eat).
-   Quick service posts the line to order; table service posts the walk-up wait, or "Reservations only"
-   when it would pass 75 minutes. Hotels post tonight's share of rooms booked. */
-const MEAL=[[7,.3],[8,.6],[9,.5],[10,.35],[11,.6],[12,1],[13.5,1],[14.5,.55],[16,.4],[17.5,.75],[18.5,.95],[19.5,.7],[21,.35],[24,.2]];
-const BRUNCH=[[7,.4],[8,.85],[9,1],[11,1],[12,.8],[13.5,.55],[15,.3],[24,.2]];
+   Most of the day you walk straight in. Lines build only at the lunch (12 to 1) and dinner (6 to 7)
+   peaks: about 15 minutes on a normal day, 20 at most, and 30 only on the busiest days (holidays,
+   three-day weekends). Rain sends people inside to eat. Under 5 minutes posts as "Walk in".
+   Hotels post tonight's share of rooms booked. */
+const MEAL=[[7,.15],[8,.35],[9,.3],[10,.15],[11,.35],[11.75,.85],[12.25,1],[13,.8],[13.5,.36],[14.5,.15],[16,.1],[17.25,.45],[18,.9],[18.75,1],[19.5,.6],[20.5,.2],[24,.1]];
+const BRUNCH=[[7,.3],[8,.75],[8.75,1],[10,.95],[11,.6],[12,.5],[13,.35],[14,.15],[24,.1]];
+const DINE_MAX=[[1,8],[4,11],[5,13],[7,16],[8,19],[9,24],[10,29]]; // a typical peak line at each crowd score
 function diningStatus(r,c){
   const park=RES.parks.find(p=>p.id===r.park),hours=hoursFor(park,c.y,c.m,c.d),close=r.close==null?hours.close:Math.min(r.close,hours.close),h=c.h;
   if(h<r.open)return {st:"closed",label:"Opens "+fmtShort(r.open),close};
   if(h>=close)return {st:"closed",label:r.close?"Closed for today":"Closed",close};
-  const cr=crowdFor(c.y,c.m,c.d),di=dayIndex(c),s=slotOf(h),w=wxDay(di)[s];
-  const crowdF=interp([[1,.45],[5,.85],[8,1.3],[10,1.6]],cr.score)*weatherDay(di).f*retention(di,s)*(w&&w.rain>=1?1.15:1);
-  const busy=interp(r.id==="maple-ridge"?BRUNCH:MEAL,Math.floor(h*4)/4)*crowdF*(1+.08*smoothNoise(r.id,di*96+s));
-  if(r.kind==="quick")return {st:"open",wait:Math.max(5,Math.round(busy*24/5)*5),label:"min line",close};
-  const wait=Math.round(busy*(r.price==="$$$"?95:60)/5)*5;
-  if(wait>=75)return {st:"full",label:"Reservations only",close};
-  return {st:"open",wait:Math.max(5,wait),label:"min walk-up",close};
+  const cr=crowdFor(c.y,c.m,c.d),di=dayIndex(c),s=slotOf(h),w=wxDay(di)[s],busyDay=cr.score>=8;
+  const peak=interp(DINE_MAX,cr.score)*Math.min(1.1,weatherDay(di).f)*(w&&w.rain>=1?1.15:1)*(r.draw||1);
+  const raw=interp(r.id==="maple-ridge"?BRUNCH:MEAL,Math.floor(h*4)/4)*peak*(1+.12*smoothNoise(r.id,di*96+s));
+  const wait=raw<7?0:Math.min(busyDay?30:20,Math.round(raw/5)*5);
+  const label=r.kind==="quick"?"min line":"min wait";
+  return !wait?{st:"open",wait:0,label:"Walk in",close}:{st:"open",wait,label,close};
 }
 function hotelOccupancy(ht,c){ // tonight
   if(ht.closed)return null;
