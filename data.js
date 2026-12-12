@@ -485,11 +485,11 @@ hotels: [
       "Omni Stonegate Resort is a large-scale resort hotel located near the eastern expansion corridor of Element Earth. Developed in partnership with Omni Hotels & Resorts, the property combines contemporary architecture with layered stone, canyon, and desert-inspired environmental design intended to reflect the rocky landscapes surrounding the nearby Rocky Road district.",
       "The resort is widely recognized for its balanced approach between atmosphere, location, and operational quality, with many guests describing it as one of the most consistently reliable hotels at Elemental Jacksonville Resort despite not being considered the resort’s flagship luxury property."
     ] },
-  { id: "aventura", occAdj: -.08, name: "Aventura Harbor Hotel", font: "Josefin Sans:600", tier: "Moderate", rooms: "About 600", opened: "Mid 2025",
-    perk: "Directly beside Elemental Harbor",
+  { id: "mariner", occAdj: -.03, name: "The Mariner", font: "Cinzel:700", tier: "Moderate", rooms: "About 1,200", opened: "Mid 2025",
+    perk: "Right on Elemental Harbor",
     desc: [
-      "Aventura Harbor Hotel is a modern high rise resort hotel located directly adjacent to Elemental Harbor. The property features sleek futuristic architecture, floor-to-ceiling glass walls, rooftop lounge spaces, modern dining locations, and panoramic views overlooking the Harbor lagoon system and nighttime fountain shows.",
-      "Despite receiving praise for its appearance, cleanliness, and location, the resort has developed a mixed reputation among guests due to its pricing relative to included benefits. Nevertheless, Aventura Harbor Hotel remains popular among adult visitors due to its direct connection to Elemental Harbor and its modern aesthetic."
+      "The Mariner is the Harbor's hotel, built right on the lagoon at Elemental Harbor and shaped like the bow of a grand ocean liner. Brass railings, porthole windows, teak decks and a lobby styled after a ship's grand atrium carry the Harbor's ship theme all the way up to the rooms.",
+      "Opened alongside the Harbor in 2025, it has about 1,200 rooms, the Compass Rose Rooftop lounge on its top deck and the best views of the Harbor Lights fountain show. It's the go-to hotel for adults and night owls who want the Harbor's restaurants and late-night parties a short walk from bed."
     ] },
   { id: "lunar", occAdj: .03, name: "Lunar Dunes Resort", font: "Exo 2:700", tier: "Value", rooms: "About 3,500", opened: "Late 2023",
     perk: "Water taxis to the rear entrances of Element Water and Element Fire",
@@ -605,7 +605,7 @@ dining: [
     ] },
   /* ── Elemental Harbor (park: "harbor") ── the resort's CityWalk, ship themed */
   { id: "captains-table", curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Clipper", name: "The Captain’s Table", font: "Cinzel:700", col: "#0b2545",
-    theme: { bg: "#0b2545", ink: "#f3ead8", accent: "#c9a227" }, service: "host", kind: "table", cuisine: "Steak & seafood", price: "$$$$", opened: "2025", open: 17, close: 23, seats: 260, turn: 95, util: .85,
+    theme: { bg: "#0b2545", ink: "#f3ead8", accent: "#c9a227" }, service: "host", kind: "table", cuisine: "Steak & seafood", price: "$$$$", opened: "2025", open: 17, close: [22, 23], seats: 260, turn: 95, util: .95,
     desc: [
       "The Harbor's flagship restaurant sits inside a full-size replica of a 19th-century clipper ship docked in the middle of the lagoon. Guests are seated by a host and dine below deck among brass lanterns, polished teak and the ship's original-style rigging.",
       "Dry-aged steaks, whole Maine lobster and a towering raw bar make it the most upscale table at Elemental Jacksonville. Dress is smart casual."
@@ -618,7 +618,7 @@ dining: [
       { group: "Dessert", items: [["Baked Alaska", "Flamed at the table", 19], ["Crème Brûlée", "", 14]] }
     ] },
   { id: "nobu", curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · Lighthouse Point", name: "Nobu Elemental Harbor", font: "Shippori Mincho:700", col: "#141414", brand: true,
-    theme: { bg: "#111113", ink: "#f2efe8", accent: "#b08d57" }, service: "host", kind: "table", cuisine: "Japanese", price: "$$$$", opened: "2025", open: 17, close: 24, seats: 220, turn: 90, util: .85,
+    theme: { bg: "#111113", ink: "#f2efe8", accent: "#b08d57" }, service: "host", kind: "table", cuisine: "Japanese", price: "$$$$", opened: "2025", open: 17, close: [23, 24], seats: 220, turn: 90, util: .97,
     desc: ["Nobu's Harbor location sits at the foot of the lighthouse with a glass dining room over the water, so every table watches the Harbor Lights fountain show. Guests are seated by a host."],
     menu: [
       { group: "Cold", items: [["Yellowtail Jalapeño", "Ponzu, cilantro", 32, "sig"], ["Tiradito", "Whitefish, cilantro, rocoto", 29], ["Toro Tartare", "Caviar, wasabi soy", 44]] },
@@ -627,7 +627,7 @@ dining: [
       { group: "Omakase", items: [["Nobu Omakase", "Chef's tasting menu, per guest", 185]] }
     ] },
   { id: "hard-rock-cafe", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "Hard Rock Cafe", font: "Oswald:600", col: "#1b1b1b", brand: true,
-    theme: { bg: "#151515", ink: "#f4f4f4", accent: "#d4a017" }, service: "qr", kind: "table", cuisine: "American", price: "$$", opened: "2025", open: 11, close: 24, seats: 600, turn: 55, util: .92,
+    theme: { bg: "#151515", ink: "#f4f4f4", accent: "#d4a017" }, service: "qr", kind: "table", cuisine: "American", price: "$$", opened: "2025", open: 11, close: [23, 24], seats: 600, turn: 55, util: .92,
     desc: ["Three floors of rock memorabilia built into the hull of an old steel freighter, with a stage for live bands every night. Grab a table, scan to order."],
     menu: [
       { group: "Starters", items: [["Classic Nachos", "Cheese, jalapeños, pico, sour cream", 18.95], ["Wings", "Buffalo or barbecue, ten", 19.95], ["Onion Ring Tower", "", 14.95]] },
@@ -636,7 +636,7 @@ dining: [
       { group: "Sweets & Drinks", items: [["Hot Fudge Brownie", "", 12.95], ["Milkshake", "Chocolate, vanilla or strawberry", 9.95], ["Hurricane", "21+", 15.95]] }
     ] },
   { id: "cheesecake-factory", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "The Cheesecake Factory", font: "Playfair Display:700", col: "#6b3e26", brand: true,
-    theme: { bg: "#fbf3e6", ink: "#3b2414", accent: "#8a5a2b" }, service: "qr", kind: "table", cuisine: "American", price: "$$", opened: "2025", open: 11, close: 24, seats: 520, turn: 60, util: .9,
+    theme: { bg: "#fbf3e6", ink: "#3b2414", accent: "#8a5a2b" }, service: "qr", kind: "table", cuisine: "American", price: "$$", opened: "2025", open: 11, close: [23, 24], seats: 520, turn: 60, util: .9,
     desc: ["A two-level dining room with a wraparound deck over the water and the famous giant menu. Grab a table, scan to order."],
     menu: [
       { group: "Small Plates", items: [["Avocado Egg Rolls", "", 15.95], ["Fried Mac & Cheese", "", 13.95], ["Crispy Brussels Sprouts", "", 11.95]] },
@@ -645,7 +645,7 @@ dining: [
       { group: "Cheesecake", items: [["Original Cheesecake", "", 10.95], ["Ultimate Red Velvet", "", 12.95], ["Fresh Strawberry", "", 11.95]] }
     ] },
   { id: "anchor-ember", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Anchor & Ember", font: "Rye", col: "#9a3412",
-    theme: { bg: "#fff4ea", ink: "#3a1c0e", accent: "#c2410c" }, service: "qr", kind: "table", cuisine: "Wood-fired pizza & Italian", price: "$$", opened: "2025", open: 11, close: 24, seats: 340, turn: 45, util: .9,
+    theme: { bg: "#fff4ea", ink: "#3a1c0e", accent: "#c2410c" }, service: "qr", kind: "table", cuisine: "Wood-fired pizza & Italian", price: "$$", opened: "2025", open: 11, close: [23, 24], seats: 340, turn: 45, util: .9,
     desc: ["An Elemental original in a converted dockside boathouse, built around two wood-fired ovens. Grab a table on the dock, scan to order."],
     menu: [
       { group: "Pizza", items: [["Margherita", "San Marzano, fior di latte, basil", 17.49], ["The Anchor", "Pepperoni, hot honey, ricotta", 19.49, "sig"], ["Harbor White", "Garlic cream, clams, lemon", 21.49], ["Funghi", "Wild mushrooms, truffle", 19.99]] },
@@ -653,7 +653,7 @@ dining: [
       { group: "Dolci", items: [["Tiramisu", "", 9.99], ["Nutella Calzone", "For two", 12.99]] }
     ] },
   { id: "shake-shack", curve: "counter", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "Shake Shack", font: "Bebas Neue", col: "#1f7a3f", brand: true,
-    theme: { bg: "#f6fbf4", ink: "#1b2a1f", accent: "#1f7a3f" }, service: "counter", kind: "quick", cuisine: "Burgers", price: "$", opened: "2025", open: 10.5, close: 24, seats: 150, turn: 15, util: .9,
+    theme: { bg: "#f6fbf4", ink: "#1b2a1f", accent: "#1f7a3f" }, service: "counter", kind: "quick", cuisine: "Burgers", price: "$", opened: "2025", open: 11, close: [23, 24], seats: 70, turn: 15, util: 1.1,
     desc: ["Order at the counter or the kiosks and grab a seat on the harbor-side patio."],
     menu: [
       { group: "Burgers", items: [["ShackBurger", "", 8.99, "sig"], ["Double SmokeShack", "", 13.49], ["'Shroom Burger", "", 10.49]] },
@@ -661,7 +661,7 @@ dining: [
       { group: "Shakes", items: [["Chocolate Shake", "", 6.99], ["Harbor Sea Salt Caramel", "Harbor exclusive", 7.49]] }
     ] },
   { id: "starbucks", curve: "coffee", park: "harbor", area: "harbor", land: "Elemental Harbor · Harbor Gate", name: "Starbucks", font: "Josefin Sans:700", col: "#00704a", brand: true,
-    theme: { bg: "#f2f8f5", ink: "#13261e", accent: "#00704a" }, service: "counter", kind: "quick", cuisine: "Coffee", price: "$", opened: "2025", open: 7, close: 23, seats: 80, turn: 6, util: .75,
+    theme: { bg: "#f2f8f5", ink: "#13261e", accent: "#00704a" }, service: "counter", kind: "quick", cuisine: "Coffee", price: "$", opened: "2025", open: 11, close: [22, 22], seats: 80, turn: 6, util: .75,
     desc: ["Right at the Harbor Gate, the first stop on the way in from the parking lot. Mobile ordering works here too."],
     menu: [
       { group: "Espresso", items: [["Caffè Latte", "Grande", 5.95], ["Caramel Macchiato", "Grande", 6.45], ["Peppermint Mocha", "Grande, seasonal", 6.75, "sig"]] },
@@ -669,7 +669,7 @@ dining: [
       { group: "Bakery", items: [["Butter Croissant", "", 3.95], ["Cake Pop", "", 3.75], ["Bacon & Gruyère Egg Bites", "", 5.95]] }
     ] },
   { id: "auntie-annes", curve: "counter", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Auntie Anne’s", font: "Pacifico", col: "#1c4d9c", brand: true,
-    theme: { bg: "#f3f7fd", ink: "#13254a", accent: "#1c4d9c" }, service: "counter", kind: "quick", cuisine: "Pretzels", price: "$", opened: "2025", open: 9, close: 24, seats: 60, turn: 5, util: .9,
+    theme: { bg: "#f3f7fd", ink: "#13254a", accent: "#1c4d9c" }, service: "counter", kind: "quick", cuisine: "Pretzels", price: "$", opened: "2025", open: 11, close: [23, 23], seats: 60, turn: 5, util: .9,
     desc: ["Hand-rolled pretzels baked fresh all day, right on the boardwalk."],
     menu: [
       { group: "Pretzels", items: [["Original Pretzel", "", 5.49, "sig"], ["Cinnamon Sugar Pretzel", "", 5.99], ["Pepperoni Pretzel", "", 6.99]] },
@@ -677,27 +677,117 @@ dining: [
       { group: "Drinks", items: [["Lemonade", "", 4.29], ["Frozen Mixed Lemonade", "", 5.49]] }
     ] },
   { id: "ben-jerrys", curve: "sweets", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Ben & Jerry’s", font: "Chewy", col: "#2b6cb0", brand: true,
-    theme: { bg: "#f2f7fd", ink: "#1a2b44", accent: "#2b6cb0" }, service: "counter", kind: "quick", cuisine: "Ice cream", price: "$", opened: "2025", open: 11, close: 24, seats: 70, turn: 5, util: .9,
+    theme: { bg: "#f2f7fd", ink: "#1a2b44", accent: "#2b6cb0" }, service: "counter", kind: "quick", cuisine: "Ice cream", price: "$", opened: "2025", open: 11, close: [23, 23], seats: 70, turn: 5, util: .9,
     desc: ["Scoops, sundaes and shakes on the boardwalk. Lines grow on hot nights."],
     menu: [
       { group: "Scoops", items: [["One Scoop", "Cherry Garcia, Phish Food, Half Baked and more", 5.99], ["Two Scoops", "", 7.99], ["Waffle Cone", "Add", 1.5]] },
       { group: "Sundaes & Shakes", items: [["Vermonster", "20 scoops, for the table", 39.99, "sig"], ["Brownie Sundae", "", 9.99], ["Milkshake", "", 8.49]] }
     ] },
-  { id: "compass-rose", curve: "bar", park: "harbor", area: "harbor", land: "Elemental Harbor · Aventura Rooftop", name: "Compass Rose Rooftop", font: "Josefin Sans:600", col: "#1e3a5f",
-    theme: { bg: "#13233b", ink: "#eef2f7", accent: "#d6b36a" }, service: "host", kind: "bar", cuisine: "Rooftop bar & small plates", price: "$$$", opened: "2025", open: 16, close: 26, seats: 240, turn: 70, util: .88,
-    desc: ["A rooftop lounge above Aventura Harbor Hotel with the best view of the Harbor Lights show and Elemental Lands on the horizon. Hosts seat you at the rail when space opens. 21+ after 9 PM, open until 2 AM."],
+  { id: "compass-rose", curve: "bar", park: "harbor", area: "harbor", land: "Elemental Harbor · The Mariner", name: "Compass Rose Rooftop", font: "Josefin Sans:600", col: "#1e3a5f",
+    theme: { bg: "#13233b", ink: "#eef2f7", accent: "#d6b36a" }, service: "host", kind: "bar", cuisine: "Rooftop bar & small plates", price: "$$$", opened: "2025", open: 16, close: [26, 26], seats: 240, turn: 70, util: .88,
+    desc: ["A rooftop lounge on the top deck of The Mariner with the best view of the Harbor Lights show and Elemental Lands on the horizon. Hosts seat you at the rail when space opens. 21+ after 9 PM, open until 2 AM."],
     menu: [
       { group: "Cocktails", items: [["Compass Rose Spritz", "Aperol, prosecco, blood orange", 16, "sig"], ["Harbor Old Fashioned", "Bourbon, smoked maple", 17], ["Lighthouse Martini", "", 18]] },
       { group: "Wine & Champagne", items: [["Champagne", "Glass", 22], ["Rosé", "Glass", 15]] },
       { group: "Small Plates", items: [["Truffle Fries", "", 12], ["Tuna Crudo", "", 19], ["Wagyu Sliders", "Three", 21]] }
     ] },
   { id: "rum-room", curve: "bar", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "The Rum Room", font: "Kaushan Script", col: "#065f46",
-    theme: { bg: "#0e2a22", ink: "#f2ece0", accent: "#f2a93b" }, service: "qr", kind: "bar", cuisine: "Tiki bar", price: "$$", opened: "2025", open: 15, close: 26, seats: 160, turn: 60, util: .88,
+    theme: { bg: "#0e2a22", ink: "#f2ece0", accent: "#f2a93b" }, service: "qr", kind: "bar", cuisine: "Tiki bar", price: "$$", opened: "2025", open: 15, close: [26, 26], seats: 160, turn: 60, util: .88,
     desc: ["A shipwrecked tiki bar in the hold of a sunken galleon, with storms that roll through the room every half hour. Find a seat and scan to order. 21+ after 9 PM, open until 2 AM."],
     menu: [
       { group: "Tiki", items: [["Mai Tai", "", 15, "sig"], ["Painkiller", "", 14], ["Zombie", "Limit two", 16]] },
       { group: "Rum Flights", items: [["Caribbean Flight", "Three pours", 22]] },
       { group: "Bites", items: [["Coconut Shrimp", "", 14], ["Kalua Pork Sliders", "", 15], ["Spam Musubi", "", 9]] }
+    ] }
+,
+  { id: "bubba-gump", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Bubba Gump Shrimp Co.", font: "Oswald:600", col: "#1d5f8a", brand: true, close: [23, 24],
+    theme: { bg: "#f1f7fb", ink: "#12283a", accent: "#1d5f8a" }, service: "qr", kind: "table", cuisine: "Seafood", price: "$$", opened: "2025", open: 11, seats: 380, turn: 55, util: .9,
+    desc: ["Shrimp every way you can think of, in a shrimp-boat dock house with a deck right on the lagoon. Grab a table, scan to order."],
+    menu: [
+      { group: "Shrimp", items: [["Shrimper's Net Catch", "Peel-and-eat shrimp, Cajun spice", 22.99, "sig"], ["Bubba's Far Out Dip", "Spinach, shrimp, cheese", 16.99], ["Coconut Shrimp", "Mango sauce", 21.99]] },
+      { group: "Mains", items: [["Shrimp Mac & Cheese", "", 22.99], ["Fish & Chips", "", 21.49], ["Dixie Fried Chicken", "", 20.99]] },
+      { group: "Sweets & Drinks", items: [["Strawberry Shortcake", "", 10.99], ["Lemonade", "Souvenir cup", 7.99]] }
+    ] },
+  { id: "margaritaville", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "Jimmy Buffett’s Margaritaville", font: "Kaushan Script", col: "#0e8f8a", brand: true, close: [24, 26],
+    theme: { bg: "#effaf8", ink: "#103a38", accent: "#0e8f8a" }, service: "qr", kind: "table", cuisine: "Island American", price: "$$", opened: "2025", open: 11, seats: 520, turn: 60, util: .9,
+    desc: ["A three-level island party with a volcano that erupts margaritas, live music every night and dancing late. Grab a table, scan to order. Stays open until 2 AM on Fridays and Saturdays."],
+    menu: [
+      { group: "Island Eats", items: [["Cheeseburger in Paradise", "", 19.99, "sig"], ["Jerk Chicken Bowl", "", 21.49], ["Fish Tacos", "", 19.99], ["Volcano Nachos", "", 18.49]] },
+      { group: "Drinks", items: [["Who's to Blame Margarita", "21+", 15.99], ["Frozen Rum Runner", "21+", 14.99], ["Virgin Piña Colada", "", 8.99]] }
+    ] },
+  { id: "fogo", curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · Lighthouse Point", name: "Fogo de Chão", font: "Cinzel:700", col: "#7a1f1f", brand: true, close: [22, 23],
+    theme: { bg: "#1f1111", ink: "#f6ece4", accent: "#d9a35b" }, service: "host", kind: "table", cuisine: "Brazilian steakhouse", price: "$$$$", opened: "2025", open: 11.5, seats: 300, turn: 95, util: .93,
+    desc: ["A Brazilian churrascaria where gaucho chefs carve fire-roasted meats tableside until you flip your card to red. Guests are seated by a host."],
+    menu: [
+      { group: "Full Churrasco", items: [["Full Churrasco Experience", "Unlimited tableside meats and the Market Table, per guest", 64.95, "sig"], ["Lunch Churrasco", "Weekdays until 3 PM", 44.95]] },
+      { group: "Add-ons", items: [["Wagyu Ribeye", "", 39], ["Seafood Tower", "", 79]] },
+      { group: "Dessert", items: [["Papaya Cream", "", 11], ["Tres Leches", "", 12]] }
+    ] },
+  { id: "saltwater", curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Saltwater Oyster House", font: "Playfair Display:700", col: "#244c5a", close: [22, 23],
+    theme: { bg: "#f2f6f7", ink: "#12262d", accent: "#244c5a" }, service: "host", kind: "table", cuisine: "Oysters & seafood", price: "$$$", opened: "2025", open: 16, seats: 180, turn: 75, util: .93,
+    desc: ["An Elemental original in a white-tiled fish market at the end of the docks. Oysters from both coasts, whole fish and an ice-cold martini bar. Seated by a host."],
+    menu: [
+      { group: "Raw Bar", items: [["Oyster Dozen", "Chef's mix of six varieties", 39, "sig"], ["Shrimp Cocktail", "", 21], ["Crudo of the Day", "", 24]] },
+      { group: "Mains", items: [["Whole Grilled Branzino", "", 44], ["Lobster Roll", "Hot or cold", 36], ["Seafood Linguine", "", 34]] }
+    ] },
+  { id: "cantina", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "Cantina del Puerto", font: "Rye", col: "#b45309", close: [24, 26],
+    theme: { bg: "#fff6ea", ink: "#3b1f08", accent: "#b45309" }, service: "qr", kind: "table", cuisine: "Coastal Mexican", price: "$$", opened: "2025", open: 11, seats: 300, turn: 50, util: .9,
+    desc: ["An Elemental original port cantina with a mezcal bar, mariachi on weekends and the Harbor's busiest patio after dark. Scan to order. Open until 2 AM on Fridays and Saturdays."],
+    menu: [
+      { group: "Tacos", items: [["Baja Shrimp Tacos", "", 17.49, "sig"], ["Carnitas Tacos", "", 15.99], ["Grilled Fish Tacos", "", 16.99]] },
+      { group: "Plates", items: [["Ceviche Tostadas", "", 15.99], ["Carne Asada Platter", "", 26.99], ["Queso Fundido", "", 12.99]] },
+      { group: "Drinks", items: [["Mezcal Margarita", "21+", 15], ["Horchata", "", 5.49]] }
+    ] },
+  { id: "galley", curve: "counter", park: "harbor", area: "harbor", land: "Elemental Harbor · Harbor Market", name: "The Galley Food Hall", font: "Bebas Neue", col: "#374151", close: [23, 24],
+    theme: { bg: "#f6f5f2", ink: "#1f2328", accent: "#b45309" }, service: "counter", kind: "quick", cuisine: "Food hall", price: "$", opened: "2025", open: 11, seats: 520, turn: 12, util: .85,
+    desc: ["Ten stalls under one roof in an old ship-repair shed: ramen, poke, Greek, Korean barbecue, Indian, rotisserie chicken and more. Order at any counter and grab a seat at the long tables."],
+    menu: [
+      { group: "Stalls", items: [["Tonkotsu Ramen", "Anchor Ramen", 16.99, "sig"], ["Salmon Poke Bowl", "Tide Poke", 16.49], ["Chicken Gyro Plate", "Aegean Grill", 15.99], ["Korean BBQ Bowl", "Seoul Port", 16.99], ["Butter Chicken", "Spice Route", 16.49], ["Half Rotisserie Chicken", "Rotisserie Row", 17.49]] }
+    ] },
+  { id: "raising-canes", curve: "counter", park: "harbor", area: "harbor", land: "Elemental Harbor · Harbor Gate", name: "Raising Cane’s", font: "Oswald:600", col: "#c8102e", brand: true, close: [24, 26],
+    theme: { bg: "#fff5f5", ink: "#3a0b13", accent: "#c8102e" }, service: "counter", kind: "quick", cuisine: "Chicken fingers", price: "$", opened: "2025", open: 11, seats: 120, turn: 12, util: .85,
+    desc: ["Chicken fingers, Cane's sauce and Texas toast. Open late for the after-party crowd."],
+    menu: [
+      { group: "Combos", items: [["The Box Combo", "4 fingers, fries, slaw, toast, drink", 13.29, "sig"], ["3 Finger Combo", "", 11.49], ["Caniac Combo", "6 fingers", 16.49]] }
+    ] },
+  { id: "voodoo", curve: "sweets", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Voodoo Doughnut", font: "Permanent Marker", col: "#d6336c", brand: true, close: [26, 26],
+    theme: { bg: "#fff1f6", ink: "#3d0d1f", accent: "#d6336c" }, service: "counter", kind: "quick", cuisine: "Doughnuts", price: "$", opened: "2025", open: 11, seats: 70, turn: 6, util: .85,
+    desc: ["Weird and wonderful doughnuts, open right up until the Harbor closes at 2 AM."],
+    menu: [
+      { group: "Doughnuts", items: [["Voodoo Doll", "", 4.75, "sig"], ["Bacon Maple Bar", "", 4.95], ["Captain My Captain", "Harbor exclusive", 4.95], ["Dozen", "Mixed", 28]] }
+    ] },
+  { id: "cinnabon", curve: "sweets", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "Cinnabon", font: "Pacifico", col: "#5b2c83", brand: true, close: [23, 23],
+    theme: { bg: "#f7f2fb", ink: "#2a1340", accent: "#5b2c83" }, service: "counter", kind: "quick", cuisine: "Cinnamon rolls", price: "$", opened: "2025", open: 11, seats: 60, turn: 5, util: .85,
+    desc: ["Warm cinnamon rolls and BonBites next to the fountain lagoon."],
+    menu: [
+      { group: "Rolls", items: [["Classic Roll", "", 5.99, "sig"], ["Caramel PecanBon", "", 6.99], ["BonBites", "Four", 5.49]] },
+      { group: "Drinks", items: [["Chillatta", "", 5.99], ["Coffee", "", 3.49]] }
+    ] },
+  { id: "crumbl", curve: "sweets", park: "harbor", area: "harbor", land: "Elemental Harbor · Harbor Market", name: "Crumbl", font: "Chewy", col: "#ef5da8", brand: true, close: [23, 24],
+    theme: { bg: "#fff3f9", ink: "#3d1027", accent: "#d63f8c" }, service: "counter", kind: "quick", cuisine: "Cookies", price: "$", opened: "2025", open: 11, seats: 50, turn: 4, util: .85,
+    desc: ["The weekly rotating cookie lineup, plus a Harbor-only sea salt caramel cookie."],
+    menu: [
+      { group: "Cookies", items: [["Milk Chocolate Chip", "", 4.99], ["Harbor Sea Salt Caramel", "Only at the Harbor", 5.49, "sig"], ["4-Pack", "", 18.99]] }
+    ] },
+  { id: "tidepool-tea", curve: "sweets", park: "harbor", area: "harbor", land: "Elemental Harbor · Harbor Market", name: "Tidepool Tea Co.", font: "Fredoka:700", col: "#0f766e", close: [23, 24],
+    theme: { bg: "#effbf9", ink: "#0d2f2b", accent: "#0f766e" }, service: "counter", kind: "quick", cuisine: "Boba & tea", price: "$", opened: "2025", open: 11, seats: 50, turn: 5, util: .85,
+    desc: ["An Elemental original boba bar with drinks layered to look like tidepools."],
+    menu: [
+      { group: "Drinks", items: [["Tidepool Brown Sugar Milk Tea", "", 7.49, "sig"], ["Mango Passion Fruit Tea", "", 6.99], ["Ube Latte", "", 7.29]] }
+    ] },
+  { id: "brass-anchor", curve: "bar", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "The Brass Anchor", font: "Cinzel:700", col: "#8a6d1c", close: [26, 26],
+    theme: { bg: "#1b1509", ink: "#f6eedc", accent: "#d9b44a" }, service: "qr", kind: "bar", cuisine: "Dueling piano bar", price: "$$", opened: "2025", open: 17, seats: 260, turn: 80, util: .88,
+    desc: ["Two grand pianos, nonstop requests and the loudest sing-alongs at the resort. 21+ after 9 PM. Open until 2 AM."],
+    menu: [
+      { group: "Drinks", items: [["Anchor Hurricane", "21+", 15, "sig"], ["Draft Beer", "21+", 9], ["Bucket of Five", "21+", 32]] },
+      { group: "Bites", items: [["Soft Pretzel", "", 11], ["Wings", "", 15]] }
+    ] },
+  { id: "mainsail", curve: "club", park: "harbor", area: "harbor", land: "Elemental Harbor · Lighthouse Point", name: "Mainsail", font: "Bebas Neue", col: "#4c1d95", close: [26, 26],
+    theme: { bg: "#140a26", ink: "#efe9ff", accent: "#c084fc" }, service: "host", kind: "bar", cuisine: "Nightclub", price: "$$$", opened: "2025", open: 21, seats: 900, turn: 150, util: .9,
+    desc: ["The Harbor's nightclub, built inside a giant sail-shaped hall on the water with world-famous DJs on weekends. 21+, cover charge after 10 PM, doors close at 2 AM."],
+    menu: [
+      { group: "Bottle Service", items: [["Champagne Bottle", "", 225, "sig"], ["Premium Vodka Bottle", "", 350]] },
+      { group: "Bar", items: [["Cocktails", "", 18], ["Cover", "Fri and Sat after 10 PM", 30]] }
     ] }
 
 ],
@@ -729,11 +819,63 @@ harbor: {
   show: { name: "Harbor Lights", length: 12, text: "Fountains, lights and music across the lagoon, every 30 minutes after sunset." }
 },
 
+/* Elemental L.A. Resort (from the Notion pages). First slice: resort home, Elemental Universe and its
+   worlds, attractions, hotels and districts. Live waits come in a later slice; "typical" waits are from Notion. */
+la: {
+  name: "Elemental L.A. Resort", place: "Los Angeles, California", opened: "Early 2026",
+  about: "Elemental's second resort and its first outside Florida: Elemental Universe, five hotels, two entertainment districts and Celestial City, all tied together by walkways, trams and aerial lifts so you never leave the resort's transportation network.",
+  park: { name: "Elemental Universe", about: "Four themed universes, each in its own corner around Celestial City. You enter every universe through its own portal, and a fingerprint scan links to your ticket so you can hop back in all day. The layout spreads crowds out well, though walks between worlds can take about five minutes." },
+  worlds: [
+    { id: "celestial", name: "Celestial City", font: "Cinzel:700", col: "#4c2a9a", col2: "#0e1b4d", hub: true, desc: "The open-entry heart of the resort and the park: celestial architecture, grand plazas, gardens and fountains, with restaurants, shops, indoor skydiving and family activity centers. Portals to every universe start here." },
+    { id: "galaxys-edge", name: "Star Wars: Galaxy’s Edge", font: "Oswald:600", col: "#8a4b2a", col2: "#2b1a12", desc: "Black Spire Outpost on the planet Batuu, with Blackspire Resort built right into the back of the land." },
+    { id: "hawkins", name: "Hawkins Square", font: "Bebas Neue", col: "#a4161a", col2: "#1a0b0c", desc: "The town of Hawkins from Stranger Things, from the Clock Tower to Hawkins Lab, with the Upside Down never far away." },
+    { id: "minecraft", name: "Minecraft Universe: The Overworld", font: "Press Start 2P", col: "#3f8f3a", col2: "#1f3d1c", desc: "Forests, caves, villages and Redstone machines built at full scale. One of the park's most popular lands, with very high capacity." },
+    { id: "eldermore", name: "Eldermore", font: "Uncial Antiqua", col: "#2c3e7a", col2: "#141c3a", desc: "A magical kingdom of lantern-lit stone streets, Eldermore Castle and its academy, home to the L.A. Hagrid’s Motorcycle Run." }
+  ],
+  rides: [
+    { id: "rise", world: "galaxys-edge", name: "Star Wars: Rise of the Resistance", type: "Trackless dark ride", system: "Trackless vehicles with motion, an elevator drop and rotating transports", typical: 100, flagship: true,
+      desc: ["The flagship of Elemental Universe. Recruited by the Resistance, you're captured by the First Order and have to escape one of the largest military facilities in the galaxy, through hangars, detention blocks and walker bays.", "Its signature moment is a surprise 28-foot drop. Waits topped 200 minutes during previews; with full capacity it averages about 100."] },
+    { id: "smugglers", world: "galaxys-edge", name: "Smuggler’s Flight", type: "Multi-launch coaster", system: "Elemental LSM launch coaster system", typical: 75, flagship: true,
+      desc: ["Fly smuggling ships off Batuu through canyons and hidden hangars, with multiple launches, a 130-foot spike and a switch-track boarding station.", "Over a main pathway, two trains meet so one appears to fly upside down beneath the other, one of the most photographed moments in the park."] },
+    { id: "spice-runner", world: "galaxys-edge", name: "Spice Runner Spin", type: "Spinning family ride", system: "Interactive teacup-style spinner", typical: 25,
+      desc: ["Cargo pods spin through a busy Batuu supply depot full of crates, fuel lines and sirens. A simple ride with some of the best theming in the land."] },
+    { id: "vecna", world: "hawkins", name: "Vecna’s Strange Rift", type: "Dark ride and launch coaster", system: "Scoop-style ride system with an outdoor 55 mph launch", typical: 85, flagship: true,
+      desc: ["Inside the Hawkins Clock Tower a rift to the Upside Down is growing. The ride starts as a dark ride full of Stranger Things characters, including a nine-foot Demogorgon that Nancy sets on fire.", "Then the vehicle locks onto an outdoor coaster track and launches to about 55 mph before diving back inside for the finale."] },
+    { id: "elevens-escape", world: "hawkins", name: "Eleven’s Escape from Hawkins Lab", type: "Guided walkthrough", system: "Live-guided walkthrough with animatronics and practical effects", typical: 30,
+      desc: ["A routine Hawkins Lab tour spirals out of control as Eleven's powers take over, ending in a showdown with Dr. Brenner. A huge elevator illusion lifts the group above a chamber mid-battle.", "It had a rough start in previews but now runs smoothly, averaging about 30 minutes."] },
+    { id: "minecart", world: "minecraft", name: "Steve’s Minecart Madness", type: "Launched family thrill coaster", system: "Minecart coaster with Redstone launches and jump-track illusions", typical: 70, flagship: true,
+      desc: ["Race through caves, mineshafts and lava chambers as TNT goes off around you, with Redstone torches firing the launches up to about 40 mph.", "Four-seat minecarts keep capacity low, so it routinely tops 90 minutes at peak times."] },
+    { id: "mob-adventure", world: "minecraft", name: "Minecraft Mob Adventure", type: "Trackless family dark ride", system: "Dual-loading trackless ride system", typical: 40,
+      desc: ["Ride a sheep, cow, pig or chicken through forests, villages, rivers and caves inside a giant barn. No big story, just the feeling of living in the Overworld.", "Usually 30 to 50 minutes, sometimes over an hour at peak."] },
+    { id: "creeper", world: "minecraft", name: "Creeper Countdown", type: "Family launch coaster", system: "Multi-launch family coaster", typical: 45,
+      desc: ["Bright green Creeper cars race through the Overworld with onboard audio timed to every launch. Listen for the hiss and tick right before the first launch."] },
+    { id: "hagrids-la", world: "eldermore", name: "Hagrid’s Motorcycle Run", type: "Story coaster", system: "Multi-launch coaster system", typical: 120, flagship: true,
+      desc: ["An exact copy of the Jacksonville coaster, with launches, switch tracks and the 22-foot drop track. The forest is a little thinner in the dry California climate, and the queue added extra indoor rooms.", "Regularly over 120 minutes."] },
+    { id: "astrarium", world: "eldermore", name: "The Astrarium of Queen Elyria", type: "Robotic-arm dark ride", system: "KUKA robotic arm system", typical: 55,
+      desc: ["Queen Elyria shows you the impossible wonders of her kingdom's wizards: upside-down forests, twisting staircases and rooms bigger inside than out. No villain, just illusions.", "Just under two minutes long, and often compared to a live magic show."] },
+    { id: "flight-trials", world: "eldermore", name: "Eldermore Academy Flight Trials", type: "Interactive flying ride", system: "Triple-arm aerial flight system", typical: 30,
+      desc: ["Learn to fly at the academy. You pick how intense your flight is, up to 85 feet over the castle with views all the way to Celestial City. Three arms keep capacity high."] },
+    { id: "cosmo", world: "celestial", name: "Cosmo Carousel", type: "Two-story carousel", system: "Two-story carousel system", typical: 10,
+      desc: ["The symbol of Celestial City: a two-story carousel of Cosmos, magical celestial creatures said to roam the skies. Huge capacity, so rarely much of a wait, though it gets busy at night under the lights."] }
+  ],
+  hotels: [
+    { id: "celestia", name: "Omni’s Celestia Grand Resort", tier: "Deluxe", rooms: "About 800", perk: "Steps into Celestial City", desc: "The luxury centerpiece of the resort: a tall celestial tower on the edge of Celestial City with terraces, fountains and views over the whole park." },
+    { id: "blackspire", name: "Blackspire Resort", tier: "Deluxe", rooms: "About 500", perk: "Private entrance to Galaxy’s Edge", desc: "Themed entirely to Batuu, from the arrival road to the rooms. One of the most immersive hotels ever built, and one of the more affordable deluxes." },
+    { id: "overworld", name: "Overworld Lodge", tier: "Moderate", rooms: "About 500", perk: "Own entrance to Minecraft Universe", desc: "A giant block-built lodge with caves, mines, villages and even the Nether inside. The park's most popular family hotel." },
+    { id: "academy", name: "Eldermore Academy Resort", tier: "Moderate", rooms: "About 1,000", perk: "Pathway into Eldermore", desc: "You check in as a new student. Staff stay in character, professors and creatures roam the halls, and some rooms look straight into Eldermore." },
+    { id: "stellar", name: "Stellar Dunes Resort", tier: "Value", rooms: "About 2,000", perk: "Next to Stellar Landing", desc: "A smaller sister to Lunar Dunes in Florida: off-world desert outposts, glowing accents and big value." }
+  ],
+  districts: [
+    { id: "celestial-city", name: "Celestial City", desc: "The central hub of the park and the resort, free to enter, with restaurants, shops, indoor skydiving, family activity centers and seasonal events." },
+    { id: "stellar-landing", name: "Stellar Landing", desc: "A smaller space-exploration district beside Stellar Dunes Resort with extra dining, shops and transportation connections." }
+  ]
+},
+
 /* Entertainment and resort districts (from the Jacksonville resort page) */
 districts: [
   { id: "harbor", name: "Elemental Harbor", font: "Josefin Sans:600", opened: "2025", scene: "water",
     tagline: "Dining, shops and nightlife",
-    desc: ["Elemental Harbor is the resort's CityWalk: a huge waterfront district of restaurants, bars, gift shops, nightlife and fountain shows, with futuristic architecture inspired by luxury coastal cities. It's free to walk around, no park ticket needed.", "Aventura Harbor Hotel sits directly beside it. Full dining and shop listings are coming soon."] },
+    desc: ["Elemental Harbor is the resort's CityWalk: a huge waterfront district of restaurants, bars, gift shops, nightlife and fountain shows, with futuristic architecture inspired by luxury coastal cities. It's free to walk around, no park ticket needed.", "The Mariner hotel sits right on the lagoon. Full dining and shop listings are coming soon."] },
   { id: "vallee", name: "Vallée Reserve Elemental Jacksonville", font: "Cormorant SC:700", opened: "2013", scene: "earth", tagline: "Golf and luxury resort",
     desc: ["A golf and luxury resort destination, originally opened in 2013 and rebranded in 2019 with the creation of the Vallée Reserve brand."] },
   { id: "horror", name: "Elemental Horror Nights", font: "Permanent Marker", opened: "Annual", scene: "fire", seasonal: "horror",

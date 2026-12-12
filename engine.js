@@ -491,22 +491,28 @@ const BRUNCH=[[7,.5],[8,.8],[8.75,.97],[10,.92],[11,.75],[12,.66],[13,.6],[14,.5
 const US_HOL=/New Year's Day|MLK|Presidents|Memorial|Juneteenth|Independence|Labor Day|Veterans|Thanksgiving$|Thanksgiving weekend/;
 function usHoliday(y,m,d){if(m===7&&d===4)return "july4";if(m===12&&d===25)return "us";
   const cr=crowdFor(y,m,d);return cr.hol&&US_HOL.test(cr.reason)?"us":null}
-/* Elemental Harbor is free to walk into, so its crowd follows the clock differently: a light lunch,
-   then it fills after dark as park guests come out for dinner, shows and bars. Busier on Fridays and
-   Saturdays and on big park days. Bars run past midnight (close 26 = 2 AM). */
-const HARBOR_DAY=[[0,.4],[1,.25],[2,.08],[3,0],[7,.04],[9,.1],[11,.25],[12.5,.45],[14,.38],[16,.42],[18,.72],[19.5,1],[21,.95],[22.5,.78],[24,.5]];
-function harborGuests(c,h){const cr=crowdFor(c.y,c.m,c.d),dow=dowOf(c.y,c.m,c.d);
-  return interp([[1,6000],[5,11000],[8,16000],[10,22000]],cr.score)*(dow===5||dow===6?1.25:1)*interp(HARBOR_DAY,h)}
-function harborHours(c){const dow=dowOf(c.y,c.m,c.d),late=dow===5||dow===6||crowdFor(c.y,c.m,c.d).score>=9.5;
-  return {open:7,close:late?26:25,shops:[10,late?24:23],luxury:[10,22]}}
+/* Elemental Harbor is free to walk into and runs 11 AM to 2 AM every day; each place keeps its own
+   hours (close is [Sunday–Thursday, Friday–Saturday]; 26 = 2 AM). Its crowd follows the clock differently
+   from the parks: quiet afternoons where you walk straight in, then it fills after dark as park guests
+   come out for dinner, shows and the late-night parties. Friday and Saturday nights are the big ones:
+   the nicer restaurants book up completely around 7 to 9:30, casual spots get real waits, and counters
+   like Shake Shack build a short line while pretzels and cookies stay walk-up. */
 const HCURVE={
-  dine:[[11,.4],[12.5,.7],[14,.45],[16,.4],[17.5,.6],[19,.95],[20,1],[21,.75],[22.5,.45],[24,.25]],
-  fine:[[17,.5],[18.5,.85],[19.5,1],[20.5,.85],[22,.4],[24,.2]],
-  counter:[[9,.2],[11,.35],[12.5,.75],[14,.5],[17,.5],[19,.85],[20.5,.9],[22,.6],[24,.35]],
-  coffee:[[7,.85],[8,1],[9.5,.85],[11,.55],[14,.6],[16,.5],[19,.4],[23,.25]],
-  sweets:[[11,.25],[14,.5],[16,.55],[19,.8],[21,1],[22.5,.85],[24,.4]],
-  bar:[[15,.2],[17,.4],[19,.6],[21,.85],[22.5,1],[24,.85],[25,.6],[26,.3]]};
-function venueOpen(r,h){const cl=r.close==null?24:r.close;return cl>24?(h>=r.open||h<cl-24):(h>=r.open&&h<cl)}
+  dine:[[11,.25],[12.5,.45],[14,.2],[16.5,.18],[17.5,.45],[18.5,.85],[19.5,1],[20.5,.9],[21.5,.6],[23,.3],[24,.15]],
+  fine:[[11.5,.25],[13,.35],[15,.1],[17,.45],[18.5,.9],[19.5,1],[20.5,.95],[21.5,.55],[23,.2]],
+  counter:[[11,.2],[12.5,.45],[14,.2],[16.5,.18],[18.5,.6],[20,.75],[21.5,.65],[23,.5],[24.5,.55],[26,.3]],
+  sweets:[[11,.1],[14,.18],[16,.2],[19,.4],[21,.55],[22.5,.5],[24,.35],[26,.2]],
+  bar:[[15,.1],[17,.25],[19,.45],[21,.75],[22.5,.95],[24,1],[25,.8],[26,.4]],
+  coffee:[[11,.45],[13,.4],[15,.35],[17,.3],[19,.35],[22,.2]],
+  club:[[21,.3],[22,.65],[23,.95],[24,1],[25,.9],[26,.5]]};
+const nightOf=c=>{const back=c.h<3?shift(c.y,c.m,c.d,-1):{y:c.y,m:c.m,d:c.d};return back};  // 1 AM belongs to last night
+function harborNight(c){const n=nightOf(c),cr=crowdFor(n.y,n.m,n.d),dow=dowOf(n.y,n.m,n.d);
+  return interp([[1,.55],[4,.72],[6,.86],[8,1],[10,1.12]],cr.score)*(dow===5||dow===6?1.42:dow===0?.85:1)}
+function harborGuests(c,h){const hh=h==null?c.h:h;return Math.round(14000*harborNight(c)*interp(HARBOR_DAY,hh<3?hh+24:hh))}
+const HARBOR_DAY=[[11,.18],[12.5,.35],[14,.22],[16.5,.25],[18,.6],[19.5,.95],[21,1],[22.5,.85],[24,.6],[25,.4],[26,.15]];
+function harborHours(c){const n=nightOf(c),dow=dowOf(n.y,n.m,n.d),late=dow===5||dow===6;return {open:11,close:26,shops:[11,late?24:23],luxury:[11,22]}}
+function venueClose(r,c){const n=nightOf(c),dow=dowOf(n.y,n.m,n.d);return Array.isArray(r.close)?r.close[dow===5||dow===6?1:0]:(r.close==null?24:r.close)}
+function venueOpen(r,h,c){const cl=c?venueClose(r,c):(Array.isArray(r.close)?r.close[0]:r.close==null?24:r.close);return h<3?(cl>24&&h<cl-24):(h>=r.open&&h<Math.min(cl,24.01)||cl>24&&h>=r.open)}
 const dineCache={};
 function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cached
   const ck=r.id+"|"+c.key;if(dineCache[ck])return dineCache[ck];
@@ -517,21 +523,23 @@ function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cache
   const cap=r.holCap&&hol?r.holCap[hol]:45,patience=r.holCap&&hol?40:20;    // minutes before most people walk away
   const out=[];let q=0;
   for(let s=0;s<96;s++){const h=s/4;
-    if(harbor?!venueOpen(r,h):(h<r.open||h>=(r.close==null?hours.close:Math.min(r.close,hours.close)))){q=0;out.push(null);continue}
+    if(harbor?!venueOpen(r,h,c):(h<r.open||h>=(r.close==null?hours.close:Math.min(r.close,hours.close)))){q=0;out.push(null);continue}
     const g=harbor?harborGuests(c,h):guests(park,c,h).now,w=wxDay(di)[s];
-    let arr=harbor?perSlot*pull*Math.pow(harborGuests(c,19.5)/11000,.6)*interp(HCURVE[r.curve||"dine"],h<3?h+24:h)*(w&&w.rain>=1?1.1:1)*(1+.1*smoothNoise(r.id,di*96+s)):perSlot*pull*Math.pow(g/ref,.75)*interp(curve,h)*(w&&w.rain>=1?1.12:1)*(1+.1*smoothNoise(r.id,di*96+s));
+    let arr=harbor?perSlot*pull*harborNight(c)*interp(HCURVE[r.curve||"dine"],h<3?h+24:h)*(w&&w.rain>=1?1.1:1)*(1+.1*smoothNoise(r.id,di*96+s)):perSlot*pull*Math.pow(g/ref,.75)*interp(curve,h)*(w&&w.rain>=1?1.12:1)*(1+.1*smoothNoise(r.id,di*96+s));
     const wait0=q/perSlot*15;arr*=Math.max(.3,1-Math.max(0,wait0-patience*.5)/patience); // long lines turn people away
     q=Math.max(0,q+arr-perSlot);
     const rho=Math.min(1,(arr+Math.min(q,perSlot))/perSlot);
-    const seat=rho<.32?0:4+8*Math.min(1,(rho-.32)/.68);                       // hunting for an open table
-    out.push(Math.min(cap,seat+q/perSlot*15))}
+    const seat=harbor?(rho<.8?0:10*Math.min(1,(rho-.8)/.2)):rho<.32?0:4+8*Math.min(1,(rho-.32)/.68);                       // hunting for an open table
+    out.push(harbor&&r.service==="host"&&rho>=.98&&q>perSlot*.5?-1:Math.min(cap,seat+q/perSlot*15))}  // -1: booked solid
   return dineCache[ck]=out;
 }
 function diningStatus(r,c){
-  if(r.park==="harbor"){const h=c.h,on=venueOpen(r,h),lbl=r.service==="counter"?"min line":"min wait",cl=r.close>24?r.close-24:r.close;
-    if(!on)return {st:"closed",label:h<r.open&&!(r.close>24&&h<r.close-24)?"Opens "+fmtShort(r.open):"Closed",close:cl};
-    const raw=dineDay(r,c)[slotOf(h)]||0,wait=raw<3?0:Math.max(5,Math.round(raw/5)*5);
-    return !wait?{st:"open",wait:0,label:r.service==="counter"?"No line":"Walk in",close:cl}:{st:"open",wait,label:lbl,close:cl}}
+  if(r.park==="harbor"){const h=c.h,cl=venueClose(r,c),clTxt=cl>=24?cl-24:cl;
+    if(!venueOpen(r,h,c))return {st:"closed",label:h>=3&&h<r.open?"Opens "+fmtShort(r.open):"Closed",close:clTxt};
+    const raw=dineDay(r,c)[slotOf(h)]||0;
+    if(raw<0)return {st:"full",label:"Fully booked",close:clTxt};
+    const wait=raw<5?0:Math.max(5,Math.round(raw/5)*5);
+    return !wait?{st:"open",wait:0,label:r.service==="counter"?"No line":"Walk in",close:clTxt}:{st:"open",wait,label:r.service==="counter"?"min line":"min wait",close:clTxt}}
   const park=RES.parks.find(p=>p.id===r.park),hours=hoursFor(park,c.y,c.m,c.d),close=r.close==null?hours.close:Math.min(r.close,hours.close),h=c.h;
   if(h<r.open)return {st:"closed",label:"Opens "+fmtShort(r.open),close};
   if(h>=close)return {st:"closed",label:r.close?"Closed for today":"Closed",close};
@@ -585,7 +593,7 @@ window.EA_CORE={TUNING,RES,C,
   hash,rng,rnd,dowOf,shift,keyOf,dayIndex,fromIndex,clockIn,DOW,DOW1,MON,fmtTime,fmtShort,minsSince,dayName,slotOf,
   crowdFor,crowdLabel,crowdColor,horrorNight,hoursFor,
   wxDay,simDay,wxNow,condOf,wxBlock,wxSource,feedLive,feedRows,feedError,LIVE,
-  weatherDay,retention,guests,daySummary,seasonOf,sunsetOf,harborGuests,harborHours,venueOpen,newMult,hypeMult,ageDays,
+  weatherDay,retention,guests,daySummary,seasonOf,sunsetOf,harborGuests,harborHours,venueOpen,venueClose,harborNight,newMult,hypeMult,ageDays,
   severeFor,maintFor,delaysFor,downIds,
   diningStatus,hotelOccupancy,showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,parkOf};
 })();
