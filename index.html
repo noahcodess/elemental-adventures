@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (hover:hover){.press:hover{transform:translateY(-1px)}.press:active{transform:scale(.97)}}
 
 /* Splash */
-#splash{position:fixed;inset:0;z-index:99;background:#0057f3;display:grid;place-items:center;animation:spOut .35s ease 1.65s forwards}
+#splash{position:fixed;top:0;left:0;right:0;height:100vh;height:100svh;z-index:99;background:#0057f3;display:grid;place-items:center;animation:spOut .35s ease 1.65s forwards}
 #splash .mk{display:flex;align-items:center;gap:14px;padding:0 24px;animation:spLift .35s ease 1.6s forwards}
 #splash .ic{width:clamp(64px,18vw,96px);height:auto;opacity:0;transform:rotate(-150deg) scale(.4);animation:spinIn .75s cubic-bezier(.2,.9,.3,1.15) .1s forwards}
 #splash .wd{width:clamp(190px,58vw,330px);height:auto;clip-path:inset(0 100% 0 0);animation:reveal .55s cubic-bezier(.6,0,.2,1) .6s forwards}
@@ -539,10 +539,10 @@ section .sh button{color:var(--sc2,var(--brand))}
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></section>
 
-<script src="data.js"></script>
-<script src="engine.js"></script>
-<script src="config.js"></script>
-<script src="live.js"></script>
+<script src="data.js?v=bcd469dd71"></script>
+<script src="engine.js?v=bcd469dd71"></script>
+<script src="config.js?v=bcd469dd71"></script>
+<script src="live.js?v=bcd469dd71"></script>
 <script>
 {
 "use strict";
@@ -719,8 +719,8 @@ function updateBar(c){
   const scr=top(),def=SCREENS[scr.s],f=v=>typeof v==="function"?v(scr):v,t=f(def.t),sub=f(def.sub)||"Elemental Jacksonville",b=$("#bar");
   if(!b.firstChild){b.className="bar";b.innerHTML='<div class="row gut"><button class="iconbtn press" data-back="1" aria-label="Back">'+I.back+'</button><h1><span class="h1t" id="bt"></span><small id="bs"></small></h1><button class="wxpill press" data-act="wx" id="wxp" aria-label="Weather"></button><span class="clock" id="clk"></span><div class="ring" title="Wait times refresh"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="ringArc" cx="27" cy="27" r="23" fill="none" stroke="var(--brand)" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5"/></svg><b class="num" id="ringT"></b></div></div>'}
   const tk=t+"|"+sub;if(S.barKey!==tk){$("#bt").textContent=t;$("#bs").textContent=sub;if(S.barKey)replay($("#bt"),"sw");S.barKey=tk}
-  const la0=isLA(),w=la0?LAC.wxNow(LAC.C()):wxNow(c),wk=(la0?"la":"")+w.cond+w.temp;if(S.wxKey!==wk){$("#wxp").innerHTML=wxIcon(w.cond)+'<b>'+w.temp+'°</b>';$("#wxp").dataset.act=la0?"lawx":"wx";S.wxKey=wk}
-  const la=isLA();$("#clk").textContent=fmtTime(la?LAC.C().h:c.h);$("#ringArc").setAttribute("stroke-dashoffset",ringOff(c));$("#ringT").textContent=ringTxt(c);
+  const la0=isLA()&&!!LAC,w=la0?LAC.wxNow(LAC.C()):wxNow(c),wk=(la0?"la":"")+w.cond+w.temp;if(S.wxKey!==wk){$("#wxp").innerHTML=wxIcon(w.cond)+'<b>'+w.temp+'°</b>';$("#wxp").dataset.act=la0?"lawx":"wx";S.wxKey=wk}
+  const la=isLA()&&!!LAC;$("#clk").textContent=fmtTime(la?LAC.C().h:c.h);$("#ringArc").setAttribute("stroke-dashoffset",ringOff(c));$("#ringT").textContent=ringTxt(c);
 }
 function seg(){return '<div class="seg'+(S.park==="beta"?" r":"")+'"><span class="pill"></span><button data-park="lands" class="'+(S.park==="lands"?"on":"")+'">Elemental Lands</button><button data-park="beta" class="'+(S.park==="beta"?"on":"")+'">Elemental BETA</button></div>'}
 function renderResort(){
@@ -728,7 +728,7 @@ function renderResort(){
   if(app.dataset.mode!=="resort"){app.dataset.mode="resort";app.className="";app.innerHTML='<div id="bar"></div><div id="view" class="gut"></div>';S.barKey=S.wxKey=S.lastKey=null}
   updateBar(c);
   const V={hub:hubView,parks:parksView,area:areaView,waits:waitsView,shows:showsView,dining:diningView,hotels:hotelsView,crowds:crowdView,harbor:harborView,la:laView,laworld:laWorldView,universe:universeView,lawaits:laWaitsView,lahotels:laHotelsView,lashows:laShowsView,laorbit:laOrbitView,lastellar:stellarView}[scr.s]||hubView;
-  const view=$("#view"),y=window.scrollY,html=V(c,scr);
+  const view=$("#view"),y=window.scrollY,html=isLA()&&!LAC?'<div class="empty" style="padding-top:40px"><b>Elemental L.A. is still loading.</b><br>Your browser kept part of an older version. <button class="linkrow press" style="margin-top:14px" onclick="location.reload()"><b>Refresh the app</b></button></div>':V(c,scr);
   if(html!==view._h){const xs=same?[...view.querySelectorAll(".rail,.scroller,.wtags")].map(r=>r.scrollLeft):[];view.innerHTML=html;view._h=html;view.querySelectorAll(".rail,.scroller,.wtags").forEach((r,i)=>{if(xs[i])r.scrollLeft=xs[i]})}
   const wt=view.querySelector(".wtag.on"),wr=wt&&wt.parentNode;if(wr){const x=wt.offsetLeft-wr.offsetLeft;if(x<wr.scrollLeft||x+wt.offsetWidth>wr.scrollLeft+wr.clientWidth-24)wr.scrollTo({left:x-8,behavior:same?"smooth":"auto"})}
   if(!same&&S.navDir){view.className="gut";void view.offsetWidth;view.classList.add(S.navDir==="b"?"in-b":S.navDir==="u"?"in-u":"in-f")}
@@ -1181,7 +1181,7 @@ function sigOf(c){if(S.view==="home")return "h"+Math.floor(c.h*4);const scr=top(
   const rides=scr.s==="waits"?D.rides.filter(r=>r.park===S.park):D.rides;
   return (perMin?Math.floor(c.h*60):"")+JSON.stringify(scr)+S.park+wxNow(c).cond+wxNow(c).temp+rides.map(r=>{const s=statusOf(r,c);return s.st+(s.wait||"")}).join(",")+Math.floor(c.h*60/5)}
 function tick(only){
-  const c=C();const ck=$("#clk");if(ck)ck.textContent=fmtTime(S.view==="resort"&&isLA()?LAC.C().h:c.h);
+  const c=C();const ck=$("#clk");if(ck)ck.textContent=fmtTime(S.view==="resort"&&isLA()&&LAC?LAC.C().h:c.h);
   const left=15*60-((c.M%15)*60+c.S),ra=$("#ringArc"),rt=$("#ringT");
   if(ra){ra.setAttribute("stroke-dashoffset",ringOff(c));rt.textContent=ringTxt(c)}
   document.querySelectorAll("[data-since]").forEach(el=>{const t=minsSince(+el.dataset.since,c);if(el.textContent!==t)el.textContent=t});

@@ -531,7 +531,7 @@ function waitAt(r,park,c,h,o){
    That gives 5 to 10 minutes most of the day, about 15 at lunch and dinner, 20 to 30 on busy days.
    45 is the absolute cap; The Capitol (American barbecue) can reach 60 on American holidays and 70 on July 4th. */
 const MEAL=[[7,.3],[8,.5],[9,.5],[10,.5],[11,.65],[11.75,.85],[12.25,.97],[13,.9],[13.5,.75],[14,.66],[15,.6],[16.5,.62],[17.25,.72],[18,.9],[18.75,.95],[19.5,.8],[20.5,.6],[21.5,.4],[24,.25]];
-const BRUNCH=[[7,.5],[8,.8],[8.75,.97],[10,.92],[11,.75],[12,.66],[13,.6],[14,.55],[24,.4]];
+const BRUNCH=[[7,.5],[8,.8],[8.75,.97],[10,.92],[11,.78],[12.5,.72],[13.5,.6],[15,.45],[17,.4],[18,.42],[19.5,.28],[24,.2]];  // all-day breakfast: busy mornings, quieter evenings
 const US_HOL=/New Year's Day|MLK|Presidents|Memorial|Juneteenth|Independence|Labor Day|Veterans|Thanksgiving$|Thanksgiving weekend/;
 function usHoliday(y,m,d){if(m===7&&d===4)return "july4";if(m===12&&d===25)return "us";
   const cr=crowdFor(y,m,d);return cr.hol&&US_HOL.test(cr.reason)?"us":null}
@@ -573,7 +573,7 @@ function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cache
     const wait0=q/perSlot*15;arr*=Math.max(.3,1-Math.max(0,wait0-patience*.5)/patience); // long lines turn people away
     q=Math.max(0,q+arr-perSlot);
     const rho=Math.min(1,(arr+Math.min(q,perSlot))/perSlot);
-    const seat=harbor?(rho<.8?0:10*Math.min(1,(rho-.8)/.2)):rho<.32?0:4+8*Math.min(1,(rho-.32)/.68);                       // hunting for an open table
+    const seat=harbor||r.bigHall?(rho<.8?0:10*Math.min(1,(rho-.8)/.2)):rho<.32?0:4+8*Math.min(1,(rho-.32)/.68);  // a huge hall almost always has an open table                       // hunting for an open table
     out.push(harbor&&r.service==="host"&&rho>=.98&&q>perSlot*.5?-1:Math.min(cap,seat+q/perSlot*15))}  // -1: booked solid
   return dineCache[ck]=out;
 }

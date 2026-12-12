@@ -566,7 +566,7 @@ lands: [
    open/close in hours; close: null = park close. */
 dining: [
   { id: "casa-del-sol", img: "images/casa-del-sol.jpg", theme: { bg: "#fff3e3", ink: "#3b1d0e", accent: "#c2410c" }, seats: 420, turn: 40, util: .92, service: "qr", name: "Casa del Sol", font: "Sancreek", park: "lands", area: "earth", land: "America · Fiesta Plaza",
-    kind: "quick", cuisine: "Latin American", price: "$$", opened: "Mid 2017", open: 10.5, close: null, scene: "radiator",
+    kind: "quick", cuisine: "Latin American", price: "$$", opened: "Mid 2017", open: 11, close: null, scene: "radiator",
     desc: [
       "The flagship taco restaurant of Fiesta Plaza, celebrating food from every Spanish-speaking country: Mexican al pastor and birria tacos, Argentine and Colombian empanadas, Venezuelan arepas, Cuban sandwiches, Peruvian lomo saltado and Spanish paella.",
       "Many guests call these the best tacos in any theme park, and the patio overlooking the plaza's live bands is one of the most popular places to eat in Elemental Lands."
@@ -579,17 +579,18 @@ dining: [
       { group: "Drinks", items: [["Horchata", "", 5.49], ["Agua Fresca", "Watermelon or hibiscus", 4.99], ["Mexican Coca-Cola", "", 4.79]] }
     ] },
   { id: "maple-ridge", img: "images/maple-ridge.jpg", theme: { bg: "#fbf5ec", ink: "#3a2414", accent: "#b91c1c" }, seats: 280, turn: 50, util: 1.0, service: "qr", name: "Maple Ridge Pancake House", font: "Yellowtail", park: "lands", area: "earth", land: "America · Great North",
-    kind: "table", cuisine: "Canadian breakfast", price: "$$", opened: "Mid 2017", open: 8, close: 15, scene: "earth",
+    kind: "table", cuisine: "Canadian breakfast", price: "$$", opened: "Mid 2017", open: 8, close: 20, scene: "earth",
     desc: [
-      "A cozy log lodge in Great North serving breakfast from early entry through the afternoon. The flagship Maple Ridge Stack, three tall, fluffy buttermilk pancakes with whipped maple butter and real Canadian maple syrup, is known as some of the best pancakes on earth.",
+      "A cozy log lodge in Great North serving breakfast all day, from early entry until 8 PM. The flagship Maple Ridge Stack, three tall, fluffy buttermilk pancakes with whipped maple butter and real Canadian maple syrup, is known as some of the best pancakes on earth.",
       "The menu also features peameal bacon, breakfast poutine, Montreal-style bagels and butter tarts."
     ],
     menu: [
       { group: "Pancakes", items: [["The Maple Ridge Stack", "Three fluffy buttermilk pancakes, whipped maple butter, Canadian maple syrup", 14.99, "sig"], ["Blueberry Lake Pancakes", "Wild blueberries, lemon cream", 16.49], ["Maple Bacon Pancakes", "Candied bacon folded in and on top", 16.99], ["Chocolate Chip Pancakes", "", 15.49], ["Kids' Mini Stack", "With fruit and milk or juice", 9.49]] },
       { group: "Breakfast Plates", items: [["Great North Breakfast", "Two eggs, peameal bacon, maple sausage, potatoes, one pancake", 18.99], ["Breakfast Poutine", "Fries, cheese curds, gravy, sausage, fried egg", 16.49], ["Montreal Bagel & Lox", "Wood-fired bagel, smoked salmon, cream cheese, capers", 15.99], ["Maple French Toast", "Thick-cut brioche, maple custard", 15.49]] },
-      { group: "Treats & Drinks", items: [["Butter Tarts", "Two, classic Canadian", 6.99], ["Hot Chocolate", "", 5.49], ["Fresh Brewed Coffee", "", 3.99], ["Orange Juice", "", 4.79]] }
+      { group: "All-Day Canadian Classics", items: [["Montreal Smoked Meat Sandwich", "Hand-sliced smoked brisket piled on rye, yellow mustard, fries and a pickle", 17.49, "sig"], ["Peameal Bacon Sandwich", "Toronto-style cornmeal-crusted back bacon on a kaiser roll", 14.49], ["Classic Poutine", "Fries, squeaky cheese curds, rich gravy", 11.99], ["Tourtière", "Québec meat pie, a slice with fruit ketchup and a side salad", 15.99], ["Habitant Pea Soup", "Québec yellow split pea soup with a buttered roll", 8.99]] },
+      { group: "Treats & Drinks", items: [["Nanaimo Bar", "Coconut crumb base, custard, chocolate", 5.99], ["Butter Tarts", "Two, classic Canadian", 6.99], ["Hot Chocolate", "", 5.49], ["Fresh Brewed Coffee", "", 3.99], ["Orange Juice", "", 4.79]] }
     ] },
-  { id: "the-capitol", img: "images/the-capitol.jpg", theme: { bg: "#f4f6fb", ink: "#0f1d3d", accent: "#b91c1c" }, seats: 520, turn: 55, util: .9, holPull: { us: 1.3, july4: 1.55 }, holCap: { us: 60, july4: 70 }, service: "qr", name: "The Capitol", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
+  { id: "the-capitol", img: "images/the-capitol.jpg", theme: { bg: "#f4f6fb", ink: "#0f1d3d", accent: "#b91c1c" }, seats: 1100, turn: 55, util: .55, bigHall: true, holPull: { us: 1.75, july4: 2.2 }, holCap: { us: 60, july4: 70 }, service: "qr", name: "The Capitol", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
     kind: "table", cuisine: "American barbecue", price: "$$$", opened: "Mid 2017", open: 11.5, close: null, scene: "earth",
     desc: [
       "A grand barbecue hall inside the Capitol building in Liberty Square, with brick walls, white columns, chandeliers, long wooden tables and an open smokehouse kitchen.",
@@ -603,7 +604,7 @@ dining: [
       { group: "Drinks", items: [["Sweet Tea", "", 4.79], ["Fresh Lemonade", "", 5.49]] }
     ] },
   { id: "timberline", seats: 380, turn: 35, util: .95, service: "qr", theme: { bg: "#1f1a17", ink: "#f5efe8", accent: "#f97316" }, name: "Timberline Grill", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
-    kind: "quick", cuisine: "American grill", price: "$$", opened: "Late 2006", open: 10.5, close: null, scene: "earth",
+    kind: "quick", cuisine: "American grill", price: "$$", opened: "Late 2006", open: 11, close: null, scene: "earth",
     desc: [
       "A timber-framed ranger lodge in Tundra Forest built around a huge open-flame grill. If it can go on a grill, it's on the menu: burgers, steaks, ribs, chicken, sausages, skewers, fish and grilled sides.",
       "One of the park's original restaurants, it helped build the reputation for great food Elemental Lands has had since its first years."
