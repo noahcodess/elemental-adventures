@@ -30,7 +30,7 @@ rides: [
 { id: "cave-dweller", name: "Cave Dweller", font: "Michroma", minTemp: 40, park: "lands", area: "earth", land: "Tundra Forest",
   type: "Launched steel roller coaster", system: "Bolliger & Mabillard launched coaster system",
   kind: "thrill", opened: "Late 2006", img: "images/cave-dweller.jpg", ee: true, outdoor: true, family: false, flagship: true, rainMax: 2, wind: 40,
-  w5: 25, w8: 42, min: 10, max: 65, eeWd: 15, eeWe: 25, height: "48 in", duration: "3 min", thr: 5, fam: 2,
+  w5: 35, w8: 55, min: 10, max: 90, eeWd: 20, eeWe: 30, height: "48 in", duration: "3 min", thr: 5, fam: 2,
   desc: [
     "Cave Dweller opened with Elemental Lands in 2006 and remains one of the resort’s most iconic attractions. The science fiction-themed coaster takes guests through a hidden laboratory deep within a forest mountain range, where researchers attempt to retrieve a sample from the mysterious “Cave Dweller” creature.",
     "The coaster features one of the world’s largest drop tracks at approximately 64 feet, nearly double the height of most existing drop track systems. Following the drop sequence, the ride launches into a high-speed layout featuring inversions, rapid turns, and close encounters with the creature throughout the forest.",
@@ -72,7 +72,7 @@ rides: [
 { id: "flyin-europe", name: "Flyin’ Through Europe", font: "Cinzel:700", minTemp: 0, park: "lands", area: "earth", land: "Europe · Downtown",
   type: "Flying theater", system: "Motorbike-style flight seats in front of a giant dome screen (the Flight of Passage system)",
   kind: "thrill", opened: "December 9, 2026", openDate: "2026-12-09", ee: true, outdoor: false, family: true, flagship: true, isNew: true,
-  w5: 80, w8: 130, min: 40, max: 190, eeWd: 55, eeWe: 75, height: "44 in", duration: "About 5.5 min", thr: 4, fam: 4.5,
+  w5: 55, w8: 90, min: 30, max: 150, eeWd: 35, eeWe: 50, height: "44 in", duration: "About 5.5 min", thr: 4, fam: 4.5,
   desc: [
     "Flyin’ Through Europe opened in downtown Europe on December 9, 2026. Guests climb onto motorbike-style flight seats in front of a massive dome screen and soar across the continent, from the Alps and the Norwegian fjords to the canals of Venice and the rooftops of Paris.",
     "It uses the same ride system and capacity as Avatar Flight of Passage. The flight is about a minute longer, which costs a little capacity, but it means more of Europe on every tour. Riders feel everything: the seats breathe, lean and dive while wind, mist and scents sweep through the dome.",
@@ -112,7 +112,7 @@ rides: [
 { id: "skyspinner", name: "Skyspinner Carousel", font: "Sansita Swashed:700", park: "lands", area: "earth", land: "Wonder Gardens",
   type: "Carousel", system: "Large-scale family carousel",
   kind: "family", opened: "Mid 2026", ee: true, outdoor: true, family: true, rainMax: 0, wind: 30,
-  w5: 22, w8: 33, min: 5, max: 40, eeWd: 5, eeWe: 15, height: "Any height", duration: "3 min", thr: 1, fam: 5,
+  w5: 10, w8: 18, min: 5, max: 45, eeWd: 5, eeWe: 10, height: "Any height", duration: "3 min", thr: 1, fam: 5,
   desc: [
     "Skyspinner Carousel is a large-scale family carousel located at the center of Wonder Gardens. The attraction is surrounded by colorful flower gardens, decorative fountains, oversized landscaping features, and vibrant lighting packages that blend seamlessly with the whimsical atmosphere of the land.",
     "Guests board a variety of brightly colored mythical creatures, including fantasy birds, dragons, sea creatures, and other imaginative animals inspired by the themes of Wonder Gardens. Throughout the ride, animated lighting effects, music, and kinetic garden elements create a constantly moving environment filled with color and energy.",
@@ -548,9 +548,11 @@ lands: [
 ],
 
 /* Restaurants. Prices sit about $1–2 below comparable Disney and Universal restaurants.
-   kind: quick (counter service) or table. open/close in hours; close: null = park close. */
+   Like Universal: find your own table, scan the QR code, order, and it's brought to you. service: "qr" for that,
+   "host" for the fancy places where an attendant seats you. seats + turn (minutes per table) drive the line.
+   open/close in hours; close: null = park close. */
 dining: [
-  { id: "casa-del-sol", img: "images/casa-del-sol.jpg", theme: { bg: "#fff3e3", ink: "#3b1d0e", accent: "#c2410c" }, name: "Casa del Sol", font: "Sancreek", park: "lands", area: "earth", land: "America · Fiesta Plaza",
+  { id: "casa-del-sol", img: "images/casa-del-sol.jpg", theme: { bg: "#fff3e3", ink: "#3b1d0e", accent: "#c2410c" }, seats: 420, turn: 40, util: .92, service: "qr", name: "Casa del Sol", font: "Sancreek", park: "lands", area: "earth", land: "America · Fiesta Plaza",
     kind: "quick", cuisine: "Latin American", price: "$$", opened: "Mid 2017", open: 10.5, close: null, scene: "radiator",
     desc: [
       "The flagship taco restaurant of Fiesta Plaza, celebrating food from every Spanish-speaking country: Mexican al pastor and birria tacos, Argentine and Colombian empanadas, Venezuelan arepas, Cuban sandwiches, Peruvian lomo saltado and Spanish paella.",
@@ -563,7 +565,7 @@ dining: [
       { group: "Sides & Sweets", items: [["Chips & Salsa Trio", "", 6.99], ["Elote", "Grilled street corn, cotija, chili", 6.49], ["Churros", "Cinnamon sugar, chocolate sauce", 7.49], ["Tres Leches Cake", "", 6.99]] },
       { group: "Drinks", items: [["Horchata", "", 5.49], ["Agua Fresca", "Watermelon or hibiscus", 4.99], ["Mexican Coca-Cola", "", 4.79]] }
     ] },
-  { id: "maple-ridge", img: "images/maple-ridge.jpg", theme: { bg: "#fbf5ec", ink: "#3a2414", accent: "#b91c1c" }, name: "Maple Ridge Pancake House", font: "Yellowtail", park: "lands", area: "earth", land: "America · Great North",
+  { id: "maple-ridge", img: "images/maple-ridge.jpg", theme: { bg: "#fbf5ec", ink: "#3a2414", accent: "#b91c1c" }, seats: 280, turn: 50, util: 1.0, service: "qr", name: "Maple Ridge Pancake House", font: "Yellowtail", park: "lands", area: "earth", land: "America · Great North",
     kind: "table", cuisine: "Canadian breakfast", price: "$$", opened: "Mid 2017", open: 8, close: 15, scene: "earth",
     desc: [
       "A cozy log lodge in Great North serving breakfast from early entry through the afternoon. The flagship Maple Ridge Stack, three tall, fluffy buttermilk pancakes with whipped maple butter and real Canadian maple syrup, is known as some of the best pancakes on earth.",
@@ -574,11 +576,11 @@ dining: [
       { group: "Breakfast Plates", items: [["Great North Breakfast", "Two eggs, peameal bacon, maple sausage, potatoes, one pancake", 18.99], ["Breakfast Poutine", "Fries, cheese curds, gravy, sausage, fried egg", 16.49], ["Montreal Bagel & Lox", "Wood-fired bagel, smoked salmon, cream cheese, capers", 15.99], ["Maple French Toast", "Thick-cut brioche, maple custard", 15.49]] },
       { group: "Treats & Drinks", items: [["Butter Tarts", "Two, classic Canadian", 6.99], ["Hot Chocolate", "", 5.49], ["Fresh Brewed Coffee", "", 3.99], ["Orange Juice", "", 4.79]] }
     ] },
-  { id: "the-capitol", img: "images/the-capitol.jpg", theme: { bg: "#f4f6fb", ink: "#0f1d3d", accent: "#b91c1c" }, draw: .75, name: "The Capitol", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
+  { id: "the-capitol", img: "images/the-capitol.jpg", theme: { bg: "#f4f6fb", ink: "#0f1d3d", accent: "#b91c1c" }, seats: 520, turn: 55, util: .9, holPull: { us: 1.3, july4: 1.55 }, holCap: { us: 60, july4: 70 }, service: "qr", name: "The Capitol", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
     kind: "table", cuisine: "American barbecue", price: "$$$", opened: "Mid 2017", open: 11.5, close: null, scene: "earth",
     desc: [
-      "An upscale barbecue restaurant inside a grand Capitol-style building in Liberty Square, with marble halls, presidential portraits and an open smokehouse kitchen.",
-      "It serves slow-smoked Texas brisket, St. Louis ribs, Carolina pulled pork and prime rib, along with the famous Presidential Platter for two. It's one of the most expensive restaurants at Elemental Lands and one of the hardest reservations to get."
+      "A grand barbecue hall inside the Capitol building in Liberty Square, with brick walls, white columns, chandeliers, long wooden tables and an open smokehouse kitchen.",
+      "It serves slow-smoked Texas brisket, St. Louis ribs, Carolina pulled pork and prime rib, along with the famous Presidential Platter for two. Grab a table, scan to order and the food comes out fast. It's one of the priciest spots in Elemental Lands, and on American holidays the line outside can stretch past an hour, up to 70 minutes on the Fourth of July."
     ],
     menu: [
       { group: "Starters", items: [["Burnt Ends", "Brisket point, house sauce", 18], ["Smoked Wings", "Dry rub, Alabama white sauce", 17], ["Skillet Cornbread", "Honey butter", 11]] },
@@ -587,7 +589,7 @@ dining: [
       { group: "Sides & Desserts", items: [["Mac & Cheese, Baked Beans, Collard Greens or Coleslaw", "Each", 7], ["Pecan Pie", "Bourbon caramel", 11], ["Banana Pudding", "", 10]] },
       { group: "Drinks", items: [["Sweet Tea", "", 4.79], ["Fresh Lemonade", "", 5.49]] }
     ] },
-  { id: "timberline", draw: .85, theme: { bg: "#1f1a17", ink: "#f5efe8", accent: "#f97316" }, name: "Timberline Grill", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
+  { id: "timberline", seats: 380, turn: 35, util: .95, service: "qr", theme: { bg: "#1f1a17", ink: "#f5efe8", accent: "#f97316" }, name: "Timberline Grill", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
     kind: "quick", cuisine: "American grill", price: "$$", opened: "Late 2006", open: 10.5, close: null, scene: "earth",
     desc: [
       "A timber-framed ranger lodge in Tundra Forest built around a huge open-flame grill. If it can go on a grill, it's on the menu: burgers, steaks, ribs, chicken, sausages, skewers, fish and grilled sides.",

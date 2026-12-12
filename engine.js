@@ -139,13 +139,17 @@ function horrorNight(y,m,d){const dow=dowOf(y,m,d),key=y*10000+m*100+d,start=y*1
 function hoursFor(park,y,m,d){
   const dow=dowOf(y,m,d),c=crowdFor(y,m,d).score;
   let close=(dow===5||dow===6||dow===0)?22:21;if(c>=9.5)close+=1;if(m===12&&d===31)close=24;
-  return {ee:park.earlyEntry?8:null,open:9,close,horror:park.id==="lands"&&horrorNight(y,m,d)};
+  const doy=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),dst=keyOf({y,m,d})>=y*10000+300+nthDow(y,3,0,2)&&keyOf({y,m,d})<y*10000+1100+nthDow(y,11,0,1);
+  return {ee:park.earlyEntry?8:null,open:9,close,horror:park.id==="lands"&&horrorNight(y,m,d),doy,dst};
 }
 
 /* ── Time of day: families leave at dinner, thrill lines hold later on weekends ── */
+/* Sunset at DeLand by date (local clock, daylight saving from mid March to early November).
+   Kids and family rides empty out after dark as families head to dinner, shows and hotels. */
+function sunsetOf(hours){const doy=hours.doy||172,dst=hours.dst;return 18.49+.93*Math.sin(2*Math.PI*(doy-80)/365)+(dst?1:0)}
 function todMult(r,h,hours,dow){
   const wk=dow===5||dow===6||dow===0,c=hours.close;let k;
-  if(r.family)k=[[8,.5],[9,.6],[10,.73],[11,.85],[12,.96],[12.5,1],[16.5,1],[17,.9],[18,.7],[19,.52],[19.5,.44],[c,.38]];
+  if(r.kind==="family"){const ss=sunsetOf(hours);k=[[8,.5],[9,.6],[10,.73],[11,.85],[12,.96],[12.5,1],[Math.min(16.5,ss-1),1],[ss-.5,.92],[ss+.5,.68],[ss+1.5,.5],[ss+2.5,.42],[Math.max(c,ss+2.6),.38]]}
   else if(wk)k=[[8,.5],[9,.6],[10,.73],[11,.85],[12,.96],[12.5,1],[17.5,1],[19,.86],[20,.68],[c-1,.52],[c,.44]];
   else k=[[8,.5],[9,.6],[10,.73],[11,.85],[12,.96],[12.5,1],[16.5,1],[18.5,.78],[19.5,.63],[c-1,.52],[c,.44]];
   k=k.filter((p,i)=>i===0||p[0]>k[i-1][0]);
@@ -331,7 +335,7 @@ const rate=r=>r.delay?(r.delay.perWeek?r.delay.perWeek/7:(r.delay.perMonth||0)/3
 const openDi=r=>{if(!r.openDate)return null;const [y,m,d]=r.openDate.split("-").map(Number);return dayIndex({y,m,d})};
 function ageDays(r,di){const o=openDi(r);return o==null?null:di-o}
 function newMult(r,di){const a=ageDays(r,di);return a==null||a<0?1:1+4*Math.exp(-a/75)}
-function hypeMult(r,di){const a=ageDays(r,di);return a==null||a<0?1:1+.45*Math.exp(-a/100)}
+function hypeMult(r,di){const a=ageDays(r,di);return a==null||a<0?1:1+.6*Math.exp(-a/60)}
 function notOpenYet(r,di){const a=ageDays(r,di);return a!=null&&a<0}
 function newRideSpread(park,di){return D.rides.some(x=>x.park===park.id&&x.flagship&&ageDays(x,di)!=null&&ageDays(x,di)>=0&&ageDays(x,di)<365)}
 const sevCache={},freshCache={};
@@ -474,29 +478,50 @@ function waitAt(r,park,c,h,o){
 }
 
 /* ── 9b DINING & HOTELS ──────────────────────────────────────────────
-   There's almost always a short line: 5 to 10 minutes through the day, even on a quiet Wednesday.
-   Lunch (12 to 1) and dinner (6 to 7) peaks run about 15 minutes, 20 at most on a normal day,
-   and 30 only at the peak of the very busiest days. Rain sends people inside to eat.
-   Walk-ins happen early in the morning and late at night.
-   Hotels post tonight's share of rooms booked. */
-const MEAL=[[7,.2],[8,.4],[9,.35],[10,.3],[11,.45],[11.75,.85],[12.25,1],[13,.8],[13.5,.5],[14,.42],[15,.35],[16.5,.35],[17.25,.55],[18,.9],[18.75,1],[19.5,.65],[20.5,.4],[21.5,.25],[24,.15]];
-const BRUNCH=[[7,.35],[8,.75],[8.75,1],[10,.95],[11,.65],[12,.55],[13,.45],[14,.35],[24,.3]];
-const DINE_MAX=[[1,11],[4,13],[5,14],[7,16],[8,18],[9,21],[9.6,23],[10,26]]; // a typical peak line at each crowd score
+   Restaurants work like Universal's: you find your own table, scan the QR code, order, and food comes to
+   you. Only the fancier places (service:"host") seat you with an attendant. When every table is taken,
+   parties wait outside until one opens. So the posted wait comes from seats vs. people who want to eat:
+     • each restaurant has seats and an average table time (QR ordering keeps it fast)
+     • guests in the park × how hungry the park is at that hour × the restaurant's pull = parties arriving
+     • when arrivals outrun open tables a line builds; people give up on long lines and eat elsewhere
+   That gives 5 to 10 minutes most of the day, about 15 at lunch and dinner, 20 to 30 on busy days.
+   45 is the absolute cap; The Capitol (American barbecue) can reach 60 on American holidays and 70 on July 4th. */
+const MEAL=[[7,.3],[8,.5],[9,.5],[10,.5],[11,.65],[11.75,.85],[12.25,.97],[13,.9],[13.5,.75],[14,.66],[15,.6],[16.5,.62],[17.25,.72],[18,.9],[18.75,.95],[19.5,.8],[20.5,.6],[21.5,.4],[24,.25]];
+const BRUNCH=[[7,.5],[8,.8],[8.75,.97],[10,.92],[11,.75],[12,.66],[13,.6],[14,.55],[24,.4]];
+const US_HOL=/New Year's Day|MLK|Presidents|Memorial|Juneteenth|Independence|Labor Day|Veterans|Thanksgiving$|Thanksgiving weekend/;
+function usHoliday(y,m,d){if(m===7&&d===4)return "july4";if(m===12&&d===25)return "us";
+  const cr=crowdFor(y,m,d);return cr.hol&&US_HOL.test(cr.reason)?"us":null}
+const dineCache={};
+function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cached
+  const ck=r.id+"|"+c.key;if(dineCache[ck])return dineCache[ck];
+  const park=RES.parks.find(p=>p.id===r.park),hours=hoursFor(park,c.y,c.m,c.d),di=dayIndex(c),hol=usHoliday(c.y,c.m,c.d);
+  const perSlot=r.seats/(r.turn/15),curve=r.id==="maple-ridge"?BRUNCH:MEAL;  // guests seated per 15 minutes
+  const ref=31000*.95;                                                       // guests in park at lunch on an average day
+  const pull=r.util*(r.holPull&&hol?r.holPull[hol]:1);
+  const cap=r.holCap&&hol?r.holCap[hol]:45,patience=r.holCap&&hol?40:20;    // minutes before most people walk away
+  const out=[];let q=0;
+  for(let s=0;s<96;s++){const h=s/4;
+    if(h<r.open||h>=(r.close==null?hours.close:Math.min(r.close,hours.close))){q=0;out.push(null);continue}
+    const g=guests(park,c,h).now,w=wxDay(di)[s];
+    let arr=perSlot*pull*Math.pow(g/ref,.75)*interp(curve,h)*(w&&w.rain>=1?1.12:1)*(1+.1*smoothNoise(r.id,di*96+s));
+    const wait0=q/perSlot*15;arr*=Math.max(.3,1-Math.max(0,wait0-patience*.5)/patience); // long lines turn people away
+    q=Math.max(0,q+arr-perSlot);
+    const rho=Math.min(1,(arr+Math.min(q,perSlot))/perSlot);
+    const seat=rho<.32?0:4+8*Math.min(1,(rho-.32)/.68);                       // hunting for an open table
+    out.push(Math.min(cap,seat+q/perSlot*15))}
+  return dineCache[ck]=out;
+}
 function diningStatus(r,c){
   const park=RES.parks.find(p=>p.id===r.park),hours=hoursFor(park,c.y,c.m,c.d),close=r.close==null?hours.close:Math.min(r.close,hours.close),h=c.h;
   if(h<r.open)return {st:"closed",label:"Opens "+fmtShort(r.open),close};
   if(h>=close)return {st:"closed",label:r.close?"Closed for today":"Closed",close};
-  const cr=crowdFor(c.y,c.m,c.d),di=dayIndex(c),s=slotOf(h),w=wxDay(di)[s],busyDay=cr.score>=8;
-  const peak=interp(DINE_MAX,cr.score)*Math.min(1.1,weatherDay(di).f)*(w&&w.rain>=1?1.15:1)*(r.draw||1);
-  const raw=interp(r.id==="maple-ridge"?BRUNCH:MEAL,Math.floor(h*4)/4)*peak*(1+.12*smoothNoise(r.id,di*96+s));
-  const wait=raw<3.5?0:Math.min(cr.score>=9.5?30:busyDay?25:20,Math.max(5,Math.round(raw/5)*5));
-  const label=r.kind==="quick"?"min line":"min wait";
-  return !wait?{st:"open",wait:0,label:"Walk in",close}:{st:"open",wait,label,close};
+  const raw=dineDay(r,c)[slotOf(h)]||0,wait=raw<3?0:Math.max(5,Math.round(raw/5)*5);
+  return !wait?{st:"open",wait:0,label:"Walk in",close}:{st:"open",wait,label:"min wait",close};
 }
 function hotelOccupancy(ht,c){ // tonight
   if(ht.closed)return null;
   const cr=crowdFor(c.y,c.m,c.d),dow=dowOf(c.y,c.m,c.d);
-  let o=interp([[1,.55],[3,.66],[5,.8],[7,.9],[8,.94],[10,.995]],cr.score)+({Value:.03,Moderate:0,Deluxe:-.03}[ht.tier]||0)+(ht.occAdj||0);
+  let o=interp([[1,.58],[3,.7],[5,.81],[7,.88],[8,.91],[9,.94],[10,.975]],cr.score)+({Value:.02,Moderate:0,Deluxe:-.03}[ht.tier]||0)+(ht.occAdj||0);
   if(ht.id==="gearline"&&c.m>=6&&c.m<=8)o+=.05;                         // Elemental Explorers Camp season
   if(dow===5||dow===6)o+=.03;
   o=Math.min(1,Math.max(.4,o+(rnd("occ|"+ht.id+"|"+(c.y*10000+c.m*100+c.d))-.5)*.04));
