@@ -19,14 +19,18 @@
    ════════════════════════════════════════════════════════════════════ */
 (function(){
 "use strict";
-const D=window.EA_DATA||{rides:[],shows:[],hotels:[],resorts:{},comingSoon:[]};
-const RES=D.resorts.jacksonville;
+const D0=window.EA_DATA||{rides:[],shows:[],hotels:[],resorts:{},comingSoon:[]};
+/* Each resort runs its own copy of the core: its own clock and time zone, calendar, weather and
+   caches. Jacksonville → window.EA_CORE, Elemental L.A. → window.EA_CORE_LA. */
+function makeCore(KEY,D){
+const RES=D.resorts[KEY];
+const JAX=RES.id==="jacksonville",SOCAL=RES.weather==="socal";
 
 /* ── 1 TUNING ─────────────────────────────────────────────────────── */
 const TUNING={
   // Guests. Annual attendance is about avg × 365. For scale, in 2024 Magic Kingdom drew 17.8M
   // (~49k a day) and Universal Studios Florida 9.5M (~26k a day), per TEA/AECOM.
-  parks:{ lands:{avg:33000,cap:80000}, beta:{avg:15000,cap:34000} },
+  parks:{ lands:{avg:33000,cap:80000}, beta:{avg:15000,cap:34000}, universe:{avg:30000,cap:62000} },
   attendanceByScore:[[1,.5],[3,.72],[5,.95],[7,1.25],[8,1.45],[9,1.7],[10,2.0]],
   // Delays
   delaysPerDay:1.5, maxDelays:2, thirdDelayChance:.07, morningFaultShare:.3,
@@ -36,7 +40,7 @@ const TUNING={
   lightningHoldSlots:2,      // outdoor rides stay closed 30 min after the last strike
   liveRefreshMin:15,         // AccuWeather current conditions
   liveHourlyRefreshMin:30,   // AccuWeather hourly forecast
-  locationKey:"332322"       // AccuWeather key for DeLand, FL
+  locationKey:RES.accuKey||"332322"   // AccuWeather key: DeLand, FL (Jacksonville) or Downtown L.A.
 };
 
 /* ── 2 UTILITIES ──────────────────────────────────────────────────── */
@@ -71,6 +75,7 @@ function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=
 const yearCache={};
 function eventsFor(y){
   if(yearCache[y])return yearCache[y];
+  if(!JAX)return yearCache[y]=eventsLA(y);
   const ev=[],K=(m,d)=>y*10000+m*100+d;
   const add=(a,b,s,name,kind)=>ev.push({a,b,s,name,kind:kind||"holiday"});
   const span=(m,d,from,to,s,name,kind)=>add(keyOf(shift(y,m,d,from)),keyOf(shift(y,m,d,to)),s,name,kind);
@@ -107,6 +112,24 @@ function eventsFor(y){
   yearCache[y]=ev;return ev;
 }
 const BASE=[0,4,3,5,6,4,6,7,5,3,6,5,7];
+/* Elemental L.A. calendar: Southern California patterns (summer and the holidays lead, California
+   spring breaks run late March into April, September to mid-October and January are quiet) plus a
+   first-years boost because Elemental Universe is brand new (opened early 2026). */
+const BASE_LA=[0,4,4,5.5,6,4.5,6.5,7,6,4,4.5,5,6];
+function eventsLA(y){
+  const ev=[],K=(m,d)=>y*10000+m*100+d,add=(a,b,s,name,kind)=>ev.push({a,b,s,name,kind:kind||"holiday"});
+  const span=(m,d,from,to,s,name,kind)=>add(keyOf(shift(y,m,d,from)),keyOf(shift(y,m,d,to)),s,name,kind);
+  add(K(6,12),K(8,16),7.5,"Summer break","season");add(K(10,1),K(10,31),6,"Halloween season","season");add(K(11,20),K(12,19),7,"Holiday season","season");
+  [[1,7,2,12],[2,24,3,14],[4,26,5,20],[8,24,9,30],[12,1,12,6]].forEach(q=>add(K(q[0],q[1]),K(q[2],q[3]),0,"Quiet window","quiet"));
+  add(K(1,1),K(1,1),9.5,"New Year's Day");add(K(1,2),K(1,4),8,"Winter break");add(K(7,1),K(7,6),9.5,"Independence Day week");
+  add(K(12,20),K(12,23),8.5,"Winter break begins");add(K(12,24),K(12,30),10,"Christmas week");add(K(12,31),K(12,31),10,"New Year's Eve");
+  const monday=(m,n,s,name)=>{const d=nthDow(y,m,1,n);span(m,d,-2,0,s,name+" weekend");span(m,d,-3,-3,Math.max(6.5,s-1.5),name+" weekend starts")};
+  monday(1,3,8,"MLK Day");monday(2,3,8.5,"Presidents' Day");monday(5,-1,8.5,"Memorial Day");monday(9,1,7,"Labor Day");
+  {const t=nthDow(y,11,4,4);span(11,t,-6,-2,7.5,"Thanksgiving week");span(11,t,-1,2,9,"Thanksgiving");span(11,t,3,3,7.5,"Thanksgiving weekend")}
+  {const e=easter(y);add(K(3,21),K(4,19),8,"California spring breaks","season");span(e.m,e.d,-8,1,9,"Easter week")}
+  span(2,nthDow(y,2,0,2),0,0,-1,"Super Bowl Sunday","adj");
+  return ev;
+}
 const crowdCache={};
 function crowdFor(y,m,d){
   const key=y*10000+m*100+d;if(crowdCache[key])return crowdCache[key];
@@ -117,13 +140,14 @@ function crowdFor(y,m,d){
     else if(e.kind==="season"){if(!season||e.s>season.s)season=e}
     else if(e.kind==="quiet")quiet=true;
     else if(e.kind==="adj"){adj+=e.s;if(!adjName||Math.abs(e.s)>=.8)adjName=e.name}}
-  if(horrorNight(y,m,d)&&(dow===5||dow===6)){adj+=.5;adjName=adjName||"Horror Nights weekend"}
+  if(JAX&&horrorNight(y,m,d)&&(dow===5||dow===6)){adj+=.5;adjName=adjName||"Horror Nights weekend"}
   let s,reason;
   if(hol){s=hol.s;reason=hol.name}
   else if(quiet){s=dow===5||dow===6||dow===0?4:3;reason="One of the quietest weeks of the year"}
   else if(season){s=season.s;reason=season.name}
-  else{s=BASE[m];reason=MON[m-1]+" average"}
+  else{s=(JAX?BASE:BASE_LA)[m];reason=MON[m-1]+" average"}
   if(!quiet){const mod=[.7,.5,-.5,-.5,-.3,1,.4][dow];s+=s>=9.5?mod*.3:mod}
+  if(!JAX)s+=y<=2026?.6:y===2027?.25:0;   // Elemental Universe is new: a first-years boost
   s+=adj;if(adjName&&(!hol||Math.abs(adj)>=.8))reason=hol&&adjName!==hol.name?hol.name+" · "+adjName:adjName;
   s=Math.max(1,Math.min(10,s));
   if(!hol&&!quiet&&dow===5&&!adjName)reason+=" · Fridays are the busiest day";
@@ -140,13 +164,13 @@ function hoursFor(park,y,m,d){
   const dow=dowOf(y,m,d),c=crowdFor(y,m,d).score;
   let close=(dow===5||dow===6||dow===0)?22:21;if(c>=9.5)close+=1;if(m===12&&d===31)close=24;
   const doy=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),dst=keyOf({y,m,d})>=y*10000+300+nthDow(y,3,0,2)&&keyOf({y,m,d})<y*10000+1100+nthDow(y,11,0,1);
-  return {ee:park.earlyEntry?8:null,open:9,close,horror:park.id==="lands"&&horrorNight(y,m,d),doy,dst};
+  return {ee:park.earlyEntry?8:null,open:9,close,horror:JAX&&park.id==="lands"&&horrorNight(y,m,d),doy,dst};
 }
 
 /* ── Time of day: families leave at dinner, thrill lines hold later on weekends ── */
 /* Sunset at DeLand by date (local clock, daylight saving from mid March to early November).
    Kids and family rides empty out after dark as families head to dinner, shows and hotels. */
-function sunsetOf(hours){const doy=hours.doy||172,dst=hours.dst;return 18.49+.93*Math.sin(2*Math.PI*(doy-80)/365)+(dst?1:0)}
+function sunsetOf(hours){const doy=hours.doy||172,dst=hours.dst;return (SOCAL?17.96+1.18*Math.sin(2*Math.PI*(doy-80)/365):18.49+.93*Math.sin(2*Math.PI*(doy-80)/365))+(dst?1:0)}
 function todMult(r,h,hours,dow){
   const wk=dow===5||dow===6||dow===0,c=hours.close;let k;
   if(r.kind==="family"){const ss=sunsetOf(hours);k=[[8,.5],[9,.6],[10,.73],[11,.85],[12,.96],[12.5,1],[Math.min(16.5,ss-1),1],[ss-.5,.92],[ss+.5,.68],[ss+1.5,.5],[ss+2.5,.42],[Math.max(c,ss+2.6),.38]]}
@@ -171,8 +195,28 @@ function dayNoise(tag,di){const f=di/4,i=Math.floor(f),t=f-i,e=t*t*(3-2*t),a=rnd
 function coldSnap(di,m){ // a few real cold snaps each winter (highs in the 40s and 50s)
   if(![12,1,2].includes(m))return 0;const lead=[0,1,2].map(k=>rnd("snap|"+(di-k))<.035?1:0);return lead[0]?16:lead[1]?12:lead[2]?6:0}
 const simCache={};
+/* Downtown Los Angeles: mild all year, almost no summer rain, a handful of winter storms,
+   "June gloom" mornings of low cloud and mist, and Santa Ana wind days in fall and winter that
+   blow hot, dry and gusty. Thunder is rare. */
+const NORM_LA={hi:[0,68,69,70,73,75,79,84,85,83,79,73,68],lo:[0,48,50,52,55,59,62,65,66,65,60,52,47]};
+function simDayLA(di){
+  const o=fromIndex(di),m=o.m,R=rng("wxla|"+di),anom=dayNoise("wxla|",di)*4;
+  const gloom=R()<[0,.05,.05,.1,.25,.5,.7,.4,.2,.1,.05,.05,.05][m],ana=!gloom&&R()<[0,.07,.06,.03,.01,0,0,0,0,.02,.08,.09,.08][m];
+  const wet=!ana&&R()<[0,.2,.2,.16,.07,.02,0,.005,.005,.01,.05,.1,.17][m];
+  const hi=NORM_LA.hi[m]+anom+(ana?9:0)-(gloom?3:0)-(wet?6:0),lo=NORM_LA.lo[m]+anom*.7+(ana?4:0);
+  let rs=0,re=0,rint=1,lt=false;if(wet){rs=R()*16+3;re=rs+2+R()*7;rint=R()<.18?3:R()<.55?2:1;lt=R()<.08}
+  const burnOff=gloom?10+R()*2.5:0,slots=[];
+  for(let s=0;s<96;s++){const h=s/4+.125;
+    const f=h>=6.5&&h<=15?.5-.5*Math.cos(Math.PI*(h-6.5)/8.5):.5+.5*Math.cos(Math.PI*((h<6.5?h+24:h)-15)/15.5);
+    const breeze=h>=12&&h<=18?10+R()*8:4+R()*6;let gust=ana&&h>=6&&h<=20?32+R()*16:breeze,rain=0,cloud=R()*.25,fog=false;
+    if(gloom&&h<burnOff){cloud=1;fog=h>4&&h<burnOff-1.2}
+    if(wet&&h>=rs-1&&h<re+1){cloud=1}if(wet&&h>=rs&&h<re){rain=rint;gust=Math.max(gust,18+R()*10)}
+    slots.push({temp:Math.round(lo+(hi-lo)*f),rain,lt:wet&&lt&&h>=rs&&h<rs+.75,gust:Math.round(gust),wind:Math.round(gust*.6),cloud:Math.min(1,cloud),fog})}
+  return slots;
+}
 function simDay(di){
   if(simCache[di])return simCache[di];
+  if(SOCAL)return simCache[di]=simDayLA(di);
   const o=fromIndex(di),m=o.m,R=rng("wx|"+di),anom=dayNoise("wxa|",di)*5,snap=coldSnap(di,m),hi=NORM.hi[m]+anom-snap,lo=NORM.lo[m]+anom*.8-snap,ev=[];
   const storm=stormFor(RES,o.y,o.m,o.d);
   if(storm){ev.push({a:storm.start-.33,b:storm.start,rain:1});ev.push({a:storm.start,b:storm.end,rain:3,lt:true,gust:28+R()*18,cool:9});ev.push({a:storm.end,b:storm.end+.5,rain:1,cool:9})}
@@ -193,7 +237,7 @@ function simDay(di){
 }
 
 const LIVE={current:null,currentAt:null,hourly:null,error:null,version:0,source:null,obsLog:null};
-function logKey(di){return "ea_wxlog_"+di}
+function logKey(di){return "ea_wxlog_"+(JAX?"":KEY+"_")+di}
 function readLog(di){let log={};try{log=JSON.parse(localStorage.getItem(logKey(di))||"{}")}catch(e){}
   if(LIVE.obsLog&&LIVE.obsLog.di===di)Object.assign(log,LIVE.obsLog.slots);return log}
 function writeLog(di,log){try{localStorage.setItem(logKey(di),JSON.stringify(log))}catch(e){}}
@@ -271,7 +315,7 @@ function daySummary(di){ // park-hours weather for any day (live forecast when i
   return {hi:Math.max(...temps),lo:Math.min(...temps),cond}}
 function seasonOf(c){ // decorations: Horror Nights season and the holidays
   const key=c.y*10000+c.m*100+c.d,hhnStart=c.y*10000+900+nthDow(c.y,9,5,1);
-  if(key>=hhnStart&&key<=c.y*10000+1031)return {id:"halloween",hhnTonight:horrorNight(c.y,c.m,c.d),msg:c.m===10?"Happy Halloween from Elemental":"Horror Nights season is here"};
+  if(JAX&&key>=hhnStart&&key<=c.y*10000+1031)return {id:"halloween",hhnTonight:horrorNight(c.y,c.m,c.d),msg:c.m===10?"Happy Halloween from Elemental":"Horror Nights season is here"};
   if((c.m===11&&c.d>=20)||c.m===12||(c.m===1&&c.d===1))return {id:"holiday",msg:c.m===12&&(c.d===24||c.d===25)?"Merry Christmas from Elemental":c.m===1||c.d===31?"Happy New Year from Elemental":"Happy Holidays from Elemental"};
   return null}
 function wxSource(){const c=C();return liveActive(dayIndex(c))?{live:true,label:"Live from "+(LIVE.source||"AccuWeather"),at:LIVE.currentAt}:{live:false,label:"Elemental weather model",error:LIVE.error}}
@@ -589,11 +633,17 @@ function statusOf(r,c){
 }
 
 /* ── 11 PUBLIC API ────────────────────────────────────────────────── */
-window.EA_CORE={TUNING,RES,C,
+return {TUNING,RES,C,
   hash,rng,rnd,dowOf,shift,keyOf,dayIndex,fromIndex,clockIn,DOW,DOW1,MON,fmtTime,fmtShort,minsSince,dayName,slotOf,
   crowdFor,crowdLabel,crowdColor,horrorNight,hoursFor,
   wxDay,simDay,wxNow,condOf,wxBlock,wxSource,feedLive,feedRows,feedError,LIVE,
   weatherDay,retention,guests,daySummary,seasonOf,sunsetOf,harborGuests,harborHours,venueOpen,venueClose,harborNight,newMult,hypeMult,ageDays,
   severeFor,maintFor,delaysFor,downIds,
   diningStatus,hotelOccupancy,showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,parkOf};
+}
+window.EA_CORE=makeCore("jacksonville",D0);
+if(D0.resorts&&D0.resorts.la&&D0.la){
+  const LA=D0.la,laRides=LA.rides.map(r=>Object.assign({park:"universe",area:r.world,land:(LA.worlds.find(w=>w.id===r.world)||{}).name||""},r));
+  window.EA_CORE_LA=makeCore("la",Object.assign({},D0,{rides:laRides,shows:[],dining:[],hotels:[],comingSoon:[]}));
+}
 })();

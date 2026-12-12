@@ -41,6 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .num{font-family:"Sofia Sans Condensed","Instrument Sans",sans-serif;font-variant-numeric:tabular-nums}
 .gut{padding-left:max(4.5vw,16px,env(safe-area-inset-left,0px));padding-right:max(4.5vw,16px,env(safe-area-inset-right,0px))}
 #app{max-width:760px;margin:0 auto;min-height:100svh;padding-bottom:calc(104px + var(--safe-b))}
+#app,#view{overflow-x:clip}
 #app.home{padding-bottom:40px}
 .press{transition:transform .38s cubic-bezier(.2,.9,.25,1.2),background-color .2s}
 .press:active{transform:scale(.97);transition:transform .09s ease-out}
@@ -628,15 +629,24 @@ const SCREENS={
   hotels:{t:"Hotels"},
   harbor:{t:"The Harbor",sub:"Elemental Jacksonville"},
   la:{t:"Elemental L.A.",sub:"Los Angeles, California"},
+  universe:{t:"Elemental Universe",sub:"Elemental L.A."},
+  lawaits:{t:"Wait Times",sub:"Elemental L.A."},
+  lahotels:{t:"Hotels",sub:"Elemental L.A."},
   laworld:{t:p=>D.la.worlds.find(w=>w.id===p.w).name.replace("Minecraft Universe: ","").replace("Star Wars: ",""),sub:"Elemental Universe"},
   crowds:{t:"Crowd Calendar"}
 };
 /* One bottom bar everywhere. Buttons never move; a highlight slides to the section you're in. */
-const NAV=["parks","waits","shows","dining"],TAB={parks:"parks",area:"parks",waits:"waits",shows:"shows",dining:"dining"};
+const NAV=["parks","waits","shows","dining"],NAV_LA=["universe","lawaits","lahotels","laweather"],
+  TAB={parks:"parks",area:"parks",waits:"waits",shows:"shows",dining:"dining",universe:"universe",laworld:"universe",lawaits:"lawaits",lahotels:"lahotels"};
+const isLA=()=>S.stack[0]&&S.stack[0].s==="la";
 const NAVI={
   parks:["Parks",'<path pathLength="1" d="M2 15.5c2.6 0 3.6-9.5 7-9.5s3.6 7.5 6.5 7.5S19 8 22 8"/><path pathLength="1" d="M5 20v-6M9 20V8M14.5 20v-5.5M19 20V10M2 20h20"/>'],
   waits:["Waits",'<circle pathLength="1" cx="12" cy="13" r="8"/><path class="hand" pathLength="1" d="M12 9v4l3 2"/><path pathLength="1" d="M9 2.5h6"/>'],
   shows:["Shows",'<path pathLength="1" d="M2 3h20M3 3.5q3 3.5 6 0q3 3.5 6 0q3 3.5 6 0"/><path pathLength="1" d="M3.5 6V21h4.5c-1.4-2.2-1.9-4.6-1.7-7 1.3-1.8 2.3-4 2.7-6.6"/><path pathLength="1" d="M20.5 6V21H16c1.4-2.2 1.9-4.6 1.7-7-1.3-1.8-2.3-4-2.7-6.6"/>'],
+  universe:["Universe",'<circle pathLength="1" cx="12" cy="12" r="4.5"/><path pathLength="1" d="M3.5 15.5c-2-3.4 3-8 9.5-10.4S22 4.6 20.5 8 15 15.5 8.6 18 1.8 18.6 3.5 15.5z"/>'],
+  lawaits:["Waits",'<circle pathLength="1" cx="12" cy="13" r="8"/><path class="hand" pathLength="1" d="M12 9v4l3 2"/><path pathLength="1" d="M9 2.5h6"/>'],
+  lahotels:["Hotels",'<path pathLength="1" d="M4 21V6l8-3 8 3v15"/><path pathLength="1" d="M9 21v-5h6v5M8 9h2M14 9h2M8 13h2M14 13h2"/>'],
+  laweather:["Weather",'<circle pathLength="1" cx="9" cy="9" r="3.6"/><path pathLength="1" d="M9 2v1.6M2 9h1.6M4 4l1.1 1.1M14 4l-1.1 1.1"/><path pathLength="1" d="M8.5 20h9a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6 1.4A2.8 2.8 0 0 0 8.5 20z"/>'],
   dining:["Dining",'<path pathLength="1" d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10"/><path pathLength="1" d="M17 3c-2 2-3 5-3 8h3v10"/>'],
   hotels:["Hotels",'<path pathLength="1" d="M4 21V5l8-3 8 3v16"/><path pathLength="1" d="M9 21v-5h6v5M3 21h18"/>'],
   fun:["Fun",'<circle pathLength="1" cx="12" cy="10" r="7"/><path pathLength="1" d="M12 3v14M5 10h14"/><circle pathLength="1" cx="12" cy="10" r="1.6"/><path pathLength="1" d="M8.5 21l3.5-11 3.5 11M6.5 21h11"/>'],
@@ -645,7 +655,7 @@ const NAVI={
 };
 const top=()=>S.stack[S.stack.length-1];
 function areaName(p){const park=RES.parks.find(x=>x.id===p.park);return (park.areas.find(a=>a.id===p.area)||{}).name||""}
-function go(s,params,push){if(!push&&top().s===s&&S.stack.length<=2){window.scrollTo({top:0,behavior:"smooth"});return}S.ys[S.stack.length]=window.scrollY;S.navDir=push?"f":s==="hub"?"b":"u";S.stack=push?S.stack.concat([Object.assign({s},params||{})]):[{s:"hub"}].concat(s==="hub"?[]:[Object.assign({s},params||{})]);render();window.scrollTo(0,0)}
+function go(s,params,push){if(!push&&top().s===s&&S.stack.length<=2){window.scrollTo({top:0,behavior:"smooth"});return}S.ys[S.stack.length]=window.scrollY;S.navDir=push?"f":s==="hub"||s==="la"?"b":"u";const root=S.stack[0].s;S.stack=push?S.stack.concat([Object.assign({s},params||{})]):[{s:root}].concat(s===root?[]:[Object.assign({s},params||{})]);render();window.scrollTo(0,0)}
 function back(){if(S.stack.length>1){S.stack.pop();S.navDir="b";render();window.scrollTo(0,S.ys[S.stack.length]||0)}else{S.view="home";S.navDir="b";try{history.replaceState(null,"",location.pathname+location.search)}catch(_){location.hash=""}render();window.scrollTo(0,0)}}
 /* Looping animations keep their place on a shared clock, so a re-render or a trip back never restarts them */
 const LOOPS=".rays,.core,.drop,.bolt,.wnd,.fogl,.dot.live,.bulb,.flake,.bat,.palm,.beam,.wave,.bob,.wh";
@@ -661,14 +671,14 @@ function syncAnims(root){
 function replay(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
 const hub=$("#hub");
 function renderHub(){
-  if(top().s.startsWith("la")){hub.hidden=true;return}
-  const scr=top(),on=TAB[scr.s]||null,wasHid=hub.hidden;hub.hidden=false;
+  const scr=top(),on=TAB[scr.s]||null,wasHid=hub.hidden,la=isLA(),items=la?NAV_LA:NAV;hub.hidden=false;
+  if(hub.dataset.res!==(la?"la":"jax")){hub.innerHTML="";hub.dataset.res=la?"la":"jax"}
   if(wasHid){hub.classList.add("hid");requestAnimationFrame(()=>requestAnimationFrame(()=>hub.classList.remove("hid")))}
   if(!hub.firstChild){
     const btn=k=>'<button class="hb" data-to="'+k+'" aria-label="'+NAVI[k][0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+NAVI[k][1]+'</svg><span>'+NAVI[k][0]+'</span></button>';
-    hub.innerHTML='<div class="hubin"><span class="hlite"></span>'+btn(NAV[0])+btn(NAV[1])+'<button class="hubc" data-to="hub" aria-label="Resort home"><img src="images/logo-icon.png" alt=""></button>'+btn(NAV[2])+btn(NAV[3])+'</div>'}
+    hub.innerHTML='<div class="hubin"><span class="hlite"></span>'+btn(items[0])+btn(items[1])+'<button class="hubc" data-to="'+(la?"la":"hub")+'" aria-label="Resort home"><img src="images/logo-icon.png" alt=""></button>'+btn(items[2])+btn(items[3])+'</div>'}
   hub.querySelectorAll(".hb").forEach(b=>{const want=b.dataset.to===on;if(b.classList.contains("on")!==want)b.classList.toggle("on",want)});
-  const hc=hub.querySelector(".hubc");if(hc.classList.contains("on")!==(scr.s==="hub"))hc.classList.toggle("on",scr.s==="hub");
+  const home=scr.s==="hub"||scr.s==="la",hc=hub.querySelector(".hubc");if(hc.classList.contains("on")!==home)hc.classList.toggle("on",home);
   const place=()=>{const hl=hub.querySelector(".hlite"),b=on&&hub.querySelector('.hb[data-to="'+on+'"]');
     if(b){const first=hl.style.opacity!=="1";if(first)hl.style.transition="none";hl.style.width=b.offsetWidth+"px";hl.style.transform="translateX("+b.offsetLeft+"px)";hl.style.opacity="1";if(first){void hl.offsetWidth;hl.style.transition=""}}
     else hl.style.opacity="0"};
@@ -679,21 +689,21 @@ function updateBar(c){
   const scr=top(),def=SCREENS[scr.s],f=v=>typeof v==="function"?v(scr):v,t=f(def.t),sub=f(def.sub)||"Elemental Jacksonville",b=$("#bar");
   if(!b.firstChild){b.className="bar";b.innerHTML='<div class="row gut"><button class="iconbtn press" data-back="1" aria-label="Back">'+I.back+'</button><h1><span class="h1t" id="bt"></span><small id="bs"></small></h1><button class="wxpill press" data-act="wx" id="wxp" aria-label="Weather"></button><span class="clock" id="clk"></span><div class="ring" title="Wait times refresh"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="ringArc" cx="27" cy="27" r="23" fill="none" stroke="var(--brand)" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5"/></svg><b class="num" id="ringT"></b></div></div>'}
   const tk=t+"|"+sub;if(S.barKey!==tk){$("#bt").textContent=t;$("#bs").textContent=sub;if(S.barKey)replay($("#bt"),"sw");S.barKey=tk}
-  const w=wxNow(c),wk=w.cond+w.temp;if(S.wxKey!==wk){$("#wxp").innerHTML=wxPill(c);S.wxKey=wk}
-  const la=scr.s.startsWith("la");b.classList.toggle("la",la);$("#clk").textContent=fmtTime(la?(c.h+21)%24:c.h);$("#ringArc").setAttribute("stroke-dashoffset",ringOff(c));$("#ringT").textContent=ringTxt(c);
+  const la0=isLA(),w=la0?LAC.wxNow(LAC.C()):wxNow(c),wk=(la0?"la":"")+w.cond+w.temp;if(S.wxKey!==wk){$("#wxp").innerHTML=wxIcon(w.cond)+'<b>'+w.temp+'°</b>';$("#wxp").dataset.act=la0?"lawx":"wx";S.wxKey=wk}
+  const la=isLA();$("#clk").textContent=fmtTime(la?LAC.C().h:c.h);$("#ringArc").setAttribute("stroke-dashoffset",ringOff(c));$("#ringT").textContent=ringTxt(c);
 }
 function seg(){return '<div class="seg'+(S.park==="beta"?" r":"")+'"><span class="pill"></span><button data-park="lands" class="'+(S.park==="lands"?"on":"")+'">Elemental Lands</button><button data-park="beta" class="'+(S.park==="beta"?"on":"")+'">Elemental BETA</button></div>'}
 function renderResort(){
   const c=C(),scr=top(),key=JSON.stringify(scr)+(scr.s==="shows"||scr.s==="parks"?S.park:"")+(scr.s==="harbor"?S.hTab+S.hF:""),same=S.lastKey===key;
   if(app.dataset.mode!=="resort"){app.dataset.mode="resort";app.className="";app.innerHTML='<div id="bar"></div><div id="view" class="gut"></div>';S.barKey=S.wxKey=S.lastKey=null}
   updateBar(c);
-  const V={hub:hubView,parks:parksView,area:areaView,waits:waitsView,shows:showsView,dining:diningView,hotels:hotelsView,crowds:crowdView,harbor:harborView,la:laView,laworld:laWorldView}[scr.s]||hubView;
+  const V={hub:hubView,parks:parksView,area:areaView,waits:waitsView,shows:showsView,dining:diningView,hotels:hotelsView,crowds:crowdView,harbor:harborView,la:laView,laworld:laWorldView,universe:universeView,lawaits:laWaitsView,lahotels:laHotelsView}[scr.s]||hubView;
   const view=$("#view"),y=window.scrollY,html=V(c,scr);
   if(html!==view._h){const xs=same?[...view.querySelectorAll(".rail,.scroller,.wtags")].map(r=>r.scrollLeft):[];view.innerHTML=html;view._h=html;view.querySelectorAll(".rail,.scroller,.wtags").forEach((r,i)=>{if(xs[i])r.scrollLeft=xs[i]})}
   const wt=view.querySelector(".wtag.on"),wr=wt&&wt.parentNode;if(wr){const x=wt.offsetLeft-wr.offsetLeft;if(x<wr.scrollLeft||x+wt.offsetWidth>wr.scrollLeft+wr.clientWidth-24)wr.scrollTo({left:x-8,behavior:same?"smooth":"auto"})}
   if(!same&&S.navDir){view.className="gut";void view.offsetWidth;view.classList.add(S.navDir==="b"?"in-b":S.navDir==="u"?"in-u":"in-f")}
   else if(same)window.scrollTo(0,y);
-  S.navDir=null;S.lastKey=key;const tb=TAB[scr.s]||(scr.s==="harbor"?"harbor":scr.s==="hub"?"home":scr.s.startsWith("la")?"la":"none");app.dataset.tab=tb;hub.dataset.tab=tb;
+  S.navDir=null;S.lastKey=key;const tb=TAB[scr.s]||(scr.s==="harbor"?"harbor":scr.s==="hub"?"home":isLA()?"la":"none");app.dataset.tab=tb;hub.dataset.tab=tb;
   renderHub();syncAnims(app);tweenNumbers();
 }
 function parkStatus(park,c){const h=hoursFor(park,c.y,c.m,c.d);
@@ -777,28 +787,69 @@ function menuCard(r,money){
 /* ── Elemental L.A. (first slice) ── */
 function laArt(w,big){let st="";for(let i=0;i<(big?40:18);i++){const x=(i*61)%400,y=(i*29)%200;st+='<circle class="bulb" cx="'+x+'" cy="'+y+'" r="'+(i%4?0.9:1.6)+'" fill="#fff" opacity=".75" style="animation-delay:'+(-i*.41).toFixed(2)+'s"/>'}
   return '<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lg'+w.id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+w.col+'"/><stop offset="1" stop-color="'+w.col2+'"/></linearGradient></defs><rect width="400" height="200" fill="url(#lg'+w.id+')"/>'+st+'<circle cx="330" cy="40" r="70" fill="#fff" opacity=".07"/><circle cx="330" cy="40" r="40" fill="#fff" opacity=".07"/></svg>'}
-function laHour(c){return (c.h+21)%24}
+const LAC=window.EA_CORE_LA;
+const LAP=()=>LAC.RES.parks[0];
+const laRide=id=>{const r=D.la.rides.find(x=>x.id===id);return r&&Object.assign({park:"universe",area:r.world,land:(D.la.worlds.find(w=>w.id===r.world)||{}).name},r)};
+const laRides=()=>D.la.rides.map(r=>laRide(r.id));
+function laThumb(r){const w=D.la.worlds.find(x=>x.id===r.world);return '<span class="thumb" style="background:linear-gradient(135deg,'+w.col+','+w.col2+');color:#fff;'+fontCss(w.font)+'">'+esc(initials(r.name)||r.name.slice(0,2))+'</span>'}
+function laRow(r,lc){const s=LAC.statusOf(r,lc);return '<button class="ride press" data-lar="'+r.id+'">'+laThumb(r)+'<span><div class="nm">'+esc(r.name)+'</div><div class="ld">'+esc(r.land)+(s.st==="open"&&s.ee?' · <em>Early entry</em>':'')+'</div></span>'+badge(s)+'</button>'}
+function laStatusLine(lc){const P=LAP(),h=LAC.hoursFor(P,lc.y,lc.m,lc.d),cr=LAC.crowdFor(lc.y,lc.m,lc.d);
+  const st=lc.h<h.ee?"Opens "+fmtShort(h.ee)+" for hotel guests":lc.h<h.open?"Early entry until "+fmtShort(h.open):lc.h<h.close?"Open until "+fmtShort(h.close):"Closed for the night";return {st,cr,h,open:lc.h>=h.ee&&lc.h<h.close}}
 function laView(c){
-  const L=D.la,lh=laHour(c),greet=lh<5||lh>=17?"Good evening":lh<12?"Good morning":"Good afternoon";
-  const byW=id=>L.rides.filter(r=>r.world===id);
+  const L=D.la,lc=LAC.C(),lh=lc.h,greet=lh<5||lh>=17?"Good evening":lh<12?"Good morning":"Good afternoon",w=LAC.wxNow(lc),ps=laStatusLine(lc);
+  const live=laRides().map(r=>({r,s:LAC.statusOf(r,lc)})),open=live.filter(x=>x.s.st==="open").sort((a,b)=>b.s.wait-a.s.wait);
   let out='<div class="hello"><h2>'+greet+'</h2><div class="sub">Welcome to Elemental L.A. It’s '+fmtTime(lh)+' in Los Angeles.</div>'+
-    '<div class="hchips"><span class="chip">Opened '+esc(L.opened)+'</span><span class="chip">'+L.rides.length+' attractions</span><span class="chip">5 hotels</span></div></div>'+
-    '<p class="hb-about">'+esc(L.about)+'</p>';
-  out+='<section class="sec-ent"><div class="sh"><h3>'+esc(L.park.name)+'</h3></div><p class="hb-about" style="margin-top:0">'+esc(L.park.about)+'</p>'+
-    '<div class="laworlds stag">'+L.worlds.map(w=>'<button class="law press'+(w.hub?' hubw':'')+'" data-law="'+w.id+'">'+laArt(w)+'<span class="lawt"><b style="'+fontCss(w.font)+'">'+esc(w.name)+'</b><small>'+byW(w.id).length+(byW(w.id).length===1?' attraction':' attractions')+(w.hub?' · free to enter':'')+'</small></span></button>').join("")+'</div></section>';
-  out+='<section class="sec-dining"><div class="sh"><h3>Hotels</h3></div><div class="rail">'+L.hotels.map(h=>'<button class="hc press" data-lah="'+h.id+'"><span class="hca">'+scene("hotel",tierCol[h.tier])+'<span class="tag">'+esc(h.tier)+'</span></span><span class="hcb"><b>'+esc(h.name)+'</b><span>'+esc(h.perk)+'</span></span></button>').join("")+'</div></section>';
-  out+='<section class="sec-shows"><div class="sh"><h3>Districts</h3></div>'+L.districts.map(d=>'<div class="ladist"><b>'+esc(d.name)+'</b><span>'+esc(d.desc)+'</span></div>').join("")+'</section>';
-  out+='<div class="soon">Live wait times, shows and dining for Elemental L.A. are coming next.</div>';
+    '<div class="hchips"><button class="chip press" data-act="lawx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+ps.cr.color+'"></span>'+ps.cr.label+'</span><span class="chip"><span class="dot'+(ps.open?" live":"")+'" style="background:'+(ps.open?"var(--w1)":"var(--faint)")+'"></span>'+ps.st+'</span></div></div>';
+  if(open.length)out+='<section class="sec-shows"><div class="sh"><h3>Longest waits right now</h3><button data-to="lawaits">All waits'+I.next+'</button></div>'+open.slice(0,3).map(x=>laRow(x.r,lc)).join("")+'</section>';
+  out+='<section class="sec-ent"><div class="sh"><h3>'+esc(L.park.name)+'</h3><button data-to="universe">Explore'+I.next+'</button></div><p class="hb-about" style="margin-top:0">'+esc(L.park.about)+'</p>'+laWorldGrid(lc)+'</section>';
+  out+='<section class="sec-dining"><div class="sh"><h3>Hotels</h3><button data-to="lahotels">See all'+I.next+'</button></div><div class="rail">'+L.hotels.map(h=>'<button class="hc press" data-lah="'+h.id+'"><span class="hca">'+scene("hotel",tierCol[h.tier])+'<span class="tag">'+esc(h.tier)+'</span></span><span class="hcb"><b>'+esc(h.name)+'</b><span>'+esc(h.perk)+'</span></span></button>').join("")+'</div></section>';
+  out+='<section><div class="sh"><h3>Districts</h3></div>'+L.districts.map(d=>'<div class="ladist"><b>'+esc(d.name)+'</b><span>'+esc(d.desc)+'</span></div>').join("")+'</section>';
+  out+='<p class="hb-about">'+esc(L.about)+'</p>';
   return out;
 }
+function laWorldGrid(lc){const by=id=>laRides().filter(r=>r.world===id);
+  return '<div class="laworlds stag">'+D.la.worlds.map(w=>{const rs=by(w.id),op=rs.map(r=>LAC.statusOf(r,lc)).filter(s=>s.st==="open"),hi=op.length?Math.max(...op.map(s=>s.wait)):null;
+    return '<button class="law press'+(w.hub?' hubw':'')+'" data-law="'+w.id+'">'+laArt(w)+'<span class="lawt"><b style="'+fontCss(w.font)+'">'+esc(w.name)+'</b><small>'+rs.length+(rs.length===1?' attraction':' attractions')+(hi?' · up to '+hi+' min':'')+(w.hub?' · free to enter':'')+'</small></span></button>'}).join("")+'</div>'}
+function universeView(c){const lc=LAC.C(),ps=laStatusLine(lc);
+  return '<div class="today"><h2>'+ps.st+'</h2><div class="sub"><b style="color:'+ps.cr.color+'">'+ps.cr.label+'</b> · '+esc(ps.cr.reason)+' · Early entry 8 AM at four hotels</div><div class="sub">About '+LAC.guests(LAP(),lc).day.toLocaleString()+' guests expected today</div></div>'+laWorldGrid(lc)+'<p class="hb-about">'+esc(D.la.park.about)+'</p>'}
 function laWorldView(c,scr){
-  const w=D.la.worlds.find(x=>x.id===scr.w),rides=D.la.rides.filter(r=>r.world===w.id);
+  const w=D.la.worlds.find(x=>x.id===scr.w),lc=LAC.C(),rides=laRides().filter(r=>r.world===w.id).map(r=>({r,s:LAC.statusOf(r,lc)}));
   return '<div class="labanner">'+laArt(w,1)+'<div class="lawt big"><b style="'+fontCss(w.font)+'">'+esc(w.name)+'</b><small>Elemental Universe · Elemental L.A.</small></div></div>'+
-    '<p class="hb-about">'+esc(w.desc)+'</p><div class="group stag" style="margin-top:12px">'+rides.map(r=>'<button class="ride press" data-lar="'+r.id+'"><span class="thumb" style="background:linear-gradient(135deg,'+w.col+','+w.col2+');color:#fff;'+fontCss(w.font)+'">'+esc(initials(r.name)||r.name.slice(0,2))+'</span><span><div class="nm">'+esc(r.name)+'</div><div class="ld">'+esc(r.type)+'</div></span><span class="badge txt" style="--wc:'+waitColor(r.typical)+'"><b>~'+r.typical+'</b><small>min typical</small></span></button>').join("")+'</div>';
+    '<p class="hb-about">'+esc(w.desc)+'</p><div class="group stag" style="margin-top:12px">'+rides.map(x=>laRow(x.r,lc)).join("")+'</div>'+
+    (w.id==="hawkins"?'<div class="soon">A brand-new Stranger Things show is coming to Hawkins Square.</div>':'');
 }
-function sheetLARide(r){const w=D.la.worlds.find(x=>x.id===r.world);
-  return '<div class="banner"><span class="art">'+laArt(w,1)+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland"><span class="dot" style="background:'+w.col+'"></span>'+esc(w.name)+' · Elemental Universe</div><div class="stitle"><h2>'+esc(r.name)+'</h2><div class="wt" style="--wc:'+waitColor(r.typical)+'"><b class="num">~'+r.typical+'</b><small>min typical</small></div></div>'+
-    '<div class="desc">'+r.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Type",esc(r.type))+tile("Opened","Early 2026")+tile("Ride system",esc(r.system),1)+'</div><p class="affn" style="margin-top:12px">Live wait times for Elemental L.A. are coming soon. Typical waits are the everyday average.</p></div>'}
+function laWaitsView(c){
+  const lc=LAC.C(),tag=S.latag||"all",di=LAC.dayIndex(lc),wx=LAC.wxNow(lc),ps=laStatusLine(lc),al=[];
+  const all=laRides().map(r=>({r,s:LAC.statusOf(r,lc)}));
+  const blocked=all.filter(x=>x.s.st==="weather");if(blocked.length)al.push(["var(--w3)","!",blocked[0].s.why,blocked.length+(blocked.length===1?" ride is":" rides are")+" paused for the weather."]);
+  all.forEach(x=>{if(x.s.st==="maint")al.push(["var(--faint)","i",x.r.name+" is in maintenance","Back "+x.s.note.replace("Back ","")+"."])});
+  let out='<div class="wstat"><span><i style="background:'+(ps.open?"var(--w1)":"var(--faint)")+'"></i><b>Elemental Universe</b> '+esc(ps.st)+'</span><span><i style="background:'+ps.cr.color+'"></i>'+ps.cr.label+'</span></div>';
+  if(al.length)out+='<div class="alerts">'+al.map(a=>'<div class="alert"><i style="background:'+a[0]+'">'+a[1]+'</i><div><b>'+esc(a[2])+'</b>'+esc(a[3])+'</div></div>').join("")+'</div>';
+  const tags=[["all","All"]].concat(D.la.worlds.map(w=>["w:"+w.id,w.name.replace("Star Wars: ","").replace("Minecraft Universe: ","")]),[["open","Open now"],["short","Shortest wait"]]);
+  out+='<div class="wbar"><label class="wsearch'+(S.q?" has":"")+'">'+I.search+'<input id="q" type="search" placeholder="Search" value="'+esc(S.q)+'" autocomplete="off" aria-label="Search attractions"></label><div class="wtags">'+tags.map(([k,l])=>'<button class="wtag'+(tag===k?" on":"")+'" data-latag="'+k+'">'+esc(l)+'</button>').join("")+'</div></div>';
+  let list=all;if(tag.startsWith("w:"))list=list.filter(x=>x.r.world===tag.slice(2));else if(tag==="open"||tag==="short")list=list.filter(x=>x.s.st==="open");
+  if(S.q){const q=S.q.toLowerCase();list=list.filter(x=>(x.r.name+" "+x.r.land).toLowerCase().includes(q))}
+  const val=x=>x.s.st==="open"?x.s.wait:9999;list.sort((a,b)=>val(a)-val(b));
+  if(!list.length)return out+'<div class="empty">Nothing matches that.</div>';
+  if(tag==="short")return out+'<div class="group">'+list.map(x=>laRow(x.r,lc)).join("")+'</div>';
+  D.la.worlds.forEach(w=>{const g=list.filter(x=>x.r.world===w.id);if(!g.length)return;out+='<div class="group"><div class="gh"><span class="dot" style="background:'+w.col+'"></span>'+esc(w.name)+'</div>'+g.map(x=>laRow(x.r,lc)).join("")+'</div>'});
+  return out;
+}
+function laHotelsView(){return '<div style="height:10px"></div>'+D.la.hotels.map(h=>'<button class="hotel press" data-lah="'+h.id+'"><span class="tile">'+scene("hotel",tierCol[h.tier])+'</span><span><div class="hn">'+esc(h.name)+'</div><div class="hm">'+esc(h.tier)+' · '+esc(h.rooms)+' rooms</div><div class="hm" style="color:var(--acc)">'+esc(h.perk)+'</div></span></button>').join("")}
+function sheetLARide(r){const w=D.la.worlds.find(x=>x.id===r.world),lc=LAC.C(),s=LAC.statusOf(r,lc);
+  let wt,note="";
+  if(s.st==="open")wt='<div class="wt" style="--wc:'+waitColor(s.wait)+'"><b class="num">'+s.wait+'</b><small>'+(s.ee?"min · early entry":"min wait")+'</small></div>';
+  else if(s.st==="delayed"||s.st==="weather"){wt='<div class="wt txt" style="--wc:var(--w3)"><b>'+(s.st==="weather"?"Weather":"Delayed")+'</b><small>'+minsSince(s.since)+'</small></div>';note='<div class="note" style="--wc:var(--w3)"><b>'+esc(s.st==="weather"?s.why:s.s.name)+'</b>'+esc(s.st==="weather"?"It reopens once conditions improve.":s.s.text)+'</div>'}
+  else if(s.st==="down"){wt='<div class="wt txt" style="--wc:var(--w5)"><b>Closed</b><small>for today</small></div>';note='<div class="note" style="--wc:var(--w5)"><b>Closed for the rest of the day</b>A technical issue is keeping it down today.</div>'}
+  else wt='<div class="wt txt" style="--wc:var(--faint)"><b>'+esc(s.label)+'</b><small>'+esc(s.note||"")+'</small></div>';
+  return '<div class="banner"><span class="art">'+laArt(w,1)+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland"><span class="dot" style="background:'+w.col+'"></span>'+esc(w.name)+' · Elemental Universe</div><div class="stitle"><h2>'+esc(r.name)+'</h2>'+wt+'</div>'+note+
+    '<div class="desc">'+r.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Type",esc(r.type))+tile("Height",esc(r.height||"Any height"))+tile("Length",esc(r.duration||""))+tile("Opened","Early 2026")+tile("Ride system",esc(r.system),1)+'</div></div>'}
+function sheetLAWx(){const lc=LAC.C(),w=LAC.wxNow(lc),sum=LAC.daySummary(LAC.dayIndex(lc)),src=LAC.wxSource(),paused=laRides().filter(r=>LAC.wxBlock(r,w.di,w.s));
+  return '<div class="sb gut" style="padding-top:30px;position:relative"><div class="grab" style="background:var(--line2)"></div><button class="xbtn" data-act="close" aria-label="Close" style="background:var(--bg2);color:var(--ink)">'+I.x+'</button>'+
+    '<div class="sland">Elemental L.A. · Los Angeles</div><div class="stitle"><h2 style="display:flex;align-items:center;gap:10px">'+wxIcon(w.cond)+w.temp+'°</h2></div><p class="affn" style="margin-top:2px">'+esc(w.phrase||w.cond)+' · High '+sum.hi+'°, low '+sum.lo+'°</p>'+
+    '<div class="tiles">'+tile("Wind",w.wind+" mph"+(w.gust>w.wind+4?", gusts "+w.gust:""))+(w.feels!=null?tile("Feels like",w.feels+"°"):"")+(w.hum!=null?tile("Humidity",w.hum+"%"):"")+tile("Today",esc(sum.cond))+'</div>'+
+    '<h3 class="affh">Rides affected right now</h3>'+(paused.length?'<div class="aff">'+paused.map(r=>'<button class="affc press" data-lar="'+r.id+'">'+laThumb(r)+'<span><b>'+esc(r.name)+'</b><small>'+esc(LAC.wxBlock(r,w.di,w.s))+'</small></span></button>').join("")+'</div>':'<p class="affn">None.</p>')+
+    '<p class="affn" style="margin-top:14px">'+esc(src.label)+'</p></div>'}
 function sheetLAHotel(h){
   return '<div class="banner"><span class="art">'+scene("hotel",tierCol[h.tier])+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland">Elemental L.A. Resort · '+esc(h.tier)+'</div><div class="stitle"><h2>'+esc(h.name)+'</h2></div><div class="desc"><p>'+esc(h.desc)+'</p></div><div class="tiles">'+tile("Level",esc(h.tier))+tile("Rooms",esc(h.rooms))+tile("Perk",esc(h.perk),1)+'</div></div>'}
 function harborScene(){
@@ -1016,7 +1067,7 @@ function banner(x,kind){
 }
 function fillSheet(){
   if(!S.sheet)return;const c=C(),[t,id]=S.sheet,top=sheet.scrollTop;let h="";
-  if(t==="ride")h=sheetRide(D.rides.find(r=>r.id===id),c);else if(t==="show")h=sheetShow(D.shows.find(s=>s.id===id),c);else if(t==="hotel")h=sheetHotel(D.hotels.find(x=>x.id===id));else if(t==="la-soon")h=sheetLA();else if(t==="dine")h=sheetDine(D.dining.find(x=>x.id===id),c);else if(t==="dist")h=sheetDist(D.districts.find(x=>x.id===id),c);else if(t==="shop")h=sheetShop(D.shops.find(x=>x.id===id),c);else if(t==="la-ride")h=sheetLARide(D.la.rides.find(x=>x.id===id));else if(t==="la-hotel")h=sheetLAHotel(D.la.hotels.find(x=>x.id===id));else if(t==="wx")h=sheetWx(c);else h=sheetDubai();
+  if(t==="ride")h=sheetRide(D.rides.find(r=>r.id===id),c);else if(t==="show")h=sheetShow(D.shows.find(s=>s.id===id),c);else if(t==="hotel")h=sheetHotel(D.hotels.find(x=>x.id===id));else if(t==="la-soon")h=sheetLA();else if(t==="dine")h=sheetDine(D.dining.find(x=>x.id===id),c);else if(t==="dist")h=sheetDist(D.districts.find(x=>x.id===id),c);else if(t==="shop")h=sheetShop(D.shops.find(x=>x.id===id),c);else if(t==="la-ride")h=sheetLARide(laRide(id));else if(t==="la-wx")h=sheetLAWx();else if(t==="la-hotel")h=sheetLAHotel(D.la.hotels.find(x=>x.id===id));else if(t==="wx")h=sheetWx(c);else h=sheetDubai();
   if(h!==sheet._h){sheet.innerHTML=h;sheet._h=h;syncAnims(sheet)}sheet.scrollTop=top;tick(true);
 }
 function openSheet(t,id){S.sheet=[t,id];sheet._h=null;fillSheet();sheet.scrollTop=0;requestAnimationFrame(()=>{sheet.classList.add("on");scrim.classList.add("on")});document.body.style.overflow="hidden"}
@@ -1029,11 +1080,11 @@ function tweenNumbers(){
     if(from==null||from===to)return;el.parentNode.classList.add("flash");const t0=performance.now();
     const step=t=>{const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
 }
-function sigOf(c){if(S.view==="home")return "h"+Math.floor(c.h*4);const scr=top(),perMin=scr.s==="shows"||scr.s==="parks"||scr.s==="area"||(S.sheet&&S.sheet[0]==="show");
+function sigOf(c){if(S.view==="home")return "h"+Math.floor(c.h*4);const scr=top(),perMin=scr.s==="lawaits"||scr.s==="universe"||scr.s==="laworld"||scr.s==="shows"||scr.s==="parks"||scr.s==="area"||(S.sheet&&S.sheet[0]==="show");
   const rides=scr.s==="waits"?D.rides.filter(r=>r.park===S.park):D.rides;
   return (perMin?Math.floor(c.h*60):"")+JSON.stringify(scr)+S.park+wxNow(c).cond+wxNow(c).temp+rides.map(r=>{const s=statusOf(r,c);return s.st+(s.wait||"")}).join(",")+Math.floor(c.h*60/5)}
 function tick(only){
-  const c=C();const ck=$("#clk");if(ck)ck.textContent=fmtTime(S.view==="resort"&&top().s.startsWith("la")?(c.h+21)%24:c.h);
+  const c=C();const ck=$("#clk");if(ck)ck.textContent=fmtTime(S.view==="resort"&&isLA()?LAC.C().h:c.h);
   const left=15*60-((c.M%15)*60+c.S),ra=$("#ringArc"),rt=$("#ringT");
   if(ra){ra.setAttribute("stroke-dashoffset",ringOff(c));rt.textContent=ringTxt(c)}
   document.querySelectorAll("[data-since]").forEach(el=>{const t=minsSince(+el.dataset.since,c);if(el.textContent!==t)el.textContent=t});
@@ -1043,9 +1094,10 @@ function tick(only){
 
 /* ── Events ── */
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-to-harbor],[data-htab],[data-hf],[data-shop]");if(!t)return;
+  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-latag],[data-to-harbor],[data-htab],[data-hf],[data-shop]");if(!t)return;
   const d=t.dataset;
   if(d.back){if(S.sheet)closeSheet();back();return}
+  if(d.to==="laweather"){openSheet("la-wx");return}
   if(d.to){if(S.sheet)closeSheet();if(d.parkset){S.park=d.parkset;store.set("park",S.park);S.area="all";return go(d.to,{},true)}go(d.to);return}
   if(d.parkOpen){S.park=d.parkOpen;store.set("park",S.park);go("parks");return}
   if(d.areaOpen){go("area",{park:S.park,area:d.areaOpen},true);return}
@@ -1064,6 +1116,8 @@ document.addEventListener("click",e=>{
   if(d.park){if(d.park===S.park)return;S.park=d.park;store.set("park",S.park);S.area="all";const sg=t.closest(".seg");if(sg){sg.classList.toggle("r",d.park==="beta");sg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t));setTimeout(render,230)}else render();return}
   if(d.area){S.area=d.area;render();return}
   if(d.wtag){S.wtag=d.wtag;render();return}
+  if(d.act==="lawx"){openSheet("la-wx");return}
+  if(d.latag){S.latag=d.latag;render();return}
   if(d.law){go("laworld",{w:d.law},true);return}
   if(d.lar){openSheet("la-ride",d.lar);return}
   if(d.lah){openSheet("la-hotel",d.lah);return}
@@ -1102,6 +1156,11 @@ setInterval(tick,1000);
   const on=kind=>ev=>{
     if(ev.type==="data"){const r=ev.result||{};let p=r.payload;if(p==null&&r.content&&r.content[0])p=r.content[0].text;if(Core.feedLive(kind,p)){S.sig="refresh";tick()}}
     else Core.feedError(ev.error&&ev.error.code)};
+  const LAc=window.EA_CORE_LA;
+  if(LAc){const ql={queryParams:{locationKey:LAc.TUNING.locationKey,unit:"imperial"}};
+    const onl=kind=>ev=>{if(ev.type==="data"){const r=ev.result||{};let p=r.payload;if(p==null&&r.content&&r.content[0])p=r.content[0].text;if(LAc.feedLive(kind,p)){S.sig="refresh";tick()}}else LAc.feedError(ev.error&&ev.error.code)};
+    try{mcp.watchTool("AccuWeather","widgets-current-claude",ql,onl("current"),{refetchInterval:LAc.TUNING.liveRefreshMin*60e3,cache:{staleTime:(LAc.TUNING.liveRefreshMin-1)*60e3}});
+      mcp.watchTool("AccuWeather","widgets-hourly-claude",ql,onl("hourly"),{refetchInterval:LAc.TUNING.liveHourlyRefreshMin*60e3,cache:{staleTime:(LAc.TUNING.liveHourlyRefreshMin-1)*60e3}})}catch(e){LAc.feedError("unavailable")}}
   try{
     mcp.watchTool("AccuWeather","widgets-current-claude",q,on("current"),{refetchInterval:Core.TUNING.liveRefreshMin*60e3,cache:{staleTime:(Core.TUNING.liveRefreshMin-1)*60e3}});
     mcp.watchTool("AccuWeather","widgets-hourly-claude",q,on("hourly"),{refetchInterval:Core.TUNING.liveHourlyRefreshMin*60e3,cache:{staleTime:(Core.TUNING.liveHourlyRefreshMin-1)*60e3}});

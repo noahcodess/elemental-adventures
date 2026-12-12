@@ -1,10 +1,12 @@
-// weather-sync: pulls National Weather Service conditions for Elemental Jacksonville Resort
-// (south DeLand, FL) and stores them for the app. Runs every 15 minutes from pg_cron.
+// weather-sync: pulls National Weather Service conditions for each Elemental resort and stores
+// them for the app (site = "deland" for Jacksonville, "la" for Elemental L.A.). Runs every 15 minutes from pg_cron.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const UA = "(elemental-adventures app, github.com/noahcodess/elemental-adventures)";
-const LAT = 29.028, LON = -81.303;     // DeLand, Florida
-const PREFERRED_STATION = "KDED";      // DeLand Municipal Airport
+const SITES = [
+  { site: "deland", lat: 29.028, lon: -81.303, station: "KDED" },   // DeLand Municipal Airport, Florida
+  { site: "la", lat: 34.0522, lon: -118.2437, station: "KCQT" },    // Downtown Los Angeles (USC)
+];
 
 const c2f = (c: number | null | undefined) => (c == null ? null : Math.round((c * 9) / 5 + 32));
 const kmh2mph = (k: number | null | undefined) => (k == null ? null : Math.round(k * 0.621371));
@@ -45,31 +47,34 @@ function readForecast(p: any) {
   return { temp_f: p.temperature, wind_mph: wind, gust_mph: wind == null ? null : Math.round(wind * 1.5), rain, lightning, cloud, pop, phrase: f, humidity: p.relativeHumidity?.value ?? null, feels_f: null };
 }
 
+async function syncSite(db: any, S: { site: string; lat: number; lon: number; station: string }) {
+  const point = await nws(`https://api.weather.gov/points/${S.lat},${S.lon}`);
+  const stations = await nws(point.properties.observationStations);
+  const list = stations.features || [];
+  const station = (list.find((s: any) => s.properties.stationIdentifier === S.station) || list[0]).properties.stationIdentifier;
+
+  const obs = await nws(`https://api.weather.gov/stations/${station}/observations?limit=8`);
+  const obsRows = (obs.features || []).map((f: any) => {
+    const p = f.properties, r = readObservation(p);
+    return { site: S.site, observed_at: p.timestamp, station, temp_f: c2f(p.temperature?.value), wind_mph: kmh2mph(p.windSpeed?.value), gust_mph: kmh2mph(p.windGust?.value) ?? kmh2mph(p.windSpeed?.value), rain: r.rain, lightning: r.lightning, cloud: r.cloud, fog: r.fog, phrase: p.textDescription || null,
+      humidity: p.relativeHumidity?.value == null ? null : Math.round(p.relativeHumidity.value), feels_f: c2f(p.heatIndex?.value ?? p.windChill?.value ?? p.temperature?.value) };
+  }).filter((r: any) => r.temp_f != null);
+  if (obsRows.length) { const { error } = await db.from("weather_obs").upsert(obsRows, { onConflict: "site,observed_at" }); if (error) throw error; }
+
+  const fc = await nws(point.properties.forecastHourly);
+  const fcRows = (fc.properties?.periods || []).slice(0, 48).map((p: any) => ({ site: S.site, hour: p.startTime, ...readForecast(p), updated_at: new Date().toISOString() }));
+  if (fcRows.length) { const { error } = await db.from("weather_forecast").upsert(fcRows, { onConflict: "site,hour" }); if (error) throw error; }
+  return { site: S.site, station, observations: obsRows.length, forecastHours: fcRows.length, latest: obsRows[0] || null };
+}
+
 Deno.serve(async () => {
-  try {
-    const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-    const point = await nws(`https://api.weather.gov/points/${LAT},${LON}`);
-    const stations = await nws(point.properties.observationStations);
-    const list = stations.features || [];
-    const station = (list.find((s: any) => s.properties.stationIdentifier === PREFERRED_STATION) || list[0]).properties.stationIdentifier;
-
-    const obs = await nws(`https://api.weather.gov/stations/${station}/observations?limit=8`);
-    const obsRows = (obs.features || []).map((f: any) => {
-      const p = f.properties, r = readObservation(p);
-      return { observed_at: p.timestamp, station, temp_f: c2f(p.temperature?.value), wind_mph: kmh2mph(p.windSpeed?.value), gust_mph: kmh2mph(p.windGust?.value) ?? kmh2mph(p.windSpeed?.value), rain: r.rain, lightning: r.lightning, cloud: r.cloud, fog: r.fog, phrase: p.textDescription || null,
-        humidity: p.relativeHumidity?.value == null ? null : Math.round(p.relativeHumidity.value), feels_f: c2f(p.heatIndex?.value ?? p.windChill?.value ?? p.temperature?.value) };
-    }).filter((r: any) => r.temp_f != null);
-    if (obsRows.length) { const { error } = await db.from("weather_obs").upsert(obsRows, { onConflict: "observed_at" }); if (error) throw error; }
-
-    const fc = await nws(point.properties.forecastHourly);
-    const fcRows = (fc.properties?.periods || []).slice(0, 48).map((p: any) => ({ hour: p.startTime, ...readForecast(p), updated_at: new Date().toISOString() }));
-    if (fcRows.length) { const { error } = await db.from("weather_forecast").upsert(fcRows, { onConflict: "hour" }); if (error) throw error; }
-
-    await db.from("weather_forecast").delete().lt("hour", new Date(Date.now() - 2 * 3600e3).toISOString());
-    await db.from("weather_obs").delete().lt("observed_at", new Date(Date.now() - 14 * 86400e3).toISOString());
-
-    return new Response(JSON.stringify({ ok: true, station, observations: obsRows.length, forecastHours: fcRows.length, latest: obsRows[0] || null }), { headers: { "Content-Type": "application/json" } });
-  } catch (e) {
-    return new Response(JSON.stringify({ ok: false, error: String(e) }), { status: 500, headers: { "Content-Type": "application/json" } });
+  const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const results: any[] = [];
+  for (const S of SITES) {
+    try { results.push(await syncSite(db, S)); } catch (e) { results.push({ site: S.site, ok: false, error: String(e) }); }
   }
+  await db.from("weather_forecast").delete().lt("hour", new Date(Date.now() - 2 * 3600e3).toISOString());
+  await db.from("weather_obs").delete().lt("observed_at", new Date(Date.now() - 14 * 86400e3).toISOString());
+  const ok = results.every((r) => r.ok !== false);
+  return new Response(JSON.stringify({ ok, results }), { status: ok ? 200 : 500, headers: { "Content-Type": "application/json" } });
 });
