@@ -910,7 +910,7 @@ la: {
   ],
   shows: [
     { id: "hawkins-tapes", world: "hawkins", name: "Stranger Things: The Hawkins Tapes", type: "Two-stage animatronic show", length: 30, seats: 900, draw: .012, doors: 10, opened: "Early 2026", first: 10, gap: 25, counts: [9,9,9,9,9], stages: 2,
-      delayP: .03, darkP: .003, delays: ["Effects check ran long", "Moving set reset"], dark: "Show systems maintenance",
+      delayP: .09, downP: .2, darkP: .003, delays: ["Effects check ran long", "Moving set reset", "An animatronic needed a reset", "Projection sync check", "Fog and fire effects check"], dark: "Show systems maintenance",
       stageDown: ["The animatronics failed their between-show check", "A moving set didn't reset", "Effects systems are being repaired"],
       desc: [
         "A 30-minute show inside the Hawkins Square movie house that retells the whole Stranger Things story, without spoilers. Two identical theaters run side by side, so a show starts about every 25 minutes. There are no live actors at all: every character is a full-size animatronic, and entire sets roll in, rise and collapse around the audience.",

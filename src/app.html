@@ -852,10 +852,19 @@ function laSeat(sh,p,lc){const st=LAC.seatState(sh,p,lc,lc.h),mins=Math.max(1,Ma
   if(st.k==="before")return {k:"before",t:"Doors open "+fmtShort(Math.round(st.doors*12)/12),col:"var(--brand)"};
   if(st.k==="full")return {k:"full",t:"Show full · starts in "+mins+" min",col:"var(--w5)",short:"Full"};
   return {k:st.k,t:(st.k==="open"?"Seats still open":"Now seating")+" · starts in "+mins+" min",col:st.k==="open"?"var(--w1)":"var(--w2)",short:st.k==="open"?"Seats open":"Seating"}}
-function stageDownNow(sh,lc){const day=LAC.showDay(sh,lc);return (day.down||[]).map((d,k)=>d&&lc.h<d.b&&lc.h>=d.a-1?{k,d}:null).filter(Boolean)}
-function stageMode(sh,lc){const day=LAC.showDay(sh,lc);if(day.mode==="one")return '<div class="note" style="--wc:var(--brand)"><b>One theater today</b>It\'s a quieter day, so only Theater A is running. Shows start about every 50 minutes.</div>';
+function stageDownNow(sh,lc){const day=LAC.showDay(sh,lc);return (day.down||[]).map((d,k)=>d&&lc.h<d.b&&lc.h>=d.a?{k,d}:null).filter(Boolean)}
+function stageMode(sh,lc){const day=LAC.showDay(sh,lc);
+  if(day.mode==="one"&&!(day.cover&&lc.h>=day.down[0].a))return '<div class="note" style="--wc:var(--brand)"><b>One theater today</b>It\'s a quieter day, so only Theater A is running. Shows start about every 50 minutes.</div>';
   if(day.mode==="late"&&lc.h<day.bStart)return '<div class="note" style="--wc:var(--brand)"><b>Theater B opens at '+fmtShort(day.bStart)+'</b>Only Theater A is running this morning. Once both are open, a show starts about every 25 minutes.</div>';return ""}
-function stageNote(sh,lc){return stageMode(sh,lc)+stageDownNow(sh,lc).map(x=>'<div class="note" style="--wc:var(--w3)"><b>'+(lc.h>=x.d.a?"Theater "+"AB"[x.k]+" is down":"Theater "+"AB"[x.k]+" closes at "+fmtShort(x.d.a))+'</b>'+esc(x.d.why)+'. Theater '+"BA"[x.k]+' keeps running as normal'+(lc.h>=x.d.a?', and theater '+"AB"[x.k]+' should be back around '+fmtShort(Math.ceil(x.d.b*4)/4):'')+'.</div>').join("")}
+function stageNote(sh,lc){const day=LAC.showDay(sh,lc),h=lc.h,back=x=>fmtShort(Math.ceil(x*4)/4);
+  return stageMode(sh,lc)+stageDownNow(sh,lc).map(x=>{const T="Theater "+"AB"[x.k],O="Theater "+"BA"[x.k],d=x.d,now=h>=d.a;
+    let body=esc(d.why)+". ";
+    if(!now)body+=O+" keeps running.";
+    else if(d.spin&&d.spin.none)body+="Only one theater was scheduled today. Crews started bringing "+O+" online, but "+T+" should be fixed first, around "+back(d.b)+", so there are no shows until then.";
+    else if(d.spin&&!d.spin.planned&&day.cover)body+=(h<day.cover.a?O+" wasn\'t scheduled to run today, so it takes crews about two hours to bring it online. Its first show should be around "+fmtShort(day.cover.a)+".":O+" was brought online to cover and is running shows.")+" "+T+" should be back around "+back(d.b)+".";
+    else if(d.spin&&d.spin.planned)body+=(h<day.bStart?O+" was already set to open later today, so crews are bringing it up early. Its first show should be around "+fmtShort(day.bStart)+".":O+" opened early to cover.")+" "+T+" should be back around "+back(d.b)+".";
+    else body+=O+" keeps running as normal, and "+T+" should be back around "+back(d.b)+".";
+    return '<div class="note" style="--wc:var(--w3)"><b>'+(now?T+" is down":T+" closes at "+fmtShort(d.a))+'</b>'+body+'</div>'}).join("")}
 function laNext(sh,lc){const day=LAC.showDay(sh,lc);if(day.dark)return {tag:"Dark today",line:day.dark};const nx=day.perf.find(p=>!p.down&&LAC.perfState(p,sh,lc.h)!=="past");
   if(!nx)return {tag:"Done for today",line:"Back tomorrow"};const si=laSeat(sh,nx,lc);return {tag:si.k==="now"?'<span class="dot live" style="background:var(--w1)"></span>Playing now':"Next "+fmtShort(nx.t+nx.delay/60),line:si.k==="before"?si.t:si.short||si.t,nx}}
 /* Character schedules: popular characters meet all day; others come out for 2 or 3 sets of about
