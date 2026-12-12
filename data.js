@@ -469,13 +469,13 @@ hotels: [
       "Omni Stonegate Resort is a large-scale resort hotel located near the eastern expansion corridor of Element Earth. Developed in partnership with Omni Hotels & Resorts, the property combines contemporary architecture with layered stone, canyon, and desert-inspired environmental design intended to reflect the rocky landscapes surrounding the nearby Rocky Road district.",
       "The resort is widely recognized for its balanced approach between atmosphere, location, and operational quality, with many guests describing it as one of the most consistently reliable hotels at Elemental Jacksonville Resort despite not being considered the resort’s flagship luxury property."
     ] },
-  { id: "aventura", name: "Aventura Harbor Hotel", font: "Josefin Sans:600", tier: "Moderate", rooms: "About 600", opened: "Mid 2025",
+  { id: "aventura", occAdj: -.08, name: "Aventura Harbor Hotel", font: "Josefin Sans:600", tier: "Moderate", rooms: "About 600", opened: "Mid 2025",
     perk: "Directly beside Elemental Harbor",
     desc: [
       "Aventura Harbor Hotel is a modern high rise resort hotel located directly adjacent to Elemental Harbor. The property features sleek futuristic architecture, floor-to-ceiling glass walls, rooftop lounge spaces, modern dining locations, and panoramic views overlooking the Harbor lagoon system and nighttime fountain shows.",
       "Despite receiving praise for its appearance, cleanliness, and location, the resort has developed a mixed reputation among guests due to its pricing relative to included benefits. Nevertheless, Aventura Harbor Hotel remains popular among adult visitors due to its direct connection to Elemental Harbor and its modern aesthetic."
     ] },
-  { id: "lunar", name: "Lunar Dunes Resort", font: "Exo 2:700", tier: "Value", rooms: "About 3,500", opened: "Late 2023",
+  { id: "lunar", occAdj: .03, name: "Lunar Dunes Resort", font: "Exo 2:700", tier: "Value", rooms: "About 3,500", opened: "Late 2023",
     perk: "Water taxis to the rear entrances of Element Water and Element Fire",
     desc: [
       "Lunar Dunes Resort is an absolutely massive futuristic value resort hotel themed to off-world exploration, dry planetary landscapes, and modern space colonization environments. The resort features large-scale outer lodging villages known as the Casitas, Ranchos, and Cabanas, connected through open-air pathways, rocky courtyards, atmospheric lighting systems, and large indoor hub buildings.",
@@ -493,6 +493,106 @@ hotels: [
       "Elemental ESPN Sports Resort is a large value-category resort developed through a partnership with ESPN. Guest rooms and public areas feature themes, memorabilia, artwork, and displays inspired by athletes from a variety of professional sports, along with interactive recreation spaces and sports-themed dining venues.",
       "Adjacent to the resort is ESPN Stadium, a modern multi-purpose venue capable of hosting football, soccer, lacrosse, field hockey, track and field competitions, concerts, and other large-scale events."
     ] }
+],
+
+/* Lands inside each park area. match = the start of a ride/show/restaurant "land" value. */
+lands: [
+  { id: "tundra", park: "lands", area: "earth", name: "Tundra Forest", match: ["Tundra Forest"], scene: "earth", opened: "Late 2006",
+    desc: "A massive northern timber forest of pines, wooden walkways, waterfalls and snow-dusted mountains, home to Cave Dweller." },
+  { id: "europe", park: "lands", area: "earth", name: "Europe", match: ["Europe"], scene: "earth", opened: "2021",
+    desc: "1940s Paris and its Eiffel Tower lead through a hidden portal into Eldermore, a magical village of lanterns and stone paths." },
+  { id: "america", park: "lands", area: "earth", name: "America", match: ["America"], scene: "earth", opened: "2017", img: "images/presidential-protection.jpg",
+    desc: "Liberty Square's White House and Capitol, the Canadian lodges of Great North, and the music and food of Fiesta Plaza." },
+  { id: "wonder", park: "lands", area: "earth", name: "Wonder Gardens", match: ["Wonder Gardens"], scene: "earth", opened: "2021",
+    desc: "A colorful family district of flower gardens and oversized whimsy, one of the busiest family areas in the park." },
+  { id: "rocky", park: "lands", area: "earth", name: "Rocky Road", match: ["Rocky Road"], scene: "radiator", opened: "2024",
+    desc: "Layered desert rockwork, winding canyon paths and elevated bridges built from the former Ravine. A quieter walk-through district for now." },
+  { id: "blackwater", park: "lands", area: "water", name: "Blackwater Bay", match: ["Blackwater Bay"], scene: "water", opened: "Early 2024",
+    desc: "Element Water's entrance: a pirate lagoon of docked ships, wooden bridges and coral reefs that glows with lanterns and fog at night." },
+  { id: "copper", park: "lands", area: "water", name: "Copper Harbor", match: ["Copper Harbor"], scene: "water", opened: "Early 2024",
+    desc: "A loud, steampunk shipping city of factories, cranes and energy towers across the lagoon, home to Copper Climb." },
+  { id: "tempest", park: "lands", area: "water", name: "Tempest Ridge", match: ["Tempest Ridge"], scene: "radiator", opened: "Early 2024",
+    desc: "A frontier mining town in orange desert canyons where water, survival and storms collide." },
+  { id: "abyssal", park: "lands", area: "water", name: "Abyssal Point", match: ["Abyssal Point"], scene: "grid", opened: "Early 2024",
+    desc: "A futuristic ocean and space research station of glowing pathways and animated water, home to Hydro Protocol and Pressure Point." },
+  { id: "ashfall", park: "lands", area: "fire", name: "Ashfall City", match: ["Ashfall City"], scene: "fire", opened: "Late 2024",
+    desc: "A fire-damaged European city being restored, crowned by the abandoned Ember Grand Hotel. Rooftops burst with colored flames after dark." },
+  { id: "ignition", park: "lands", area: "fire", name: "Ignition Labs", match: ["Ignition Labs"], scene: "fire", opened: "Late 2024",
+    desc: "An abandoned experimental research facility on the edge of the city, slowly being reclaimed by nature." },
+  { id: "radiator", park: "beta", area: "radiator", name: "Radiator Valley", match: ["Radiator Valley"], scene: "radiator", opened: "Early 2012",
+    desc: "A desert highway of red rock, neon signs and canyon roads, one of BETA's oldest and most loved districts." },
+  { id: "emerald", park: "beta", area: "emerald", name: "Wicked’s Emerald City", match: ["Wicked"], scene: "emerald", opened: "May 18, 2025",
+    desc: "The Emerald City, its countryside and the towering Emerald Tower, BETA's most detailed land." },
+  { id: "puppets", park: "beta", area: "puppets", name: "Puppet’s Paradise", match: ["Puppet"], scene: "puppets", opened: "Mid 2020",
+    desc: "A handcrafted world of puppet villages, workshops and lanterns where everything seems to move." },
+  { id: "grid", park: "beta", area: "grid", name: "Tron’s Grid District", match: ["Tron"], scene: "grid", opened: "Early 2019",
+    desc: "The glowing digital world of the Grid, dominated by TRON: Light Cycle Run." },
+  { id: "campus", park: "beta", area: "campus", name: "Archives & Campus", match: ["Archives Sphere", "Elemental Campus"], scene: "campus", opened: "Early 2012",
+    desc: "The Archives Sphere and the Elemental Campus, where the company's history and creative process are on display." }
+],
+
+/* Restaurants. Prices sit about $1–2 below comparable Disney and Universal restaurants.
+   kind: quick (counter service) or table. open/close in hours; close: null = park close. */
+dining: [
+  { id: "casa-del-sol", name: "Casa del Sol", font: "Sancreek", park: "lands", area: "earth", land: "America · Fiesta Plaza",
+    kind: "quick", cuisine: "Latin American", price: "$$", opened: "Mid 2017", open: 10.5, close: null, scene: "radiator",
+    desc: [
+      "The flagship taco restaurant of Fiesta Plaza, celebrating food from every Spanish-speaking country: Mexican al pastor and birria tacos, Argentine and Colombian empanadas, Venezuelan arepas, Cuban sandwiches, Peruvian lomo saltado and Spanish paella.",
+      "Many guests call these the best tacos in any theme park, and the patio overlooking the plaza's live bands is one of the most popular places to eat in Elemental Lands."
+    ],
+    menu: [
+      { group: "Tacos", items: [["Al Pastor Tacos", "Three tacos, spit-roasted pork, pineapple, onion, cilantro", 13.49], ["Carne Asada Tacos", "Three tacos, grilled steak, salsa verde", 14.49], ["Birria Tacos", "Three crispy beef birria tacos with consommé for dipping", 15.99], ["Baja Fish Tacos", "Two tacos, beer-battered fish, cabbage slaw, chipotle crema", 14.49], ["Rajas Tacos", "Three tacos, roasted poblano, corn, queso fresco", 12.49]] },
+      { group: "Empanadas", items: [["Argentine Beef Empanadas", "Two, with chimichurri", 9.99], ["Colombian Chicken Empanadas", "Two, crispy corn shell, ají picante", 9.49], ["Guava & Cheese Empanada", "Sweet and flaky", 5.49]] },
+      { group: "From Across Latin America", items: [["Cuban Sandwich", "Roast pork, ham, Swiss, pickles, mustard, pressed Cuban bread", 14.99], ["Arepa Reina Pepiada", "Venezuelan arepa, avocado chicken salad", 12.99], ["Lomo Saltado", "Peruvian stir-fried beef, tomato, onion, fries, rice", 16.99], ["Paella Valenciana", "Saffron rice, chicken, chorizo, shrimp", 17.49]] },
+      { group: "Sides & Sweets", items: [["Chips & Salsa Trio", "", 6.99], ["Elote", "Grilled street corn, cotija, chili", 6.49], ["Churros", "Cinnamon sugar, chocolate sauce", 7.49], ["Tres Leches Cake", "", 6.99]] },
+      { group: "Drinks", items: [["Horchata", "", 5.49], ["Agua Fresca", "Watermelon or hibiscus", 4.99], ["Mexican Coca-Cola", "", 4.79]] }
+    ] },
+  { id: "maple-ridge", name: "Maple Ridge Pancake House", font: "Yellowtail", park: "lands", area: "earth", land: "America · Great North",
+    kind: "table", cuisine: "Canadian breakfast", price: "$$", opened: "Mid 2017", open: 8, close: 15, scene: "earth",
+    desc: [
+      "A cozy log lodge in Great North serving breakfast from early entry through the afternoon. The flagship Maple Ridge Stack, three tall, fluffy buttermilk pancakes with whipped maple butter and real Canadian maple syrup, is known as some of the best pancakes on earth.",
+      "The menu also features peameal bacon, breakfast poutine, Montreal-style bagels and butter tarts."
+    ],
+    menu: [
+      { group: "Pancakes", items: [["The Maple Ridge Stack", "Three fluffy buttermilk pancakes, whipped maple butter, Canadian maple syrup", 14.99], ["Blueberry Lake Pancakes", "Wild blueberries, lemon cream", 16.49], ["Maple Bacon Pancakes", "Candied bacon folded in and on top", 16.99], ["Chocolate Chip Pancakes", "", 15.49], ["Kids' Mini Stack", "With fruit and milk or juice", 9.49]] },
+      { group: "Breakfast Plates", items: [["Great North Breakfast", "Two eggs, peameal bacon, maple sausage, potatoes, one pancake", 18.99], ["Breakfast Poutine", "Fries, cheese curds, gravy, sausage, fried egg", 16.49], ["Montreal Bagel & Lox", "Wood-fired bagel, smoked salmon, cream cheese, capers", 15.99], ["Maple French Toast", "Thick-cut brioche, maple custard", 15.49]] },
+      { group: "Treats & Drinks", items: [["Butter Tarts", "Two, classic Canadian", 6.99], ["Hot Chocolate", "", 5.49], ["Fresh Brewed Coffee", "", 3.99], ["Orange Juice", "", 4.79]] }
+    ] },
+  { id: "the-capitol", name: "The Capitol", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
+    kind: "table", cuisine: "American barbecue", price: "$$$", opened: "Mid 2017", open: 11.5, close: null, scene: "earth",
+    desc: [
+      "An upscale barbecue restaurant inside a grand Capitol-style building in Liberty Square, with marble halls, presidential portraits and an open smokehouse kitchen.",
+      "It serves slow-smoked Texas brisket, St. Louis ribs, Carolina pulled pork and prime rib, along with the famous Presidential Platter for two. It's one of the most expensive restaurants at Elemental Lands and one of the hardest reservations to get."
+    ],
+    menu: [
+      { group: "Starters", items: [["Burnt Ends", "Brisket point, house sauce", 18], ["Smoked Wings", "Dry rub, Alabama white sauce", 17], ["Skillet Cornbread", "Honey butter", 11]] },
+      { group: "From the Smokehouse", items: [["Texas Brisket", "Half pound, two sides", 36], ["St. Louis Ribs", "Full rack, two sides (half rack $29)", 41], ["Carolina Pulled Pork", "Vinegar sauce, slaw, two sides", 29], ["Smoked Half Chicken", "Two sides", 31], ["Prime Rib", "14 oz, au jus, two sides", 46]] },
+      { group: "For the Table", items: [["The Presidential Platter", "For two: brisket, ribs, pulled pork, chicken, sausage, four sides", 89]] },
+      { group: "Sides & Desserts", items: [["Mac & Cheese, Baked Beans, Collard Greens or Coleslaw", "Each", 7], ["Pecan Pie", "Bourbon caramel", 11], ["Banana Pudding", "", 10]] },
+      { group: "Drinks", items: [["Sweet Tea", "", 4.79], ["Fresh Lemonade", "", 5.49]] }
+    ] },
+  { id: "timberline", name: "Timberline Wok & Grill", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
+    kind: "quick", cuisine: "Chinese wok & grill", price: "$$", opened: "Late 2006", open: 10.5, close: null, scene: "earth",
+    desc: [
+      "A timber-framed ranger lodge in Tundra Forest serving Chinese favorites cooked over roaring woks and an open-flame grill.",
+      "One of the park's original restaurants, it helped build the reputation for great food Elemental Lands has had since its first years."
+    ],
+    menu: [
+      { group: "From the Grill", items: [["Char Siu Pork Bowl", "Flame-grilled barbecue pork, jasmine rice, bok choy", 15.49], ["Five-Spice Chicken Bowl", "Grilled chicken, scallion rice, cucumber salad", 14.49], ["Mongolian Beef", "Wok-seared beef, scallions, steamed rice", 16.49]] },
+      { group: "From the Wok", items: [["Orange Chicken", "Fried rice or lo mein", 14.49], ["Kung Pao Chicken", "Peanuts, chilies, peppers", 14.99], ["Beef & Broccoli", "", 15.99], ["Shrimp Fried Rice", "", 15.49], ["Vegetable Lo Mein", "", 12.99]] },
+      { group: "Small Plates", items: [["Pork Potstickers", "Six, ginger soy", 8.99], ["Char Siu Bao", "Two steamed buns", 9.49], ["Egg Rolls", "Two", 6.49]] },
+      { group: "Sweets & Drinks", items: [["Mango Pudding", "", 5.99], ["Jasmine Iced Tea", "", 4.49]] }
+    ] }
+],
+
+/* Entertainment and resort districts (from the Jacksonville resort page) */
+districts: [
+  { id: "harbor", name: "Elemental Harbor", font: "Josefin Sans:600", opened: "2025", scene: "water",
+    desc: ["A large-scale waterfront entertainment district featuring shopping, restaurants, nightlife, fountain shows, and futuristic architecture inspired by luxury coastal cities and modern international design.", "Aventura Harbor Hotel sits directly beside it."] },
+  { id: "vallee", name: "Vallée Reserve Elemental Jacksonville", font: "Cormorant SC:700", opened: "2013", scene: "earth",
+    desc: ["A golf and luxury resort destination, originally opened in 2013 and rebranded in 2019 with the creation of the Vallée Reserve brand."] },
+  { id: "horror", name: "Elemental Horror Nights", font: "Permanent Marker", opened: "Annual", scene: "fire", seasonal: "horror",
+    desc: ["An annual after-hours Halloween event held during September and October, with scare zones, specialty food, live entertainment, and no fewer than ten haunted houses each year. It is one of the resort's most popular seasonal offerings and draws visitors from around the world.", "Separate ticket required. Element Fire closes at 5 PM on event nights."] }
 ],
 
 comingSoon: [

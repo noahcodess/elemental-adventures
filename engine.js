@@ -459,6 +459,35 @@ function waitAt(r,park,c,h,o){
   v=Math.max(r.min,Math.min(r.max,v));return Math.max(5,Math.round(v/5)*5);
 }
 
+/* ── 9b DINING & HOTELS ──────────────────────────────────────────────
+   Restaurant lines follow mealtimes, the crowd, and the weather (rain sends people inside to eat).
+   Quick service posts the line to order; table service posts the walk-up wait, or "Reservations only"
+   when it would pass 75 minutes. Hotels post tonight's share of rooms booked. */
+const MEAL=[[7,.3],[8,.6],[9,.5],[10,.35],[11,.6],[12,1],[13.5,1],[14.5,.55],[16,.4],[17.5,.75],[18.5,.95],[19.5,.7],[21,.35],[24,.2]];
+const BRUNCH=[[7,.4],[8,.85],[9,1],[11,1],[12,.8],[13.5,.55],[15,.3],[24,.2]];
+function diningStatus(r,c){
+  const park=RES.parks.find(p=>p.id===r.park),hours=hoursFor(park,c.y,c.m,c.d),close=r.close==null?hours.close:Math.min(r.close,hours.close),h=c.h;
+  if(h<r.open)return {st:"closed",label:"Opens "+fmtShort(r.open),close};
+  if(h>=close)return {st:"closed",label:r.close?"Closed for today":"Closed",close};
+  const cr=crowdFor(c.y,c.m,c.d),di=dayIndex(c),s=slotOf(h),w=wxDay(di)[s];
+  const crowdF=interp([[1,.45],[5,.85],[8,1.3],[10,1.6]],cr.score)*weatherDay(di).f*retention(di,s)*(w&&w.rain>=1?1.15:1);
+  const busy=interp(r.id==="maple-ridge"?BRUNCH:MEAL,Math.floor(h*4)/4)*crowdF*(1+.08*smoothNoise(r.id,di*96+s));
+  if(r.kind==="quick")return {st:"open",wait:Math.max(5,Math.round(busy*24/5)*5),label:"min line",close};
+  const wait=Math.round(busy*(r.price==="$$$"?95:60)/5)*5;
+  if(wait>=75)return {st:"full",label:"Reservations only",close};
+  return {st:"open",wait:Math.max(5,wait),label:"min walk-up",close};
+}
+function hotelOccupancy(ht,c){ // tonight
+  if(ht.closed)return null;
+  const cr=crowdFor(c.y,c.m,c.d),dow=dowOf(c.y,c.m,c.d);
+  let o=interp([[1,.55],[3,.66],[5,.8],[7,.9],[8,.94],[10,.995]],cr.score)+({Value:.03,Moderate:0,Deluxe:-.03}[ht.tier]||0)+(ht.occAdj||0);
+  if(ht.id==="gearline"&&c.m>=6&&c.m<=8)o+=.05;                         // Elemental Explorers Camp season
+  if(dow===5||dow===6)o+=.03;
+  o=Math.min(1,Math.max(.4,o+(rnd("occ|"+ht.id+"|"+(c.y*10000+c.m*100+c.d))-.5)*.04));
+  const pct=Math.round(o*100);
+  return {pct,label:pct>=99?"Sold out":pct>=94?"Nearly full":pct>=85?"Busy":"Rooms available"};
+}
+
 /* ── 10 RIDE STATUS ───────────────────────────────────────────────────
    Checked in order: maintenance → closed hours → Horror Nights → all-day breakdown →
    delay → weather → open with a wait. */
@@ -496,5 +525,5 @@ window.EA_CORE={TUNING,RES,C,
   wxDay,simDay,wxNow,condOf,wxBlock,wxSource,feedLive,feedRows,feedError,LIVE,
   weatherDay,retention,guests,daySummary,seasonOf,
   severeFor,maintFor,delaysFor,downIds,
-  showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,parkOf};
+  diningStatus,hotelOccupancy,showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,parkOf};
 })();
