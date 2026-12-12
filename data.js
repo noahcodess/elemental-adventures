@@ -418,7 +418,7 @@ rides: [
    gap = minimum minutes from one start to the next. */
 shows: [
   { id: "le-cirque", name: "Le Cirque Fantastique", font: "Sancreek", park: "lands", area: "earth", land: "Europe · 1940s Paris",
-    type: "Indoor circus production", length: 40, opened: "2021", first: 10, gap: 70, counts: [5,6,7,8,9],
+    type: "Indoor circus production", length: 40, seats: 4500, draw: .07, doors: 15, opened: "2021", first: 10, gap: 70, counts: [5,6,7,8,9],
     delayP: .015, darkP: .006,
     delays: ["Rigging safety check before the aerial act", "Rotating stage reset"],
     dark: "Rigging inspection day",
@@ -427,16 +427,17 @@ shows: [
       "Due to the theater’s massive capacity, the show rarely experiences major wait issues despite its popularity. Different performers rotate through the company, so the acts change from show to show."
     ] },
   { id: "icebound", name: "Icebound", font: "Yellowtail", park: "lands", area: "earth", land: "America · Great North",
-    type: "Theatrical ice skating show", length: 60, opened: "2017", first: 11, gap: 105, counts: [3,4,4,5,5],
+    type: "Theatrical ice skating show", length: 60, seats: 6500, draw: .12, doors: 30, opened: "2017", first: 11, gap: 105, counts: [3,4,4,5,5],
     delayP: .045, darkP: .012,
     delays: ["Ice resurfacing is running long", "Rink cooling check", "Projection mapping reset"],
     dark: "Rink maintenance day",
     desc: [
       "Icebound is a large-scale theatrical ice skating show centered around a hockey storyline, performed in the Canada-inspired Great North district. The production combines live skating performances, projection mapping, practical effects, and theatrical storytelling. It is considered one of the resort’s highest-rated entertainment offerings.",
-      "Rumors of a shortened runtime have circulated due to the show’s popularity and limited daily performances."
+      "Icebound is performed inside the Great North Arena, an indoor ice arena roughly 60 to 70 percent the size of a professional hockey arena. Forced perspective makes it feel close to full size, but it seats far fewer guests than a 20,000-seat hockey venue because it has only a lower bowl, no upper level, and just a few concession stands. The exterior is themed to colorful Canadian wooden architecture, and the interior blends that same style with a real arena feel.",
+      "The roughly 60-minute show follows intense hockey games and the relationships between rival coaches. Its signature effect is the hockey boards, which roll down like windows all the way around the rink whenever the story moves away from the game. Because of the arena’s size, doors open 30 minutes before each performance instead of the usual 15."
     ] },
   { id: "pressure-point", name: "Pressure Point: Live from Abyssal Station", font: "Russo One", park: "lands", area: "water", land: "Abyssal Point",
-    type: "Immersive multi-stage show", length: 40, opened: "Mid 2025", first: 10, gap: 50, counts: [5,6,7,8,9],
+    type: "Immersive multi-stage show", length: 40, seats: 1800, draw: .035, doors: 15, opened: "Mid 2025", first: 10, gap: 50, counts: [5,6,7,8,9],
     delayP: .025, darkP: .006,
     delays: ["Pre-show descent chamber reset", "Effects system check", "Screen and lighting sync check"],
     dark: "Effects system service day",

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c2a63">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <meta name="description" content="Elemental Adventures resort app: live wait times, shows, hotels, weather and crowd calendar.">
 <title>Elemental Adventures App</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,14 +46,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .press:active{transform:scale(.975)}
 
 /* Splash */
-#splash{position:fixed;inset:0;z-index:99;background:var(--deep);display:grid;place-items:center;animation:spOut .35s ease 1.6s forwards}
-#splash .mk{display:grid;justify-items:center;gap:14px;animation:spLift .35s ease 1.55s forwards}
-#splash svg{width:104px;height:104px}
-#splash .arc{fill:none;stroke-width:9;stroke-linecap:round;stroke-dasharray:140;stroke-dashoffset:140;animation:draw .7s cubic-bezier(.6,0,.2,1) forwards}
-#splash .a2{animation-delay:.18s}#splash .a3{animation-delay:.36s}
-#splash .core{transform-origin:60px 60px;transform:scale(.4);opacity:0;animation:pop .4s cubic-bezier(.2,1.6,.4,1) .75s forwards}
-#splash .w1{font:800 26px/1 "Sofia Sans Condensed",sans-serif;letter-spacing:.32em;color:#fff;padding-left:.32em;opacity:0;transform:translateY(8px);animation:rise .45s ease .95s forwards}
-#splash .w2{font:400 40px/1 Allura,cursive;color:#bcd2ff;margin-top:-6px;opacity:0;animation:rise .45s ease 1.1s forwards}
+#splash{position:fixed;inset:0;z-index:99;background:#0057f3;display:grid;place-items:center;animation:spOut .35s ease 1.65s forwards}
+#splash .mk{display:flex;align-items:center;gap:14px;padding:0 24px;animation:spLift .35s ease 1.6s forwards}
+#splash .ic{width:clamp(64px,18vw,96px);height:auto;opacity:0;transform:rotate(-150deg) scale(.4);animation:spinIn .75s cubic-bezier(.2,.9,.3,1.15) .1s forwards}
+#splash .wd{width:clamp(190px,58vw,330px);height:auto;clip-path:inset(0 100% 0 0);animation:reveal .55s cubic-bezier(.6,0,.2,1) .6s forwards}
+@keyframes spinIn{to{opacity:1;transform:none}}
+@keyframes reveal{to{clip-path:inset(0 0 0 0)}}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes pop{to{transform:scale(1);opacity:1}}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.4deg)}}
 @keyframes swayR{from{transform:scaleX(-1) rotate(-1.4deg)}to{transform:scaleX(-1) rotate(1.6deg)}}
 .brandrow{display:flex;align-items:center;gap:10px;position:relative}
-.brandrow svg{width:30px;height:30px}
+.brandrow img{height:34px;width:auto;display:block}
 .brandrow b{font:800 15px/1 "Sofia Sans Condensed",sans-serif;letter-spacing:.24em}
 .hero h1{position:relative;margin:26px 0 0;font:400 clamp(64px,17vw,104px)/.9 Allura,cursive;letter-spacing:0;color:#fff}
 .hero p{position:relative;margin:10px 0 0;color:#b9c9e6;font-size:15px}
@@ -174,6 +174,7 @@ select{font:600 14px "Instrument Sans",sans-serif;height:38px;border-radius:12px
 .show{display:block;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}
 .show .t{font-size:clamp(24px,6.4vw,30px);line-height:1.05;margin:2px 0 4px}
 .show .meta{color:var(--muted);font-size:13px}
+.seatl{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:13px;font-weight:700;color:var(--sc)}
 .times{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tm{font:700 15px/1 "Sofia Sans Condensed",sans-serif;padding:7px 10px;border-radius:10px;background:var(--bg2);white-space:nowrap}
 .tm.past{opacity:.38;text-decoration:line-through}
@@ -275,16 +276,7 @@ select{font:600 14px "Instrument Sans",sans-serif;height:38px;border-radius:12px
 </svg>
 
 <div id="splash" aria-hidden="true">
-  <div class="mk">
-    <svg viewBox="0 0 120 120">
-      <path class="arc a1" d="M60 10 A50 50 0 0 1 103.3 85" stroke="#5cc188"/>
-      <path class="arc a2" d="M96.5 94 A50 50 0 0 1 23.5 94" stroke="#4fb2ec"/>
-      <path class="arc a3" d="M16.7 85 A50 50 0 0 1 51 10.8" stroke="#ff8a55"/>
-      <g class="core" fill="#ffffff"><rect x="42" y="38" width="38" height="9" rx="4.5"/><rect x="42" y="55.5" width="28" height="9" rx="4.5"/><rect x="42" y="73" width="38" height="9" rx="4.5"/><rect x="42" y="38" width="9" height="44" rx="4.5"/></g>
-    </svg>
-    <div class="w1">ELEMENTAL</div>
-    <div class="w2">Adventures</div>
-  </div>
+  <div class="mk"><img class="ic" src="images/logo-icon.png" alt=""><img class="wd" src="images/logo-word.png" alt="Elemental Adventures"></div>
 </div>
 
 <main id="app"></main>
@@ -373,7 +365,7 @@ function renderHome(){
   const top=D.rides.filter(r=>r.park==="lands").map(r=>({r,s:statusOf(r,c)})).filter(x=>x.s.st==="open").sort((a,b)=>b.s.wait-a.s.wait).slice(0,3);
   const greet=c.H<12?"Good morning":c.H<17?"Good afternoon":"Good evening";
   app.innerHTML='<header class="hero gut"><svg class="palm l"><use href="#palm" width="100%" height="100%"/></svg><svg class="palm r2"><use href="#palm" width="100%" height="100%"/></svg><svg class="palm r"><use href="#palm" width="100%" height="100%"/></svg>'+
-   '<div class="in"><div class="brandrow"><svg style="color:#fff"><use href="#emblem"/></svg><b>ELEMENTAL ADVENTURES</b></div>'+
+   '<div class="in"><div class="brandrow"><img src="images/logo-full.png" alt="Elemental Adventures"></div>'+
    '<h1>Resorts</h1><p>'+greet+'. Where are you headed?</p></div></header>'+
    '<div class="rlist gut">'+
    '<button class="rcard press" data-go="jacksonville"><span class="art">'+scene("jax")+'</span><span class="body"><span><h2>Elemental Jacksonville Resort</h2><div class="place">DeLand, Florida · '+wxPill(c,1)+'</div></span>'+
@@ -441,6 +433,15 @@ function waitsView(c){
   D.comingSoon.filter(z=>z.park===S.park&&(S.area==="all"||S.area===z.area)).forEach(z=>out+='<div class="soon"><b>'+esc(z.name)+'</b> · opening '+esc(z.when)+'<br>'+esc(z.text)+'</div>');
   return out;
 }
+function seatInfo(sh,p,c){ // what the app says about getting into a performance
+  const st=Core.seatState(sh,p,c,c.h),mins=Math.max(1,Math.ceil((st.start-c.h)*60));
+  if(st.k==="past")return {k:"past",t:"Ended",col:"var(--faint)"};
+  if(st.k==="now")return {k:"now",t:"Now playing",col:"var(--w1)"};
+  if(st.k==="before")return {k:"before",t:"Doors open "+fmtShort(Math.round(st.doors*12)/12),col:"var(--brand)"};
+  if(st.k==="full")return {k:"full",t:"Show full · starts in "+mins+" min",col:"var(--w5)",short:"Full"};
+  if(st.k==="open")return {k:"open",t:"Seats still open · starts in "+mins+" min",col:"var(--w1)",short:"Seats open"};
+  return {k:"seating",t:"Now seating · starts in "+mins+" min",col:"var(--w2)",short:"Seating"};
+}
 function showsView(c){
   let out=seg();const list=D.shows.filter(s=>s.park===S.park);
   if(!list.length)return out+'<div class="empty">No scheduled shows at Elemental BETA right now.</div>';
@@ -452,6 +453,8 @@ function showsView(c){
       if(ps==="past")cls+=" past";else if(ps==="now")cls+=" now";else if(ps==="late")cls+=" late";else if(!nextDone){cls+=" next";nextDone=true}
       if(ps==="late")nextDone=true;
       return '<span class="'+cls+'">'+(ps==="now"?"Now · ":"")+(p.delay&&ps!=="past"?fmtShort(p.t+p.delay/60)+" (delayed)":fmtShort(p.t))+'</span>'}).join("")+'</div>'}
+    const nx=day.dark?null:day.perf.find(p=>perfState(p,sh,c.h)!=="past"),si=nx?seatInfo(sh,nx,c):null;
+    if(si&&si.k!=="now")times+='<div class="seatl" style="--sc:'+si.col+'"><span class="dot'+(si.k==="seating"||si.k==="open"?" live":"")+'" style="background:'+si.col+'"></span>'+(si.k==="before"?fmtShort(nx.t+nx.delay/60)+" show · ":"")+esc(si.t)+'</div>';
     out+='<button class="show press" data-show="'+sh.id+'"><div class="meta"><span class="dot" style="display:inline-block;background:'+cvar(a.color)+';margin-right:6px"></span>'+esc(sh.land)+' · '+sh.length+' min</div><div class="t" style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</div><div class="meta">'+esc(sh.type)+'</div>'+times+'</button>'});
   return out;
 }
@@ -501,10 +504,10 @@ function sheetRide(r,c){
 function sheetShow(sh,c){
   const day=showDay(sh,c),a=areaOf(sh);let nx=null;
   if(!day.dark)nx=day.perf.find(p=>perfState(p,sh,c.h)!=="past");
-  const now=nx&&perfState(nx,sh,c.h)==="now";
-  const wt=day.dark?'<div class="wt txt" style="--wc:var(--faint)"><b>Dark</b><small>today</small></div>':nx?'<div class="wt txt" style="--wc:'+(now?"var(--w1)":nx.delay?"var(--w3)":"var(--brand)")+'"><b>'+(now?"Now":fmtShort(nx.t+nx.delay/60))+'</b><small>'+(now?"playing":nx.delay?"delayed":"next show")+'</small></div>':'<div class="wt txt" style="--wc:var(--faint)"><b>Done</b><small>for today</small></div>';
+  const now=nx&&perfState(nx,sh,c.h)==="now",si=nx?seatInfo(sh,nx,c):null;
+  const wt=day.dark?'<div class="wt txt" style="--wc:var(--faint)"><b>Dark</b><small>today</small></div>':nx?'<div class="wt txt" style="--wc:'+(now?"var(--w1)":nx.delay?"var(--w3)":"var(--brand)")+'"><b>'+(now?"Now":fmtShort(nx.t+nx.delay/60))+'</b><small>'+(now?"playing":si&&si.short?si.short:nx.delay?"delayed":"next show")+'</small></div>':'<div class="wt txt" style="--wc:var(--faint)"><b>Done</b><small>for today</small></div>';
   const note=day.dark?'<div class="note" style="--wc:var(--faint)"><b>Not performing today</b>'+esc(day.dark)+'. Performances return tomorrow.</div>':(nx&&nx.delay?'<div class="note" style="--wc:var(--w3)"><b>'+fmtShort(nx.t)+' show delayed '+nx.delay+' minutes</b>'+esc(nx.reason)+'.</div>':"");
-  const rows=day.dark?"":'<div class="stimes">'+day.perf.map(p=>{const ps=perfState(p,sh,c.h);return '<div class="srow'+(ps==="past"?" past":"")+'"><span>'+(ps==="now"?"Now playing":ps==="past"?"Ended":p.delay?"Delayed "+p.delay+" min":"Scheduled")+'</span><b>'+fmtShort(p.t+p.delay/60)+'</b></div>'}).join("")+'</div>';
+  const rows=day.dark?"":'<div class="stimes">'+day.perf.map(p=>{const ps=perfState(p,sh,c.h),q=seatInfo(sh,p,c);return '<div class="srow'+(ps==="past"?" past":"")+'"><span style="color:'+(q.k==="before"?"inherit":q.col)+'">'+(q.k==="before"?(p.delay?"Delayed "+p.delay+" min · ":"")+esc(q.t):esc(q.t))+'</span><b>'+fmtShort(p.t+p.delay/60)+'</b></div>'}).join("")+'</div>';
   return banner(sh,sh.area)+'<div class="sb gut"><div class="sland"><span class="dot" style="background:'+cvar(a.color)+'"></span>'+esc(sh.land)+' · '+esc(a.name)+'</div><div class="stitle"><h2 style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</h2>'+wt+'</div>'+note+rows+
     '<div class="desc">'+sh.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Length",sh.length+" min")+tile("Shows today",day.dark?"0":String(day.perf.length))+tile("Opened","Since "+esc(sh.opened))+tile("Show type",esc(sh.type),1)+'</div></div>';
 }
@@ -571,7 +574,7 @@ function tweenNumbers(){
     if(from==null||from===to)return;el.parentNode.classList.add("flash");const t0=performance.now();
     const step=t=>{const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
 }
-function sigOf(c){if(S.view==="home")return "h"+Math.floor(c.h*4);return S.tab+S.park+wxNow(c).cond+D.rides.filter(r=>r.park===S.park).map(r=>{const s=statusOf(r,c);return s.st+(s.wait||"")}).join(",")+Math.floor(c.h*60/5)}
+function sigOf(c){if(S.view==="home")return "h"+Math.floor(c.h*4);const perMin=S.tab==="shows"||(S.sheet&&S.sheet[0]==="show");return (perMin?Math.floor(c.h*60):"")+S.tab+S.park+wxNow(c).cond+D.rides.filter(r=>r.park===S.park).map(r=>{const s=statusOf(r,c);return s.st+(s.wait||"")}).join(",")+Math.floor(c.h*60/5)}
 function tick(only){
   const c=C();const ck=$("#clk");if(ck)ck.textContent=fmtTime(c.h);
   const left=15*60-((c.M%15)*60+c.S),ra=$("#ringArc"),rt=$("#ringT");

@@ -371,13 +371,33 @@ function showDay(sh,c){
   const opts=[[10.5,10.75,11],[10.25,10.5,10.5],[10.25,10.25,10.5],[10,10,10.25]][tier];
   let first=Math.max(sh.first,opts[Math.floor(R()*3)]);
   if(sh.first>=11)first=sh.first+(tier>=2?0:[0,.5,1][Math.floor(R()*3)]);
-  const latest=hours.close-sh.length/60-.25,gap=sh.gap/60;
+  // the last show usually ends 30 to 60 minutes before closing so guests head out; about one day in five
+  // it runs later, and on the busiest holidays it can end right at closing
+  const RC=rng("close|"+ck),buffer=cr.score>=9.6&&cr.hol?0:RC()<.2?.25:.5+RC()*.5;
+  const latest=hours.close-sh.length/60-buffer,gap=sh.gap/60;
   while(n>1&&(latest-first)/(n-1)<gap)n--;
   const step=n>1?(latest-first)/(n-1):0,perf=[];
   for(let i=0;i<n;i++){const t=Math.round((first+i*step)*4)/4,late=R()<sh.delayP;
     perf.push({t,delay:late?10+Math.floor(R()*3)*5:0,reason:late?sh.delays[Math.floor(R()*sh.delays.length)]:null})}
   return showCache[ck]={dark:null,perf};
 }
+/* Seating: doors open 15 minutes before a show (30 for Icebound's arena). How fast it fills depends on
+   how many guests are in the park at showtime and how much of the crowd wants this show. A packed
+   house fills in about 5 minutes, never faster than 3; on quiet days some shows never fill. */
+const FILL=[[1,.9],[1.15,.5],[1.3,.3],[1.5,.18],[2,.12],[3,.1]],SHOW_PULL=[[1,.6],[5,.9],[7,1.2],[8,1.5],[9,1.8],[10,2.1]],seatCache={};
+function seating(sh,p,c){
+  const ck=sh.id+"|"+c.key+"|"+p.t;if(seatCache[ck])return seatCache[ck];
+  const park=RES.parks.find(x=>x.id===sh.park),start=p.t+p.delay/60,W=sh.doors||15,doors=start-W/60;
+  const R=rng("seat|"+ck),pull=interp(SHOW_PULL,crowdFor(c.y,c.m,c.d).score);  // packed parks send more people to shows
+  const demand=guests(park,c,start).now*sh.draw*pull*(.9+R()*.2),ratio=demand/sh.seats;
+  let fill=null;if(ratio>1){fill=doors+Math.max(3,Math.round(W*interp(FILL,ratio)+(R()*2-1)))/60;if(fill>=start)fill=null}
+  return seatCache[ck]={doors,start,fill,ratio};
+}
+function seatState(sh,p,c,h){const s=seating(sh,p,c),en=s.start+sh.length/60;
+  if(h>=en)return {k:"past",start:s.start};if(h>=s.start)return {k:"now",start:s.start};
+  if(h<s.doors)return {k:"before",doors:s.doors,start:s.start};
+  if(s.fill!=null&&h>=s.fill)return {k:"full",start:s.start};
+  return {k:s.fill==null&&h>=s.start-5/60?"open":"seating",start:s.start}}
 function perfState(p,sh,h){const st=p.t+p.delay/60,en=st+sh.length/60;
   if(h>=en)return "past";if(h>=st)return "now";if(p.delay&&h>=p.t-.75)return "late";return "up"}
 
@@ -448,5 +468,5 @@ window.EA_CORE={TUNING,RES,C,
   wxDay,simDay,wxNow,condOf,wxBlock,wxSource,feedLive,feedRows,feedError,LIVE,
   weatherDay,retention,guests,
   severeFor,maintFor,delaysFor,downIds,
-  showDay,perfState,waitAt,statusOf,parkOf};
+  showDay,perfState,seating,seatState,waitAt,statusOf,parkOf};
 })();

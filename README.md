@@ -14,6 +14,7 @@ The resort app for Elemental Adventures, a fictional theme park company: live wa
 | `data.js` | Rides, shows and hotels, with descriptions from the Notion lore. |
 | `live.js` + `config.js` | Pulls live weather from Supabase every 5 minutes. |
 | `supabase/` | The database tables and the `weather-sync` function. |
+| `brand/` | Full-size Elemental Adventures logos (transparent PNGs). |
 
 ## Live weather
 
