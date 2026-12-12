@@ -307,7 +307,8 @@ function retention(di,s){ // share of today's guests still here after weather (1
 const IN_PARK=[[8,.15],[9,.4],[10,.62],[11,.78],[12,.88],[13,.93],[14,.95],[15,.93],[16,.88],[17,.82],[18,.74],[19,.64],[20,.52],[21,.38],[22,.25],[24,.05]];
 function guests(park,c,h){
   const p=TUNING.parks[park.id]||TUNING.parks.lands,cr=crowdFor(c.y,c.m,c.d),di=dayIndex(c),wd=weatherDay(di);
-  const day=Math.round(Math.min(p.cap,p.avg*interp(TUNING.attendanceByScore,cr.score)*wd.f)/500)*500;
+  const bump=D.rides.reduce((a,r)=>{const g=r.park===park.id&&r.flagship?ageDays(r,di):null;return g!=null&&g>=0?a+.04*Math.exp(-g/240):a},0); // a new headliner sells a few more tickets for a while
+  const day=Math.round(Math.min(p.cap,p.avg*interp(TUNING.attendanceByScore,cr.score)*wd.f*(1+bump))/500)*500;
   const hours=hoursFor(park,c.y,c.m,c.d),hh=h==null?c.h:h;
   const now=hh<(hours.ee||hours.open)||hh>=hours.close?0:Math.round(day*interp(IN_PARK,hh)*retention(di,slotOf(hh))/500)*500;
   return {day,now,why:wd.why,factor:wd.f};
@@ -324,12 +325,22 @@ function wxBlock(r,di,s){const d=wxDay(di),w=d[s];if(!w)return null;
   if(r.minTemp&&w.temp<r.minTemp)return "Cold temperatures";
   return null}
 const rate=r=>r.delay?(r.delay.perWeek?r.delay.perWeek/7:(r.delay.perMonth||0)/30):0;
+/* New rides: before opening day they're "coming soon"; for their first months they break down far
+   more often (about 5x on opening week, easing back to normal over roughly six months) and draw
+   extra crowds (hype). A new headliner also spreads crowds out a little across the rest of the park. */
+const openDi=r=>{if(!r.openDate)return null;const [y,m,d]=r.openDate.split("-").map(Number);return dayIndex({y,m,d})};
+function ageDays(r,di){const o=openDi(r);return o==null?null:di-o}
+function newMult(r,di){const a=ageDays(r,di);return a==null||a<0?1:1+4*Math.exp(-a/75)}
+function hypeMult(r,di){const a=ageDays(r,di);return a==null||a<0?1:1+.45*Math.exp(-a/100)}
+function notOpenYet(r,di){const a=ageDays(r,di);return a!=null&&a<0}
+function newRideSpread(park,di){return D.rides.some(x=>x.park===park.id&&x.flagship&&ageDays(x,di)!=null&&ageDays(x,di)>=0&&ageDays(x,di)<365)}
 const sevCache={},freshCache={};
 function freshSevere(park,di){
   const ck=park.id+"|"+di;if(ck in freshCache)return freshCache[ck];
   const R=rng("severe|"+ck);let out=null;
-  if(R()<TUNING.severeChance){const rides=D.rides.filter(r=>r.park===park.id&&r.delay),tot=rides.reduce((s,r)=>s+rate(r),0);
-    let q=R()*tot,pick=rides[0];for(const r of rides){q-=rate(r);if(q<=0){pick=r;break}}
+  const rides=D.rides.filter(r=>r.park===park.id&&r.delay&&!notOpenYet(r,di)),boost=rides.reduce((a,r)=>a+.02*(newMult(r,di)-1),0);
+  if(R()<TUNING.severeChance+boost){const w=r=>rate(r)*newMult(r,di),tot=rides.reduce((s,r)=>s+w(r),0);
+    let q=R()*tot,pick=rides[0];for(const r of rides){q-=w(r);if(q<=0){pick=r;break}}
     const start=10+R()*7.5,esc=(45+R()*45)/60,q2=R();
     out={id:pick.id,start,closeAt:start+esc,extra:q2<.5?0:q2<.88?1:2}}
   return freshCache[ck]=out;
@@ -346,10 +357,11 @@ const delayCache={};
 function delaysFor(park,c,hours){
   const ck=park.id+"|"+c.key;if(delayCache[ck])return delayCache[ck];
   const di=dayIndex(c),sv=severeFor(park,di);
-  const rides=D.rides.filter(r=>r.park===park.id&&r.delay&&!(sv&&sv.id===r.id)&&!maintFor(r,di));
+  const rides=D.rides.filter(r=>r.park===park.id&&r.delay&&!(sv&&sv.id===r.id)&&!maintFor(r,di)&&!notOpenYet(r,di));
   const total=rides.reduce((s,r)=>s+rate(r),0)||1,scale=TUNING.delaysPerDay/total,R=rng("delays|"+park.id+"|"+c.key);
-  let hits=[];rides.forEach(r=>{const x=R();if(x<rate(r)*scale)hits.push({r,x})});
+  let hits=[];rides.forEach(r=>{const x=R(),p=rate(r)*scale*newMult(r,di);if(x<p)hits.push({r,x:x/newMult(r,di)})});
   hits.sort((a,b)=>a.x-b.x);hits=hits.slice(0,R()<TUNING.thirdDelayChance?TUNING.maxDelays+1:TUNING.maxDelays);
+  rides.forEach(r=>{const m=newMult(r,di);if(m>1.5&&hits.some(h=>h.r===r)&&R()<(m-1)*.2)hits.push({r,x:1})}); // a brand-new ride can stop twice in one day
   const out=[];
   hits.forEach(hv=>{
     const r=hv.r,list=r.delay.scenarios.filter(s=>!s.months||s.months.includes(c.m-1)),sc=list.length?list:r.delay.scenarios;
@@ -442,7 +454,7 @@ function smoothNoise(id,idx){const seg=Math.floor(idx/3),f=(idx%3)/3,e=f*f*(3-2*
 
 function waitAt(r,park,c,h,o){
   o=o||{};const hours=hoursFor(park,c.y,c.m,c.d),cr=crowdFor(c.y,c.m,c.d),wk=c.dow===5||c.dow===6||c.dow===0,di=dayIndex(c),s=slotOf(h);
-  if(h<9&&hours.ee&&r.ee&&r.area!=="fire"){let v=(wk?r.eeWe:r.eeWd)||r.w5*.5;if(r.eeSummer&&c.m>=6&&c.m<=8)v+=r.eeSummer;v*=.85+(cr.score-5)*.05;if(r.seasonal==="water")v*=Math.min(1.2,waterMult(r,di,s)/.7);v*=weatherDay(di).f;return Math.max(5,Math.round(v/5)*5)}
+  if(h<9&&hours.ee&&r.ee&&r.area!=="fire"){let v=((wk?r.eeWe:r.eeWd)||r.w5*.5)*hypeMult(r,di);if(r.eeSummer&&c.m>=6&&c.m<=8)v+=r.eeSummer;v*=.85+(cr.score-5)*.05;if(r.seasonal==="water")v*=Math.min(1.2,waterMult(r,di,s)/.7);v*=weatherDay(di).f;return Math.max(5,Math.round(v/5)*5)}
   let v=baseByCrowd(r,cr.score)*waterMult(r,di,s);
   if(spikeRides(park,c).includes(r.id)&&cr.score<9.5)v*=1.12;          // one or two headliners run hot today
   v*=todMult(r,h,hours,c.dow);                                          // shape of the day
@@ -456,17 +468,20 @@ function waitAt(r,park,c,h,o){
   if(o.reopen===1)v*=.7;else if(o.reopen===2)v*=1.15;                   // queue cleared, then the rush back
   if(o.displaced)v*=1.08;                                               // a headliner nearby is down
   if(o.showOut)v*=1.06;                                                 // a show just let out nearby
-  v=Math.max(r.min,Math.min(r.max,v));return Math.max(5,Math.round(v/5)*5);
+  const hy=hypeMult(r,di);v*=hy;                                         // brand-new ride buzz
+  if(!r.openDate&&newRideSpread(park,di))v*=.96;                        // the new headliner soaks up riders from everything else
+  v=Math.max(r.min,Math.min(r.max*hy,v));return Math.max(5,Math.round(v/5)*5);
 }
 
 /* ── 9b DINING & HOTELS ──────────────────────────────────────────────
-   Most of the day you walk straight in. Lines build only at the lunch (12 to 1) and dinner (6 to 7)
-   peaks: about 15 minutes on a normal day, 20 at most, and 30 only on the busiest days (holidays,
-   three-day weekends). Rain sends people inside to eat. Under 5 minutes posts as "Walk in".
+   There's almost always a short line: 5 to 10 minutes through the day, even on a quiet Wednesday.
+   Lunch (12 to 1) and dinner (6 to 7) peaks run about 15 minutes, 20 at most on a normal day,
+   and 30 only at the peak of the very busiest days. Rain sends people inside to eat.
+   Walk-ins happen early in the morning and late at night.
    Hotels post tonight's share of rooms booked. */
-const MEAL=[[7,.15],[8,.35],[9,.3],[10,.15],[11,.35],[11.75,.85],[12.25,1],[13,.8],[13.5,.36],[14.5,.15],[16,.1],[17.25,.45],[18,.9],[18.75,1],[19.5,.6],[20.5,.2],[24,.1]];
-const BRUNCH=[[7,.3],[8,.75],[8.75,1],[10,.95],[11,.6],[12,.5],[13,.35],[14,.15],[24,.1]];
-const DINE_MAX=[[1,8],[4,11],[5,13],[7,16],[8,19],[9,24],[10,29]]; // a typical peak line at each crowd score
+const MEAL=[[7,.2],[8,.4],[9,.35],[10,.3],[11,.45],[11.75,.85],[12.25,1],[13,.8],[13.5,.5],[14,.42],[15,.35],[16.5,.35],[17.25,.55],[18,.9],[18.75,1],[19.5,.65],[20.5,.4],[21.5,.25],[24,.15]];
+const BRUNCH=[[7,.35],[8,.75],[8.75,1],[10,.95],[11,.65],[12,.55],[13,.45],[14,.35],[24,.3]];
+const DINE_MAX=[[1,11],[4,13],[5,14],[7,16],[8,18],[9,21],[9.6,23],[10,26]]; // a typical peak line at each crowd score
 function diningStatus(r,c){
   const park=RES.parks.find(p=>p.id===r.park),hours=hoursFor(park,c.y,c.m,c.d),close=r.close==null?hours.close:Math.min(r.close,hours.close),h=c.h;
   if(h<r.open)return {st:"closed",label:"Opens "+fmtShort(r.open),close};
@@ -474,7 +489,7 @@ function diningStatus(r,c){
   const cr=crowdFor(c.y,c.m,c.d),di=dayIndex(c),s=slotOf(h),w=wxDay(di)[s],busyDay=cr.score>=8;
   const peak=interp(DINE_MAX,cr.score)*Math.min(1.1,weatherDay(di).f)*(w&&w.rain>=1?1.15:1)*(r.draw||1);
   const raw=interp(r.id==="maple-ridge"?BRUNCH:MEAL,Math.floor(h*4)/4)*peak*(1+.12*smoothNoise(r.id,di*96+s));
-  const wait=raw<7?0:Math.min(busyDay?30:20,Math.round(raw/5)*5);
+  const wait=raw<3.5?0:Math.min(cr.score>=9.5?30:busyDay?25:20,Math.max(5,Math.round(raw/5)*5));
   const label=r.kind==="quick"?"min line":"min wait";
   return !wait?{st:"open",wait:0,label:"Walk in",close}:{st:"open",wait,label,close};
 }
@@ -496,6 +511,7 @@ function parkOf(r){return RES.parks.find(p=>p.id===r.park)}
 function statusOf(r,c){
   const park=parkOf(r),hours=hoursFor(park,c.y,c.m,c.d),h=c.h,di=dayIndex(c);
   const isEE=hours.ee&&r.ee&&r.area!=="fire",opensAt=isEE?hours.ee:hours.open;
+  if(notOpenYet(r,di))return {st:"closed",label:"Coming soon",note:"Opens "+MON[Number(r.openDate.split("-")[1])-1]+" "+Number(r.openDate.split("-")[2])};
   const mt=maintFor(r,di);
   if(mt)return {st:"maint",label:"Maintenance",note:"Back "+dayName(mt.back).split(",")[0],back:mt.back};
   if(h>=hours.close)return {st:"closed",label:"Closed",note:"Opens tomorrow"};
@@ -524,7 +540,7 @@ window.EA_CORE={TUNING,RES,C,
   hash,rng,rnd,dowOf,shift,keyOf,dayIndex,fromIndex,clockIn,DOW,DOW1,MON,fmtTime,fmtShort,minsSince,dayName,slotOf,
   crowdFor,crowdLabel,crowdColor,horrorNight,hoursFor,
   wxDay,simDay,wxNow,condOf,wxBlock,wxSource,feedLive,feedRows,feedError,LIVE,
-  weatherDay,retention,guests,daySummary,seasonOf,
+  weatherDay,retention,guests,daySummary,seasonOf,newMult,hypeMult,ageDays,
   severeFor,maintFor,delaysFor,downIds,
   diningStatus,hotelOccupancy,showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,parkOf};
 })();

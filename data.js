@@ -63,10 +63,26 @@ rides: [
     "Located within the Europe section of Element Earth, Hagrid’s Motorcycle Run is widely considered one of the world’s most immersive roller coasters. The attraction takes guests through a hidden magical world connected to the streets of 1940s Paris.",
     "The story follows Hagrid, an eccentric wizard known for experimenting with magical creatures. Throughout the attraction, riders encounter dangerous creatures and environments while racing through forests, ruins, caverns, and magical structures aboard enchanted motorcycles.",
     "The attraction features multiple launches, switch tracks, and a 22-foot drop track, one of the largest in operation worldwide.",
-    "Hagrid’s Motorcycle Run is the only ride located within Europe and frequently maintains wait times exceeding 150 minutes on busy weekends despite its high hourly capacity."
+    "Hagrid’s Motorcycle Run was the only ride in Europe until Flyin’ Through Europe opened in December 2026, and it frequently maintains wait times exceeding 150 minutes on busy weekends despite its high hourly capacity."
   ],
   delay: { perWeek: 6, scenarios: [
     { name: "Switch Track Alignment", est: 30, w: 5, text: "With multiple launches, switch tracks and a drop track, every section has to confirm it is locked before a train can move. One switch reported out of position and is being reset." }
+  ] } },
+
+{ id: "flyin-europe", name: "Flyin’ Through Europe", font: "Cinzel:700", minTemp: 0, park: "lands", area: "earth", land: "Europe · Downtown",
+  type: "Flying theater", system: "Motorbike-style flight seats in front of a giant dome screen (the Flight of Passage system)",
+  kind: "thrill", opened: "December 9, 2026", openDate: "2026-12-09", ee: true, outdoor: false, family: true, flagship: true, isNew: true,
+  w5: 80, w8: 130, min: 40, max: 190, eeWd: 55, eeWe: 75, height: "44 in", duration: "About 5.5 min", thr: 4, fam: 4.5,
+  desc: [
+    "Flyin’ Through Europe opened in downtown Europe on December 9, 2026. Guests climb onto motorbike-style flight seats in front of a massive dome screen and soar across the continent, from the Alps and the Norwegian fjords to the canals of Venice and the rooftops of Paris.",
+    "It uses the same ride system and capacity as Avatar Flight of Passage. The flight is about a minute longer, which costs a little capacity, but it means more of Europe on every tour. Riders feel everything: the seats breathe, lean and dive while wind, mist and scents sweep through the dome.",
+    "Like most brand-new rides, it still has frequent technical stops while the crew works out the early bugs, even after months of testing."
+  ],
+  delay: { perWeek: 5, scenarios: [
+    { name: "Flight Seat Sync", est: 20, w: 5, text: "Every flight seat has to report ready before the film can start. One row lost sync with the show system and the whole theater is being reset." },
+    { name: "Dome Projection Check", est: 25, w: 3, text: "One of the dome projectors dropped out of alignment. The film can't run until the image lines back up across the whole screen." },
+    { name: "Effects Check", est: 15, w: 3, text: "The wind, mist and scent effects are being checked after a sensor fault in one theater." },
+    { name: "Restraint Check", est: 15, w: 2, text: "A rider restraint didn't confirm it was locked, so that theater is paused while the team checks it." }
   ] } },
 
 { id: "presidential-protection", name: "Presidential Protection", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
@@ -417,7 +433,7 @@ rides: [
    counts = [quiet, normal, busy, peak, holiday max]; first = earliest possible start;
    gap = minimum minutes from one start to the next. */
 shows: [
-  { id: "le-cirque", name: "Le Cirque Fantastique", font: "Sancreek", park: "lands", area: "earth", land: "Europe · 1940s Paris",
+  { id: "le-cirque", img: "images/le-cirque.jpg", name: "Le Cirque Fantastique", font: "Sancreek", park: "lands", area: "earth", land: "Europe · 1940s Paris",
     type: "Indoor circus production", length: 40, seats: 4500, draw: .07, doors: 15, opened: "2021", first: 10, gap: 70, counts: [5,6,7,8,9],
     delayP: .015, darkP: .006,
     delays: ["Rigging safety check before the aerial act", "Rotating stage reset"],
@@ -426,7 +442,7 @@ shows: [
       "Le Cirque Fantastique is a large scale indoor circus production in the Paris district featuring aerial stunts, acrobatics, rotating stage effects, and live orchestral music. The 40-minute show is considered one of the resort’s top entertainment offerings and is frequently compared to Icebound by guests debating the park’s best live production.",
       "Due to the theater’s massive capacity, the show rarely experiences major wait issues despite its popularity. Different performers rotate through the company, so the acts change from show to show."
     ] },
-  { id: "icebound", name: "Icebound", font: "Yellowtail", park: "lands", area: "earth", land: "America · Great North",
+  { id: "icebound", img: "images/icebound.jpg", imgTitle: true, name: "Icebound", font: "Yellowtail", park: "lands", area: "earth", land: "America · Great North",
     type: "Theatrical ice skating show", length: 60, seats: 6500, draw: .12, doors: 30, opened: "2017", first: 11, gap: 105, counts: [3,4,4,5,5],
     delayP: .045, darkP: .012,
     delays: ["Ice resurfacing is running long", "Rink cooling check", "Projection mapping reset"],
@@ -534,31 +550,31 @@ lands: [
 /* Restaurants. Prices sit about $1–2 below comparable Disney and Universal restaurants.
    kind: quick (counter service) or table. open/close in hours; close: null = park close. */
 dining: [
-  { id: "casa-del-sol", name: "Casa del Sol", font: "Sancreek", park: "lands", area: "earth", land: "America · Fiesta Plaza",
+  { id: "casa-del-sol", img: "images/casa-del-sol.jpg", theme: { bg: "#fff3e3", ink: "#3b1d0e", accent: "#c2410c" }, name: "Casa del Sol", font: "Sancreek", park: "lands", area: "earth", land: "America · Fiesta Plaza",
     kind: "quick", cuisine: "Latin American", price: "$$", opened: "Mid 2017", open: 10.5, close: null, scene: "radiator",
     desc: [
       "The flagship taco restaurant of Fiesta Plaza, celebrating food from every Spanish-speaking country: Mexican al pastor and birria tacos, Argentine and Colombian empanadas, Venezuelan arepas, Cuban sandwiches, Peruvian lomo saltado and Spanish paella.",
       "Many guests call these the best tacos in any theme park, and the patio overlooking the plaza's live bands is one of the most popular places to eat in Elemental Lands."
     ],
     menu: [
-      { group: "Tacos", items: [["Al Pastor Tacos", "Three tacos, spit-roasted pork, pineapple, onion, cilantro", 13.49], ["Carne Asada Tacos", "Three tacos, grilled steak, salsa verde", 14.49], ["Birria Tacos", "Three crispy beef birria tacos with consommé for dipping", 15.99], ["Baja Fish Tacos", "Two tacos, beer-battered fish, cabbage slaw, chipotle crema", 14.49], ["Rajas Tacos", "Three tacos, roasted poblano, corn, queso fresco", 12.49]] },
+      { group: "Tacos", items: [["Al Pastor Tacos", "Three tacos, spit-roasted pork, pineapple, onion, cilantro", 13.49, "sig"], ["Carne Asada Tacos", "Three tacos, grilled steak, salsa verde", 14.49], ["Birria Tacos", "Three crispy beef birria tacos with consommé for dipping", 15.99], ["Baja Fish Tacos", "Two tacos, beer-battered fish, cabbage slaw, chipotle crema", 14.49], ["Rajas Tacos", "Three tacos, roasted poblano, corn, queso fresco", 12.49]] },
       { group: "Empanadas", items: [["Argentine Beef Empanadas", "Two, with chimichurri", 9.99], ["Colombian Chicken Empanadas", "Two, crispy corn shell, ají picante", 9.49], ["Guava & Cheese Empanada", "Sweet and flaky", 5.49]] },
       { group: "From Across Latin America", items: [["Cuban Sandwich", "Roast pork, ham, Swiss, pickles, mustard, pressed Cuban bread", 14.99], ["Arepa Reina Pepiada", "Venezuelan arepa, avocado chicken salad", 12.99], ["Lomo Saltado", "Peruvian stir-fried beef, tomato, onion, fries, rice", 16.99], ["Paella Valenciana", "Saffron rice, chicken, chorizo, shrimp", 17.49]] },
       { group: "Sides & Sweets", items: [["Chips & Salsa Trio", "", 6.99], ["Elote", "Grilled street corn, cotija, chili", 6.49], ["Churros", "Cinnamon sugar, chocolate sauce", 7.49], ["Tres Leches Cake", "", 6.99]] },
       { group: "Drinks", items: [["Horchata", "", 5.49], ["Agua Fresca", "Watermelon or hibiscus", 4.99], ["Mexican Coca-Cola", "", 4.79]] }
     ] },
-  { id: "maple-ridge", name: "Maple Ridge Pancake House", font: "Yellowtail", park: "lands", area: "earth", land: "America · Great North",
+  { id: "maple-ridge", img: "images/maple-ridge.jpg", theme: { bg: "#fbf5ec", ink: "#3a2414", accent: "#b91c1c" }, name: "Maple Ridge Pancake House", font: "Yellowtail", park: "lands", area: "earth", land: "America · Great North",
     kind: "table", cuisine: "Canadian breakfast", price: "$$", opened: "Mid 2017", open: 8, close: 15, scene: "earth",
     desc: [
       "A cozy log lodge in Great North serving breakfast from early entry through the afternoon. The flagship Maple Ridge Stack, three tall, fluffy buttermilk pancakes with whipped maple butter and real Canadian maple syrup, is known as some of the best pancakes on earth.",
       "The menu also features peameal bacon, breakfast poutine, Montreal-style bagels and butter tarts."
     ],
     menu: [
-      { group: "Pancakes", items: [["The Maple Ridge Stack", "Three fluffy buttermilk pancakes, whipped maple butter, Canadian maple syrup", 14.99], ["Blueberry Lake Pancakes", "Wild blueberries, lemon cream", 16.49], ["Maple Bacon Pancakes", "Candied bacon folded in and on top", 16.99], ["Chocolate Chip Pancakes", "", 15.49], ["Kids' Mini Stack", "With fruit and milk or juice", 9.49]] },
+      { group: "Pancakes", items: [["The Maple Ridge Stack", "Three fluffy buttermilk pancakes, whipped maple butter, Canadian maple syrup", 14.99, "sig"], ["Blueberry Lake Pancakes", "Wild blueberries, lemon cream", 16.49], ["Maple Bacon Pancakes", "Candied bacon folded in and on top", 16.99], ["Chocolate Chip Pancakes", "", 15.49], ["Kids' Mini Stack", "With fruit and milk or juice", 9.49]] },
       { group: "Breakfast Plates", items: [["Great North Breakfast", "Two eggs, peameal bacon, maple sausage, potatoes, one pancake", 18.99], ["Breakfast Poutine", "Fries, cheese curds, gravy, sausage, fried egg", 16.49], ["Montreal Bagel & Lox", "Wood-fired bagel, smoked salmon, cream cheese, capers", 15.99], ["Maple French Toast", "Thick-cut brioche, maple custard", 15.49]] },
       { group: "Treats & Drinks", items: [["Butter Tarts", "Two, classic Canadian", 6.99], ["Hot Chocolate", "", 5.49], ["Fresh Brewed Coffee", "", 3.99], ["Orange Juice", "", 4.79]] }
     ] },
-  { id: "the-capitol", draw: .75, name: "The Capitol", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
+  { id: "the-capitol", img: "images/the-capitol.jpg", theme: { bg: "#f4f6fb", ink: "#0f1d3d", accent: "#b91c1c" }, draw: .75, name: "The Capitol", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
     kind: "table", cuisine: "American barbecue", price: "$$$", opened: "Mid 2017", open: 11.5, close: null, scene: "earth",
     desc: [
       "An upscale barbecue restaurant inside a grand Capitol-style building in Liberty Square, with marble halls, presidential portraits and an open smokehouse kitchen.",
@@ -566,30 +582,33 @@ dining: [
     ],
     menu: [
       { group: "Starters", items: [["Burnt Ends", "Brisket point, house sauce", 18], ["Smoked Wings", "Dry rub, Alabama white sauce", 17], ["Skillet Cornbread", "Honey butter", 11]] },
-      { group: "From the Smokehouse", items: [["Texas Brisket", "Half pound, two sides", 36], ["St. Louis Ribs", "Full rack, two sides (half rack $29)", 41], ["Carolina Pulled Pork", "Vinegar sauce, slaw, two sides", 29], ["Smoked Half Chicken", "Two sides", 31], ["Prime Rib", "14 oz, au jus, two sides", 46]] },
+      { group: "From the Smokehouse", items: [["Texas Brisket", "Half pound, two sides", 36, "sig"], ["St. Louis Ribs", "Full rack, two sides (half rack $29)", 41], ["Carolina Pulled Pork", "Vinegar sauce, slaw, two sides", 29], ["Smoked Half Chicken", "Two sides", 31], ["Prime Rib", "14 oz, au jus, two sides", 46]] },
       { group: "For the Table", items: [["The Presidential Platter", "For two: brisket, ribs, pulled pork, chicken, sausage, four sides", 89]] },
       { group: "Sides & Desserts", items: [["Mac & Cheese, Baked Beans, Collard Greens or Coleslaw", "Each", 7], ["Pecan Pie", "Bourbon caramel", 11], ["Banana Pudding", "", 10]] },
       { group: "Drinks", items: [["Sweet Tea", "", 4.79], ["Fresh Lemonade", "", 5.49]] }
     ] },
-  { id: "timberline", draw: .85, name: "Timberline Wok & Grill", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
-    kind: "quick", cuisine: "Chinese wok & grill", price: "$$", opened: "Late 2006", open: 10.5, close: null, scene: "earth",
+  { id: "timberline", draw: .85, theme: { bg: "#1f1a17", ink: "#f5efe8", accent: "#f97316" }, name: "Timberline Grill", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
+    kind: "quick", cuisine: "American grill", price: "$$", opened: "Late 2006", open: 10.5, close: null, scene: "earth",
     desc: [
-      "A timber-framed ranger lodge in Tundra Forest serving Chinese favorites cooked over roaring woks and an open-flame grill.",
+      "A timber-framed ranger lodge in Tundra Forest built around a huge open-flame grill. If it can go on a grill, it's on the menu: burgers, steaks, ribs, chicken, sausages, skewers, fish and grilled sides.",
       "One of the park's original restaurants, it helped build the reputation for great food Elemental Lands has had since its first years."
     ],
     menu: [
-      { group: "From the Grill", items: [["Char Siu Pork Bowl", "Flame-grilled barbecue pork, jasmine rice, bok choy", 15.49], ["Five-Spice Chicken Bowl", "Grilled chicken, scallion rice, cucumber salad", 14.49], ["Mongolian Beef", "Wok-seared beef, scallions, steamed rice", 16.49]] },
-      { group: "From the Wok", items: [["Orange Chicken", "Fried rice or lo mein", 14.49], ["Kung Pao Chicken", "Peanuts, chilies, peppers", 14.99], ["Beef & Broccoli", "", 15.99], ["Shrimp Fried Rice", "", 15.49], ["Vegetable Lo Mein", "", 12.99]] },
-      { group: "Small Plates", items: [["Pork Potstickers", "Six, ginger soy", 8.99], ["Char Siu Bao", "Two steamed buns", 9.49], ["Egg Rolls", "Two", 6.49]] },
-      { group: "Sweets & Drinks", items: [["Mango Pudding", "", 5.99], ["Jasmine Iced Tea", "", 4.49]] }
+      { group: "Burgers", items: [["The Timberline Burger", "Half-pound flame-grilled patty, cheddar, lettuce, tomato, grilled onion, lodge sauce", 14.49, "sig"], ["Double Smash Burger", "Two smashed patties, American cheese, pickles, griddled onions", 15.49], ["Bacon Cheddar Burger", "Thick-cut bacon, sharp cheddar, smoky mayo", 15.99], ["Mushroom Swiss Burger", "Grilled mushrooms, Swiss, garlic aioli", 15.49], ["Campfire BBQ Burger", "Onion rings, barbecue sauce, pepper jack", 15.99], ["Black Bean Burger", "Grilled veggie patty, avocado, chipotle mayo", 13.49]] },
+      { group: "Off the Grill", items: [["Ranger Ribeye", "12 oz ribeye, grilled corn, fries", 27.99], ["Baby Back Ribs", "Half rack, grilled over oak, slaw, fries", 23.49], ["Flame-Grilled Half Chicken", "Herb-marinated, grilled vegetables, roasted potatoes", 19.49], ["Cedar Plank Salmon", "Maple glaze, rice, grilled asparagus", 21.99], ["Grilled Pork Chop", "Bone-in, apple butter, mashed potatoes", 20.49], ["Bratwurst & Kielbasa", "Two grilled sausages, peppers, onions, mustard, pretzel roll", 15.99]] },
+      { group: "Skewers & Sandwiches", items: [["Steak Skewers", "Two skewers, peppers, onions, chimichurri", 17.49], ["Chicken Skewers", "Two skewers, lemon herb, rice", 15.49], ["Shrimp Skewers", "Garlic butter, grilled pineapple", 17.99], ["Grilled Chicken Sandwich", "Bacon, Swiss, honey mustard", 14.49], ["Lodge Hot Dog", "Quarter-pound, grilled, chili and cheese optional", 10.99], ["Grilled Cheese & Tomato Soup", "", 11.49]] },
+      { group: "Sides", items: [["Fries", "", 5.49], ["Sweet Potato Fries", "", 5.99], ["Grilled Street Corn", "", 5.99], ["Mac & Cheese", "", 6.49], ["Grilled Vegetables", "", 5.99], ["Coleslaw", "", 3.99]] },
+      { group: "Kids", items: [["Kids' Burger", "Fries or apple slices, drink", 9.49], ["Kids' Chicken Skewer", "Rice, fruit, drink", 9.49], ["Kids' Hot Dog", "Fries or apple slices, drink", 8.49]] },
+      { group: "Sweets & Drinks", items: [["S'mores Skillet", "Toasted marshmallow, chocolate, graham crackers", 7.99], ["Grilled Pineapple", "Cinnamon sugar, vanilla ice cream", 6.99], ["Fresh Lemonade", "", 4.99], ["Fountain Drink", "", 4.29]] }
     ] }
 ],
 
 /* Entertainment and resort districts (from the Jacksonville resort page) */
 districts: [
   { id: "harbor", name: "Elemental Harbor", font: "Josefin Sans:600", opened: "2025", scene: "water",
-    desc: ["A large-scale waterfront entertainment district featuring shopping, restaurants, nightlife, fountain shows, and futuristic architecture inspired by luxury coastal cities and modern international design.", "Aventura Harbor Hotel sits directly beside it."] },
-  { id: "vallee", name: "Vallée Reserve Elemental Jacksonville", font: "Cormorant SC:700", opened: "2013", scene: "earth",
+    tagline: "Dining, shops and nightlife",
+    desc: ["Elemental Harbor is the resort's CityWalk: a huge waterfront district of restaurants, bars, gift shops, nightlife and fountain shows, with futuristic architecture inspired by luxury coastal cities. It's free to walk around, no park ticket needed.", "Aventura Harbor Hotel sits directly beside it. Full dining and shop listings are coming soon."] },
+  { id: "vallee", name: "Vallée Reserve Elemental Jacksonville", font: "Cormorant SC:700", opened: "2013", scene: "earth", tagline: "Golf and luxury resort",
     desc: ["A golf and luxury resort destination, originally opened in 2013 and rebranded in 2019 with the creation of the Vallée Reserve brand."] },
   { id: "horror", name: "Elemental Horror Nights", font: "Permanent Marker", opened: "Annual", scene: "fire", seasonal: "horror",
     desc: ["An annual after-hours Halloween event held during September and October, with scare zones, specialty food, live entertainment, and no fewer than ten haunted houses each year. It is one of the resort's most popular seasonal offerings and draws visitors from around the world.", "Separate ticket required. Element Fire closes at 5 PM on event nights."] }
