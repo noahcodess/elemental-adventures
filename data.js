@@ -618,7 +618,7 @@ dining: [
       { group: "Sweets & Drinks", items: [["S'mores Skillet", "Toasted marshmallow, chocolate, graham crackers", 7.99], ["Grilled Pineapple", "Cinnamon sugar, vanilla ice cream", 6.99], ["Fresh Lemonade", "", 4.99], ["Fountain Drink", "", 4.29]] }
     ] },
   /* ── Elemental Harbor (park: "harbor") ── the resort's CityWalk, ship themed */
-  { id: "captains-table", curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Clipper", name: "The Captain’s Table", font: "Cinzel:700", col: "#0b2545",
+  { id: "captains-table", hot: 1.3, curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Clipper", name: "The Captain’s Table", font: "Cinzel:700", col: "#0b2545",
     theme: { bg: "#0b2545", ink: "#f3ead8", accent: "#c9a227" }, service: "host", kind: "table", cuisine: "Steak & seafood", price: "$$$$", opened: "2025", open: 17, close: [22, 23], seats: 260, turn: 95, util: .95,
     desc: [
       "The Harbor's flagship restaurant sits inside a full-size replica of a 19th-century clipper ship docked in the middle of the lagoon. Guests are seated by a host and dine below deck among brass lanterns, polished teak and the ship's original-style rigging.",
@@ -631,7 +631,7 @@ dining: [
       { group: "Sides", items: [["Truffle Mashed Potatoes", "", 14], ["Creamed Spinach", "", 12], ["Lobster Mac & Cheese", "", 22]] },
       { group: "Dessert", items: [["Baked Alaska", "Flamed at the table", 19], ["Crème Brûlée", "", 14]] }
     ] },
-  { id: "nobu", curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · Lighthouse Point", name: "Nobu Elemental Harbor", font: "Shippori Mincho:700", col: "#141414", brand: true,
+  { id: "nobu", hot: 1.15, curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · Lighthouse Point", name: "Nobu Elemental Harbor", font: "Shippori Mincho:700", col: "#141414", brand: true,
     theme: { bg: "#111113", ink: "#f2efe8", accent: "#b08d57" }, service: "host", kind: "table", cuisine: "Japanese", price: "$$$$", opened: "2025", open: 17, close: [23, 24], seats: 220, turn: 90, util: .97,
     desc: ["Nobu's Harbor location sits at the foot of the lighthouse with a glass dining room over the water, so every table watches the Harbor Lights fountain show. Guests are seated by a host."],
     menu: [
@@ -697,7 +697,7 @@ dining: [
       { group: "Scoops", items: [["One Scoop", "Cherry Garcia, Phish Food, Half Baked and more", 5.99], ["Two Scoops", "", 7.99], ["Waffle Cone", "Add", 1.5]] },
       { group: "Sundaes & Shakes", items: [["Vermonster", "20 scoops, for the table", 39.99, "sig"], ["Brownie Sundae", "", 9.99], ["Milkshake", "", 8.49]] }
     ] },
-  { id: "compass-rose", curve: "bar", park: "harbor", area: "harbor", land: "Elemental Harbor · The Mariner", name: "Compass Rose Rooftop", font: "Josefin Sans:600", col: "#1e3a5f",
+  { id: "compass-rose", hot: 1.05, curve: "bar", park: "harbor", area: "harbor", land: "Elemental Harbor · The Mariner", name: "Compass Rose Rooftop", font: "Josefin Sans:600", col: "#1e3a5f",
     theme: { bg: "#13233b", ink: "#eef2f7", accent: "#d6b36a" }, service: "host", kind: "bar", cuisine: "Rooftop bar & small plates", price: "$$$", opened: "2025", open: 16, close: [26, 26], seats: 240, turn: 70, util: .88,
     desc: ["A rooftop lounge on the top deck of The Mariner with the best view of the Harbor Lights show and Elemental Lands on the horizon. Hosts seat you at the rail when space opens. 21+ after 9 PM, open until 2 AM."],
     menu: [
@@ -729,7 +729,7 @@ dining: [
       { group: "Island Eats", items: [["Cheeseburger in Paradise", "", 19.99, "sig"], ["Jerk Chicken Bowl", "", 21.49], ["Fish Tacos", "", 19.99], ["Volcano Nachos", "", 18.49]] },
       { group: "Drinks", items: [["Who's to Blame Margarita", "21+", 15.99], ["Frozen Rum Runner", "21+", 14.99], ["Virgin Piña Colada", "", 8.99]] }
     ] },
-  { id: "fogo", curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · Lighthouse Point", name: "Fogo de Chão", font: "Cinzel:700", col: "#7a1f1f", brand: true, close: [22, 23],
+  { id: "fogo", hot: 1.0, curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · Lighthouse Point", name: "Fogo de Chão", font: "Cinzel:700", col: "#7a1f1f", brand: true, close: [22, 23],
     theme: { bg: "#1f1111", ink: "#f6ece4", accent: "#d9a35b" }, service: "host", kind: "table", cuisine: "Brazilian steakhouse", price: "$$$$", opened: "2025", open: 11.5, seats: 300, turn: 95, util: .93,
     desc: ["A Brazilian churrascaria where gaucho chefs carve fire-roasted meats tableside until you flip your card to red. Guests are seated by a host."],
     menu: [
@@ -737,7 +737,7 @@ dining: [
       { group: "Add-ons", items: [["Wagyu Ribeye", "", 39], ["Seafood Tower", "", 79]] },
       { group: "Dessert", items: [["Papaya Cream", "", 11], ["Tres Leches", "", 12]] }
     ] },
-  { id: "saltwater", curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Saltwater Oyster House", font: "Playfair Display:700", col: "#244c5a", close: [22, 23],
+  { id: "saltwater", hot: 0.95, curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Saltwater Oyster House", font: "Playfair Display:700", col: "#244c5a", close: [22, 23],
     theme: { bg: "#f2f6f7", ink: "#12262d", accent: "#244c5a" }, service: "host", kind: "table", cuisine: "Oysters & seafood", price: "$$$", opened: "2025", open: 16, seats: 180, turn: 75, util: .93,
     desc: ["An Elemental original in a white-tiled fish market at the end of the docks. Oysters from both coasts, whole fish and an ice-cold martini bar. Seated by a host."],
     menu: [
@@ -811,6 +811,12 @@ shops: [
   { id: "emporium", name: "Elemental Harbor Emporium", font: "Cinzel:700", col: "#0b2545", cat: "Elemental", elemental: true, sig: true, desc: "The biggest Elemental store at the resort, two decks inside a converted cargo warehouse. Park merch, ride collectibles, Harbor exclusives and the full Elemental apparel line." },
   { id: "shipwright", name: "Shipwright Supply Co.", font: "Rye", col: "#7c4a1e", cat: "Elemental", elemental: true, desc: "Elemental's nautical line: captain hats, rope bracelets, harbor sweatshirts, ship-in-a-bottle kits and brass keepsakes." },
   { id: "chart-house", name: "The Chart House Gallery", font: "Playfair Display:700", col: "#334155", cat: "Elemental", elemental: true, desc: "Limited-edition art prints, concept art and signed pieces from Elemental's designers, plus custom framing." },
+  { id: "harbor-mercantile", name: "Harbor Mercantile", font: "Rye", col: "#9a3412", cat: "Gifts", elemental: true, desc: "The Harbor's main souvenir shop: postcards, magnets, snow globes of the clipper ship, Harbor mugs, sweatshirts and plush." },
+  { id: "lighthouse-gifts", name: "Lighthouse Gifts", font: "Cinzel:700", col: "#b23a3a", cat: "Gifts", elemental: true, desc: "Inside the base of the lighthouse: lighthouse lamps, keychains, ornaments and Harbor Lights night-light souvenirs." },
+  { id: "captains-keepsakes", name: "Captain’s Keepsakes", font: "Playfair Display:700", col: "#6b4a1f", cat: "Gifts", elemental: true, desc: "Ship models, brass compasses, spyglasses, captain's hats and nautical décor to take home." },
+  { id: "message-bottle", name: "Message in a Bottle", font: "Kaushan Script", col: "#0f766e", cat: "Gifts", desc: "Fill a bottle with colored sand and a handwritten note, or get any souvenir engraved while you wait." },
+  { id: "sea-glass", name: "The Sea Glass Shop", font: "Josefin Sans:600", col: "#2c7a8c", cat: "Gifts", desc: "Handmade sea glass jewelry, Florida artisan pieces, candles and coastal home goods." },
+  { id: "dockside-sundries", name: "Dockside Sundries", font: "Bebas Neue", col: "#475569", cat: "Gifts", desc: "Sunscreen, ponchos, snacks, cold drinks, phone chargers and last-minute Harbor souvenirs." },
   { id: "louis-vuitton", name: "Louis Vuitton", font: "Cormorant SC:700", col: "#5b4636", cat: "Luxury", desc: "Leather goods, travel trunks and ready-to-wear." },
   { id: "gucci", name: "Gucci", font: "Cormorant SC:700", col: "#1f3d2b", cat: "Luxury", desc: "Fashion, handbags and accessories." },
   { id: "rolex", name: "Rolex", font: "Cormorant SC:700", col: "#0d4d2f", cat: "Luxury", desc: "Official Rolex boutique." },
@@ -829,7 +835,7 @@ shops: [
 ],
 harbor: {
   opened: "2025", where: "Just south of Elemental Lands, right outside the parking lot",
-  about: "Elemental Harbor is the resort's CityWalk: a luxury waterfront district built like an old shipping port, with a full-size clipper ship, a working lighthouse, boardwalks and brass-railed docks around a lagoon. It's free to visit, no park ticket needed.",
+  about: "Elemental Harbor is the resort's CityWalk: a luxury waterfront district built like an old shipping port, with a full-size clipper ship, a working lighthouse, boardwalks and brass-railed docks around a lagoon. It's free to visit, no park ticket needed. After sunset there's a light show over the lagoon every 30 minutes until midnight.",
   show: { name: "Harbor Lights", length: 12, text: "Fountains, lights and music across the lagoon, every 30 minutes after sunset." }
 },
 
@@ -878,25 +884,38 @@ la: {
     { id: "stellar", name: "Stellar Dunes Resort", tier: "Value", rooms: "About 2,000", perk: "Next to Stellar Landing", desc: "A smaller sister to Lunar Dunes in Florida: off-world desert outposts, glowing accents and big value." }
   ],
   shows: [
-    { id: "hawkins-tapes", world: "hawkins", name: "Stranger Things: The Hawkins Tapes", type: "Animatronic theater show", length: 30, seats: 3200, draw: .045, doors: 15, opened: "Early 2026", first: 10, gap: 50, counts: [5,6,7,8,8],
-      delayP: .02, darkP: .004, delays: ["Effects system reset", "Moving set check"], dark: "Show systems maintenance",
+    { id: "hawkins-tapes", world: "hawkins", name: "Stranger Things: The Hawkins Tapes", type: "Two-stage animatronic show", length: 30, seats: 1600, draw: .03, doors: 10, opened: "Early 2026", first: 10, gap: 25, counts: [9,9,9,9,9], stages: 2,
+      delayP: .03, darkP: .003, delays: ["Effects check ran long", "Moving set reset"], dark: "Show systems maintenance",
+      stageDown: ["The animatronics failed their between-show check", "A moving set didn't reset", "Effects systems are being repaired"],
       desc: [
-        "A 30-minute theater show inside the Hawkins Square movie house that retells the whole Stranger Things story, without spoilers. There are no live actors at all: every character is a full-size animatronic, and entire sets roll in, rise and collapse around the audience.",
-        "Worn VHS tapes and old home video stitch the story together between huge effects scenes. It's loud, it's intense, and by the final minutes most of the room is in tears. A massive auditorium means it almost never fills."
+        "A 30-minute show inside the Hawkins Square movie house that retells the whole Stranger Things story, without spoilers. Two identical theaters run side by side, so a show starts about every 25 minutes. There are no live actors at all: every character is a full-size animatronic, and entire sets roll in, rise and collapse around the audience.",
+        "Worn VHS tapes and old home video stitch the story together between huge effects scenes. It's loud, it's intense, and by the final minutes most of the room is in tears. After each show a janitor runs through the room while crews check the animatronics and effects, which takes 15 to 20 minutes before that theater runs again. With two big theaters it almost never fills."
       ] },
-    { id: "big-build", world: "minecraft", name: "The Big Build with Steve & Alex", type: "Two-room kids’ show", length: 25, seats: 800, draw: .035, doors: 15, opened: "Early 2026", first: 10.25, gap: 40, counts: [5,6,7,8,8], family: true,
+    { id: "big-build", world: "minecraft", name: "The Big Build with Steve & Alex", type: "Live kids’ show with a pre-show", length: 25, seats: 800, draw: .035, doors: 15, opened: "Early 2026", first: 10.25, gap: 55, counts: [5,6,6,7,7], family: true,
       delayP: .015, darkP: .004, delays: ["Pre-show room running long"], dark: "Stage maintenance",
       desc: [
-        "A 25-minute show made for kids, starting in a crafting-table pre-show room where every kid picks a block for the build. Then everyone heads into the main theater, where Steve, Alex and a crew of mobs build a whole world with the audience's help, with lots of singing, shouting and a giant cardboard Creeper finale.",
+        "A 25-minute live show with real performers, made for kids, starting in a crafting-table pre-show room where every kid picks a block for the build. Then everyone heads into the main theater, where Steve, Alex and a crew of mobs build a whole world with the audience's help, with lots of singing, shouting and a giant cardboard Creeper finale.",
         "Made by kids, for kids: the story was written with help from young Minecraft players. Grown-ups are welcome too."
       ] }
   ],
+  /* Characters: popular ones meet all day; others come out for a few sets of about 90 minutes */
   meets: [
-    { id: "chewie", world: "galaxys-edge", name: "Chewbacca", where: "Outside the Docking Bay hangar", from: 10, to: 18, base: 25 },
-    { id: "rey", world: "galaxys-edge", name: "Rey and BB-8", where: "Resistance outpost", from: 10.5, to: 17, base: 30 },
-    { id: "steve-alex", world: "minecraft", name: "Steve and Alex", where: "Outside the crafting barn", from: 10, to: 18, base: 20 },
-    { id: "elyria", world: "eldermore", name: "Queen Elyria", where: "Eldermore Castle courtyard", from: 11, to: 17, base: 25 },
-    { id: "cosmos", world: "celestial", name: "The Cosmos", where: "By Cosmo Carousel", from: 9.5, to: 20, base: 10 }
+    { id: "chewie", world: "galaxys-edge", name: "Chewbacca", where: "Outside the Docking Bay hangar", allDay: [10, 18], popular: true, base: 28 },
+    { id: "rey", world: "galaxys-edge", name: "Rey and BB-8", where: "Resistance outpost", sets: 3, len: 1.5, base: 18 },
+    { id: "kylo", world: "galaxys-edge", name: "Kylo Ren", where: "First Order checkpoint", sets: 2, len: 1, base: 20 },
+    { id: "troopers", world: "galaxys-edge", name: "Stormtrooper Patrol", where: "Black Spire Outpost market", sets: 3, len: 1, base: 5 },
+    { id: "eleven", world: "hawkins", name: "Eleven", where: "Hawkins Middle School steps", allDay: [10.5, 17.5], popular: true, base: 26 },
+    { id: "dustin-steve", world: "hawkins", name: "Dustin and Steve", where: "Scoops Ahoy", sets: 3, len: 1.5, base: 18 },
+    { id: "hopper", world: "hawkins", name: "Chief Hopper", where: "Hawkins Police Station", sets: 2, len: 1.5, base: 12 },
+    { id: "eddie", world: "hawkins", name: "Eddie Munson", where: "Outside the Hellfire Club", sets: 2, len: 1.5, base: 15 },
+    { id: "vecna", world: "hawkins", name: "Vecna", where: "The Creel House", sets: 3, len: 1, base: 24 },
+    { id: "steve-alex", world: "minecraft", name: "Steve and Alex", where: "Outside the crafting barn", allDay: [10, 18], popular: true, base: 22 },
+    { id: "creeper-meet", world: "minecraft", name: "A Creeper", where: "Village square", sets: 3, len: 1.5, base: 10 },
+    { id: "villager", world: "minecraft", name: "The Villager", where: "Village trading post", sets: 2, len: 1.5, base: 8 },
+    { id: "hagrid-meet", world: "eldermore", name: "Hagrid", where: "Outside his motorcycle workshop", allDay: [10, 17.5], popular: true, base: 24 },
+    { id: "elyria", world: "eldermore", name: "Queen Elyria", where: "Eldermore Castle courtyard", sets: 3, len: 1.5, base: 15 },
+    { id: "instructor", world: "eldermore", name: "Academy Flight Instructor", where: "Flight Trials yard", sets: 2, len: 1.5, base: 6 },
+    { id: "cosmos", world: "celestial", name: "The Cosmos", where: "By Cosmo Carousel", allDay: [9.5, 20], base: 8 }
   ],
   monorail: { name: "The Orbit Line", desc: "A monorail loop that ties the whole resort together: Celestial City, every universe and all five hotels. Trains come every few minutes, from 7 AM until an hour after the park closes.",
     stops: [

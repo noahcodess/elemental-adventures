@@ -467,6 +467,10 @@ section .sh button{color:var(--sc2,var(--brand))}
 @keyframes wOpen{from{transform:scaleY(.06);opacity:.35}}
 .ring.reset svg{animation:ringReset .8s cubic-bezier(.2,.8,.2,1)}
 @keyframes ringReset{from{transform:rotate(-360deg) scale(.85)}60%{transform:rotate(8deg) scale(1.06)}}
+.hb span{white-space:nowrap}
+#hub[data-res=la] .hb[data-to=lashows] span{font-size:9.5px;letter-spacing:-.02em}
+.ride .ld.mt{font-size:12.5px;color:var(--faint);margin-top:1px}
+.tm .stg{font-style:normal;font-size:11px;opacity:.7;margin-left:3px}
 /* Sheet */
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(4,12,26,.45);opacity:0;pointer-events:none;transition:opacity .25s}
 .scrim.on{opacity:1;pointer-events:auto}
@@ -539,10 +543,10 @@ section .sh button{color:var(--sc2,var(--brand))}
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></section>
 
-<script src="data.js?v=bcd469dd71"></script>
-<script src="engine.js?v=bcd469dd71"></script>
-<script src="config.js?v=bcd469dd71"></script>
-<script src="live.js?v=bcd469dd71"></script>
+<script src="data.js?v=ff0a216c29"></script>
+<script src="engine.js?v=ff0a216c29"></script>
+<script src="config.js?v=ff0a216c29"></script>
+<script src="live.js?v=ff0a216c29"></script>
 <script>
 {
 "use strict";
@@ -657,7 +661,7 @@ const SCREENS={
   universe:{t:"Elemental Universe",sub:"Elemental L.A."},
   lawaits:{t:"Wait Times",sub:"Elemental L.A."},
   lahotels:{t:"Hotels",sub:"Elemental L.A."},
-  lashows:{t:"Shows",sub:"Elemental Universe"},
+  lashows:{t:"Entertainment",sub:"Shows and characters"},
   laorbit:{t:"The Orbit Line",sub:"Monorail"},
   lastellar:{t:"Stellar Landing",sub:"Elemental L.A."},
   laworld:{t:p=>D.la.worlds.find(w=>w.id===p.w).name.replace("Minecraft Universe: ","").replace("Star Wars: ",""),sub:"Elemental Universe"},
@@ -673,7 +677,7 @@ const NAVI={
   shows:["Shows",'<path pathLength="1" d="M2 3h20M3 3.5q3 3.5 6 0q3 3.5 6 0q3 3.5 6 0"/><path pathLength="1" d="M3.5 6V21h4.5c-1.4-2.2-1.9-4.6-1.7-7 1.3-1.8 2.3-4 2.7-6.6"/><path pathLength="1" d="M20.5 6V21H16c1.4-2.2 1.9-4.6 1.7-7-1.3-1.8-2.3-4-2.7-6.6"/>'],
   universe:["Universe",'<circle pathLength="1" cx="12" cy="12" r="4.5"/><path pathLength="1" d="M3.5 15.5c-2-3.4 3-8 9.5-10.4S22 4.6 20.5 8 15 15.5 8.6 18 1.8 18.6 3.5 15.5z"/>'],
   lawaits:["Waits",'<circle pathLength="1" cx="12" cy="13" r="8"/><path class="hand" pathLength="1" d="M12 9v4l3 2"/><path pathLength="1" d="M9 2.5h6"/>'],
-  lashows:["Shows",'<path pathLength="1" d="M2 3h20M3 3.5q3 3.5 6 0q3 3.5 6 0q3 3.5 6 0"/><path pathLength="1" d="M3.5 6V21h4.5c-1.4-2.2-1.9-4.6-1.7-7 1.3-1.8 2.3-4 2.7-6.6"/><path pathLength="1" d="M20.5 6V21H16c1.4-2.2 1.9-4.6 1.7-7-1.3-1.8-2.3-4-2.7-6.6"/>'],
+  lashows:["Entertainment",'<path pathLength="1" d="M2 3h20M3 3.5q3 3.5 6 0q3 3.5 6 0q3 3.5 6 0"/><path pathLength="1" d="M3.5 6V21h4.5c-1.4-2.2-1.9-4.6-1.7-7 1.3-1.8 2.3-4 2.7-6.6"/><path pathLength="1" d="M20.5 6V21H16c1.4-2.2 1.9-4.6 1.7-7-1.3-1.8-2.3-4-2.7-6.6"/>'],
   laorbit:["Monorail",'<rect pathLength="1" x="5" y="4" width="14" height="13" rx="4"/><path pathLength="1" d="M5 11h14M9 20l-2 2M15 20l2 2M8 17l-1 3M16 17l1 3"/><path pathLength="1" d="M9 14h.01M15 14h.01"/>'],
   lahotels:["Hotels",'<path pathLength="1" d="M4 21V6l8-3 8 3v15"/><path pathLength="1" d="M9 21v-5h6v5M8 9h2M14 9h2M8 13h2M14 13h2"/>'],
   laweather:["Weather",'<circle pathLength="1" cx="9" cy="9" r="3.6"/><path pathLength="1" d="M9 2v1.6M2 9h1.6M4 4l1.1 1.1M14 4l-1.1 1.1"/><path pathLength="1" d="M8.5 20h9a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6 1.4A2.8 2.8 0 0 0 8.5 20z"/>'],
@@ -741,6 +745,7 @@ function parkStatus(park,c){const h=hoursFor(park,c.y,c.m,c.d);
 function rideRow(r,c){const s=statusOf(r,c);return '<button class="ride press" data-ride="'+r.id+'">'+thumb(r)+'<span><div class="nm">'+esc(r.name)+(r.isNew&&Core.ageDays(r,dayIndex(c))>=0&&Core.ageDays(r,dayIndex(c))<120?'<i class="newt">New</i>':'')+'</div><div class="ld">'+(S.favs.has(r.id)?'<em>★</em> ':'')+esc(r.land)+(s.st==="open"&&s.ee?' · <em>Early entry</em>':'')+'</div></span>'+badge(s)+'</button>'}
 function dineBadge(d){if(d.st==="open"&&!d.wait)return '<span class="badge txt" style="--wc:var(--w1)"><b>Walk in</b><small>no line</small></span>';
   if(d.st==="open")return '<span class="badge" style="--wc:'+waitColor(d.wait)+'"><b class="num">'+d.wait+'</b><small>'+d.label+'</small></span>';
+  if(d.st==="resv")return '<span class="badge txt" style="--wc:#7c3aed"><b>Reserved</b><small>reservations only</small></span>';
   return '<span class="badge txt" style="--wc:'+(d.st==="full"?"var(--w5)":"var(--faint)")+'"><b>'+(d.st==="full"?"Full":"Closed")+'</b><small>'+esc(d.st==="full"?"booked tonight":d.label.replace("Closed","").trim()||"now")+'</small></span>'}
 function dineRow(r,c){const d=Core.diningStatus(r,c);return '<button class="ride press" data-dine="'+r.id+'">'+thumb(r)+'<span><div class="nm">'+esc(r.name)+'</div><div class="ld">'+esc(r.cuisine)+' · '+r.price+(r.service==="host"?' · Host seated':'')+'</div></span>'+dineBadge(d)+'</button>'}
 function showRow(sh,c){const day=showDay(sh,c),nx=day.dark?null:day.perf.find(p=>perfState(p,sh,c.h)!=="past"),si=nx?seatInfo(sh,nx,c):null;
@@ -800,7 +805,7 @@ function diningView(c){
 }
 function sheetDine(r,c){
   const d=Core.diningStatus(r,c),a=areaOf(r);
-  const wt=d.st==="open"&&!d.wait?'<div class="wt txt" style="--wc:var(--w1)"><b>Walk in</b><small>no line now</small></div>':d.st==="open"?'<div class="wt" style="--wc:'+waitColor(d.wait)+'"><b class="num">'+d.wait+'</b><small>'+esc(d.label)+'</small></div>':'<div class="wt txt" style="--wc:'+(d.st==="full"?"var(--w4)":"var(--faint)")+'"><b>'+(d.st==="full"?"Booked":"Closed")+'</b><small>'+esc(d.label)+'</small></div>';
+  const wt=d.st==="resv"?'<div class="wt txt" style="--wc:#7c3aed"><b>Reserved</b><small>reservations only tonight</small></div>'+'':d.st==="open"&&!d.wait?'<div class="wt txt" style="--wc:var(--w1)"><b>Walk in</b><small>no line now</small></div>':d.st==="open"?'<div class="wt" style="--wc:'+waitColor(d.wait)+'"><b class="num">'+d.wait+'</b><small>'+esc(d.label)+'</small></div>':'<div class="wt txt" style="--wc:'+(d.st==="full"?"var(--w4)":"var(--faint)")+'"><b>'+(d.st==="full"?"Booked":"Closed")+'</b><small>'+esc(d.label)+'</small></div>';
   const money=v=>"$"+(v%1?v.toFixed(2):v);
   return banner(r,r.park==="harbor"?"harbor":r.scene)+'<div class="sb gut"><div class="sland"><span class="dot" style="background:'+cvar(a.color)+'"></span>'+esc(r.land)+' · '+esc(a.name)+'</div><div class="stitle"><h2 style="'+fontCss(r.font)+'">'+esc(r.name)+'</h2>'+wt+'</div>'+
     '<div class="desc">'+r.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+
@@ -849,12 +854,23 @@ function laSeat(sh,p,lc){const st=LAC.seatState(sh,p,lc,lc.h),mins=Math.max(1,Ma
   if(st.k==="before")return {k:"before",t:"Doors open "+fmtShort(Math.round(st.doors*12)/12),col:"var(--brand)"};
   if(st.k==="full")return {k:"full",t:"Show full · starts in "+mins+" min",col:"var(--w5)",short:"Full"};
   return {k:st.k,t:(st.k==="open"?"Seats still open":"Now seating")+" · starts in "+mins+" min",col:st.k==="open"?"var(--w1)":"var(--w2)",short:st.k==="open"?"Seats open":"Seating"}}
-function laNext(sh,lc){const day=LAC.showDay(sh,lc);if(day.dark)return {tag:"Dark today",line:day.dark};const nx=day.perf.find(p=>LAC.perfState(p,sh,lc.h)!=="past");
+function stageDownNow(sh,lc){const day=LAC.showDay(sh,lc);return (day.down||[]).map((d,k)=>d&&lc.h<d.b&&lc.h>=d.a-1?{k,d}:null).filter(Boolean)}
+function stageNote(sh,lc){return stageDownNow(sh,lc).map(x=>'<div class="note" style="--wc:var(--w3)"><b>'+(lc.h>=x.d.a?"Theater "+"AB"[x.k]+" is down":"Theater "+"AB"[x.k]+" closes at "+fmtShort(x.d.a))+'</b>'+esc(x.d.why)+'. Theater '+"BA"[x.k]+' keeps running as normal'+(lc.h>=x.d.a?', and theater '+"AB"[x.k]+' should be back around '+fmtShort(Math.ceil(x.d.b*4)/4):'')+'.</div>').join("")}
+function laNext(sh,lc){const day=LAC.showDay(sh,lc);if(day.dark)return {tag:"Dark today",line:day.dark};const nx=day.perf.find(p=>!p.down&&LAC.perfState(p,sh,lc.h)!=="past");
   if(!nx)return {tag:"Done for today",line:"Back tomorrow"};const si=laSeat(sh,nx,lc);return {tag:si.k==="now"?'<span class="dot live" style="background:var(--w1)"></span>Playing now':"Next "+fmtShort(nx.t+nx.delay/60),line:si.k==="before"?si.t:si.short||si.t,nx}}
-function meetStatus(m,lc){const cr=LAC.crowdFor(lc.y,lc.m,lc.d),h=lc.h;if(h<m.from)return {st:"closed",label:"From "+fmtShort(m.from)};if(h>=m.to)return {st:"closed",label:"Done today"};
-  const x=cr.score,cf=x<=5?.4+.6*(x-1)/4:x<=8?1+.4*(x-5)/3:1.4+.4*(x-8)/2;
-  const tod=h<11?.7:h<16?1:.8,w=Math.round(m.base*cf*tod*(0.9+0.2*Core.rnd(m.id+lc.key+Math.floor(h*4)))/5)*5;return {st:"open",wait:Math.max(5,w),label:"Until "+fmtShort(m.to)}}
-function meetRow(m,lc){const s=meetStatus(m,lc),w=D.la.worlds.find(x=>x.id===m.world);return '<div class="ride"><span class="thumb" style="background:'+w.col+';color:#fff">'+esc(initials(m.name)||m.name.slice(0,2))+'</span><span><div class="nm">'+esc(m.name)+'</div><div class="ld">'+esc(m.where)+' · '+esc(s.label)+'</div></span>'+(s.st==="open"?'<span class="badge" style="--wc:'+waitColor(s.wait)+'"><b class="num">'+s.wait+'</b><small>min</small></span>':'<span class="badge txt" style="--wc:var(--faint)"><b>Closed</b><small>now</small></span>')+'</div>'}
+/* Character schedules: popular characters meet all day; others come out for 2 or 3 sets of about
+   90 minutes (Vecna three short sets). Now and then a character doesn't appear at all that day. */
+function meetDay(m,lc){const k=m.id+"|"+lc.key;if(Core.rnd("meetoff|"+k)<.015)return {off:true,sets:[]};
+  if(m.allDay)return {sets:[m.allDay]};const R=Core.rng("meet|"+k),base=m.sets===3?[10.5,13.75,17]:[11,15.5];
+  return {sets:base.map(t=>{const a=Math.round((t+R()*.75)*4)/4;return [a,a+m.len]})}}
+function meetStatus(m,lc){const day=meetDay(m,lc),h=lc.h;if(day.off)return {st:"closed",label:"Not appearing today",day};
+  const cur=day.sets.find(x=>h>=x[0]&&h<x[1]),nx=day.sets.find(x=>h<x[0]);
+  if(!cur)return {st:"closed",label:nx?"Next at "+fmtShort(nx[0]):"Done for today",day,next:nx};
+  const cr=LAC.crowdFor(lc.y,lc.m,lc.d),x=cr.score,cf=x<=5?.5+.5*(x-1)/4:x<=8?1+.35*(x-5)/3:1.35+.35*(x-8)/2;
+  const tod=h<11?.75:h<16?1:.85,cap=m.popular?45:30,w=Math.min(cap,Math.round(m.base*cf*tod*(.9+.2*Core.rnd(m.id+lc.key+Math.floor(h*4)))/5)*5);
+  return {st:"open",wait:Math.max(5,w),label:"Until "+fmtShort(cur[1]),day}}
+function meetTimes(st){return st.day.off?"Not appearing today":st.day.sets.map(x=>fmtShort(x[0]).replace(" PM","").replace(" AM","")+"–"+fmtShort(x[1])).join(" · ")}
+function meetRow(m,lc){const s=meetStatus(m,lc),w=D.la.worlds.find(x=>x.id===m.world);return '<div class="ride"><span class="thumb" style="background:'+w.col+';color:#fff">'+esc(initials(m.name)||m.name.slice(0,2))+'</span><span><div class="nm">'+esc(m.name)+(m.popular?'<i class="newt" style="background:#d6336c">Popular</i>':'')+'</div><div class="ld">'+esc(m.where)+'</div><div class="ld mt">'+esc(meetTimes(s))+'</div></span>'+(s.st==="open"?'<span class="badge" style="--wc:'+waitColor(s.wait)+'"><b class="num">'+s.wait+'</b><small>min</small></span>':'<span class="badge txt" style="--wc:var(--faint)"><b>'+(s.day.off?"Off":s.next?fmtShort(s.next[0]):"Done")+'</b><small>'+(s.day.off?"today":s.next?"next set":"today")+'</small></span>')+'</div>'}
 /* The Orbit Line: one loop, trains every 3 to 6 minutes depending on the crowd and the hour */
 function orbit(lc){const M=D.la.monorail,P=LAP(),hrs=LAC.hoursFor(P,lc.y,lc.m,lc.d),cr=LAC.crowdFor(lc.y,lc.m,lc.d),start=7,end=hrs.close+1;
   const head=h=>h<8.5||h>hrs.close?6:cr.score>=8?3.5:cr.score>=5?4.5:5.5,cum=[0];M.hop.forEach((x,i)=>cum.push(cum[i]+x));
@@ -862,7 +878,7 @@ function orbit(lc){const M=D.la.monorail,P=LAP(),hrs=LAC.hoursFor(P,lc.y,lc.m,lc
   const next=i=>{if(lc.h>=end)return [];const out=[];let t=start;while(t<=end&&out.length<2){const a=t+cum[i]/60+(delay?5/60:0);if(a>=lc.h-1/120)out.push(a);t+=head(t)/60}return out};
   return {M,open:lc.h>=start&&lc.h<end,start,end,head:head(lc.h),delay,stops:M.stops.map((st,i)=>({st,next:next(i)}))}}
 function orbitMins(a,lc){const m=Math.ceil((a-lc.h)*60-.25);return m<=0?"Arriving":m+" min"}
-function laShowCard(sh,lc){const n=laNext(sh,lc);return '<button class="hc press" data-lash="'+sh.id+'"><span class="hca">'+laScene(sh.world)+'<span class="tag">'+n.tag+'</span><span class="ttl">'+esc(sh.name)+'</span></span><span class="hcb"><b>'+esc(sh.land)+'</b><span>'+sh.length+' min · '+esc(n.line||"")+'</span></span></button>'}
+function laShowCard(sh,lc){const n=laNext(sh,lc),dn=sh.stages&&stageDownNow(sh,lc).some(x=>lc.h>=x.d.a);return '<button class="hc press" data-lash="'+sh.id+'"><span class="hca">'+laScene(sh.world)+'<span class="tag">'+n.tag+'</span>'+(dn?'<span class="tag" style="top:auto;bottom:44px;background:#fde7c7;color:#8a4b00">One theater down</span>':'')+'<span class="ttl">'+esc(sh.name)+'</span></span><span class="hcb"><b>'+esc(sh.land)+'</b><span>'+sh.length+' min · '+esc(n.line||"")+'</span></span></button>'}
 function laView(c){
   const L=D.la,lc=LAC.C(),lh=lc.h,greet=lh<5||lh>=17?"Good evening":lh<12?"Good morning":"Good afternoon",w=LAC.wxNow(lc),ps=laStatusLine(lc),ob=orbit(lc);
   const sh=(t,to)=>'<div class="sh"><h3>'+t+'</h3>'+(to?'<button data-to="'+to+'">See all'+I.next+'</button>':'')+'</div>';
@@ -871,21 +887,24 @@ function laView(c){
     '<div class="hchips"><button class="chip press" data-act="lawx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+ps.cr.color+'"></span>'+ps.cr.label+'</span><span class="chip"><span class="dot'+(ps.open?" live":"")+'" style="background:'+(ps.open?"var(--w1)":"var(--faint)")+'"></span>'+ps.st+'</span></div></div>'+
     '<section class="sec-shows">'+sh("Shows","lashows")+'<div class="rail">'+laShowList().map(x=>laShowCard(x,lc)).join("")+'</div></section>'+
     '<section class="sec-ent">'+sh("Elemental Universe","universe")+'<div class="rail">'+L.worlds.map(wd=>{const o=byW(wd.id),hi=o.length?Math.max(...o.map(s=>s.wait)):null;return '<button class="hc press" data-law="'+wd.id+'"><span class="hca">'+laScene(wd.id)+(hi?'<span class="tag"><span class="dot" style="background:'+waitColor(hi)+'"></span>Up to '+hi+' min</span>':'')+'<span class="ttl" style="'+fontCss(wd.font)+'">'+esc(wd.name)+'</span></span><span class="hcb"><b>'+(wd.hub?"Free to enter":laRides().filter(r=>r.world===wd.id).length+" rides")+'</b><span>'+esc(wd.desc.split(". ")[0])+'</span></span></button>'}).join("")+'</div></section>'+
-    '<section class="sec-dining">'+sh("Characters","lashows")+'<div class="rail">'+L.meets.map(m=>{const s=meetStatus(m,lc),wd=L.worlds.find(x=>x.id===m.world);return '<div class="hc"><span class="hca">'+laScene(m.world)+'<span class="tag">'+(s.st==="open"?'<span class="dot" style="background:'+waitColor(s.wait)+'"></span>'+s.wait+' min':esc(s.label))+'</span><span class="ttl">'+esc(m.name)+'</span></span><span class="hcb"><b>'+esc(wd.name)+'</b><span>'+esc(m.where)+'</span></span></div>'}).join("")+'</div></section>'+
+    '<section class="sec-dining">'+sh("Characters","lashows")+'<div class="rail">'+L.meets.slice().sort((a,b)=>(meetStatus(b,lc).st==="open")-(meetStatus(a,lc).st==="open")).map(m=>{const s=meetStatus(m,lc),wd=L.worlds.find(x=>x.id===m.world);return '<div class="hc"><span class="hca">'+laScene(m.world)+'<span class="tag">'+(s.st==="open"?'<span class="dot" style="background:'+waitColor(s.wait)+'"></span>'+s.wait+' min':esc(s.label))+'</span><span class="ttl">'+esc(m.name)+'</span></span><span class="hcb"><b>'+esc(wd.name)+'</b><span>'+esc(m.where)+'</span></span></div>'}).join("")+'</div></section>'+
     '<button class="orbitcard press" data-to="laorbit"><span class="ob-ic">'+NAVSVG("laorbit")+'</span><span><b>'+esc(ob.M.name)+'</b><small>'+(ob.open?(ob.delay?"Running a few minutes behind":"Next train at Celestial City in "+orbitMins(ob.stops[0].next[0],lc)):"Trains start at 7 AM")+'</small></span>'+I.next+'</button>'+
     '<div class="qlinks"><button class="ql press" data-to="lahotels">'+NAVSVG("lahotels")+'Hotels<small>5 on property</small></button><button class="ql press" data-law="stellar-landing">'+NAVSVG("universe")+'Stellar Landing<small>Desert district</small></button></div></div>';
 }
 function laShowsView(c){const lc=LAC.C();let out='<div style="height:6px"></div>';
   laShowList().forEach(sh=>{const day=LAC.showDay(sh,lc);let nextDone=false;
     out+='<div class="lashow"><button class="lashh press" data-lash="'+sh.id+'"><span class="lsa">'+laScene(sh.world)+'</span><span><b>'+esc(sh.name)+'</b><small>'+esc(sh.land)+' · '+sh.length+' min · '+esc(sh.type)+'</small></span></button>'+
-      (day.dark?'<div class="times"><span class="tm late">Not performing today</span></div>':'<div class="times">'+day.perf.map(p=>{const ps=LAC.perfState(p,sh,lc.h);let cls="tm";if(ps==="past")cls+=" past";else if(ps==="now")cls+=" now";else if(!nextDone){cls+=" next";nextDone=true}return '<span class="'+cls+'">'+(ps==="now"?"Now · ":"")+fmtShort(p.t+p.delay/60)+'</span>'}).join("")+'</div>')+'</div>'});
-  out+='<h3 class="sech">Meet the characters</h3>'+D.la.meets.map(m=>meetRow(m,lc)).join("");
+      (sh.stages?stageNote(sh,lc):'')+
+      (day.dark?'<div class="times"><span class="tm late">Not performing today</span></div>':'<div class="times">'+(sh.stages?day.perf.filter(p=>LAC.perfState(p,sh,lc.h)!=="past").slice(0,7):day.perf).map(p=>{const ps=LAC.perfState(p,sh,lc.h);let cls="tm";if(p.down)cls+=" late";else if(ps==="past")cls+=" past";else if(ps==="now")cls+=" now";else if(!nextDone){cls+=" next";nextDone=true}return '<span class="'+cls+'">'+(p.down?"Off · ":ps==="now"?"Now · ":"")+fmtShort(p.t+p.delay/60)+(sh.stages?' <em class="stg">'+"AB"[p.stage]+'</em>':'')+'</span>'}).join("")+(sh.stages?'<span class="tm" style="opacity:.7">Every ~25 min until '+fmtShort(day.perf[day.perf.length-1].t)+'</span>':'')+'</div>')+'</div>'});
+  out+='<h3 class="sech">Meet the characters</h3>';
+  D.la.worlds.forEach(w=>{const ms=D.la.meets.filter(m=>m.world===w.id);if(!ms.length)return;out+='<div class="group"><div class="gh"><span class="dot" style="background:'+w.col+'"></span>'+esc(w.name)+'</div>'+ms.map(m=>meetRow(m,lc)).join("")+'</div>'});
   return out}
-function sheetLAShow(sh){const lc=LAC.C(),day=LAC.showDay(sh,lc),nx=day.dark?null:day.perf.find(p=>LAC.perfState(p,sh,lc.h)!=="past"),si=nx?laSeat(sh,nx,lc):null,now=nx&&LAC.perfState(nx,sh,lc.h)==="now";
+function sheetLAShow(sh){const lc=LAC.C(),day=LAC.showDay(sh,lc),nx=day.dark?null:day.perf.find(p=>!p.down&&LAC.perfState(p,sh,lc.h)!=="past"),si=nx?laSeat(sh,nx,lc):null,now=nx&&LAC.perfState(nx,sh,lc.h)==="now";
   const wt=day.dark?'<div class="wt txt" style="--wc:var(--faint)"><b>Dark</b><small>today</small></div>':nx?'<div class="wt txt" style="--wc:'+(now?"var(--w1)":"var(--brand)")+'"><b>'+(now?"Now":fmtShort(nx.t+nx.delay/60))+'</b><small>'+(now?"playing":si.short||"next show")+'</small></div>':'<div class="wt txt" style="--wc:var(--faint)"><b>Done</b><small>for today</small></div>';
-  const rows=day.dark?"":'<div class="stimes">'+day.perf.map(p=>{const ps=LAC.perfState(p,sh,lc.h),q=laSeat(sh,p,lc);return '<div class="srow'+(ps==="past"?" past":"")+'"><span style="color:'+(q.k==="before"?"inherit":q.col)+'">'+esc(q.t)+'</span><b>'+fmtShort(p.t+p.delay/60)+'</b></div>'}).join("")+'</div>';
+  const list=sh.stages?day.perf.filter(p=>LAC.perfState(p,sh,lc.h)!=="past").slice(0,8):day.perf;
+  const rows=day.dark?"":(sh.stages?stageNote(sh,lc):'')+(nx&&nx.delay?'<div class="note" style="--wc:var(--w3)"><b>'+fmtShort(nx.t)+' show delayed '+nx.delay+' minutes</b>'+esc(nx.reason)+'.</div>':'')+'<div class="stimes">'+list.map(p=>{const ps=LAC.perfState(p,sh,lc.h),q=laSeat(sh,p,lc);return '<div class="srow'+(ps==="past"||p.down?" past":"")+'"><span style="color:'+(p.down?"var(--w3)":q.k==="before"?"inherit":q.col)+'">'+(sh.stages?'Theater '+"AB"[p.stage]+' · ':'')+esc(p.down?"Canceled, theater down":q.t)+'</span><b>'+fmtShort(p.t+p.delay/60)+'</b></div>'}).join("")+'</div>';
   return '<div class="banner"><span class="art">'+laScene(sh.world)+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland">'+esc(sh.land)+' · Elemental Universe</div><div class="stitle"><h2>'+esc(sh.name)+'</h2>'+wt+'</div>'+rows+
-    '<div class="desc">'+sh.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Length",sh.length+" min")+tile("Shows today",day.dark?"0":String(day.perf.length))+tile("Seats","About "+sh.seats.toLocaleString())+tile("Show type",esc(sh.type),1)+'</div></div>'}
+    '<div class="desc">'+sh.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Length",sh.length+" min")+tile("Shows today",day.dark?"0":String(day.perf.length))+tile("Seats",sh.stages?"Two theaters, about "+sh.seats.toLocaleString()+" each":"About "+sh.seats.toLocaleString())+tile("Show type",esc(sh.type),1)+'</div></div>'}
 function laOrbitView(c){const lc=LAC.C(),ob=orbit(lc);
   return '<div class="today"><h2>'+(ob.open?(ob.delay?"Running a few minutes behind":"Trains every "+Math.round(ob.head)+" minutes"):"Trains start at 7 AM")+'</h2><div class="sub">'+esc(ob.M.desc)+'</div></div>'+
     '<div class="oline">'+ob.stops.map((x,i)=>'<div class="ostop"><span class="odot"></span><div><b>'+esc(x.st.name)+'</b>'+(x.st.note?'<small>'+esc(x.st.note)+'</small>':'')+'</div><span class="onext">'+(x.next.length?x.next.map((a,k)=>'<i'+(k?' class="o2"':'')+'>'+orbitMins(a,lc)+'</i>').join(""):'<i class="o2">No more trains</i>')+'</span></div>').join("")+'</div>'+
@@ -979,15 +998,13 @@ function harborView(c){
   let out='<div class="hb-hero">'+harborScene()+'<div class="hb-mark">'+WHEEL+'<h2>Elemental Harbor</h2><p>Dining, shopping and nightlife on the water</p></div></div>';
   out+='<div class="hb-info"><span class="chip"><span class="dot'+(nowOpen?' live':'')+'" style="background:'+(nowOpen?'var(--w1)':'var(--w5)')+'"></span>'+(nowOpen?'Open now · until 2 AM':'Closed · opens 11 AM')+'</span><span class="chip">Daily 11 AM to 2 AM</span><span class="chip">Free · no ticket needed</span></div>';
   out+='<p class="hb-about">'+esc(H.about)+' '+esc(H.where)+'.</p>';
-  out+='<div class="hb-show"><h3>'+esc(HS.name)+'</h3><p>'+esc(HS.text)+' '+HS.length+' minutes.</p><div class="hbt">'+(()=>{const up=times.filter(t=>t+HS.length/60>c.h);if(!times.length)return '<span>Tonight after sunset</span>';if(!up.length)return '<span>Done for tonight</span>';
-    return up.slice(0,5).map(t=>'<span class="'+(t===nx?"nx":"")+'">'+(t<=c.h?"Now":fmtShort(t))+'</span>').join("")+(up.length>5?'<span>Every 30 min until '+fmtShort(times[times.length-1]).replace("12 AM","midnight")+'</span>':'')})()+'</div></div>';
   out+='<div class="rope"></div><div class="seg hb-tabs'+(tab==="shop"?" r":"")+'"><span class="pill"></span><button data-htab="eat" class="'+(tab==="eat"?"on":"")+'">Eat & Drink</button><button data-htab="shop" class="'+(tab==="shop"?"on":"")+'">Shops</button></div>';
   if(tab==="eat"){const list=D.dining.filter(r=>r.park==="harbor"),cats=[["all","All"],["table","Restaurants"],["quick","Quick bites"],["bar","Bars"]];
     out+='<div class="filters" style="position:static"><div class="scroller">'+cats.map(x=>'<button class="fchip'+(f===x[0]?" on":"")+'" data-hf="'+x[0]+'">'+x[1]+'</button>').join("")+'</div></div>'+
       list.filter(r=>f==="all"||r.kind===f).map(r=>dineRow(r,c)).join("")}
-  else{const cats=["all","Elemental","Luxury","Fashion","Tech & Toys","Beauty & Sweets"];
+  else{const cats=["all","Gifts","Elemental","Luxury","Fashion","Tech & Toys","Beauty & Sweets"];
     out+='<div class="filters" style="position:static"><div class="scroller">'+cats.map(x=>'<button class="fchip'+(f===x?" on":"")+'" data-hf="'+x+'">'+(x==="all"?"All":x)+'</button>').join("")+'</div></div>'+
-      '<div class="shopgrid">'+D.shops.filter(sh=>f==="all"||sh.cat===f).map(sh=>{const o=shopOpen(sh,c);return '<button class="shop press'+(o.on?'':' closedS')+'" data-shop="'+sh.id+'" style="--sc:'+sh.col+'">'+(sh.elemental?'<span class="eb">Elemental</span>':'')+'<b style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</b><small>'+esc(sh.cat)+' · '+(o.on?'Open until '+fmtShort(o.cl%24||24).replace("12 AM","midnight"):'Opens '+fmtShort(o.o))+'</small></button>'}).join("")+'</div>'}
+      '<div class="shopgrid">'+D.shops.filter(sh=>f==="all"||sh.cat===f||(f==="Elemental"&&sh.elemental)).map(sh=>{const o=shopOpen(sh,c);return '<button class="shop press'+(o.on?'':' closedS')+'" data-shop="'+sh.id+'" style="--sc:'+sh.col+'">'+(sh.elemental?'<span class="eb">Elemental</span>':'')+'<b style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</b><small>'+esc(sh.cat)+' · '+(o.on?'Open until '+fmtShort(o.cl%24||24).replace("12 AM","midnight"):'Opens '+fmtShort(o.o))+'</small></button>'}).join("")+'</div>'}
   return out;
 }
 function sheetShop(sh,c){const o=shopOpen(sh,c);

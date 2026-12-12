@@ -373,6 +373,9 @@ function wxBlock(r,di,s){const d=wxDay(di),w=d[s];if(!w)return null;
   if(r.minTemp&&w.temp<r.minTemp)return "Cold temperatures";
   return null}
 const rate=r=>r.delay?(r.delay.perWeek?r.delay.perWeek/7:(r.delay.perMonth||0)/30):0;
+/* A brand-new resort breaks down more while crews learn its systems. Elemental Universe opened in
+   early 2026; the extra delays fade steadily and are gone by California spring break (late March 2027). */
+function parkBoost(di){if(!SOCAL)return 1;const a=dayIndex({y:2026,m:2,d:1}),b=dayIndex({y:2027,m:3,d:21});const f=Math.max(0,Math.min(1,(b-di)/(b-a)));return 1+1.6*f}
 /* New rides: before opening day they're "coming soon"; for their first months they break down far
    more often (about 5x on opening week, easing back to normal over roughly six months) and draw
    extra crowds (hype). A new headliner also spreads crowds out a little across the rest of the park. */
@@ -387,7 +390,7 @@ function freshSevere(park,di){
   const ck=park.id+"|"+di;if(ck in freshCache)return freshCache[ck];
   const R=rng("severe|"+ck);let out=null;
   const rides=D.rides.filter(r=>r.park===park.id&&r.delay&&!notOpenYet(r,di)),boost=rides.reduce((a,r)=>a+.02*(newMult(r,di)-1),0);
-  if(R()<TUNING.severeChance+boost){const w=r=>rate(r)*newMult(r,di),tot=rides.reduce((s,r)=>s+w(r),0);
+  if(R()<TUNING.severeChance*parkBoost(di)+boost){const w=r=>rate(r)*newMult(r,di),tot=rides.reduce((s,r)=>s+w(r),0);
     let q=R()*tot,pick=rides[0];for(const r of rides){q-=w(r);if(q<=0){pick=r;break}}
     const start=10+R()*7.5,esc=(45+R()*45)/60,q2=R();
     out={id:pick.id,start,closeAt:start+esc,extra:q2<.5?0:q2<.88?1:2}}
@@ -406,9 +409,9 @@ function delaysFor(park,c,hours){
   const ck=park.id+"|"+c.key;if(delayCache[ck])return delayCache[ck];
   const di=dayIndex(c),sv=severeFor(park,di);
   const rides=D.rides.filter(r=>r.park===park.id&&r.delay&&!(sv&&sv.id===r.id)&&!maintFor(r,di)&&!notOpenYet(r,di));
-  const total=rides.reduce((s,r)=>s+rate(r),0)||1,scale=TUNING.delaysPerDay/total,R=rng("delays|"+park.id+"|"+c.key);
+  const total=rides.reduce((s,r)=>s+rate(r),0)||1,boost=parkBoost(di),scale=TUNING.delaysPerDay*boost/total,R=rng("delays|"+park.id+"|"+c.key);
   let hits=[];rides.forEach(r=>{const x=R(),p=rate(r)*scale*newMult(r,di);if(x<p)hits.push({r,x:x/newMult(r,di)})});
-  hits.sort((a,b)=>a.x-b.x);hits=hits.slice(0,R()<TUNING.thirdDelayChance?TUNING.maxDelays+1:TUNING.maxDelays);
+  hits.sort((a,b)=>a.x-b.x);hits=hits.slice(0,(R()<TUNING.thirdDelayChance?TUNING.maxDelays+1:TUNING.maxDelays)+(boost>1.25?1:0));
   rides.forEach(r=>{const m=newMult(r,di);if(m>1.5&&hits.some(h=>h.r===r)&&R()<(m-1)*.2)hits.push({r,x:1})}); // a brand-new ride can stop twice in one day
   const out=[];
   hits.forEach(hv=>{
@@ -433,10 +436,24 @@ function downIds(park,c,h){ // rides not running at hour h (no wait math here, s
 
 /* ── 8 SHOWS ──────────────────────────────────────────────────────── */
 const showCache={};
+/* Two-stage shows (The Hawkins Tapes): each theater runs the show, then takes 15 to 20 minutes to
+   clear the room while a janitor runs through and crews check the animatronics and effects. The two
+   theaters are staggered, so a show starts about every 25 minutes. Sometimes one theater goes down
+   for an hour or two and only the other keeps running. */
+function stagedDay(sh,c,hours,R){
+  const di=dayIndex(c),boost=parkBoost(di),len=sh.length/60,out=[],last=hours.close-len-.25;
+  const down=[0,1].map(k=>{const D=rng("stage|"+sh.id+"|"+c.key+"|"+k);if(D()>.07*boost)return null;const a=11+D()*7;return {a,b:a+.75+D()*1.25,why:sh.stageDown[Math.floor(D()*sh.stageDown.length)]}});
+  [0,1].forEach(k=>{let t=sh.first+k*((len*60+17.5)/2)/60;
+    while(t<=last){const T=Math.round(t*12)/12,dn=down[k]&&T+len>down[k].a&&T<down[k].b,late=!dn&&R()<sh.delayP*boost;
+      out.push({t:T,stage:k,delay:late?5+Math.floor(R()*2)*5:0,reason:late?sh.delays[Math.floor(R()*sh.delays.length)]:null,down:dn?down[k]:null});
+      t+=len+(15+R()*5)/60}});
+  out.sort((a,b)=>a.t-b.t);return {dark:null,perf:out,down};
+}
 function rawShowDay(sh,c){
   const ck=sh.id+"|"+c.key;if(showCache[ck])return showCache[ck];
   const park=RES.parks.find(p=>p.id===sh.park),hours=hoursFor(park,c.y,c.m,c.d),cr=crowdFor(c.y,c.m,c.d),R=rng("show|"+ck);
   if(R()<sh.darkP)return showCache[ck]={dark:sh.dark,perf:[]};
+  if(sh.stages)return showCache[ck]=stagedDay(sh,c,hours,R);
   const tier=cr.score<4?0:cr.score<7.5?1:cr.score<9?2:3;let n=sh.counts[tier];
   if(cr.score>=9.6&&cr.hol&&R()<.3)n=sh.counts[4];
   // first show: never during early entry; most start 10:15 to 10:30, earlier on busy days, later on quiet ones
@@ -449,7 +466,7 @@ function rawShowDay(sh,c){
   const latest=hours.close-sh.length/60-buffer,gap=sh.gap/60;
   while(n>1&&(latest-first)/(n-1)<gap)n--;
   const step=n>1?(latest-first)/(n-1):0,perf=[];
-  for(let i=0;i<n;i++){const t=Math.round((first+i*step)*4)/4,late=R()<sh.delayP;
+  for(let i=0;i<n;i++){const t=Math.round((first+i*step)*4)/4,late=R()<sh.delayP*parkBoost(dayIndex(c));
     perf.push({t,delay:late?10+Math.floor(R()*3)*5:0,reason:late?sh.delays[Math.floor(R()*sh.delays.length)]:null})}
   return showCache[ck]={dark:null,perf};
 }
@@ -460,8 +477,8 @@ function showDay(sh,c){
   const pk=sh.park+"|"+c.key;
   if(!parkShowCache[pk]){const out={},taken=[],park=RES.parks.find(p=>p.id===sh.park),hours=hoursFor(park,c.y,c.m,c.d);
     D.shows.filter(x=>x.park===sh.park).forEach(x=>{
-      const raw=rawShowDay(x,c),d={dark:raw.dark,perf:raw.perf.map(p=>Object.assign({},p))};
-      d.perf.forEach(p=>{const ok=t=>t>=x.first&&t+x.length/60<=hours.close&&!taken.some(u=>Math.abs(u-t)<.25);
+      const raw=rawShowDay(x,c),d={dark:raw.dark,perf:raw.perf.map(p=>Object.assign({},p)),down:raw.down||null};
+      if(!x.stages)d.perf.forEach(p=>{const ok=t=>t>=x.first&&t+x.length/60<=hours.close&&!taken.some(u=>Math.abs(u-t)<.25);
         if(!ok(p.t)){for(const dlt of [.25,-.25,.5,-.5,.75]){if(ok(p.t+dlt)){p.t+=dlt;break}}}taken.push(p.t)});
       out[x.id]=d});
     parkShowCache[pk]=out}
@@ -557,6 +574,11 @@ const HARBOR_DAY=[[11,.18],[12.5,.35],[14,.22],[16.5,.25],[18,.6],[19.5,.95],[21
 function harborHours(c){const n=nightOf(c),dow=dowOf(n.y,n.m,n.d),late=dow===5||dow===6;return {open:11,close:26,shops:[11,late?24:23],luxury:[11,22]}}
 function venueClose(r,c){const n=nightOf(c),dow=dowOf(n.y,n.m,n.d);return Array.isArray(r.close)?r.close[dow===5||dow===6?1:0]:(r.close==null?24:r.close)}
 function venueOpen(r,h,c){const cl=c?venueClose(r,c):(Array.isArray(r.close)?r.close[0]:r.close==null?24:r.close);return h<3?(cl>24&&h<cl-24):(h>=r.open&&h<Math.min(cl,24.01)||cl>24&&h>=r.open)}
+/* Reservations-only nights: on the most popular nights the seated restaurants stop taking walk-ups from
+   5 PM. It comes from how hungry the Harbor will be after the parks (crowd level, weekends, holidays)
+   and how in-demand each restaurant is; The Captain's Table is the hardest table to get. */
+function resvOnly(r,c){const n=nightOf(c),dem=harborNight(c)*(r.hot||1),hol=crowdFor(n.y,n.m,n.d).hol;
+  const p=Math.max(0,Math.min(.95,(dem-1.1)*1.3+(hol?.15:0)));return rnd("resv|"+r.id+"|"+keyOf(n))<p}
 const dineCache={};
 function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cached
   const ck=r.id+"|"+c.key;if(dineCache[ck])return dineCache[ck];
@@ -580,6 +602,7 @@ function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cache
 function diningStatus(r,c){
   if(r.park==="harbor"){const h=c.h,cl=venueClose(r,c),clTxt=cl>=24?cl-24:cl;
     if(!venueOpen(r,h,c))return {st:"closed",label:h>=3&&h<r.open?"Opens "+fmtShort(r.open):"Closed",close:clTxt};
+    if(r.service==="host"&&resvOnly(r,c)&&(h>=17||h<3))return {st:"resv",label:"Reservations only",close:clTxt};
     const raw=dineDay(r,c)[slotOf(h)]||0;
     if(raw<0)return {st:"full",label:"Fully booked",close:clTxt};
     const wait=raw<5?0:Math.max(5,Math.round(raw/5)*5);
