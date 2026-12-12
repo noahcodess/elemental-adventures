@@ -1,0 +1,618 @@
+<title>Elemental Adventures App</title>
+<meta name="claude:search" content="A resort app for the fictional Elemental Adventures theme park company. Pick a resort, then see live attraction wait times, delays, showtimes, hotels and a crowd calendar, like a Disney or Universal park app. Clean white screens with palm tree decals and a custom typeface for every attraction.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;700;800&family=Allura&display=swap">
+<style>
+/* VOICE everyday, a polished resort app (Universal / Disney app tier), quiet and confident
+   IDEA a resort guest app: picker of resorts, then live boards for rides, shows, hotels, crowds
+   PICTURE flat illustrated resort scenes with palms; each attraction's own lettering on its banner
+   COLOUR white ground, deep lagoon blue ink and brand, element colours only as small accents
+   TYPE Instrument Sans for UI, Sofia Sans Condensed for numbers, Allura script for "Resorts", ~40 attraction faces
+   LAYOUT single app column (max 760), sticky top bar, bottom tab bar, slide-up detail sheet; same on phone and laptop */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#09111c);--bg2:light-dark(#f2f5f9,#0f1927);--card:light-dark(#ffffff,#111c2b);
+--ink:light-dark(#0b1a2e,#eef3fa);--muted:light-dark(#56677e,#9fb0c6);--faint:light-dark(#8c9aae,#66788f);
+--line:light-dark(#e2e8f0,#1e2b3e);--line2:light-dark(#cfd8e4,#2a3a52);
+--brand:light-dark(#123f9e,#86a9ff);--deep:#0c2a63;--brand-soft:light-dark(#e8eefb,#16264a);
+--earth:light-dark(#2b8650,#5cc188);--water:light-dark(#1279b8,#4fb2ec);--fire:light-dark(#d4511f,#ff8a55);
+--radiator:light-dark(#c2581c,#f08a4b);--emerald:light-dark(#178a4a,#46c97c);--puppets:light-dark(#c23d7a,#f07ab0);--grid:light-dark(#0f86b8,#3fd0ff);--campus:light-dark(#5a54c8,#a29cff);
+--w1:light-dark(#138a48,#4fd18b);--w2:light-dark(#5f9a10,#a5d84a);--w3:light-dark(#b97f00,#f2c14b);--w4:light-dark(#d0610f,#ff9a4d);--w5:light-dark(#c81e3a,#ff6b7f);
+--star:#f2b01e;--star-off:light-dark(#dfe5ee,#2a374b);
+--sand:light-dark(#f7f1e6,#15140f);
+--safe-b:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.num{font-family:"Sofia Sans Condensed","Instrument Sans",sans-serif;font-variant-numeric:tabular-nums}
+.gut{padding-left:max(4.5vw,16px,env(safe-area-inset-left,0px));padding-right:max(4.5vw,16px,env(safe-area-inset-right,0px))}
+#app{max-width:760px;margin:0 auto;min-height:100svh;padding-bottom:calc(84px + var(--safe-b))}
+#app.home{padding-bottom:40px}
+.press{transition:transform .14s ease}
+.press:active{transform:scale(.975)}
+
+/* Splash */
+#splash{position:fixed;inset:0;z-index:99;background:var(--deep);display:grid;place-items:center;animation:spOut .35s ease 1.6s forwards}
+#splash .mk{display:grid;justify-items:center;gap:14px;animation:spLift .35s ease 1.55s forwards}
+#splash svg{width:104px;height:104px}
+#splash .arc{fill:none;stroke-width:9;stroke-linecap:round;stroke-dasharray:140;stroke-dashoffset:140;animation:draw .7s cubic-bezier(.6,0,.2,1) forwards}
+#splash .a2{animation-delay:.18s}#splash .a3{animation-delay:.36s}
+#splash .core{transform-origin:60px 60px;transform:scale(.4);opacity:0;animation:pop .4s cubic-bezier(.2,1.6,.4,1) .75s forwards}
+#splash .w1{font:800 26px/1 "Sofia Sans Condensed",sans-serif;letter-spacing:.32em;color:#fff;padding-left:.32em;opacity:0;transform:translateY(8px);animation:rise .45s ease .95s forwards}
+#splash .w2{font:400 40px/1 Allura,cursive;color:#bcd2ff;margin-top:-6px;opacity:0;animation:rise .45s ease 1.1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{transform:scale(1);opacity:1}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes spLift{to{transform:translateY(-14px);opacity:0}}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
+
+/* Home */
+.hero{position:relative;overflow:hidden;background:var(--deep);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:64px}
+.hero .in{max-width:760px;margin:0 auto;position:relative}
+.hero .palm{position:absolute;bottom:-6px;width:150px;height:240px;fill:#081f4c;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite alternate}
+.hero .palm.l{left:-34px}.hero .palm.r{right:-30px;transform:scaleX(-1);animation-name:swayR;width:120px;height:200px}
+.hero .palm.r2{right:62px;width:84px;height:150px;transform:scaleX(-1);animation-name:swayR;animation-duration:9s;fill:#0a2558}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.4deg)}}
+@keyframes swayR{from{transform:scaleX(-1) rotate(-1.4deg)}to{transform:scaleX(-1) rotate(1.6deg)}}
+.brandrow{display:flex;align-items:center;gap:10px;position:relative}
+.brandrow svg{width:30px;height:30px}
+.brandrow b{font:800 15px/1 "Sofia Sans Condensed",sans-serif;letter-spacing:.24em}
+.hero h1{position:relative;margin:26px 0 0;font:400 clamp(64px,17vw,104px)/.9 Allura,cursive;letter-spacing:0;color:#fff}
+.hero p{position:relative;margin:10px 0 0;color:#b9c9e6;font-size:15px}
+.rlist{display:grid;gap:16px;margin-top:-40px;position:relative}
+.rcard{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;opacity:0;transform:translateY(14px);animation:rise .42s cubic-bezier(.2,.8,.2,1) forwards}
+.rcard:nth-child(2){animation-delay:.07s}.rcard:nth-child(3){animation-delay:.14s}
+.rcard .art{display:block;height:148px;position:relative}
+.rcard .art svg{position:absolute;inset:0;width:100%;height:100%}
+.rcard .body{padding:16px 18px 18px;display:grid;gap:10px}
+.rcard h2{margin:0;font-size:21px;line-height:1.15;letter-spacing:-.01em}
+.rcard .place{color:var(--muted);font-size:14px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:var(--bg2);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.live{animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.top3{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:10px}
+.top3 div{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.top3 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top3 b{font:700 17px/1.2 "Sofia Sans Condensed",sans-serif;white-space:nowrap}
+.foot{color:var(--faint);font-size:13px;margin-top:22px;text-align:center}
+
+/* Resort top bar */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.bar .row{display:flex;align-items:center;gap:10px;height:56px}
+.iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);flex:none}
+.bar h1{flex:1;margin:0;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar h1 small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.wxpill{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 10px 0 7px;border-radius:99px;background:var(--bg2);flex:none}
+.wxpill b{font:700 16px/1 "Sofia Sans Condensed",sans-serif}
+.wxi{width:24px;height:24px;flex:none;color:var(--muted);--cl:light-dark(#fff,#1c2a40);overflow:visible}
+.wxi.lg{width:72px;height:72px}
+.wxin{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;font-weight:600}
+.wxin .wxi{width:18px;height:18px}
+.wxi .drop{animation:drop 1s linear infinite}
+.wxi .rays{transform-origin:12px 12px;animation:spin 24s linear infinite}
+.wxi .bolt{animation:bolt 2.6s ease-in-out infinite}
+.wxi .wnd{stroke-dasharray:40;animation:wind 3s ease-in-out infinite}
+.wxi .fogl{animation:fog 4s ease-in-out infinite alternate}
+@keyframes drop{0%{transform:translateY(-3px);opacity:0}30%{opacity:1}100%{transform:translateY(4px);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bolt{0%,80%,100%{opacity:.3}84%,90%{opacity:1}}
+@keyframes wind{0%{stroke-dashoffset:40}50%{stroke-dashoffset:0}100%{stroke-dashoffset:-40}}
+@keyframes fog{to{transform:translateX(2px)}}
+.wxhero{position:relative;background:var(--brand-soft);padding-bottom:18px}
+.wxhero .xbtn{top:14px}
+.wxhero .sland{padding-right:52px}
+.wxbig{display:flex;align-items:center;gap:16px;margin-top:10px}
+.wxbig b{display:block;font-size:56px;line-height:1}
+.wxbig span{font-size:18px;font-weight:600}
+.hours{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.hr{display:grid;justify-items:center;gap:4px;padding:10px 0;border-radius:14px;background:var(--bg2);font-size:12px;color:var(--muted)}
+.hr b{color:var(--ink);font-size:15px}
+.clock{font:700 17px/1 "Sofia Sans Condensed",sans-serif;color:var(--muted);white-space:nowrap}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2);border-radius:12px;padding:3px;margin:0 0 10px;position:relative}
+.seg button{position:relative;z-index:1;height:36px;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted);transition:color .2s}
+.seg button.on{color:var(--ink)}
+.seg .pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:var(--card);border-radius:10px;box-shadow:0 1px 3px rgba(10,30,60,.14);transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+.seg.r .pill{transform:translateX(100%)}
+
+/* Sections */
+.view{animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.today{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:16px 0 14px;border-bottom:1px solid var(--line)}
+.today h2{margin:0;font-size:22px;letter-spacing:-.01em;line-height:1.2}
+.today .sub{color:var(--muted);font-size:14px}
+.ring{grid-row:1/3;grid-column:2;width:54px;height:54px;position:relative;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring b{font:700 15px/1 "Sofia Sans Condensed",sans-serif}
+.alerts{display:grid;gap:8px;margin:12px 0 0}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:14px;background:var(--bg2);font-size:14px;line-height:1.4}
+.alert i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-size:12px;font-weight:700}
+.alert b{display:block}
+.filters{position:sticky;top:calc(57px + env(safe-area-inset-top,0px));z-index:10;background:var(--bg);padding:10px 0 8px;margin-top:6px}
+.scroller{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.scroller::-webkit-scrollbar{display:none}
+.fchip{flex:none;height:34px;padding:0 13px;border-radius:99px;border:1px solid var(--line2);font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.fchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.frow2{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:8px;align-items:center}
+@media(max-width:520px){.frow2{grid-template-columns:1fr 1fr}.frow2 .search{grid-column:1/-1}}
+.search{display:flex;align-items:center;gap:8px;height:38px;border-radius:12px;background:var(--bg2);padding:0 12px;color:var(--faint)}
+.search input{flex:1;border:0;background:none;font:16px "Instrument Sans",sans-serif;color:var(--ink);outline:none;height:100%}
+select{font:600 14px "Instrument Sans",sans-serif;height:38px;border-radius:12px;border:0;background:var(--bg2);color:var(--ink);padding:0 10px}
+.group{margin-top:14px}
+.gh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted);padding:6px 0}
+.gh .dot{width:10px;height:10px}
+.ride{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
+.thumb{width:56px;height:56px;border-radius:14px;background:var(--bg2) center/cover no-repeat;display:grid;place-items:center;color:#fff;font-size:21px;overflow:hidden}
+.ride .nm{font-weight:600;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ride .ld{color:var(--muted);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ride .ld em{font-style:normal;color:var(--brand);font-weight:600}
+.badge{min-width:64px;height:52px;border-radius:14px;display:grid;place-items:center;align-content:center;text-align:center;padding:0 8px;background:color-mix(in srgb,var(--wc) 12%,transparent);color:var(--wc)}
+.badge b{font:800 26px/1 "Sofia Sans Condensed",sans-serif}
+.badge small{font-size:11px;font-weight:700;line-height:1.1}
+.badge.txt b{font-size:15px;font-family:"Instrument Sans",sans-serif;font-weight:700}
+.badge.flash{animation:flash .9s ease}
+@keyframes flash{30%{transform:scale(1.08)}}
+.soon{margin-top:18px;padding:16px;border:1px dashed var(--line2);border-radius:16px;font-size:14px;color:var(--muted)}
+.soon b{color:var(--ink);font-size:16px}
+.empty{padding:36px 8px;text-align:center;color:var(--muted)}
+
+/* Shows */
+.show{display:block;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}
+.show .t{font-size:clamp(24px,6.4vw,30px);line-height:1.05;margin:2px 0 4px}
+.show .meta{color:var(--muted);font-size:13px}
+.times{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tm{font:700 15px/1 "Sofia Sans Condensed",sans-serif;padding:7px 10px;border-radius:10px;background:var(--bg2);white-space:nowrap}
+.tm.past{opacity:.38;text-decoration:line-through}
+.tm.next{background:var(--brand);color:#fff}
+.tm.now{background:var(--w1);color:#fff}
+.tm.late{background:color-mix(in srgb,var(--w3) 18%,transparent);color:var(--w3)}
+
+/* Hotels */
+.hotel{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}
+.hotel .tile{width:84px;height:84px;border-radius:16px;overflow:hidden;position:relative}
+.hotel .tile svg{width:100%;height:100%;display:block}
+.hotel .hn{font-size:20px;line-height:1.1}
+.hotel .hm{color:var(--muted);font-size:13px;margin-top:4px}
+.hotel.closed{opacity:.55}
+
+/* Calendar */
+.calhead{display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px}
+.calhead h2{margin:0;font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dw{text-align:center;font-size:12px;font-weight:700;color:var(--faint);padding:4px 0}
+.cday{aspect-ratio:1/1.05;border-radius:10px;display:grid;align-content:space-between;padding:5px 6px;text-align:left;background:color-mix(in srgb,var(--cc) 14%,transparent);border:1.5px solid transparent;font-size:13px;font-weight:600}
+.cday .sc{font:800 15px/1 "Sofia Sans Condensed",sans-serif;color:var(--cc);justify-self:end}
+.cday.today{border-color:var(--ink)}
+.cday.sel{background:var(--cc);color:#fff}.cday.sel .sc{color:#fff}
+.cday.pad{visibility:hidden}
+.daycard{margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--bg2);display:grid;gap:6px;font-size:14px}
+.daycard h3{margin:0;font-size:18px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+
+/* Bottom nav */
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+#nav .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:62px}
+#nav button{display:grid;place-items:center;align-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--faint);transition:color .15s}
+#nav button svg{width:23px;height:23px}
+#nav button.on{color:var(--brand)}
+
+/* Sheet */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(4,12,26,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:760px;margin:0 auto;max-height:94svh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:24px 24px 0 0;transform:translateY(102%);transition:transform .32s cubic-bezier(.2,.85,.25,1);padding-bottom:calc(28px + var(--safe-b))}
+.sheet.on{transform:none}
+.banner{position:relative;background:var(--bg2)}
+.banner img{display:block;width:100%;height:auto}
+.banner .art{display:block;width:100%;aspect-ratio:16/8}
+.banner .art svg{display:block;width:100%;height:100%}
+.xbtn{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(6,16,34,.55);color:#fff;display:grid;place-items:center;backdrop-filter:blur(8px)}
+.grab{position:absolute;top:7px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(255,255,255,.75)}
+.sb{padding-top:16px}
+.sland{font-size:13px;font-weight:700;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.stitle{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:6px}
+.stitle h2{margin:0;font-size:clamp(28px,7.6vw,40px);line-height:1.04;font-weight:400;overflow-wrap:anywhere}
+.wt{min-width:86px;border-radius:18px;padding:10px 12px;text-align:center;background:color-mix(in srgb,var(--wc) 13%,transparent);color:var(--wc)}
+.wt b{display:block;font:800 40px/1 "Sofia Sans Condensed",sans-serif}
+.wt small{display:block;font-size:12px;font-weight:700;margin-top:2px}
+.wt.txt b{font:800 19px/1.1 "Instrument Sans",sans-serif}
+.wt .sw{font:700 20px/1.1 "Sofia Sans Condensed",sans-serif;margin-top:4px;display:block}
+.note{margin-top:14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--wc) 10%,transparent);font-size:14px;line-height:1.45}
+.note b{display:block;color:var(--wc)}
+.desc{margin-top:16px;font-size:16px;line-height:1.6}
+.desc p{margin:0 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.tl{background:var(--bg2);border-radius:14px;padding:11px 12px;display:grid;gap:3px}
+.tl span{font-size:12px;font-weight:600;color:var(--muted)}
+.tl b{font-size:15px;line-height:1.3}
+.tl.wide{grid-column:1/-1}
+.stars{display:flex;gap:2px}
+.stars svg{width:17px;height:17px}
+.favb{margin-top:14px;width:100%;height:48px;border-radius:14px;border:1px solid var(--line2);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.favb.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stimes{display:grid;gap:6px;margin-top:14px}
+.srow{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg2);font-size:14px}
+.srow b{font:700 17px/1.2 "Sofia Sans Condensed",sans-serif;white-space:nowrap}
+.srow.past{opacity:.45}
+@media (min-width:640px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="halfStar"><stop offset="50%" stop-color="#f2b01e"/><stop offset="50%" stop-color="var(--star-off)"/></linearGradient>
+    <symbol id="emblem" viewBox="0 0 120 120">
+      <path d="M60 10 A50 50 0 0 1 103.3 85" fill="none" stroke="#5cc188" stroke-width="10" stroke-linecap="round"/>
+      <path d="M96.5 94 A50 50 0 0 1 23.5 94" fill="none" stroke="#4fb2ec" stroke-width="10" stroke-linecap="round"/>
+      <path d="M16.7 85 A50 50 0 0 1 51 10.8" fill="none" stroke="#ff8a55" stroke-width="10" stroke-linecap="round"/>
+      <g fill="currentColor"><rect x="42" y="38" width="38" height="9" rx="4.5"/><rect x="42" y="55.5" width="28" height="9" rx="4.5"/><rect x="42" y="73" width="38" height="9" rx="4.5"/><rect x="42" y="38" width="9" height="44" rx="4.5"/></g>
+    </symbol>
+    <symbol id="palm" viewBox="0 0 100 160">
+      <path d="M50 160c-3-30-6-58 2-96l6 1c-6 38-2 64 0 95z"/>
+      <path d="M55 62c-8-15-26-23-50-15 18 1 33 7 45 19z"/>
+      <path d="M55 62c-14-6-33-3-47 13 16-7 32-9 45-6z"/>
+      <path d="M55 62c4-18 0-34-14-48 6 16 8 32 7 46z"/>
+      <path d="M55 62c10-16 28-22 45-16-18 0-32 6-42 18z"/>
+      <path d="M55 62c15-4 32 2 42 19-13-11-27-14-41-12z"/>
+      <path d="M55 62c-2-17 8-33 25-40-12 12-18 26-19 40z"/>
+      <circle cx="52" cy="66" r="4"/><circle cx="58" cy="67" r="3.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="splash" aria-hidden="true">
+  <div class="mk">
+    <svg viewBox="0 0 120 120">
+      <path class="arc a1" d="M60 10 A50 50 0 0 1 103.3 85" stroke="#5cc188"/>
+      <path class="arc a2" d="M96.5 94 A50 50 0 0 1 23.5 94" stroke="#4fb2ec"/>
+      <path class="arc a3" d="M16.7 85 A50 50 0 0 1 51 10.8" stroke="#ff8a55"/>
+      <g class="core" fill="#ffffff"><rect x="42" y="38" width="38" height="9" rx="4.5"/><rect x="42" y="55.5" width="28" height="9" rx="4.5"/><rect x="42" y="73" width="38" height="9" rx="4.5"/><rect x="42" y="38" width="9" height="44" rx="4.5"/></g>
+    </svg>
+    <div class="w1">ELEMENTAL</div>
+    <div class="w2">Adventures</div>
+  </div>
+</div>
+
+<main id="app"></main>
+<nav id="nav" hidden><div class="in"></div></nav>
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></section>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script>
+{
+"use strict";
+const D=window.EA_DATA||{rides:[],shows:[],hotels:[],resorts:{},comingSoon:[]};
+const $=(s,el=document)=>el.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("ea3_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("ea3_"+k,JSON.stringify(v))}catch(e){}}};
+
+/* ── Attraction typefaces: one Google Fonts request, cut down to the letters the titles use ── */
+(function(){
+  const items=[...D.rides,...D.shows,...D.hotels].filter(x=>x.font);
+  const fams=[...new Set(items.map(x=>x.font))];
+  const chars=[...new Set(items.map(x=>x.name).join("")+"0123456789")].join("");
+  const q=fams.map(f=>{const [n,w]=f.split(":");return "family="+n.replace(/ /g,"+")+(w?":wght@"+w:"")}).join("&");
+  const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+q+"&text="+encodeURIComponent(chars)+"&display=swap";document.head.appendChild(l);
+})();
+const fontCss=f=>{if(!f)return "";const [n,w]=f.split(":");return "font-family:'"+n+"',Georgia,serif;font-weight:"+(w||400)};
+
+/* ── Elemental Core (engine.js) does all the thinking; this file only draws it ── */
+const Core=window.EA_CORE;
+const {RES,C,rng,dowOf,dayIndex,fromIndex,DOW,DOW1,MON,fmtTime,fmtShort,minsSince,dayName,slotOf,
+  crowdFor,hoursFor,wxDay,wxNow,condOf,wxBlock,wxSource,guests,maintFor,showDay,perfState,statusOf,parkOf}=Core;
+
+/* ── App state ── */
+const S={view:"home",tab:"waits",park:store.get("park","lands"),area:"all",kind:"all",sort:store.get("sort","wait"),q:"",favs:new Set(store.get("favs",[])),calM:null,calSel:null,sheet:null,prev:{},sig:""};
+const cvar=k=>"var(--"+(k||"brand")+")";
+function areaOf(x){const p=RES.parks.find(p=>p.id===x.park);return (p&&p.areas.find(a=>a.id===x.area))||{name:"",color:"brand"}}
+function waitColor(w){return w<=15?"var(--w1)":w<=30?"var(--w2)":w<=50?"var(--w3)":w<=80?"var(--w4)":"var(--w5)"}
+function initials(n){return n.replace(/[^A-Za-z ]/g," ").split(" ").filter(w=>w.length>2&&w!=="The"&&w!=="and").slice(0,2).map(w=>w[0]).join("").toUpperCase()}
+const I={
+  back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  x:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  search:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  star:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg>',
+  prev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  next:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',
+  waits:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>',
+  shows:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6c3 1.5 6 1.5 9 0 3 1.5 6 1.5 9 0v5c0 5-4 9-9 9s-9-4-9-9z"/><path d="M8 11h.01M16 11h.01M9 15c1.7 1.2 4.3 1.2 6 0" stroke-linecap="round"/></svg>',
+  hotels:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01" stroke-linecap="round"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
+};
+function starsHTML(v){let o='<div class="stars" aria-label="'+v+' out of 5">';for(let i=1;i<=5;i++){const f=v>=i?"var(--star)":v>=i-.5?"url(#halfStar)":"var(--star-off)";o+='<svg viewBox="0 0 24 24"><path fill="'+f+'" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z"/></svg>'}return o+"</div>"}
+const palm=(x,y,s,fill,flip)=>'<use href="#palm" x="'+x+'" y="'+y+'" width="'+(100*s)+'" height="'+(160*s)+'" fill="'+fill+'"'+(flip?' transform="translate('+(2*x+100*s)+' 0) scale(-1 1)"':'')+'/>';
+
+/* ── Flat illustrated scenes (no photos yet) ── */
+function scene(kind,acc){
+  const V='<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">';
+  const S={
+    jax:'<rect width="400" height="200" fill="#bfe3f5"/><circle cx="300" cy="62" r="30" fill="#ffd36b"/><path d="M0 128c60-14 120-14 180 0s140 12 220-4v76H0z" fill="#2a8fc8"/><path d="M0 150c70-10 130-8 200 2s130 8 200-2v50H0z" fill="#1874ad"/><path d="M40 120c30-70 90-86 130-40" fill="none" stroke="#173a6a" stroke-width="5"/><path d="M60 120V96M100 120V70M140 120V84" stroke="#173a6a" stroke-width="3"/><path d="M0 176h400v24H0z" fill="#f3e2bf"/>'+palm(-18,40,.95,"#14365f")+palm(318,62,.8,"#14365f",1)+palm(262,96,.55,"#1d4a7c"),
+    la:'<rect width="400" height="200" fill="#ffc7a3"/><rect y="70" width="400" height="60" fill="#ff9f7a"/><circle cx="110" cy="96" r="34" fill="#ffe08a"/><path d="M0 140c60-30 120-34 190-12s140 10 210-16v88H0z" fill="#7d4a7a"/><path d="M250 40l8 96h-16z" fill="#3d2350"/><path d="M228 136h60v-20h-60z" fill="#3d2350"/><path d="M0 168h400v32H0z" fill="#4a2a4f"/>'+palm(330,40,.9,"#2e1838",1)+palm(298,70,.6,"#3d2350")+palm(-6,58,.75,"#2e1838"),
+    dxb:'<rect width="400" height="200" fill="#f6d9a4"/><circle cx="90" cy="70" r="26" fill="#fff1c9"/><path d="M262 140V30l6-18 6 18v110z" fill="#8a5a2b"/><path d="M290 140V72h18v68zM236 140V88h16v52zM318 140v-44h14v44z" fill="#9c6a37"/><path d="M0 150c70-30 140-26 210-6s130 16 190-4v60H0z" fill="#e0a660"/><path d="M0 172c90-18 170-14 250 0s110 6 150-2v30H0z" fill="#c98c48"/>'+palm(-10,74,.7,"#7a4a1f")+palm(352,96,.5,"#7a4a1f",1),
+    earth:'<rect width="400" height="200" fill="#d7ecdc"/><path d="M120 150l90-110 90 110z" fill="#9bc6a6"/><path d="M190 64l20-24 20 24-20-6z" fill="#fff"/>'+[0,40,80,300,340,370].map((x,i)=>'<path d="M'+(x+20)+' '+(60+i%3*14)+'l22 100h-44z" fill="'+(i%2?"#2b6b45":"#1f5537")+'"/>').join("")+'<path d="M0 170h400v30H0z" fill="#2b6b45"/>',
+    water:'<rect width="400" height="200" fill="#cfe9f7"/><circle cx="320" cy="56" r="24" fill="#ffd36b"/><path d="M40 130V70h40v60zM90 130V50h26v80zM124 130V84h30v46z" fill="#8a5a3b"/><path d="M100 50v-20" stroke="#8a5a3b" stroke-width="6"/><path d="M0 130c50-10 100-10 150 0s100 10 150 0 70-8 100-4v74H0z" fill="#1b86c4"/><path d="M0 160c50-10 100-10 150 0s100 10 150 0 70-8 100-4v44H0z" fill="#0f6aa3"/>',
+    fire:'<rect width="400" height="200" fill="#ffd2b8"/><rect y="0" width="400" height="80" fill="#ffb48c"/>'+[[20,70,60],[90,40,50],[150,90,40],[200,24,70],[280,60,46],[330,84,60]].map(b=>'<rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+(200-b[1])+'" fill="#7a2e1a"/>').join("")+'<rect x="216" y="10" width="10" height="20" fill="#7a2e1a"/><path d="M222 6c-6-8 2-12 0-6 4-6 8 2 0 6z" fill="#ff6a2a"/><path d="M0 176h400v24H0z" fill="#4a1a0e"/>',
+    radiator:'<rect width="400" height="200" fill="#ffe0bd"/><path d="M0 120h70l20-50h70l20 50h40l30-70h80l30 70h40v80H0z" fill="#c4592a"/><path d="M0 160h400v40H0z" fill="#8a3a1a"/><path d="M0 178h400" stroke="#ffd36b" stroke-width="3" stroke-dasharray="20 14"/>',
+    emerald:'<rect width="400" height="200" fill="#dff3e6"/>'+[[150,30,24],[190,10,30],[236,44,20],[110,70,22],[270,70,22]].map(t=>'<path d="M'+t[0]+' 170V'+(t[1]+20)+'l'+(t[2]/2)+'-'+20+'l'+(t[2]/2)+' 20V170z" fill="#178a4a"/>').join("")+'<path d="M0 170h400v30H0z" fill="#0f6a38"/>',
+    puppets:'<rect width="400" height="200" fill="#ffe3ef"/><path d="M0 40q100 40 200 0t200 0" fill="none" stroke="#c23d7a" stroke-width="2"/>'+[30,80,130,180,230,280,330,380].map((x,i)=>'<path d="M'+(x-8)+' '+(46+(i%2)*6)+'l8 16 8-16z" fill="'+["#f2b01e","#2aa7d6","#c23d7a","#5cc188"][i%4]+'"/>').join("")+'<path d="M60 170V110l50-30 50 30v60zM240 170V100l40-24 40 24v70z" fill="#c23d7a"/><path d="M0 170h400v30H0z" fill="#8a2a58"/>',
+    grid:'<rect width="400" height="200" fill="#071a2a"/>'+Array.from({length:9},(_,i)=>'<path d="M'+(200+(i-4)*120)+' 200L200 110" stroke="#1fb6e8" stroke-width="1.5" opacity=".7"/>').join("")+[120,140,165,195].map(y=>'<path d="M0 '+y+'H400" stroke="#1fb6e8" stroke-width="1.2" opacity=".6"/>').join("")+'<path d="M0 110H400" stroke="#3fd0ff" stroke-width="2"/>',
+    campus:'<rect width="400" height="200" fill="#e8e7fb"/>'+Array.from({length:20},(_,i)=>'<path d="M'+(i*20)+' 0V200" stroke="#5a54c8" stroke-width=".7" opacity=".25"/>').join("")+Array.from({length:10},(_,i)=>'<path d="M0 '+(i*20)+'H400" stroke="#5a54c8" stroke-width=".7" opacity=".25"/>').join("")+'<circle cx="200" cy="110" r="56" fill="none" stroke="#5a54c8" stroke-width="3"/><path d="M144 110h112M200 54v112" stroke="#5a54c8" stroke-width="1.5"/>',
+    hotel:'<rect width="400" height="200" fill="'+(acc||"#bfe3f5")+'"/><rect x="120" y="50" width="160" height="150" fill="#fff" opacity=".9"/>'+Array.from({length:15},(_,i)=>'<rect x="'+(136+(i%5)*28)+'" y="'+(66+Math.floor(i/5)*34)+'" width="16" height="20" fill="'+(acc||"#bfe3f5")+'" opacity=".8"/>').join("")+'<path d="M0 184h400v16H0z" fill="#0c2a63" opacity=".2"/>'+palm(10,50,.85,"#0c2a63")+palm(300,66,.75,"#0c2a63",1)
+  };
+  return V+(S[kind]||S.earth)+"</svg>";
+}
+const areaScene=x=>({earth:"earth",water:"water",fire:"fire",radiator:"radiator",emerald:"emerald",puppets:"puppets",grid:"grid",campus:"campus"}[x.area]||"earth");
+const tierCol={Deluxe:"#ffd9a8",Moderate:"#c9e7d2",Value:"#cfe0fb"};
+
+/* ── Rendering ── */
+const app=$("#app"),nav=$("#nav");
+function render(){if(S.view==="home")return renderHome();renderResort()}
+function homeStatus(c){const park=RES.parks[0],hl=hoursFor(park,c.y,c.m,c.d);
+  if(c.h<hl.ee)return ["Opens "+fmtShort(hl.ee),"var(--faint)",false];if(c.h<hl.open)return ["Early entry","var(--w3)",true];if(c.h<hl.close)return ["Open until "+fmtShort(hl.close),"var(--w1)",true];return ["Closed for the night","var(--faint)",false]}
+function renderHome(){
+  document.title="Elemental Adventures App";app.className="home";nav.hidden=true;
+  const c=C(),cr=crowdFor(c.y,c.m,c.d),[st,col,live]=homeStatus(c);
+  const top=D.rides.filter(r=>r.park==="lands").map(r=>({r,s:statusOf(r,c)})).filter(x=>x.s.st==="open").sort((a,b)=>b.s.wait-a.s.wait).slice(0,3);
+  const greet=c.H<12?"Good morning":c.H<17?"Good afternoon":"Good evening";
+  app.innerHTML='<header class="hero gut"><svg class="palm l"><use href="#palm" width="100%" height="100%"/></svg><svg class="palm r2"><use href="#palm" width="100%" height="100%"/></svg><svg class="palm r"><use href="#palm" width="100%" height="100%"/></svg>'+
+   '<div class="in"><div class="brandrow"><svg style="color:#fff"><use href="#emblem"/></svg><b>ELEMENTAL ADVENTURES</b></div>'+
+   '<h1>Resorts</h1><p>'+greet+'. Where are you headed?</p></div></header>'+
+   '<div class="rlist gut">'+
+   '<button class="rcard press" data-go="jacksonville"><span class="art">'+scene("jax")+'</span><span class="body"><span><h2>Elemental Jacksonville Resort</h2><div class="place">DeLand, Florida · '+wxPill(c,1)+'</div></span>'+
+     '<span class="chips"><span class="chip"><span class="dot'+(live?" live":"")+'" style="background:'+col+'"></span>'+st+'</span><span class="chip"><span class="dot" style="background:'+cr.color+'"></span>'+cr.label+'</span></span>'+
+     (top.length?'<span class="top3">'+top.map(x=>'<div><span>'+esc(x.r.name)+'</span><b style="color:'+waitColor(x.s.wait)+'">'+x.s.wait+' min</b></div>').join("")+'</span>':'')+'</span></button>'+
+   '<button class="rcard press" data-go="la"><span class="art">'+scene("la")+'</span><span class="body"><span><h2>Elemental L.A. Resort</h2><div class="place">Los Angeles, California</div></span><span class="chips"><span class="chip">Wait times coming soon</span></span></span></button>'+
+   '<button class="rcard press" data-go="dubai"><span class="art">'+scene("dxb")+'</span><span class="body"><span><h2>Elemental Resort Dubai</h2><div class="place">Dubai, United Arab Emirates</div></span><span class="chips"><span class="chip">Hotels open January 2027</span><span class="chip">Park opens March 2027</span></span></span></button>'+
+   '</div><div class="foot gut">Elemental Adventures</div>';
+}
+function bar(c){
+  const sub=S.tab==="hotels"?"Resort hotels":S.tab==="crowds"?"Crowd calendar":RES.parks.find(p=>p.id===S.park).name;
+  return '<div class="bar"><div class="row gut"><button class="iconbtn press" data-act="home" aria-label="All resorts">'+I.back+'</button><h1>Jacksonville<small>'+sub+'</small></h1><button class="wxpill press" data-act="wx" id="wxp" aria-label="Weather">'+wxPill(c)+'</button><span class="clock" id="clk">'+fmtTime(c.h)+'</span></div></div>';
+}
+function seg(){return '<div class="seg'+(S.park==="beta"?" r":"")+'"><span class="pill"></span><button data-park="lands" class="'+(S.park==="lands"?"on":"")+'">Elemental Lands</button><button data-park="beta" class="'+(S.park==="beta"?"on":"")+'">Elemental BETA</button></div>'}
+function renderResort(){
+  app.className="";nav.hidden=false;
+  nav.firstChild.innerHTML=[["waits","Wait Times"],["shows","Shows"],["hotels","Hotels"],["crowds","Crowds"]].map(t=>'<button data-tab="'+t[0]+'" class="'+(S.tab===t[0]?"on":"")+'">'+(I[t[0]]||I.cal)+t[1]+'</button>').join("");
+  const c=C(),y=window.scrollY,same=S.lastTab===S.tab+S.park;
+  let body="";
+  if(S.tab==="waits")body=waitsView(c);else if(S.tab==="shows")body=showsView(c);else if(S.tab==="hotels")body=hotelsView();else body=crowdView(c);
+  app.innerHTML=bar(c)+'<div class="gut'+(same?"":" view")+'">'+body+'</div>';
+  if(same)window.scrollTo(0,y);S.lastTab=S.tab+S.park;
+  tweenNumbers();
+}
+function badge(s){
+  if(s.st==="open")return '<span class="badge" style="--wc:'+waitColor(s.wait)+'"><b class="num" data-w="'+s.wait+'">'+s.wait+'</b><small>'+(s.ee?"early entry":"min")+'</small></span>';
+  if(s.st==="delayed"||s.st==="weather")return '<span class="badge txt" style="--wc:var(--w3)"><b>'+(s.st==="weather"?"Weather":"Delayed")+'</b><small data-since="'+s.since+'">'+minsSince(s.since)+'</small></span>';
+  if(s.st==="maint")return '<span class="badge txt" style="--wc:var(--faint)"><b>Maint.</b><small>'+esc(s.note)+'</small></span>';
+  if(s.st==="down")return '<span class="badge txt" style="--wc:var(--w5)"><b>Closed</b><small>for today</small></span>';
+  return '<span class="badge txt" style="--wc:var(--faint)"><b>'+esc(s.label)+'</b><small>'+esc(s.note||"")+'</small></span>';
+}
+function thumb(x){const a=areaOf(x);return x.img?'<span class="thumb" style="background-image:url(\''+x.img+'\')"></span>':'<span class="thumb" style="background:'+cvar(a.color)+';'+fontCss(x.font)+'">'+esc(initials(x.name))+'</span>'}
+function waitsView(c){
+  const park=RES.parks.find(p=>p.id===S.park),h=hoursFor(park,c.y,c.m,c.d),cr=crowdFor(c.y,c.m,c.d),di=dayIndex(c);
+  let st;if(c.h<(h.ee||h.open))st="Opens at "+fmtShort(h.ee||h.open);else if(c.h<h.open)st="Early entry until 9 AM";else if(c.h<h.close)st="Open until "+fmtShort(h.close);else st="Closed for the night";
+  const left=15*60-((c.M%15)*60+c.S),pct=left/900;
+  let out=seg()+'<div class="today"><h2>'+st+'</h2><div class="ring"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="none" stroke="var(--line)" stroke-width="4"/><circle id="ringArc" cx="27" cy="27" r="23" fill="none" stroke="var(--brand)" stroke-width="4" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="'+(144.5*(1-pct)).toFixed(1)+'"/></svg><b class="num" id="ringT">'+Math.ceil(left/60)+'m</b></div>'+
+    '<div class="sub"><span style="color:'+cr.color+';font-weight:700">'+cr.label+'</span> · '+esc(cr.reason)+(h.ee?' · Early entry 8 AM':'')+'</div>'+(()=>{const g=guests(park,c);return '<div class="sub">About '+g.day.toLocaleString()+' guests expected'+(g.now?' · around '+g.now.toLocaleString()+' here now':'')+(g.why?' · '+esc(g.why):'')+'</div>'})()+'</div>';
+  const al=[];
+  const wx=wxNow(c),day=wxDay(di);
+  if(c.h<h.close){const blocked=D.rides.filter(r=>r.park===S.park&&wxBlock(r,di,wx.s));
+    if(blocked.length){const why=[...new Set(blocked.map(r=>wxBlock(r,di,wx.s)))];al.push(["var(--w3)","!",why.includes("Lightning in the area")?"Lightning in the area":"Weather pause",blocked.length+(blocked.length===1?" ride is":" rides are")+" paused for "+why.join(" and ").toLowerCase()+". They reopen as soon as conditions allow."])}
+    else{let up=-1;for(let k=wx.s+1;k<Math.min(96,wx.s+9);k++)if(day[k].lt){up=k;break}if(up>0)al.push(["var(--w3)","!","Storms moving in","Lightning is expected around "+fmtShort(up/4)+". Outdoor rides will pause while it's nearby."])}}
+  if(h.horror&&S.park==="lands")al.push(["var(--fire)","!","Element Fire closes at 5 PM","Elemental Horror Nights runs tonight. Separate ticket required."]);
+  D.rides.filter(r=>r.park===S.park).forEach(r=>{const m=maintFor(r,di);if(m)al.push(["var(--faint)","i",r.name+" is in maintenance","Crews are fixing an issue found yesterday. Scheduled back "+dayName(m.back)+"."])});
+
+  if(al.length)out+='<div class="alerts">'+al.map(a=>'<div class="alert"><i style="background:'+a[0]+'">'+a[1]+'</i><div><b>'+esc(a[2])+'</b>'+esc(a[3])+'</div></div>').join("")+'</div>';
+  out+='<div class="filters"><div class="scroller">'+[["all","All"]].concat(park.areas.map(a=>[a.id,a.name])).map(a=>'<button class="fchip'+(S.area===a[0]?" on":"")+'" data-area="'+a[0]+'">'+esc(a[1])+'</button>').join("")+'</div>'+
+    '<div class="frow2"><label class="search">'+I.search+'<input id="q" type="search" placeholder="Search attractions" value="'+esc(S.q)+'" autocomplete="off"></label>'+
+    '<select id="kind" aria-label="Filter"><option value="all">Everything</option><option value="thrill">Thrill</option><option value="family">Family</option><option value="open">Open now</option><option value="fav">Favorites</option></select>'+
+    '<select id="sort" aria-label="Sort"><option value="wait">Shortest</option><option value="long">Longest</option><option value="az">A to Z</option></select></div></div>';
+  out=out.replace('value="'+S.kind+'"','value="'+S.kind+'" selected').replace('value="'+S.sort+'"','value="'+S.sort+'" selected');
+  let list=D.rides.filter(r=>r.park===S.park).map(r=>({r,s:statusOf(r,c)}));
+  if(S.area!=="all")list=list.filter(x=>x.r.area===S.area);
+  if(S.kind==="thrill"||S.kind==="family")list=list.filter(x=>x.r.kind===S.kind);
+  if(S.kind==="open")list=list.filter(x=>x.s.st==="open");
+  if(S.kind==="fav")list=list.filter(x=>S.favs.has(x.r.id));
+  if(S.q){const q=S.q.toLowerCase();list=list.filter(x=>(x.r.name+" "+x.r.land).toLowerCase().includes(q))}
+  const val=x=>x.s.st==="open"?x.s.wait:9999;
+  list.sort(S.sort==="az"?(a,b)=>a.r.name.localeCompare(b.r.name):S.sort==="long"?(a,b)=>(x=>x===9999?-1:x)(val(b))-(x=>x===9999?-1:x)(val(a)):(a,b)=>val(a)-val(b));
+  if(!list.length)out+='<div class="empty">'+(S.kind==="fav"?"Tap the star on any attraction to save it here.":"Nothing matches that filter.")+'</div>';
+  park.areas.forEach(a=>{const g=list.filter(x=>x.r.area===a.id);if(!g.length)return;
+    out+='<div class="group"><div class="gh"><span class="dot" style="background:'+cvar(a.color)+'"></span>'+esc(a.name)+'</div>'+
+    g.map(x=>'<button class="ride press" data-ride="'+x.r.id+'">'+thumb(x.r)+'<span><div class="nm">'+esc(x.r.name)+'</div><div class="ld">'+(S.favs.has(x.r.id)?'<em>★</em> ':'')+esc(x.r.land)+(x.s.st==="open"&&x.s.ee?' · <em>Early entry</em>':'')+'</div></span>'+badge(x.s)+'</button>').join("")+'</div>'});
+  D.comingSoon.filter(z=>z.park===S.park&&(S.area==="all"||S.area===z.area)).forEach(z=>out+='<div class="soon"><b>'+esc(z.name)+'</b> · opening '+esc(z.when)+'<br>'+esc(z.text)+'</div>');
+  return out;
+}
+function showsView(c){
+  let out=seg();const list=D.shows.filter(s=>s.park===S.park);
+  if(!list.length)return out+'<div class="empty">No scheduled shows at Elemental BETA right now.</div>';
+  out+='<div style="height:4px"></div>';
+  list.forEach(sh=>{const day=showDay(sh,c),a=areaOf(sh);
+    let times;
+    if(day.dark)times='<div class="times"><span class="tm late">Not performing today · '+esc(day.dark)+'</span></div>';
+    else{let nextDone=false;times='<div class="times">'+day.perf.map(p=>{const ps=perfState(p,sh,c.h);let cls="tm";
+      if(ps==="past")cls+=" past";else if(ps==="now")cls+=" now";else if(ps==="late")cls+=" late";else if(!nextDone){cls+=" next";nextDone=true}
+      if(ps==="late")nextDone=true;
+      return '<span class="'+cls+'">'+(ps==="now"?"Now · ":"")+(p.delay&&ps!=="past"?fmtShort(p.t+p.delay/60)+" (delayed)":fmtShort(p.t))+'</span>'}).join("")+'</div>'}
+    out+='<button class="show press" data-show="'+sh.id+'"><div class="meta"><span class="dot" style="display:inline-block;background:'+cvar(a.color)+';margin-right:6px"></span>'+esc(sh.land)+' · '+sh.length+' min</div><div class="t" style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</div><div class="meta">'+esc(sh.type)+'</div>'+times+'</button>'});
+  return out;
+}
+function hotelsView(){
+  return '<div style="height:10px"></div>'+D.hotels.map(ht=>'<button class="hotel press'+(ht.closed?" closed":"")+'" data-hotel="'+ht.id+'"><span class="tile">'+scene("hotel",tierCol[ht.tier])+'</span><span><div class="hn" style="'+fontCss(ht.font)+'">'+esc(ht.name)+'</div><div class="hm">'+(ht.closed?"Closed "+esc(ht.closed):esc(ht.tier)+" · "+esc(ht.rooms)+" rooms")+'</div><div class="hm">'+esc(ht.perk)+'</div></span></button>').join("");
+}
+function crowdView(c){
+  if(!S.calM)S.calM={y:c.y,m:c.m};
+  const {y,m}=S.calM,first=dowOf(y,m,1),days=new Date(Date.UTC(y,m,0)).getUTCDate(),todayKey=c.key;
+  let g='<div class="calhead"><button class="iconbtn press" data-cal="-1" aria-label="Previous month">'+I.prev+'</button><h2>'+MON[m-1]+' '+y+'</h2><button class="iconbtn press" data-cal="1" aria-label="Next month">'+I.next+'</button></div><div class="cal">'+DOW1.map(d=>'<div class="dw">'+d+'</div>').join("");
+  for(let i=0;i<first;i++)g+='<div class="cday pad"></div>';
+  for(let d=1;d<=days;d++){const k=y*10000+m*100+d,cr=crowdFor(y,m,d);
+    g+='<button class="cday press'+(k===todayKey?" today":"")+(S.calSel===k?" sel":"")+'" style="--cc:'+cr.color+'" data-day="'+k+'"><span>'+d+'</span><span class="sc">'+Math.round(cr.score)+'</span></button>'}
+  g+='</div><div class="legend">'+[["var(--w1)","Quiet"],["var(--w2)","Moderate"],["var(--w3)","Busy"],["var(--w4)","Very busy"],["var(--w5)","Packed"]].map(l=>'<span><span class="dot" style="background:'+l[0]+'"></span>'+l[1]+'</span>').join("")+'</div>';
+  const sk=S.calSel||todayKey,sy=Math.floor(sk/10000),sm=Math.floor(sk/100)%100,sd=sk%100,cr=crowdFor(sy,sm,sd),hl=hoursFor(RES.parks[0],sy,sm,sd),ice=showDay(D.shows.find(s=>s.id==="icebound"),{y:sy,m:sm,d:sd,key:sk});
+  g+='<div class="daycard"><h3>'+DOW[dowOf(sy,sm,sd)]+', '+MON[sm-1]+' '+sd+'</h3><div><b style="color:'+cr.color+'">'+cr.label+'</b> · '+esc(cr.reason)+'</div><div>Elemental Lands '+fmtShort(hl.open)+' to '+fmtShort(hl.close)+' · early entry 8 AM'+(hl.horror?' · Horror Nights tonight':'')+'</div><div>Icebound: '+(ice.dark?"not performing":ice.perf.length+" shows")+'</div></div>';
+  return g;
+}
+
+/* ── Detail sheet ── */
+const sheet=$("#sheet"),scrim=$("#scrim");
+function tile(l,v,wide){return '<div class="tl'+(wide?" wide":"")+'"><span>'+l+'</span><b>'+v+'</b></div>'}
+function wxWhy(r,why){
+  if(why==="Lightning in the area")return "Outdoor rides stop while lightning is within range and reopen 30 minutes after the last strike.";
+  if(why==="High winds")return r.windNote||"Wind gusts are above this ride's limit. It reopens once the wind settles.";
+  if(why==="Cold temperatures")return "This ride runs at "+r.minTemp+"°F and up"+(r.seasonal==="water"?". Water rides close below that so guests don't get soaked in the cold.":", the manufacturer's cold-weather limit. In the cold, trains can stall on the track.")+" It reopens once it warms up.";
+  return r.rainMax===0?"This ride can't run in any rain. It reopens once the rain stops and the ride is dried and checked.":"This ride pauses in heavier rain for traction and safety, and reopens once the rain lightens.";
+}
+function sheetRide(r,c){
+  const s=statusOf(r,c),a=areaOf(r),park=parkOf(r);
+  let wt,note="";
+  if(s.st==="open")wt='<div class="wt" style="--wc:'+waitColor(s.wait)+'"><b class="num">'+s.wait+'</b><small>'+(s.ee?"min · early entry":"min wait")+'</small></div>';
+  else if(s.st==="delayed"||s.st==="weather"){wt='<div class="wt txt" style="--wc:var(--w3)"><b>'+(s.st==="weather"?"Weather":"Delayed")+'</b><span class="sw num" data-since="'+s.since+'">'+minsSince(s.since)+'</span></div>';
+    note=s.st==="weather"?'<div class="note" style="--wc:var(--w3)"><b>'+esc(s.why)+'</b>'+esc(wxWhy(r,s.why))+'</div>':'<div class="note" style="--wc:var(--w3)"><b>'+esc(s.s.name)+'</b>'+esc(s.s.text)+'</div>'}
+  else if(s.st==="down"){wt='<div class="wt txt" style="--wc:var(--w5)"><b>Closed</b><small>for today</small></div>';
+    note='<div class="note" style="--wc:var(--w5)"><b>Closed for the rest of today</b>Engineers found a problem they can’t fix during operating hours. '+(s.extra?'Maintenance is scheduled, with the ride expected back '+dayName(s.di+s.extra+1)+'.':'Crews will work overnight and expect it back tomorrow morning.')+'</div>'}
+  else if(s.st==="maint"){wt='<div class="wt txt" style="--wc:var(--faint)"><b>Maintenance</b><small>'+esc(s.note)+'</small></div>';
+    note='<div class="note" style="--wc:var(--faint)"><b>Maintenance scheduled</b>Crews are replacing parts after an issue found during inspection. Elemental keeps these as short as possible, and the ride is scheduled back '+dayName(s.back)+'.</div>'}
+  else wt='<div class="wt txt" style="--wc:var(--faint)"><b>'+esc(s.label)+'</b><small>'+esc(s.note||"")+'</small></div>';
+  const fav=S.favs.has(r.id);
+  return banner(r,areaScene(r))+'<div class="sb gut"><div class="sland"><span class="dot" style="background:'+cvar(a.color)+'"></span>'+esc(r.land)+' · '+esc(a.name)+'</div>'+
+   '<div class="stitle"><h2 style="'+fontCss(r.font)+'">'+esc(r.name)+'</h2>'+wt+'</div>'+note+
+   '<div class="desc">'+r.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+
+   '<div class="tiles">'+tile("Thrill",starsHTML(r.thr))+tile("Family",starsHTML(r.fam))+tile("Early entry",park.earlyEntry&&r.ee&&r.area!=="fire"?"Eligible":"Not eligible")+tile("Height",esc(r.height))+tile("Duration",esc(r.duration))+tile("Opened","Since "+esc(r.opened)+(r.reopened?" · reopened "+esc(r.reopened):""))+tile("Ride type",esc(r.type),1)+tile("Ride system",esc(r.system),1)+'</div>'+
+   '<button class="favb press'+(fav?" on":"")+'" data-fav="'+r.id+'">'+I.star+(fav?"Saved to favorites":"Add to favorites")+'</button></div>';
+}
+function sheetShow(sh,c){
+  const day=showDay(sh,c),a=areaOf(sh);let nx=null;
+  if(!day.dark)nx=day.perf.find(p=>perfState(p,sh,c.h)!=="past");
+  const now=nx&&perfState(nx,sh,c.h)==="now";
+  const wt=day.dark?'<div class="wt txt" style="--wc:var(--faint)"><b>Dark</b><small>today</small></div>':nx?'<div class="wt txt" style="--wc:'+(now?"var(--w1)":nx.delay?"var(--w3)":"var(--brand)")+'"><b>'+(now?"Now":fmtShort(nx.t+nx.delay/60))+'</b><small>'+(now?"playing":nx.delay?"delayed":"next show")+'</small></div>':'<div class="wt txt" style="--wc:var(--faint)"><b>Done</b><small>for today</small></div>';
+  const note=day.dark?'<div class="note" style="--wc:var(--faint)"><b>Not performing today</b>'+esc(day.dark)+'. Performances return tomorrow.</div>':(nx&&nx.delay?'<div class="note" style="--wc:var(--w3)"><b>'+fmtShort(nx.t)+' show delayed '+nx.delay+' minutes</b>'+esc(nx.reason)+'.</div>':"");
+  const rows=day.dark?"":'<div class="stimes">'+day.perf.map(p=>{const ps=perfState(p,sh,c.h);return '<div class="srow'+(ps==="past"?" past":"")+'"><span>'+(ps==="now"?"Now playing":ps==="past"?"Ended":p.delay?"Delayed "+p.delay+" min":"Scheduled")+'</span><b>'+fmtShort(p.t+p.delay/60)+'</b></div>'}).join("")+'</div>';
+  return banner(sh,sh.area)+'<div class="sb gut"><div class="sland"><span class="dot" style="background:'+cvar(a.color)+'"></span>'+esc(sh.land)+' · '+esc(a.name)+'</div><div class="stitle"><h2 style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</h2>'+wt+'</div>'+note+rows+
+    '<div class="desc">'+sh.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Length",sh.length+" min")+tile("Shows today",day.dark?"0":String(day.perf.length))+tile("Opened","Since "+esc(sh.opened))+tile("Show type",esc(sh.type),1)+'</div></div>';
+}
+function sheetHotel(ht){
+  return banner(ht,"hotel")+'<div class="sb gut"><div class="sland">'+esc(ht.tier)+' resort hotel</div><div class="stitle"><h2 style="'+fontCss(ht.font)+'">'+esc(ht.name)+'</h2><div class="wt txt" style="--wc:'+(ht.closed?"var(--faint)":"var(--brand)")+'"><b>'+(ht.closed?"Closed":esc(ht.tier))+'</b><small>'+(ht.closed?esc(ht.closed):"resort")+'</small></div></div>'+
+    '<div class="desc">'+ht.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Rooms",esc(ht.rooms))+tile("Level",esc(ht.tier))+tile("Opened","Since "+esc(ht.opened))+tile("Getting to the parks",esc(ht.perk),1)+'</div></div>';
+}
+function sheetDubai(){
+  return '<div class="banner"><span class="art">'+scene("dxb")+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland">Coming 2027</div><div class="stitle"><h2>Elemental Resort Dubai</h2><div class="wt txt" style="--wc:var(--brand)"><b>Mar 2027</b><small>park opens</small></div></div><div class="desc">'+
+  ["Elemental Resort Dubai sits about 20 to 30 minutes from central Dubai, traffic included. The resort launches with two large deluxe hotels, funded by Dubai investors who want the city to become the entertainment capital of the world.",
+   "The park was first set for late 2026 and announced at the Super Bowl. The war in Iran pushed it to March 2027: staff safety, hard-to-book flights and power outages left only a few weeks for testing.",
+   "Hotels normally open a month before a park. Dubai's hotels open in January 2027, two months early, with an apology from Elemental. Hotel contracts guarantee January even if the park slips to summer 2027."].map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Hotels","2 deluxe")+tile("Hotels open","January 2027")+tile("Park opens","March 2027")+'</div></div>';
+}
+/* ── Weather icons and sheet ── */
+const CL='<path d="M7 17.5h10.5a4 4 0 0 0 .3-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 17.5z" fill="var(--cl)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>';
+function wxIcon(cond,cls){
+  const sun='<g class="rays" stroke="#f2a51e" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><circle cx="12" cy="12" r="4.4" fill="#f7b928"/>';
+  const moon='<path d="M15.5 3.5a8 8 0 1 0 5 13.2A7 7 0 0 1 15.5 3.5z" fill="#c9d6f2" stroke="currentColor" stroke-width="1.4"/>';
+  const drops=n=>'<g stroke="#3a8fd6" stroke-width="1.8" stroke-linecap="round">'+[8,12,16].slice(0,n).map((x,i)=>'<path class="drop" style="animation-delay:'+(i*.33)+'s" d="M'+x+' 19.5l-1 2.5"/>').join("")+'</g>';
+  let g;
+  switch(cond){
+    case "Sunny":g=sun;break;case "Clear":g=moon;break;
+    case "Partly cloudy":g='<g transform="translate(-3 -3) scale(.75)">'+sun+'</g><g transform="translate(2 2) scale(.85)">'+CL+'</g>';break;
+    case "Partly cloudy night":g='<g transform="translate(-2 -3) scale(.7)">'+moon+'</g><g transform="translate(2 2) scale(.85)">'+CL+'</g>';break;
+    case "Cloudy":g=CL;break;
+    case "Fog":g='<g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="fogl" d="M4 9h16M6 13h12M4 17h16"/></g>';break;
+    case "Windy":g='<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="wnd" d="M3 9h11a2.5 2.5 0 1 0-2.5-2.5M3 13h15a2.5 2.5 0 1 1-2.5 2.5M3 17h8"/></g>';break;
+    case "Light rain":g='<g transform="translate(0 -2.5)">'+CL+'</g>'+drops(2);break;
+    case "Rain":g='<g transform="translate(0 -2.5)">'+CL+'</g>'+drops(3);break;
+    default:g='<g transform="translate(0 -2.5)">'+CL+'</g><path class="bolt" d="M12.5 15l-2.5 4h2.4l-1.2 3.5 3.8-5h-2.4l1.4-2.5z" fill="#f2b01e"/>'+drops(1);
+  }
+  return '<svg class="wxi'+(cls?" "+cls:"")+'" viewBox="0 0 24 24" aria-hidden="true">'+g+'</svg>';
+}
+function wxPill(c,inline){const w=wxNow(c),t=w.temp+"°";return inline?'<span class="wxin">'+wxIcon(w.cond)+t+'</span>':wxIcon(w.cond)+'<b>'+t+'</b>'}
+function sheetWx(c){
+  const src=wxSource(),w=wxNow(c),day=wxDay(w.di),di=w.di;
+  const hrs=[];for(let k=1;k<=6;k++){const hh=Math.floor(c.h)+k;if(hh>23)break;const x=day[hh*4];hrs.push('<div class="hr"><span>'+fmtShort(hh)+'</span>'+wxIcon(condOf(x,hh))+'<b>'+x.temp+'°</b></div>')}
+  const paused=D.rides.filter(r=>wxBlock(r,di,w.s));
+  const label=w.cond.replace(" night","");
+  return '<div class="wxhero"><div class="gut"><div class="grab" style="background:var(--line2)"></div><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button>'+
+    '<div class="sland" style="padding-top:26px">DeLand, Florida · '+esc(src.live?src.label+" · updated "+fmtShort(C().h-(Date.now()-src.at)/3600e3):src.label)+'</div><div class="wxbig">'+wxIcon(w.cond,"lg")+'<div><b class="num">'+w.temp+'°</b><span>'+label+'</span></div></div></div></div>'+
+    '<div class="sb gut"><div class="tiles">'+tile("Wind",w.wind+" mph")+tile("Gusts",w.gust+" mph")+tile("Rain",["None","Light","Moderate","Heavy"][w.rain])+tile("Lightning",w.lt?"In the area":"None nearby")+'</div>'+
+    (hrs.length?'<div class="hours">'+hrs.join("")+'</div>':'')+
+    '<div class="desc"><p><b>Rides affected right now</b><br>'+(paused.length?paused.map(r=>esc(r.name)+' ('+esc(wxBlock(r,di,w.s)).toLowerCase()+')').join(", "):"None. Everything that's open is running normally.")+'</p>'+
+    '<p style="color:var(--muted);font-size:14px">Every outdoor ride closes for lightning and reopens 30 minutes after the last strike. Some rides also close in rain or high wind, and water rides close below 50°F. '+(src.live?'Live conditions refresh every 15 minutes.':'Live conditions are not connected right now.')+'</p></div></div>';
+}
+function sheetLA(){return '<div class="banner"><span class="art">'+scene("la")+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland">Opened 2026</div><div class="stitle"><h2>Elemental L.A. Resort</h2><div class="wt txt" style="--wc:var(--brand)"><b>Soon</b><small>wait times</small></div></div><div class="desc"><p>Elemental Universe, Celestial City and the L.A. hotels are coming to the app next.</p></div></div>'}
+function banner(x,kind){
+  const art=x.img?'<img src="'+x.img+'" alt="'+esc(x.name)+'">':'<span class="art">'+scene(kind==="hotel"?"hotel":kind,kind==="hotel"?tierCol[x.tier]:null)+'</span>';
+  return '<div class="banner">'+art+'<span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div>';
+}
+function fillSheet(){
+  if(!S.sheet)return;const c=C(),[t,id]=S.sheet,top=sheet.scrollTop;let h="";
+  if(t==="ride")h=sheetRide(D.rides.find(r=>r.id===id),c);else if(t==="show")h=sheetShow(D.shows.find(s=>s.id===id),c);else if(t==="hotel")h=sheetHotel(D.hotels.find(x=>x.id===id));else if(t==="la-soon")h=sheetLA();else if(t==="wx")h=sheetWx(c);else h=sheetDubai();
+  sheet.innerHTML=h;sheet.scrollTop=top;tick(true);
+}
+function openSheet(t,id){S.sheet=[t,id];fillSheet();sheet.scrollTop=0;requestAnimationFrame(()=>{sheet.classList.add("on");scrim.classList.add("on")});document.body.style.overflow="hidden"}
+function closeSheet(){S.sheet=null;sheet.classList.remove("on");scrim.classList.remove("on");document.body.style.overflow=""}
+
+/* ── Live updates ── */
+function tweenNumbers(){
+  document.querySelectorAll("#app [data-w]").forEach(el=>{
+    const row=el.closest("[data-ride]"),id=row&&row.dataset.ride;if(!id)return;const to=+el.dataset.w,from=S.prev[id];S.prev[id]=to;
+    if(from==null||from===to)return;el.parentNode.classList.add("flash");const t0=performance.now();
+    const step=t=>{const k=Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+}
+function sigOf(c){if(S.view==="home")return "h"+Math.floor(c.h*4);return S.tab+S.park+wxNow(c).cond+D.rides.filter(r=>r.park===S.park).map(r=>{const s=statusOf(r,c);return s.st+(s.wait||"")}).join(",")+Math.floor(c.h*60/5)}
+function tick(only){
+  const c=C();const ck=$("#clk");if(ck)ck.textContent=fmtTime(c.h);
+  const left=15*60-((c.M%15)*60+c.S),ra=$("#ringArc"),rt=$("#ringT");
+  if(ra){ra.setAttribute("stroke-dashoffset",(144.5*(1-left/900)).toFixed(1));rt.textContent=left>60?Math.ceil(left/60)+"m":left+"s"}
+  document.querySelectorAll("[data-since]").forEach(el=>{const t=minsSince(+el.dataset.since,c);if(el.textContent!==t)el.textContent=t});
+  if(only)return;
+  const sig=sigOf(c);if(sig!==S.sig){const first=!S.sig;S.sig=sig;if(!first){const q=document.activeElement&&document.activeElement.id==="q";render();if(q){const i=$("#q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}fillSheet()}}
+}
+
+/* ── Events ── */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-go],[data-act],[data-tab],[data-park],[data-area],[data-ride],[data-show],[data-hotel],[data-fav],[data-cal],[data-day]");if(!t)return;
+  const d=t.dataset;
+  if(d.go){if(d.go==="jacksonville"){S.view="resort";location.hash="jacksonville";render();window.scrollTo(0,0)}else if(d.go==="dubai")openSheet("dubai");else if(d.go==="la")openSheet("la-soon");return}
+  if(d.act==="home"){S.view="home";try{history.replaceState(null,"",location.pathname+location.search)}catch(_){location.hash=""}render();window.scrollTo(0,0);return}
+  if(d.act==="close"){closeSheet();return}
+  if(d.act==="wx"){openSheet("wx");return}
+  if(d.tab){S.tab=d.tab;render();window.scrollTo(0,0);return}
+  if(d.park){S.park=d.park;store.set("park",S.park);S.area="all";render();return}
+  if(d.area){S.area=d.area;render();return}
+  if(d.ride){openSheet("ride",d.ride);return}
+  if(d.show){openSheet("show",d.show);return}
+  if(d.hotel){openSheet("hotel",d.hotel);return}
+  if(d.fav){S.favs.has(d.fav)?S.favs.delete(d.fav):S.favs.add(d.fav);store.set("favs",[...S.favs]);fillSheet();render();return}
+  if(d.cal){let {y,m}=S.calM;m+=+d.cal;if(m<1){m=12;y--}if(m>12){m=1;y++}S.calM={y,m};S.calSel=null;render();return}
+  if(d.day){S.calSel=+d.day;render();return}
+});
+scrim.addEventListener("click",closeSheet);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.sheet)closeSheet()});
+document.addEventListener("input",e=>{if(e.target.id==="q"){S.q=e.target.value;render();const i=$("#q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}});
+document.addEventListener("change",e=>{if(e.target.id==="kind"){S.kind=e.target.value;render()}if(e.target.id==="sort"){S.sort=e.target.value;store.set("sort",S.sort);render()}});
+window.addEventListener("hashchange",()=>{S.view=location.hash==="#jacksonville"?"resort":"home";render()});
+let ty=null;sheet.addEventListener("touchstart",e=>{ty=sheet.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+sheet.addEventListener("touchend",e=>{if(ty!=null&&e.changedTouches[0].clientY-ty>90)closeSheet();ty=null},{passive:true});
+window.EA_APP={refresh(){S.sig="refresh";tick()}};
+S.view=location.hash==="#jacksonville"?"resort":"home";
+render();S.sig=sigOf(C());
+setInterval(tick,1000);
+
+/* ── Live weather: AccuWeather through the viewer's connector, refreshed every 15 minutes ── */
+(async()=>{
+  let mcp=null;try{mcp=await window.claude?.use?.("mcp")}catch(e){}
+  if(!mcp){Core.feedError("unavailable");return}
+  const q={queryParams:{locationKey:Core.TUNING.locationKey,unit:"imperial"}};
+  const on=kind=>ev=>{
+    if(ev.type==="data"){const r=ev.result||{};let p=r.payload;if(p==null&&r.content&&r.content[0])p=r.content[0].text;if(Core.feedLive(kind,p)){S.sig="refresh";tick()}}
+    else Core.feedError(ev.error&&ev.error.code)};
+  try{
+    mcp.watchTool("AccuWeather","widgets-current-claude",q,on("current"),{refetchInterval:Core.TUNING.liveRefreshMin*60e3,cache:{staleTime:(Core.TUNING.liveRefreshMin-1)*60e3}});
+    mcp.watchTool("AccuWeather","widgets-hourly-claude",q,on("hourly"),{refetchInterval:Core.TUNING.liveHourlyRefreshMin*60e3,cache:{staleTime:(Core.TUNING.liveHourlyRefreshMin-1)*60e3}});
+  }catch(e){Core.feedError("unavailable")}
+})();
+}
+</script>
