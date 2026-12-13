@@ -71,7 +71,7 @@ rides: [
 { id: "hagrids", name: "Hagrid’s Motorcycle Run", font: "Uncial Antiqua", minTemp: 40, park: "lands", area: "earth", land: "Europe · Eldermore",
   type: "Story coaster", system: "Multi-launch coaster system",
   kind: "thrill", opened: "Early 2021", ee: true, outdoor: true, family: false, flagship: true, wind: 40,
-  w5: 90, w8: 145, min: 45, max: 200, summerMin: 60, eeWd: 70, eeWe: 90, height: "48 in", duration: "4.5 min", thr: 3.5, fam: 4.5,
+  w5: 70, w8: 112, top: 136, min: 35, max: 165, summerMin: 50, eeWd: 55, eeWe: 70, height: "48 in", duration: "4.5 min", thr: 3.5, fam: 4.5,
   desc: [
     "Located within the Europe section of Element Earth, Hagrid’s Motorcycle Run is widely considered one of the world’s most immersive roller coasters. The attraction takes guests through a hidden magical world connected to the streets of 1940s Paris.",
     "The story follows Hagrid, an eccentric wizard known for experimenting with magical creatures. Throughout the attraction, riders encounter dangerous creatures and environments while racing through forests, ruins, caverns, and magical structures aboard enchanted motorcycles.",
@@ -140,7 +140,7 @@ rides: [
 { id: "blackwater-expedition", name: "Blackwater Expedition", font: "Pirata One", park: "lands", area: "water", land: "Blackwater Bay",
   type: "Story-based water dark ride", system: "Guided water boat ride system",
   kind: "family", opened: "Early 2024", ee: false, outdoor: true, family: true, wind: 40,
-  w5: 15, w8: 32, min: 5, max: 70, height: "Any height", duration: "8 min", thr: 2, fam: 5,
+  w5: 9, w8: 19, min: 5, max: 45, height: "Any height", duration: "8 min", thr: 2, fam: 5,
   desc: [
     "Blackwater Expedition is a slow-moving pirate-themed boat ride located within Blackwater Bay. The attraction takes guests through cursed ports, hidden caverns, pirate villages, storm environments, and large-scale practical sets connected to the mythology of the bay.",
     "The experience focuses heavily on environmental storytelling, practical scenery, atmospheric lighting, sound design, and large animatronic pirate sequences rather than thrill elements. The attraction acts as the emotional centerpiece of Blackwater Bay and is considered one of the resort’s most visually detailed family attractions.",
@@ -207,7 +207,7 @@ rides: [
 { id: "tempest-rapids", name: "Tempest River Rapids", font: "Bungee", park: "lands", area: "water", land: "Tempest Ridge",
   type: "River rapids attraction", system: "River rapids ride system",
   kind: "family", opened: "Early 2024", img: "images/tempest-rapids.jpg", ee: true, outdoor: true, family: false, seasonal: "water", minTemp: 50, wind: 40,
-  w5: 60, w8: 95, min: 5, max: 120, eeWd: 15, eeWe: 25, eeSummer: 15, height: "42 in", duration: "6 min", thr: 3.5, fam: 4,
+  w5: 33, w8: 50, min: 5, max: 70, eeWd: 10, eeWe: 15, eeSummer: 10, height: "42 in", duration: "6 min", thr: 3.5, fam: 4,
   desc: [
     "Tempest River Rapids is a large-scale raft ride attraction themed to dangerous floodwaters moving through unstable desert canyons. Guests board circular expedition rafts and travel through rushing rapids, collapsing structures, canyon waterfalls, and storm environments, with some dark ride parts.",
     "Tempest River Rapids is considered one of the most physically intense water rides at the resort and is known for soaking riders during peak operating conditions."

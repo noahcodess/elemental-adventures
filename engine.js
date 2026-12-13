@@ -531,7 +531,7 @@ function perfState(p,sh,h){const st=p.t+p.delay/60,en=st+sh.length/60;
 function spikeRides(park,c){const flag=D.rides.filter(r=>r.park===park.id&&r.flagship);if(!flag.length)return [];
   const R=rng("spike|"+park.id+"|"+c.key),n=crowdFor(c.y,c.m,c.d).score>=6?2:1,pool=flag.slice(),out=[];
   for(let i=0;i<n&&pool.length;i++)out.push(pool.splice(Math.floor(R()*pool.length),1)[0].id);return out}
-function baseByCrowd(r,s){const top=Math.min(r.max,r.w8*1.35),pts=[[1,r.w5*.45],[5,r.w5],[8,r.w8],[10,top]];
+function baseByCrowd(r,s){const top=Math.min(r.max,r.top||r.w8*1.35),pts=[[1,r.w5*.45],[5,r.w5],[8,r.w8],[10,top]];
   for(let i=1;i<pts.length;i++){if(s<=pts[i][0]){const a=pts[i-1],b=pts[i];return a[1]+(b[1]-a[1])*(s-a[0])/(b[0]-a[0])}}return top}
 // Water rides live and die by the temperature: near-empty on a 69° day, 2-hour lines on a 92° July afternoon.
 const WATER_HEAT=[[50,.15],[60,.18],[68,.22],[74,.35],[80,.65],[86,.9],[90,1.05],[95,1.2],[100,1.3]];
@@ -556,7 +556,7 @@ function waitAt(r,park,c,h,o){
   if(o.showOut)v*=1.06;                                                 // a show just let out nearby
   const hy=hypeMult(r,di);v*=hy;                                         // brand-new ride buzz
   if(!r.openDate&&newRideSpread(park,di))v*=.96;                        // the new headliner soaks up riders from everything else
-  v=Math.max(r.min,Math.min(r.max*hy,v));return Math.max(5,Math.round(v/5)*5);
+  v=Math.max(r.min,Math.min(r.max*hy,v,165));return Math.max(5,Math.round(v/5)*5);   // nothing ever posts more than 165
 }
 
 /* ── 9b DINING & HOTELS ──────────────────────────────────────────────
