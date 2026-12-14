@@ -1238,6 +1238,7 @@ function wxWhy(r,why){
   if(/warning|advisory/i.test(why))return "A "+why.toLowerCase()+" from the National Weather Service is in effect. "+(r.water?"Water rides":"Outdoor rides")+" stay closed until it expires.";
   if(why==="Lightning in the area")return "Outdoor rides stop while lightning is in the area and can't reopen until "+(r.ltHold||30)+" minutes after the last strike. Every new strike restarts the clock.";
   if(why==="Storm approaching")return "This ride is extra careful with lightning, so it closes as soon as a storm is on its way and reopens "+(r.ltHold||30)+" minutes after the last strike.";
+  if(why==="Standing water")return "Its magnetic track runs fine in light rain, but once puddles form (after steady light rain or any heavier rain) it's weather delayed. It reopens "+r.puddle+" minutes after the last rainfall.";
   if(why==="Rain in the area")return "Its magnetic ride system can't run within "+r.rainHold+" minutes of any rain. It reopens once it's been dry for "+r.rainHold+" minutes.";
   if(why==="High winds")return r.windNote||"Gusts went over this ride's "+r.wind+" mph limit. It reopens once the wind has stayed under the limit for "+(r.windHold||15)+" minutes.";
   if(why==="Cold temperatures")return "This ride runs at "+r.minTemp+"°F and up"+(r.seasonal==="water"?". Water rides close below that so guests don't get soaked in the cold.":", the manufacturer's cold-weather limit. In the cold, trains can stall on the track.")+" It reopens once it warms up.";
@@ -1246,7 +1247,7 @@ function wxWhy(r,why){
 function wxBack(K,r,c){const b=K.wxReopen(r,K.dayIndex(c),c.h);return b?" If the weather cooperates, it should be back around "+fmtShort(Math.ceil(b*4)/4)+".":""}
 /* A plain summary of the ride's weather limits for its detail sheet */
 function wxRules(r){if(!r.outdoor)return "Indoors · runs in any weather";const p=[];
-  p.push(r.rainHold?"No rain within "+r.rainHold+" min":r.rainMax===0?"No rain":r.rainMax===1?"Light rain only":r.rainMax===2?"Rain OK, not heavy":"Any rain");
+  p.push(r.puddle?"Light rain OK; puddles close it until "+r.puddle+" min after the rain":r.rainHold?"No rain within "+r.rainHold+" min":r.rainMax===0?"No rain":r.rainMax===1?"Light rain only":r.rainMax===2?"Rain OK, not heavy":"Any rain");
   p.push("Lightning: "+(r.ltHold||30)+" min after last strike");
   if(r.wind)p.push("Gusts under "+r.wind+" mph");if(r.minTemp)p.push(r.minTemp+"°F and up");return p.join(" · ")}
 function sheetRide(r,c){

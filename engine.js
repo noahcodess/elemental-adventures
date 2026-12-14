@@ -449,6 +449,9 @@ function wxBlock(r,di,s,h){const d=wxDay(di),w=d[s];if(!w)return null;const hh=h
   if(r.wind)for(let k=s;k>=0&&k>=s-(r.windHold||15)/15;k--)if(d[k].gust>=r.wind)return "High winds";
   if(r.rainMax!=null)for(let k=s;k>=0&&k>=s-(r.rainClear||15)/15;k--)if(d[k].rain>r.rainMax)return d[k].rain>=3?"Heavy rain":"Rain";
   if(r.rainHold){for(let k=s;k>=0&&k>=s-r.rainHold/15;k--)if(d[k].rain>=1)return "Rain in the area"}
+  if(r.puddle){let run=0,last=-99,shut=false;   // light rain is fine until it rains steadily for 45 minutes or harder rain hits; then it waits until 30 dry minutes after the last drop
+    for(let k=0;k<=s;k++){const x=d[k];if(x.rain>=1){run++;last=k}else run=0;if(x.rain>=2||run>=3)shut=true;if(shut&&k>last+r.puddle/15)shut=false}
+    if(shut)return "Standing water"}
   if(r.minTemp&&w.temp<r.minTemp)return "Cold temperatures";
   return null}
 /* When a weather-closed ride should be back, if the weather plays along (null if not within 4 hours) */

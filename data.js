@@ -57,7 +57,7 @@ rides: [
 { id: "mountain-ranger-rescue", name: "Mountain Ranger Rescue", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
   type: "Family trackless expedition ride", system: "Trackless magnetic-guided ride system",
   kind: "family", opened: "Early 2023", img: "images/mountain-ranger-rescue.jpg", ee: true, outdoor: true, family: true,
-  wind: 50, rainHold: 45, w5: 47, w8: 73, min: 25, max: 100, summerMin: 30, eeWd: 30, eeWe: 47, height: "Any height", duration: "6 min", thr: 2, fam: 5,
+  wind: 50, puddle: 30, w5: 47, w8: 73, min: 25, max: 100, summerMin: 30, eeWd: 30, eeWe: 47, height: "Any height", duration: "6 min", thr: 2, fam: 5,
   desc: [
     "Mountain Ranger Rescue is a family-oriented wilderness expedition attraction located within Tundra Forest. Guests board all-terrain ranger vehicles and travel through dense forest environments, research camps, waterfalls, caves, and creature observation zones connected to the mythology of the Cave Dweller.",
     "The attraction was developed following the success of Wonder Gardens and was designed to balance family capacity within Element Earth. Despite its short ride duration, Mountain Ranger Rescue regularly experiences high wait times due to its popularity with younger guests and even pulls in older guests as well due to its highly immersive outdoor scenery.",
