@@ -468,7 +468,7 @@ shows: [
       "The roughly 60-minute show follows intense hockey games and the relationships between rival coaches. Its signature effect is the hockey boards, which roll down like windows all the way around the rink whenever the story moves away from the game. Because of the arena’s size, doors open 30 minutes before each performance instead of the usual 15."
     ] },
   { id: "lights-over-america", nightly: true, name: "Lights Over America", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
-    type: "Nighttime fireworks spectacular", length: 15, seats: 24000, draw: .5, doors: 45, opened: "Late 2006", first: 18, gap: 60, counts: [1, 1, 1, 1, 1],
+    type: "Nighttime fireworks spectacular", length: 15, seats: 24000, draw: .5, doors: 45, opened: "2017", first: 18, gap: 60, counts: [1, 1, 1, 1, 1],
     delayP: .02, darkP: 0, delays: ["Wind check on the launch barges"], dark: "",
     desc: [
       "Every night at closing, fireworks burst over the White House in America's Liberty Square, set to a soaring score of American music with lights and projections across the front of the building.",
