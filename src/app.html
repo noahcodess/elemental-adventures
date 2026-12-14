@@ -362,6 +362,70 @@ select{font:600 14px "Instrument Sans",sans-serif;height:38px;border-radius:12px
 .pl span{display:grid}.pl small{font-size:12px;color:var(--muted)}.pl>b{font-size:16px}
 .pacts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--muted)}.pacts .dot{margin-right:4px}.pacts b{color:var(--ink)}
 .popchart{width:100%;height:190px;margin-top:6px}.popchart text{font-size:13px;fill:var(--muted)}
+/* Crowd calendar */
+.calhead .iconbtn:disabled{opacity:.3;pointer-events:none}
+.calin .cday{animation:calIn .38s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*9ms)}
+@keyframes calIn{from{opacity:0;transform:translateY(6px) scale(.92)}}
+.cday.past:not(.sel){opacity:.5}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dscore{display:grid;justify-items:end;line-height:1}.dscore b{font:800 26px/1 "Sofia Sans Condensed",sans-serif;color:var(--cc)}.dscore small{font-size:12px;font-weight:700;color:var(--cc)}
+.dwhy{margin:0;color:var(--muted);font-size:14px}
+.dhr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;padding:8px 0;border-top:1px solid var(--line)}.dhr>span:last-child{display:grid;text-align:right;white-space:nowrap}.dhr small{font-size:12px;color:var(--muted)}
+.dstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.dstats div{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--card);animation:fade .4s backwards}
+.dstats div:nth-child(2){animation-delay:.04s}.dstats div:nth-child(3){animation-delay:.08s}.dstats div:nth-child(4){animation-delay:.12s}.dstats div:nth-child(5){animation-delay:.16s}.dstats div:nth-child(6){animation-delay:.2s}
+.dstats small{font-size:12px;color:var(--muted);font-weight:600}.dstats b{font-size:14px;line-height:1.3}
+.doing{margin-top:14px;padding:16px;border-radius:20px;background:var(--bg2);display:grid;gap:10px;transition:--dc .3s}
+.dhead{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.dhead small{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.dtxt{display:block;font-size:clamp(24px,6.6vw,30px);line-height:1.05;letter-spacing:-.02em;font-weight:800;color:var(--dc);transition:color .3s}
+.dtxt.swap{animation:fade .35s cubic-bezier(.2,.8,.3,1)}
+.dline{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.dicon{color:var(--dc);transition:color .3s;width:64px;height:64px}
+.dart{width:64px;height:64px;overflow:hidden}
+.dart [pathLength]{stroke-dasharray:1;animation:icDraw .8s cubic-bezier(.6,0,.2,1) both}
+.dart [pathLength]:nth-child(2){animation-delay:.15s}
+.dsway{transform-box:view-box;transform-origin:32px 6px;animation:dsway 2.4s ease-in-out infinite alternate}
+@keyframes dsway{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.dburst{transform-box:fill-box;transform-origin:center;animation:dburst 1.6s ease-out infinite}.dburst.b2{animation-delay:.8s}
+@keyframes dburst{0%{transform:scale(.2);opacity:0}25%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+.dsteam{stroke-width:2;animation:dsteam 2s ease-in-out infinite}
+@keyframes dsteam{0%{transform:translateY(4px);opacity:0}40%{opacity:1}100%{transform:translateY(-6px);opacity:0}}
+.dwalk{animation:dbob .5s ease-in-out infinite alternate}
+@keyframes dbob{to{transform:translateY(-1.5px)}}
+.legA,.legB,.armA,.armB{transform-box:fill-box;transform-origin:top center;animation:legSw .5s ease-in-out infinite alternate}
+.legB,.armA{animation-direction:alternate-reverse}
+@keyframes legSw{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.droad{animation:droad .8s linear infinite;opacity:.55}
+@keyframes droad{to{stroke-dashoffset:-14}}
+.dbus{animation:dbob .35s ease-in-out infinite alternate}
+.dwave{animation:wave 3s linear infinite;stroke-width:2.2}.dwave.w2{animation-duration:4.2s;opacity:.6}
+.dzz{animation:dsteam 2.4s ease-in-out infinite}
+.dsun{transform-box:fill-box;transform-origin:center;animation:pulse 3s ease-in-out infinite}
+.dbeam{transform-box:view-box;transform-origin:32px 13px;animation:dbeam 4s linear infinite}
+@keyframes dbeam{from{transform:scaleX(1)}50%{transform:scaleX(-1)}to{transform:scaleX(1)}}
+.dwalkers{position:relative;height:30px;border-bottom:1.5px solid color-mix(in srgb,var(--dc) 40%,transparent);overflow:hidden;color:var(--dc)}
+.dwalkers i{position:absolute;bottom:1px;left:0;width:15px;height:24px;animation:walkX 12s linear infinite}
+.dwalkers i:nth-child(even){animation-name:walkXr}
+.dwalkers svg{width:100%;height:100%;overflow:visible}
+@keyframes walkX{from{transform:translateX(-16px)}to{transform:translateX(min(720px,92vw))}}
+@keyframes walkXr{from{transform:translateX(min(720px,92vw)) scaleX(-1)}to{transform:translateX(-16px) scaleX(-1)}}
+.dbar{height:10px}
+.doing .popchart{height:150px;margin-top:2px}
+.scrub{-webkit-appearance:none;appearance:none;width:100%;margin:0;height:30px;background:transparent;cursor:grab;--tr:linear-gradient(90deg,var(--dc) var(--p,50%),color-mix(in srgb,var(--ink) 12%,transparent) var(--p,50%))}
+.scrub::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:var(--tr)}
+.scrub::-moz-range-track{height:6px;border-radius:9px;background:var(--tr)}
+.scrub::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--card);border:3px solid var(--dc);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.scrub::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--card);border:3px solid var(--dc)}
+.scrub:focus-visible{outline:2px solid var(--dc);outline-offset:4px;border-radius:6px}
+.dfoot{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin-top:-6px}
+.zones{display:grid;gap:10px;margin:14px 0 4px}
+.zone{padding:14px;border-radius:16px;background:var(--bg2);border-left:4px solid var(--zc);display:grid;gap:6px}
+.zone h4{margin:0;font-size:20px;line-height:1.1}
+.zone .zw{font-size:13px;color:var(--muted)}.zone .zd{font-size:12px;font-weight:700;color:var(--zc)}
+.zone p{margin:0;font-size:14px;line-height:1.45}
+.zone ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.zone .zn{font-size:13px;font-weight:700}
 .lzcard{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;padding:12px 14px;border-radius:16px;width:100%;text-align:left;color:#fff;background:linear-gradient(120deg,#0f172a,#4c1d95 60%,#0e7490)}
 .lz-t,.lz-s{display:grid;gap:2px}.lz-t b{font-size:17px}.lz-t small,.lz-s small{font-size:12px;opacity:.8}.lz-s{text-align:right}.lz-s b{font-size:16px}
 .phours{margin-top:12px;padding:10px 14px;border-radius:16px;background:var(--bg2);display:grid;gap:6px}
@@ -838,7 +902,7 @@ function hubView(c){
   const dine=D.dining.filter(r=>r.park!=="harbor").map(r=>({r,d:Core.diningStatus(r,c)})),hcount=D.dining.filter(r=>r.park==="harbor").length;
   const ents=D.districts.filter(d=>!d.seasonal||hhnSeason(c));
   return '<div class="stag"><div class="hello"><h2>'+greet+'</h2><div class="sub">'+(late?"The parks are closed for the night. Here's what's still going on at Elemental Jacksonville.":"There's a lot for you to do today at Elemental Jacksonville.")+'</div>'+
-    '<div class="hchips"><button class="chip press" data-act="wx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+cr.color+'"></span>'+cr.label+'</span>'+alertChip(Core,c,"wx")+'</div>'+hoursCard(RES.parks.map(p=>parkHoursRow(p,hoursFor(p,c.y,c.m,c.d),parkStatus(p,c))))+popCard(c)+'</div>'+picksSec(goodPicks(Core,D.rides,c),"data-ride",thumb)+
+    '<div class="hchips"><button class="chip press" data-act="wx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+cr.color+'"></span>'+cr.label+'</span>'+alertChip(Core,c,"wx")+'</div>'+hoursCard(RES.parks.map(p=>parkHoursRow(p,hoursFor(p,c.y,c.m,c.d),parkStatus(p,c))))+'</div>'+picksSec(goodPicks(Core,D.rides,c),"data-ride",thumb)+
     '<section class="sec-shows">'+sh("Shows","shows")+'<div class="rail">'+shows.map(({x,n})=>'<button class="hc press" data-show="'+x.id+'">'+cardArt(x,areaScene(x),n.tag)+'<span class="hcb"><b>'+esc(x.land)+'</b><span>'+x.length+' min'+(n.line?' · '+esc(n.line):'')+'</span></span></button>').join("")+'</div></section>'+
     '<section class="sec-dining">'+sh("Dining","dining")+'<div class="rail">'+dine.map(({r,d})=>'<button class="hc press" data-dine="'+r.id+'">'+cardArt(r,r.scene||areaScene(r),dineTag(d))+'<span class="hcb"><b>'+esc(r.cuisine)+'</b><span>'+r.price+' · '+(r.service==="host"?"Seated by a host":"Scan to order")+'</span></span></button>').join("")+
       '<button class="hc more press" data-to-harbor="1"><span class="hca">'+harborScene()+'<span class="ttl" style="font-family:Josefin Sans,system-ui,sans-serif;font-weight:600">Elemental Harbor</span></span><span class="hcb"><b>'+hcount+' more places to eat</b><span>Hard Rock Cafe, Nobu, Starbucks and more</span></span></button></div></section>'+
@@ -998,7 +1062,7 @@ function sheetLAShow(sh){const lc=LAC.C(),day=LAC.showDay(sh,lc),nx=day.dark?nul
   const list=day.perf;
   const rows=day.dark?"":(sh.stages?stageNote(sh,lc):'')+(nx&&nx.delay?'<div class="note" style="--wc:var(--w3)"><b>'+fmtShort(nx.t)+' show delayed '+nx.delay+' minutes</b>'+esc(nx.reason)+'.</div>':'')+'<div class="stimes'+(sh.stages?' sscroll':'')+'">'+list.map(p=>{const ps=LAC.perfState(p,sh,lc.h),q=laSeat(sh,p,lc);return '<div class="srow'+(ps==="past"||p.down?" past":"")+'"><span style="color:'+(p.down?"var(--w3)":q.k==="before"?"inherit":q.col)+'">'+(sh.stages?'Theater '+"AB"[p.stage]+' · ':'')+esc(p.down?"Canceled, theater down":q.t)+'</span><b>'+fmtShort(p.t+p.delay/60)+'</b></div>'}).join("")+'</div>';
   return '<div class="banner"><span class="art">'+laScene(sh.world)+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland">'+esc(sh.land)+' · Elemental Universe</div><div class="stitle"><h2>'+esc(sh.name)+'</h2>'+wt+'</div>'+rows+
-    '<div class="desc">'+sh.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Length",sh.length+" min")+tile("Shows today",day.dark?"0":String(day.perf.length))+tile("Seats",sh.stages?"Two theaters, about "+sh.seats.toLocaleString()+" each":"About "+sh.seats.toLocaleString())+tile("Show type",esc(sh.type),1)+'</div></div>'}
+    '<div class="desc">'+sh.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Length",sh.length+" min")+tile(sh.nightly?"Starts":"Shows today",sh.nightly?"At closing":day.dark?"0":String(day.perf.length))+tile("Seats",sh.stages?"Two theaters, about "+sh.seats.toLocaleString()+" each":"About "+sh.seats.toLocaleString())+tile("Show type",esc(sh.type),1)+'</div></div>'}
 const OKIND={hub:"Hub",portal:"Portal",hotel:"Hotel",parking:"Parking"};
 function laOrbitView(c){const lc=LAC.C(),line=S.orbitLine||"local",ob=orbit(lc,line);
   const tabs=[["local","Local"]].concat(D.la.monorail.express.map(e=>[e.id,e.name]));
@@ -1259,18 +1323,91 @@ function occBar(o){if(o.pct>=100)return '<div class="occ so"><span class="occb">
 function hotelsView(c){c=c||C();
   return '<div style="height:10px"></div>'+D.hotels.map(ht=>{const o=Core.hotelOccupancy(ht,c);return '<button class="hotel press'+(ht.closed?" closed":"")+'" data-hotel="'+ht.id+'"><span class="tile">'+(ht.img?'<img src="'+ht.img+'" alt="">':scene("hotel",tierCol[ht.tier]))+(o&&o.pct>=100?'<span class="so-stamp">SOLD OUT</span>':'')+'</span><span><div class="hn" style="'+fontCss(ht.font)+'">'+esc(ht.name)+'</div><div class="hm">'+esc(ht.tier)+" · "+esc(ht.rooms)+' rooms</div>'+(o?occBar(o):'')+'</span></button>'}).join("");
 }
+/* ── Crowd calendar: the day ahead and what everyone at the resort is doing, minute by minute ── */
+const CAL_MIN=2026*12+0;   // January 2026
+function calMax(c){return c.y*12+c.m-1+12}
+// What most people are doing in a 15-minute slot
+const DOING={
+  rides:{t:"riding rides",col:"var(--brand)"},
+  show:{t:"watching a show",col:"#a855f7"},
+  closing:{t:"watching the closing show",col:"#ef4444"},
+  eat:{t:"grabbing a bite",col:"#e08a00"},
+  explore:{t:"exploring the parks",col:"var(--earth)"},
+  hotel:{t:"chilling at the hotel",col:"#5b8def"},
+  pool:{t:"at the hotel pool",col:"#0ea5c6"},
+  sleep:{t:"back at the hotel",col:"#5b8def"},
+  harbor:{t:"at Elemental Harbor",col:"#c9a227"},
+  transit:{t:"on their way",col:"var(--faint)"},
+  offsite:{t:"out in DeLand",col:"#9aa3ad"}};
+function doingAt(day,s){const S=day.series,g=k=>S[k][s]||0;
+  const v={rides:g("queue")+g("ride"),show:g("show"),closing:g("fireworks"),eat:g("eat"),explore:g("walk"),harbor:g("harbor"),transit:g("transit"),offsite:g("offsite")};
+  const ht=g("hotel"),pl=g("pool");if(s/4>=21.5||s/4<8)v.sleep=ht;else if(pl>ht*.5){v.pool=pl;v.hotel=ht-pl}else v.hotel=ht;
+  let best="hotel",bv=-1,nx=null,nv=-1;for(const k in v)if(v[k]>bv){nx=best;nv=bv;bv=v[k];best=k}else if(v[k]>nv){nv=v[k];nx=k}
+  const tot=g("lands")+g("beta")+g("harbor")+g("hotel")+g("transit")+g("offsite");return {k:best,n:bv,tot,v,nx,nv}}
+// Line-style icons, drawn in and gently moving (same family as the tab bar icons)
+function doingArt(k){const o='<svg viewBox="0 0 64 64" class="dart" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';let g;
+  switch(k){
+    case "rides":g='<path pathLength="1" id="trk" d="M4 50 C14 50 16 14 28 14 S38 44 46 34 S56 20 60 22"/><path pathLength="1" d="M10 50v8M22 26v32M34 30v28M46 36v22M56 24v34"/><circle r="3.6" fill="currentColor" stroke="none"><animateMotion dur="2.6s" repeatCount="indefinite" path="M4 47 C14 47 16 11 28 11 S38 41 46 31 S56 17 60 19"/></circle>';break;
+    case "show":case "closing":g=k==="show"?'<path pathLength="1" d="M8 54h48M12 54V18h40v36"/><path pathLength="1" d="M12 18c6 10 10 10 14 0M38 18c4 10 8 10 14 0"/><g class="dsway"><path d="M32 6l-10 40h20z" opacity=".35" fill="currentColor" stroke="none"/></g><circle cx="32" cy="42" r="3"/><path d="M32 45v6"/>':
+      '<g class="dburst"><path d="M20 22v-8M20 30v8M12 26h-8M28 26h8M14 20l-5-5M26 32l5 5M14 32l-5 5M26 20l5-5"/></g><g class="dburst b2"><path d="M44 14v-6M44 22v6M38 18h-6M50 18h6M40 14l-4-4M48 22l4 4M40 22l-4 4M48 14l4-4"/></g><path pathLength="1" d="M8 58h48M18 58V46h28v12M24 46V38h16v8M32 38v-6"/>';break;
+    case "eat":g='<path pathLength="1" d="M10 34h40a20 20 0 0 1-40 0z"/><path pathLength="1" d="M50 34h6M18 58h24"/><path class="dsteam" d="M22 26c-3-4 3-6 0-10M30 26c-3-4 3-6 0-10M38 26c-3-4 3-6 0-10"/>';break;
+    case "explore":case "transit":case "offsite":g=k==="transit"?'<g class="dbus"><path pathLength="1" d="M8 20h40a8 8 0 0 1 8 8v18H8z"/><path d="M14 28h10M30 28h10M46 28h4"/><circle cx="18" cy="48" r="5" class="dwh"/><circle cx="46" cy="48" r="5" class="dwh"/></g><path class="droad" d="M2 60h60" stroke-dasharray="8 6"/>':
+      '<g class="dwalk"><circle cx="30" cy="12" r="5"/><path d="M30 18v18"/><path class="armA" d="M30 22v12"/><path class="armB" d="M30 22v12"/><path class="legA" d="M30 36v17"/><path class="legB" d="M30 36v17"/></g><path class="droad" d="M2 56h60" stroke-dasharray="3 7"/>';break;
+    case "pool":g='<path pathLength="1" d="M14 10v34M30 10v34M14 18h16M14 28h16"/><path class="dwave" d="M-4 46q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0"/><path class="dwave w2" d="M-4 56q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0"/>';break;
+    case "hotel":case "sleep":g='<path pathLength="1" d="M10 58V18h28v40M38 30h16v28M6 58h52"/><path d="M17 26h4M27 26h4M17 36h4M27 36h4M17 46h4M27 46h4M44 38h4M44 48h4"/>'+(k==="sleep"?'<g class="dzz"><path d="M44 8h8l-8 8h8"/><path d="M52 2h5l-5 5h5" stroke-width="2"/></g>':'<circle cx="51" cy="12" r="5" class="dsun"/>');break;
+    case "harbor":g='<g class="dbeam"><path d="M32 13L2 4v18z" fill="currentColor" stroke="none" opacity=".28"/><path d="M32 13L62 4v18z" fill="currentColor" stroke="none" opacity=".12"/></g><path pathLength="1" d="M26 58l3-36h6l3 36M24 22h16l-3-7h-10zM27 15v-4h10v4M32 11V7"/><path d="M27.5 34h9M26.6 46h10.8"/><path class="dwave" d="M-4 60q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0"/>';break;
+  }
+  return o+g+'</svg>'}
+function walkers(n){let h="";for(let i=0;i<7;i++)h+='<i'+(i>=n?' hidden':'')+' style="animation-delay:-'+(i*13/n+((i*37)%7)*.4).toFixed(1)+'s;animation-duration:'+(11+(i*5)%6)+'s"><svg viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="3.2" r="2.2"/><path d="M7 5.5v7"/><path class="armA" d="M7 7.5v5"/><path class="armB" d="M7 7.5v5"/><path class="legA" d="M7 12.5v8.5"/><path class="legB" d="M7 12.5v8.5"/></svg></i>';return h}
+function slotLabel(s){const h=s/4;return h>=24?fmtShort(h-24).replace("12 AM","midnight"):fmtShort(h)}
+function crowdChart(day,s){const keys=[["lands","var(--earth)"],["beta","var(--brand)"],["harbor","#c9a227"],["hotel","#5b8def"],["transit","#b8c0c8"],["offsite","#9aa3ad"]],S=day.series,s0=28,s1=96;
+  let mx=1;for(let k=s0;k<s1;k++){let v=0;keys.forEach(([n])=>v+=S[n][k]);mx=Math.max(mx,v)}
+  const W=600,H=150,x=k=>(k-s0)/(s1-1-s0)*W;let paths="",base=new Array(96).fill(0);
+  keys.forEach(([n,col])=>{let top="",bot="";for(let k=s0;k<s1;k++){const y0=base[k],y1=y0+S[n][k];top+=(k===s0?"M":"L")+x(k).toFixed(1)+","+(H-y1/mx*H).toFixed(1);bot="L"+x(k).toFixed(1)+","+(H-y0/mx*H).toFixed(1)+bot;base[k]=y1}
+    paths+='<path d="'+top+bot+'Z" fill="'+col+'" opacity=".82"/>'});
+  const px=x(Math.max(s0,Math.min(s1-1,s)));
+  return '<svg viewBox="0 0 '+W+' '+(H+18)+'" class="popchart" preserveAspectRatio="none" aria-hidden="true">'+paths+'<line id="cph" x1="'+px+'" x2="'+px+'" y1="0" y2="'+H+'" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/>'+
+    [8,12,16,20].map(h=>'<text x="'+x(h*4)+'" y="'+(H+14)+'" text-anchor="middle">'+(h===12?"12 PM":(h%12)+(h<12?" AM":" PM"))+'</text>').join("")+'</svg>'}
+function nowPanel(day,s){const d=doingAt(day,s),D2=DOING[d.k],S=day.series,g=k=>S[k][s]||0;
+  const inPark=g("lands")+g("beta"),share=d.tot?Math.round(d.n/d.tot*100):0;
+  const places=[["Lands",g("lands"),"var(--earth)"],["BETA",g("beta"),"var(--brand)"],["Harbor",g("harbor"),"#c9a227"],["Hotels",g("hotel"),"#5b8def"],["Travel",g("transit"),"#b8c0c8"],["DeLand",g("offsite"),"#9aa3ad"]];
+  return {k:d.k,col:D2.col,text:D2.t,line:slotLabel(s)+' · '+(d.tot?d.tot.toLocaleString()+' people around the resort ('+share+'%)'+(d.nx&&d.nv>0?'. Next most: '+DOING[d.nx].t+', '+fmtK(d.nv):''):'the resort is asleep'),
+    bar:places.map(p=>p[1]?'<i style="flex:'+p[1]+';background:'+p[2]+'"></i>':'').join(""),
+    legend:places.map(p=>'<span><span class="dot" style="background:'+p[2]+'"></span>'+p[0]+' <b>'+fmtK(p[1])+'</b></span>').join(""),
+    walk:Math.max(1,Math.min(7,Math.round(inPark/Math.max(1,d.tot)*9)))}}
 function crowdView(c){
   if(!S.calM)S.calM={y:c.y,m:c.m};
-  const {y,m}=S.calM,first=dowOf(y,m,1),days=new Date(Date.UTC(y,m,0)).getUTCDate(),todayKey=c.key;
-  let g='<div class="calhead"><button class="iconbtn press" data-cal="-1" aria-label="Previous month">'+I.prev+'</button><h2>'+MON[m-1]+' '+y+'</h2><button class="iconbtn press" data-cal="1" aria-label="Next month">'+I.next+'</button></div><div class="cal">'+DOW1.map(d=>'<div class="dw">'+d+'</div>').join("");
+  const {y,m}=S.calM,first=dowOf(y,m,1),days=new Date(Date.UTC(y,m,0)).getUTCDate(),todayKey=c.key,mi=y*12+m-1,atMin=mi<=CAL_MIN,atMax=mi>=calMax(c);
+  let g='<div class="calhead"><button class="iconbtn press" data-cal="-1" aria-label="Previous month"'+(atMin?' disabled':'')+'>'+I.prev+'</button><h2>'+MON[m-1]+' '+y+'</h2><button class="iconbtn press" data-cal="1" aria-label="Next month"'+(atMax?' disabled':'')+'>'+I.next+'</button></div><div class="cal calin">'+DOW1.map(d=>'<div class="dw">'+d+'</div>').join("");
   for(let i=0;i<first;i++)g+='<div class="cday pad"></div>';
   for(let d=1;d<=days;d++){const k=y*10000+m*100+d,cr=crowdFor(y,m,d);
-    g+='<button class="cday press'+(k===todayKey?" today":"")+(S.calSel===k?" sel":"")+'" style="--cc:'+cr.color+'" data-day="'+k+'"><span>'+d+'</span><span class="sc">'+Math.round(cr.score)+'</span></button>'}
+    g+='<button class="cday press'+(k===todayKey?" today":"")+(S.calSel===k?" sel":"")+(k<todayKey?" past":"")+'" style="--cc:'+cr.color+';--i:'+(first+d)+'" data-day="'+k+'"><span>'+d+'</span><span class="sc">'+Math.round(cr.score)+'</span></button>'}
   g+='</div><div class="legend">'+[["var(--w1)","Quiet"],["var(--w2)","Moderate"],["var(--w3)","Busy"],["var(--w4)","Very busy"],["var(--w5)","Packed"]].map(l=>'<span><span class="dot" style="background:'+l[0]+'"></span>'+l[1]+'</span>').join("")+'</div>';
-  const sk=S.calSel||todayKey,sy=Math.floor(sk/10000),sm=Math.floor(sk/100)%100,sd=sk%100,cr=crowdFor(sy,sm,sd),hl=hoursFor(RES.parks[0],sy,sm,sd),ice=showDay(D.shows.find(s=>s.id==="icebound"),{y:sy,m:sm,d:sd,key:sk});
-  g+='<div class="daycard"><h3>'+DOW[dowOf(sy,sm,sd)]+', '+MON[sm-1]+' '+sd+'</h3><div><b style="color:'+cr.color+'">'+cr.label+'</b> · '+esc(cr.reason)+'</div><div>Elemental Lands '+fmtShort(hl.open)+' to '+fmtShort(hl.close)+' · early entry 8 AM'+(hl.horror?' · Horror Nights tonight':'')+'</div><div>Icebound: '+(ice.dark?"not performing":ice.perf.length+" shows")+'</div></div>';
+  const sk=S.calSel||todayKey,sy=Math.floor(sk/10000),sm=Math.floor(sk/100)%100,sd=sk%100,cr=crowdFor(sy,sm,sd),di=dayIndex({y:sy,m:sm,d:sd}),P=Core.popDay?Core.popDay(di):null;
+  const hrs=RES.parks.map(p=>{const h=hoursFor(p,sy,sm,sd);return '<div class="dhr"><span class="dot" style="background:'+(p.id==="lands"?"var(--earth)":"var(--brand)")+'"></span><b>'+esc(p.name)+'</b><span><b>'+fmtShort(h.open)+' to '+fmtShort(h.close%24||24).replace("12 AM","midnight")+'</b><small>'+(h.ee?'Early entry '+fmtShort(h.ee):h.note==="late"?'Open late tonight':'No early entry')+'</small></span></div>'}).join("");
+  g+='<div class="daycard"><div class="dtop"><h3>'+(sk===todayKey?'Today':DOW[dowOf(sy,sm,sd)])+', '+MON[sm-1]+' '+sd+'</h3><span class="dscore" style="--cc:'+cr.color+'"><b>'+cr.score.toFixed(1)+'</b><small>'+cr.label+'</small></span></div><p class="dwhy">'+esc(cr.reason)+'</p>'+hrs;
+  if(P){const L=P.parkIn.lands,B=P.parkIn.beta;let pk=0,ps=0;for(let s=0;s<96;s++){const v=L[s]+B[s];if(v>pk){pk=v;ps=s}}
+    let lw=null;for(const id in P.wait){const w=P.wait[id];for(let s=36;s<92;s++)if(w[s]!=null&&(!lw||w[s]>lw.w))lw={id,w:w[s],s}}const lr=lw&&D.rides.find(r=>r.id===lw.id);
+    const fw=P.fw,zs=fw?Math.round(fw.start*4):0,watch=fw?P.zones.reduce((a,z)=>a+(z[zs]||0),0):0;
+    g+='<div class="dstats">'+[["Lands today",fmtK(P.parkDay.lands)+' guests'],["BETA today",fmtK(P.parkDay.beta)+' guests'],["Busiest moment",fmtK(pk)+' in the parks at '+fmtShort(ps/4)],["In the hotels",fmtK(P.hotelPeople)+' guests'],
+      lr?["Longest line",esc(lr.name)+' · '+lw.w+' min around '+fmtShort(lw.s/4)]:null,["Elements Unite",fw?fmtShort(fw.start)+' · about '+fmtK(watch)+' watching':P.fwCancel?'Canceled tonight':'Not tonight']].filter(Boolean).map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join("")+'</div>'}
+  g+='</div>';
+  if(P){const live=sk===todayKey,def=live?Math.max(28,Math.min(95,Math.floor(c.h*4))):56;
+    if(!S.scrub||S.scrub.k!==sk)S.scrub={k:sk,s:def,user:false};if(live&&!S.scrub.user)S.scrub.s=def;
+    const s=S.scrub.s,n=nowPanel(P,s);
+    g+='<section class="doing" style="--dc:'+n.col+'"><div class="dhead"><span class="dicon" data-k="'+n.k+'">'+doingArt(n.k)+'</span><div><small>'+(live&&!S.scrub.user?'Right now, most people are':'Most people are')+'</small><b class="dtxt">'+n.text+'</b><span class="dline">'+n.line+'</span></div></div>'+
+      '<div class="dwalkers">'+walkers(n.walk)+'</div>'+
+      '<div class="pbar dbar">'+n.bar+'</div><div class="pacts dleg">'+n.legend+'</div>'+
+      crowdChart(P,s)+'<input id="scrub" class="scrub" type="range" min="28" max="95" step="1" value="'+s+'" style="--p:'+((s-28)/67*100).toFixed(1)+'%" aria-label="Time of day" aria-valuetext="'+slotLabel(s)+'">'+
+      '<div class="dfoot"><span>7 AM</span><span>Slide to scrub through the day</span><span>midnight</span></div></section>'}
   return g;
 }
+function scrubTo(s){const sk=S.scrub&&S.scrub.k;if(!sk)return;const sy=Math.floor(sk/10000),sm=Math.floor(sk/100)%100,sd=sk%100,P=Core.popDay(dayIndex({y:sy,m:sm,d:sd}));if(!P)return;
+  S.scrub.s=s;S.scrub.user=true;const n=nowPanel(P,s),sec=$(".doing");if(!sec)return;
+  sec.style.setProperty("--dc",n.col);const ic=sec.querySelector(".dicon");if(ic.dataset.k!==n.k){ic.dataset.k=n.k;ic.innerHTML=doingArt(n.k);const t=sec.querySelector(".dtxt");t.textContent=n.text;t.classList.remove("swap");void t.offsetWidth;t.classList.add("swap")}
+  sec.querySelector("small").textContent="Most people are";sec.querySelector(".dline").textContent=n.line;sec.querySelector(".dbar").innerHTML=n.bar;sec.querySelector(".dleg").innerHTML=n.legend;
+  sec.querySelectorAll(".dwalkers i").forEach((w,i)=>w.hidden=i>=n.walk);
+  const sc=sec.querySelector("#scrub");sc.style.setProperty("--p",((s-28)/67*100).toFixed(1)+"%");sc.setAttribute("aria-valuetext",slotLabel(s));const ph=sec.querySelector("#cph"),x=(Math.max(28,Math.min(95,s))-28)/(95-28)*600;ph.setAttribute("x1",x);ph.setAttribute("x2",x)}
 
 /* ── Detail sheet ── */
 const sheet=$("#sheet"),scrim=$("#scrim");
@@ -1318,8 +1455,11 @@ function sheetShow(sh,c){
   const note=day.dark?'<div class="note" style="--wc:var(--faint)"><b>Not performing today</b>'+esc(day.dark)+'. Performances return tomorrow.</div>':(nx&&nx.delay?'<div class="note" style="--wc:var(--w3)"><b>'+fmtShort(nx.t)+' show delayed '+nx.delay+' minutes</b>'+esc(nx.reason)+'.</div>':"")+((day.canceled||[]).length?'<div class="note" style="--wc:var(--faint)"><b>'+day.canceled.map(p=>fmtShort(p.t)).join(" and ")+' show canceled</b>'+(day.canceled[0].cancelWhy?esc(day.canceled[0].cancelWhy)+' at showtime, so tonight\'s show is canceled.':'Earlier delays pushed it too close to closing, so it won\'t run tonight.')+'</div>':"");
   const rows=day.dark?"":'<div class="stimes">'+day.perf.map(p=>{const ps=perfState(p,sh,c.h),q=seatInfo(sh,p,c);return '<div class="srow'+(ps==="past"?" past":"")+'"><span style="color:'+(q.k==="before"?"inherit":q.col)+'">'+(q.k==="before"?(p.delay?"Delayed "+p.delay+" min · ":"")+esc(q.t):esc(q.t))+'</span><b>'+fmtShort(p.t+p.delay/60)+'</b></div>'}).join("")+'</div>';
   return banner(sh,sh.area)+'<div class="sb gut"><div class="sland"><span class="dot" style="background:'+cvar(a.color)+'"></span>'+esc(sh.land)+' · '+esc(a.name)+'</div><div class="stitle"><h2 style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</h2>'+wt+'</div>'+note+rows+
-    '<div class="desc">'+sh.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Length",sh.length+" min")+tile("Shows today",day.dark?"0":String(day.perf.length))+tile("Opened","Since "+esc(sh.opened))+tile("Show type",esc(sh.type),1)+'</div></div>';
+    zonesHtml(sh,c)+'<div class="desc">'+sh.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Length",sh.length+" min")+tile(sh.nightly?"Starts":"Shows today",sh.nightly?"At closing":day.dark?"0":String(day.perf.length))+tile("Opened","Since "+esc(sh.opened))+tile("Show type",esc(sh.type),1)+'</div></div>';
 }
+function zonesHtml(sh,c){if(!sh.zones)return "";const P=Core.popDay?Core.popDay(Core.dayIndex(c)):null,zs=P&&P.fw?Math.round(P.fw.start*4):-1,col={earth:"var(--earth)",water:"var(--water)",fire:"var(--fire)"};
+  return '<h3 class="affh">Three places to watch</h3><div class="zones">'+sh.zones.map((z,i)=>{const n=zs>=0?P.zones[i][zs]||0:0;
+    return '<div class="zone" style="--zc:'+col[z.id]+'"><span class="zd">'+esc(z.draw)+'</span><h4 style="'+fontCss(z.font)+'">'+esc(z.name)+'</h4><span class="zw">'+esc(z.where)+(z.opened?' · since '+esc(z.opened):'')+'</span><p>'+esc(z.text)+'</p><ul>'+z.spots.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+(n?'<span class="zn">About '+fmtK(n)+' expected here tonight</span>':'')+'</div>'}).join("")+'</div>'}
 function sheetHotel(ht){
   return banner(ht,"hotel")+'<div class="sb gut"><div class="sland">'+esc(ht.tier)+' resort hotel</div><div class="stitle"><h2 style="'+fontCss(ht.font)+'">'+esc(ht.name)+'</h2><div class="wt txt" style="--wc:'+(ht.closed?"var(--faint)":"var(--brand)")+'"><b>'+(ht.closed?"Closed":esc(ht.tier))+'</b><small>'+(ht.closed?esc(ht.closed):"resort")+'</small></div></div>'+
     (Core.hotelOccupancy(ht,C())?occBar(Core.hotelOccupancy(ht,C())):"")+'<div class="desc">'+ht.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Rooms",esc(ht.rooms))+tile("Level",esc(ht.tier))+tile("Opened","Since "+esc(ht.opened))+tile("Getting to the parks",esc(ht.perk),1)+'</div></div>';
@@ -1466,12 +1606,12 @@ document.addEventListener("click",e=>{
   if(d.show){openSheet("show",d.show);return}
   if(d.hotel){openSheet("hotel",d.hotel);return}
   if(d.fav){S.favs.has(d.fav)?S.favs.delete(d.fav):S.favs.add(d.fav);store.set("favs",[...S.favs]);fillSheet();render();return}
-  if(d.cal){let {y,m}=S.calM;m+=+d.cal;if(m<1){m=12;y--}if(m>12){m=1;y++}S.calM={y,m};S.calSel=null;render();return}
-  if(d.day){S.calSel=+d.day;render();return}
+  if(d.cal){let {y,m}=S.calM;m+=+d.cal;if(m<1){m=12;y--}if(m>12){m=1;y++}const mi=y*12+m-1;if(mi<CAL_MIN||mi>calMax(C()))return;S.calM={y,m};S.calSel=null;S.scrub=null;render();return}
+  if(d.day){S.calSel=+d.day;S.scrub=null;render();return}
 });
 scrim.addEventListener("click",closeSheet);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.sheet)closeSheet()});
-document.addEventListener("input",e=>{if(e.target.id==="q"){S.q=e.target.value;render();const i=$("#q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}});
+document.addEventListener("input",e=>{if(e.target.id==="scrub"){scrubTo(+e.target.value);return}if(e.target.id==="q"){S.q=e.target.value;render();const i=$("#q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}});
 document.addEventListener("change",e=>{if(e.target.id==="kind"){S.kind=e.target.value;render()}if(e.target.id==="sort"){S.sort=e.target.value;store.set("sort",S.sort);render()}});
 window.addEventListener("hashchange",()=>{const hs=location.hash,v=hs==="#jacksonville"||hs==="#la"?"resort":"home";const root=hs==="#la"?"la":"hub";if(v!==S.view||(v==="resort"&&S.stack[0].s!==root)){S.view=v;if(v==="resort")S.stack=[{s:root}];if(v==="home"){hub.hidden=true}render()}});
 let ty=null;sheet.addEventListener("touchstart",e=>{ty=sheet.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
