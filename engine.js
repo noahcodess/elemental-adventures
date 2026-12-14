@@ -487,6 +487,7 @@ function severeFor(park,di){ // a ride that reopened after a severe day can fail
   const ck=park.id+"|"+di;if(ck in sevCache)return sevCache[ck];
   let out=freshSevere(park,di);
   if(!out){const y=freshSevere(park,di-1);if(y&&y.extra===0){const R=rng("repeat|"+ck);if(R()<TUNING.repeatNextDay){const start=9.5+R()*8,q=R();out={id:y.id,start,closeAt:start+(40+R()*40)/60,extra:q<.55?0:q<.9?1:2,repeat:1}}}}
+  if(out){const q=x=>Math.ceil(x*4-1e-9)/4;out=Object.assign({},out,{start:q(out.start),closeAt:Math.max(q(out.start)+.25,q(out.closeAt))})}   // statuses move on the 15-minute tick
   return sevCache[ck]=out;
 }
 function maintFor(r,di){const park=parkOf(r);for(let k=1;k<=2;k++){const s=severeFor(park,di-k);if(s&&s.id===r.id&&s.extra>=k)return {back:di-k+s.extra+1}}return null}
@@ -507,7 +508,7 @@ function delaysFor(park,c,hours){
     const dur=(pick.est+Math.round(-5+R()*25))/60;let start=null;
     for(let t=0;t<8&&start===null;t++){const morning=R()<TUNING.morningFaultShare,st=morning?9.1+R()*1.4:9.5+R()*Math.max(.5,(hours.close-1.2-dur)-9.5);
       if(out.every(o=>st+dur+.4<o.start||st>o.end+.4))start=st}
-    if(start!==null)out.push({id:r.id,start,end:start+dur,s:pick});
+    if(start!==null){const st=Math.ceil(start*4)/4;out.push({id:r.id,start:st,end:st+Math.max(.25,Math.round(dur*4)/4),s:pick})}   // every delay starts and ends on the 15-minute tick, so the shortest is 15 minutes
   });
   return delayCache[ck]=out;
 }
@@ -534,7 +535,7 @@ const showCache={};
    cover: about 1.5 to 2 hours if it wasn't scheduled to run at all that day, about half that if it was
    already planned to open later. */
 function stagedDay(sh,c,hours,R){
-  const di=dayIndex(c),boost=parkBoost(di),len=sh.length/60,out=[],last=hours.close-len-.25,q=x=>Math.ceil(x*12)/12;
+  const di=dayIndex(c),boost=parkBoost(di),len=sh.length/60,out=[],last=hours.close-1-len,q=x=>Math.ceil(x*12)/12;
   const cr=crowdFor(c.y,c.m,c.d),M=rng("stagemode|"+sh.id+"|"+c.key),mode=cr.score<4?"one":M()<(cr.score<6.5?.55:cr.score<8.5?.3:.1)?"late":"both";
   const bPlan=mode==="late"?12+Math.floor(M()*9)/4:null;
   const dp=Math.min(.75,(sh.downP||.07)*boost);
@@ -566,10 +567,8 @@ function rawShowDay(sh,c){
   const opts=[[10.5,10.75,11],[10.25,10.5,10.5],[10.25,10.25,10.5],[10,10,10.25]][tier];
   let first=Math.max(sh.first,opts[Math.floor(R()*3)]);
   if(sh.first>=11)first=sh.first+(tier>=2?0:[0,.5,1][Math.floor(R()*3)]);
-  // the last show usually ends 30 to 60 minutes before closing so guests head out; about one day in five
-  // it runs later, and on the busiest holidays it can end right at closing
-  const RC=rng("close|"+ck),buffer=cr.score>=9.6&&cr.hol?0:RC()<.2?.25:.5+RC()*.5;
-  const latest=hours.close-sh.length/60-buffer,gap=sh.gap/60;
+  // the last show usually starts about 90 minutes before closing and always ends at least an hour before it
+  const RC=rng("close|"+ck),latest=Math.min(hours.close-1.5,hours.close-1-sh.length/60)-(RC()<.25?.25:0),gap=sh.gap/60;
   while(n>1&&(latest-first)/(n-1)<gap)n--;
   const step=n>1?(latest-first)/(n-1):0,perf=[];
   for(let i=0;i<n;i++){const t=Math.round((first+i*step)*4)/4,late=R()<sh.delayP*parkBoost(dayIndex(c));
@@ -584,7 +583,7 @@ function showDay(sh,c){
   if(!parkShowCache[pk]){const out={},taken=[],park=RES.parks.find(p=>p.id===sh.park),hours=hoursFor(park,c.y,c.m,c.d);
     D.shows.filter(x=>x.park===sh.park).forEach(x=>{
       const raw=rawShowDay(x,c),d={dark:raw.dark,perf:raw.perf.map(p=>Object.assign({},p)),down:raw.down||null,mode:raw.mode,bStart:raw.bStart,bPlan:raw.bPlan,cover:raw.cover};
-      if(!x.stages)d.perf.forEach(p=>{const ok=t=>t>=x.first&&t+x.length/60<=hours.close&&!taken.some(u=>Math.abs(u-t)<.25);
+      if(!x.stages)d.perf.forEach(p=>{const ok=t=>t>=x.first&&t+x.length/60<=hours.close-1&&!taken.some(u=>Math.abs(u-t)<.25);
         if(!ok(p.t)){for(const dlt of [.25,-.25,.5,-.5,.75]){if(ok(p.t+dlt)){p.t+=dlt;break}}}taken.push(p.t)});
       out[x.id]=d});
     parkShowCache[pk]=out}
@@ -736,8 +735,10 @@ function hotelOccupancy(ht,c){ // tonight
    Checked in order: maintenance → closed hours → Horror Nights → all-day breakdown →
    delay → weather → open with a wait. */
 function parkOf(r){return RES.parks.find(p=>p.id===r.park)}
+/* Ride statuses only change on the 15-minute tick: rain that starts at 10:07 closes a ride at 10:15,
+   and a ride whose hold ends at 10:58 reopens at 11:00. */
 function statusOf(r,c){
-  const park=parkOf(r),hours=hoursFor(park,c.y,c.m,c.d),h=c.h,di=dayIndex(c);
+  const park=parkOf(r),hours=hoursFor(park,c.y,c.m,c.d),h=Math.floor(c.h*4+1e-9)/4,di=dayIndex(c);
   const isEE=hours.ee&&r.ee&&r.area!=="fire",opensAt=isEE?hours.ee:hours.open;
   if(notOpenYet(r,di))return {st:"closed",label:"Coming soon",note:"Opens "+MON[Number(r.openDate.split("-")[1])-1]+" "+Number(r.openDate.split("-")[2])};
   const mt=maintFor(r,di);

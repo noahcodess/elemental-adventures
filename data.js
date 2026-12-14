@@ -447,7 +447,7 @@ rides: [
    gap = minimum minutes from one start to the next. */
 shows: [
   { id: "le-cirque", img: "images/le-cirque.jpg", name: "Le Cirque Fantastique", font: "Sancreek", park: "lands", area: "earth", land: "Europe · 1940s Paris",
-    type: "Indoor circus production", length: 40, seats: 4500, draw: .07, doors: 15, opened: "2021", first: 10, gap: 70, counts: [5,6,7,8,9],
+    type: "Indoor circus production", length: 40, seats: 4500, draw: .07, doors: 15, opened: "2021", first: 10, gap: 50, counts: [7, 8, 9, 10, 11],
     delayP: .015, darkP: .006,
     delays: ["Rigging safety check before the aerial act", "Rotating stage reset"],
     dark: "Rigging inspection day",
@@ -456,7 +456,7 @@ shows: [
       "Due to the theater’s massive capacity, the show rarely experiences major wait issues despite its popularity. Different performers rotate through the company, so the acts change from show to show."
     ] },
   { id: "icebound", img: "images/icebound.jpg", imgTitle: true, name: "Icebound", font: "Yellowtail", park: "lands", area: "earth", land: "America · Great North",
-    type: "Theatrical ice skating show", length: 60, seats: 6500, draw: .12, doors: 30, opened: "2017", first: 11, gap: 105, counts: [3,4,4,5,5],
+    type: "Theatrical ice skating show", length: 60, seats: 6500, draw: .12, doors: 30, opened: "2017", first: 11, gap: 80, counts: [4, 5, 5, 6, 6],
     delayP: .045, darkP: .012,
     delays: ["Ice resurfacing is running long", "Rink cooling check", "Projection mapping reset"],
     dark: "Rink maintenance day",
@@ -466,7 +466,7 @@ shows: [
       "The roughly 60-minute show follows intense hockey games and the relationships between rival coaches. Its signature effect is the hockey boards, which roll down like windows all the way around the rink whenever the story moves away from the game. Because of the arena’s size, doors open 30 minutes before each performance instead of the usual 15."
     ] },
   { id: "pressure-point", img: "images/pressure-point.jpg", name: "Pressure Point: Live from Abyssal Station", font: "Russo One", park: "lands", area: "water", land: "Abyssal Point",
-    type: "Immersive multi-stage show", length: 40, seats: 1800, draw: .035, doors: 15, opened: "Mid 2025", first: 10, gap: 50, counts: [5,6,7,8,9],
+    type: "Immersive multi-stage show", length: 40, seats: 1800, draw: .035, doors: 15, opened: "Mid 2025", first: 10, gap: 45, counts: [7, 8, 9, 10, 11],
     delayP: .025, darkP: .006,
     delays: ["Pre-show descent chamber reset", "Effects system check", "Screen and lighting sync check"],
     dark: "Effects system service day",
@@ -916,7 +916,7 @@ la: {
         "A 30-minute show inside the Hawkins Square movie house that retells the whole Stranger Things story, without spoilers. Two identical theaters run side by side, so a show starts about every 25 minutes. There are no live actors at all: every character is a full-size animatronic, and entire sets roll in, rise and collapse around the audience.",
         "Worn VHS tapes and old home video stitch the story together between huge effects scenes. It's loud, it's intense, and by the final minutes most of the room is in tears. After each show a janitor runs through the room while crews check the animatronics and effects, which takes 15 to 20 minutes before that theater runs again. With two 900-seat theaters it fills slowly, and only on the busiest afternoons. On quiet days just one theater runs, and some mornings the second one doesn't open until the afternoon."
       ] },
-    { id: "big-build", world: "minecraft", name: "The Big Build with Steve & Alex", type: "Live kids’ show with a pre-show", length: 25, seats: 800, draw: .035, doors: 15, opened: "Early 2026", first: 10.25, gap: 55, counts: [5,6,6,7,7], family: true,
+    { id: "big-build", world: "minecraft", name: "The Big Build with Steve & Alex", type: "Live kids’ show with a pre-show", length: 25, seats: 800, draw: .035, doors: 15, opened: "Early 2026", first: 10.25, gap: 40, counts: [7, 8, 8, 9, 9], family: true,
       delayP: .015, darkP: .004, delays: ["Pre-show room running long"], dark: "Stage maintenance",
       desc: [
         "A 25-minute live show with real performers, made for kids, starting in a crafting-table pre-show room where every kid picks a block for the build. Then everyone heads into the main theater, where Steve, Alex and a crew of mobs build a whole world with the audience's help, with lots of singing, shouting and a giant cardboard Creeper finale.",
