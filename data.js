@@ -139,7 +139,7 @@ rides: [
 /* ───────────── ELEMENT WATER ───────────── */
 { id: "blackwater-expedition", name: "Blackwater Expedition", font: "Pirata One", park: "lands", area: "water", land: "Blackwater Bay",
   type: "Story-based water dark ride", system: "Guided water boat ride system",
-  kind: "family", opened: "Early 2024", ee: false, outdoor: true, family: true,
+  kind: "family", opened: "Early 2024", ee: false, outdoor: true, water: true, family: true,
   wind: 40, ltHold: 45, ltLead: 15, w5: 9, w8: 19, min: 5, max: 45, height: "Any height", duration: "8 min", thr: 2, fam: 5,
   desc: [
     "Blackwater Expedition is a slow-moving pirate-themed boat ride located within Blackwater Bay. The attraction takes guests through cursed ports, hidden caverns, pirate villages, storm environments, and large-scale practical sets connected to the mythology of the bay.",
@@ -190,10 +190,10 @@ rides: [
     { name: "Rotating Vehicle Fault", est: 35, w: 1, text: "A vehicle's rotation system reported a fault. When this ride goes down it usually takes a while." }
   ] } },
 
-{ id: "desert-runoff", name: "Desert Runoff", font: "Smokum", minTemp: 40, park: "lands", area: "water", land: "Tempest Ridge",
+{ id: "desert-runoff", name: "Desert Runoff", font: "Smokum", park: "lands", area: "water", land: "Tempest Ridge",
   type: "Mine train coaster", system: "Powered mine-train coaster system",
   kind: "family", opened: "Early 2024", ee: false, outdoor: true, family: true,
-  w5: 25, w8: 38, min: 10, max: 60, height: "40 in", duration: "4 min", thr: 3, fam: 5,
+  wind: 42, minTemp: 40, w5: 25, w8: 38, min: 10, max: 60, height: "40 in", duration: "4 min", thr: 3, fam: 5,
   desc: [
     "Desert Runoff is a large-scale mine-train attraction located within the dry canyon environments of Tempest Ridge. The family-oriented coaster transports guests through desert rock formations, abandoned mining camps, canyon tunnels, weather stations, and elevated cliffside environments connected to the discovery of mysterious glowing stones hidden beneath the desert.",
     "According to the attraction’s storyline, the mining company operating in Tempest Ridge recently discovered unusual “magic stones” deep within the canyon mines. Scientists believe the stones may contain a powerful energy source, though many of the local cowboys remain skeptical and confused by the research efforts.",
@@ -206,7 +206,7 @@ rides: [
 
 { id: "tempest-rapids", name: "Tempest River Rapids", font: "Bungee", park: "lands", area: "water", land: "Tempest Ridge",
   type: "River rapids attraction", system: "River rapids ride system",
-  kind: "family", opened: "Early 2024", img: "images/tempest-rapids.jpg", ee: true, outdoor: true, family: false, seasonal: "water",
+  kind: "family", opened: "Early 2024", img: "images/tempest-rapids.jpg", ee: true, outdoor: true, water: true, family: false, seasonal: "water",
   wind: 40, minTemp: 50, ltHold: 45, ltLead: 15, w5: 33, w8: 50, min: 5, max: 70, eeWd: 10, eeWe: 15, eeSummer: 10, height: "42 in", duration: "6 min", thr: 3.5, fam: 4,
   desc: [
     "Tempest River Rapids is a large-scale raft ride attraction themed to dangerous floodwaters moving through unstable desert canyons. Guests board circular expedition rafts and travel through rushing rapids, collapsing structures, canyon waterfalls, and storm environments, with some dark ride parts.",
@@ -219,7 +219,7 @@ rides: [
 /* ───────────── ELEMENT FIRE ───────────── */
 { id: "ember-grand", name: "Ember Grand Hotel: Fall of the Forgotten", font: "Cinzel Decorative:700", park: "lands", area: "fire", land: "Ashfall City",
   type: "Drop tower / dark ride hybrid", system: "Elevator dark ride system with integrated Scoop Ride technology",
-  kind: "thrill", opened: "Late 2024", ee: false, outdoor: false, family: false, flagship: true, nightDrop: true, wind: 45, windNote: "The hotel’s open-window drop is sealed with sliding storm glass during lightning, but the ride stops in very high winds to protect the glass.",
+  kind: "thrill", opened: "Late 2024", ee: false, outdoor: false, family: false, flagship: true, nightDrop: true, windNote: "The hotel’s open-window drop is sealed with sliding storm glass during lightning, but the ride stops in very high winds to protect the glass.",
   w5: 80, w8: 120, min: 40, max: 150, height: "48 in", duration: "10 min", thr: 4, fam: 4,
   desc: [
     "Located inside the towering Ember Grand Hotel, Ember Grand Hotel: Fall of the Forgotten is a large-scale dark ride attraction that combines a high-thrill elevator sequence with one of the most technologically advanced dark ride systems ever developed by Elemental Adventures. The attraction serves as the signature experience of Ashfall City and is widely considered one of the most ambitious projects in the company's history.",
@@ -260,10 +260,10 @@ rides: [
     { name: "Theater System Check", est: 15, w: 1, text: "The motion theater is being checked." }
   ] } },
 
-{ id: "spin-test-x", name: "Spin Test X", font: "Audiowide", minTemp: 40, park: "lands", area: "fire", land: "Ignition Labs",
+{ id: "spin-test-x", name: "Spin Test X", font: "Audiowide", park: "lands", area: "fire", land: "Ignition Labs",
   type: "Launched spinning roller coaster", system: "Free-spinning launch coaster system",
-  kind: "thrill", opened: "Late 2024", ee: false, outdoor: true, family: false, rainMax: 1, wind: 40,
-  w5: 45, w8: 60, min: 20, max: 90, height: "48 in", duration: "2.5 min", thr: 4, fam: 3.5,
+  kind: "thrill", opened: "Late 2024", ee: false, outdoor: true, family: false,
+  wind: 30, rainMax: 1, minTemp: 40, w5: 45, w8: 60, min: 20, max: 90, height: "48 in", duration: "2.5 min", thr: 4, fam: 3.5,
   desc: [
     "Spin Test X is a launched spinning roller coaster located within Ignition Labs, a research and testing district situated at the far end of Element Fire. The attraction places guests aboard experimental test vehicles designed to evaluate a new generation of high-speed rotational technology.",
     "Unlike Elemental's other spinning coaster attractions, Prototype X utilizes a fully free-spinning ride system, causing each ride experience to vary depending on vehicle weight distribution and rider positioning. The attraction features two launches, reaches a top speed of approximately 45 mph, and combines rapid directional changes, spinning movements, airtime moments, and near-miss interactions with laboratory equipment throughout the course.",
@@ -290,10 +290,10 @@ rides: [
     { name: "Aging Effects Reset", est: 25, w: 1, text: "Several older effects need a manual reset." }
   ] } },
 
-{ id: "thunder-mesa", name: "Thunder Mesa Rally", font: "Holtwood One SC", minTemp: 40, park: "beta", area: "radiator", land: "Radiator Valley",
+{ id: "thunder-mesa", name: "Thunder Mesa Rally", font: "Holtwood One SC", park: "beta", area: "radiator", land: "Radiator Valley",
   type: "Multi-direction launch coaster", system: "Steel terrain coaster system",
   kind: "thrill", opened: "Early 2012", ee: false, outdoor: true, family: false,
-  w5: 40, w8: 65, min: 15, max: 90, height: "44 in", duration: "3 min", thr: 4, fam: 3,
+  wind: 42, minTemp: 40, w5: 40, w8: 65, min: 15, max: 90, height: "44 in", duration: "3 min", thr: 4, fam: 3,
   desc: [
     "Thunder Mesa Rally is a large-scale desert mountain coaster located deep within the canyon environments of Radiator Valley. The attraction places guests aboard experimental mining transport vehicles traveling through unstable canyon terrain surrounding a mysterious abandoned excavation site.",
     "The experience features high-speed launches, backward sections, canyon tunnels, near-collision effects, and a large mountain structure dominating the land’s skyline. The attraction quickly became one of Elemental BETA’s signature thrill rides following the park’s public opening in 2012.",
@@ -306,7 +306,7 @@ rides: [
 { id: "radiator-racers", name: "Radiator Racers", font: "Racing Sans One", park: "beta", area: "radiator", land: "Radiator Valley",
   type: "High-speed scenic racing dark ride", system: "Slot-guided racing ride system",
   kind: "thrill", opened: "Late 2015", ee: false, outdoor: true, family: true, flagship: true,
-  w5: 60, w8: 95, min: 25, max: 130, height: "40 in", duration: "5 min", thr: 3.5, fam: 4.5,
+  wind: 32, rainMax: 1, rainClear: 30, w5: 60, w8: 95, min: 25, max: 130, height: "40 in", duration: "5 min", thr: 3.5, fam: 4.5,
   desc: [
     "Radiator Racers is a large-scale dark ride attraction combining scenic storytelling sequences with high-speed outdoor racing elements. Guests board stylized canyon racing vehicles before traveling through desert highways, neon-lit town environments, rock caverns, and detailed canyon scenery.",
     "Radiator Racers was also used internally by Elemental Adventures as a large-scale technology test for future attraction systems. The attraction’s ride vehicles operate using a hidden track guidance system concealed beneath a fake roadway surface, allowing the experience to simulate free-moving vehicle motion while still maintaining precise ride control and safety systems.",
@@ -330,10 +330,10 @@ rides: [
     { name: "Robotic Arm Check", est: 20, w: 1, text: "A robotic arm is being checked." }
   ] } },
 
-{ id: "defying-gravity", name: "Defying Gravity: Spellbound", font: "Federant", minTemp: 40, park: "beta", area: "emerald", land: "Wicked’s Emerald City",
+{ id: "defying-gravity", name: "Defying Gravity: Spellbound", font: "Federant", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
   type: "Launch coaster / dark ride hybrid", system: "Multi-launch rotating coaster system",
   kind: "thrill", opened: "May 18, 2025", ee: false, outdoor: true, family: false, flagship: true,
-  w5: 75, w8: 120, min: 35, max: 160, height: "48 in", duration: "4 min", thr: 4.5, fam: 3,
+  wind: 27, rainMax: 1, minTemp: 45, w5: 75, w8: 120, min: 35, max: 160, height: "48 in", duration: "4 min", thr: 4.5, fam: 3,
   desc: [
     "Defying Gravity: Spellbound is a hybrid dark ride and launched roller coaster attraction located within Wicked's Emerald City. Unlike most dark ride attractions that utilize large multi-row ride vehicles, Defying Gravity: Spellbound uses sleek coaster-style vehicles that appear similar to those found on a traditional launched coaster. Each vehicle is equipped with an advanced motion system capable of rotating and pitching riders through dark ride scenes before locking into place for high-speed coaster maneuvers. Elemental Adventures developed the technology over several years as part of one of the company's largest research and development projects to date. Elemental BETA was chosen as its debut as part of the park's long standing role as a testing ground for experimental attractions.",
     "Guests begin their journey inside the Wizard's dungeons, boarding continuously moving ride vehicles that rotate and pitch through a series of dark ride scenes. After escaping the castle's underground corridors, riders enter a massive tower chamber where a highly advanced Elphaba animatronic defeats approaching guards and sends guests soaring out of the castle with a 55 mph vertical launch.",
@@ -346,7 +346,7 @@ rides: [
 { id: "emerald-railway", name: "Emerald City Railway", font: "Poiret One", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
   type: "Family sightseeing attraction", system: "Guided rail transportation system",
   kind: "family", opened: "May 18, 2025", ee: false, outdoor: true, family: true,
-  w5: 10, w8: 19, min: 5, max: 30, height: "Any height", duration: "12 min", thr: 1, fam: 5,
+  wind: 45, w5: 10, w8: 19, min: 5, max: 30, height: "Any height", duration: "12 min", thr: 1, fam: 5,
   desc: [
     "Emerald City Railway is a family-friendly attraction that provides guests with a scenic tour of Wicked's Emerald City and its surrounding environments. Riders board ornate Emerald City rail vehicles through an absolutely stunning dual loading station that looks like a train station, and travel through gardens, marketplaces, castle grounds, and several indoor show scenes inspired by locations from the Wicked universe.",
     "Designed as both an attraction and a sightseeing experience, the railway offers unique views of the district's architecture while also providing access to several story-driven scenes featuring practical effects, animated figures, and environmental storytelling.",
@@ -358,8 +358,8 @@ rides: [
 
 { id: "bubble-flight", name: "Glinda’s Bubble Flight", font: "Pacifico", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
   type: "Family aerial carousel", system: "Elevated rotating ride system",
-  kind: "family", opened: "May 18, 2025", ee: false, outdoor: true, family: true, rainMax: 0, wind: 30,
-  w5: 15, w8: 30, min: 5, max: 40, height: "Any height", duration: "2 min", thr: 1, fam: 5,
+  kind: "family", opened: "May 18, 2025", ee: false, outdoor: true, family: true,
+  wind: 25, rainMax: 1, w5: 15, w8: 30, min: 5, max: 40, height: "Any height", duration: "2 min", thr: 1, fam: 5,
   desc: [
     "Glinda's Bubble Flight is a family attraction themed to Glinda's iconic magical bubbles. Guests board colorful bubble vehicles and soar above the gardens of Emerald City while controlling their own ride height throughout the experience.",
     "The attraction features two identical ride systems operating simultaneously to increase capacity, making it one of the highest-throughput attractions within the district. Decorative fountains, music, lighting effects, and themed landscaping surround the attraction, creating a whimsical atmosphere inspired by Glinda's arrival in Oz.",
@@ -371,8 +371,8 @@ rides: [
 
 { id: "puppet-parade", name: "Puppet Parade River Run", font: "Luckiest Guy", park: "beta", area: "puppets", land: "Puppet’s Paradise",
   type: "Indoor/outdoor musical flume ride", system: "Advanced audio-animatronic log flume system",
-  kind: "family", opened: "Mid 2020", ee: false, outdoor: true, family: true, seasonal: "water", minTemp: 50,
-  w5: 45, w8: 85, min: 5, max: 100, height: "42 in", duration: "8 min", thr: 3, fam: 5,
+  kind: "family", opened: "Mid 2020", ee: false, outdoor: true, water: true, family: true, seasonal: "water",
+  wind: 40, minTemp: 50, w5: 45, w8: 85, min: 5, max: 100, height: "42 in", duration: "8 min", thr: 3, fam: 5,
   desc: [
     "Puppet Parade River Run is a family water attraction located within Puppets Paradise, one of Elemental BETA’s fictional districts. The attraction follows a group of energetic puppets as they prepare for the annual “Parade of Smiles,” a massive celebration held deep within the hidden valleys of Puppet’s Paradise.",
     "The experience begins with guests entering a lively puppet workshop where the puppets introduce visitors to a newly created shrinking device built to allow humans to experience the world from a puppet’s perspective. Shortly after departure, riders unexpectedly descend a steep 25-foot drop that launches the boats directly into the experimental machine. Guests then emerge “smaller than a puppet,” suddenly surrounded by massive scenery, oversized furniture, giant lanterns, towering puppet homes, and enormous animatronic figures that now appear far larger than life.",
@@ -399,7 +399,7 @@ rides: [
 { id: "blueprints", name: "Blueprints: The Elemental Campus Experience", font: "Architects Daughter", park: "beta", area: "campus", land: "Elemental Campus",
   type: "Elevated studio tour / behind-the-scenes attraction", system: "Guided electric tour vehicles with synchronized show-scene control systems",
   kind: "family", opened: "Early 2012", reopened: "Late 2024", ee: false, outdoor: true, family: true,
-  w5: 10, w8: 20, min: 5, max: 30, height: "Any height", duration: "25 min", thr: 1, fam: 4.5,
+  wind: 45, w5: 10, w8: 20, min: 5, max: 30, height: "Any height", duration: "25 min", thr: 1, fam: 4.5,
   desc: [
     "Originally opening alongside Elemental BETA in 2012 as a simple campus bus tour, the attraction allowed guests to travel directly through the streets of Elemental Campus, the company’s headquarters and creative center. While initially popular, increasing construction activity, growing campus operations, and privacy concerns gradually reduced operating schedules throughout the late 2010s before the attraction officially closed in 2018.",
     "Following several years of redesigns, construction delays caused by COVID-19, and extensive planning to minimize disruptions to campus operations, the attraction officially reopened in late 2024 as Blueprints: The Elemental Campus Experience, a significantly expanded and more immersive version of the original tour.",
@@ -413,10 +413,10 @@ rides: [
     { name: "Vehicle Sync Check", est: 15, w: 1, text: "The tour vehicles are being resynced with the show scenes." }
   ] } },
 
-{ id: "tron-lightcycle", name: "TRON: Light Cycle Run", font: "Tektur:700", minTemp: 45, park: "beta", area: "grid", land: "Tron’s Grid District",
+{ id: "tron-lightcycle", name: "TRON: Light Cycle Run", font: "Tektur:700", park: "beta", area: "grid", land: "Tron’s Grid District",
   type: "High-speed launched roller coaster", system: "Dual-launch steel coaster system",
   kind: "thrill", opened: "Early 2019", ee: false, outdoor: true, family: false, flagship: true,
-  w5: 55, w8: 90, min: 25, max: 120, height: "48 in", duration: "2 min", thr: 4.5, fam: 2.5,
+  wind: 35, rainMax: 2, minTemp: 45, w5: 55, w8: 90, min: 25, max: 120, height: "48 in", duration: "2 min", thr: 4.5, fam: 2.5,
   desc: [
     "TRON: Light Cycle Run is a high-speed roller coaster attraction located within the futuristic Grid District section of Elemental BETA. Based on the TRON film franchise, the attraction places guests inside a digital racing simulation where riders compete aboard futuristic light cycles through the computerized world of the Grid.",
     "Guests board individual light cycle vehicles in a forward-leaning motorcycle riding position before launching into a high-speed outdoor race sequence illuminated by synchronized lighting effects and digital scenery. Unlike similar versions of the attraction, Elemental BETA’s version features an extended layout including a second high-speed indoor launch sequence deep within the show building.",

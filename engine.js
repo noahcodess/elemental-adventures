@@ -385,22 +385,71 @@ function guests(park,c,h){
    Weather limits per ride (from data.js): outdoor rides close for lightning;
    wind = gust limit in mph; rainMax = heaviest rain it runs in; minTemp = coldest °F it runs at
    (water rides 50°F, some coasters 40–45°F to avoid valleying on cold mornings). */
-/* Lightning: outdoor rides stay closed until 30 minutes after the last strike (Tempest River Rapids and
-   Blackwater Expedition wait 45, and close as soon as a storm is on its way). On the live feed the clock
-   starts at the exact time of the last strike, not the 15-minute slot. rainHold rides (magnetic systems)
-   stay shut until a set time after the last drop of rain. */
+/* ── Weather alerts ──
+   Live: the National Weather Service alerts for the resort's exact location (weather-sync stores them).
+   Model days: the weather model raises the same kinds of alerts from its own storms, rain, wind and heat.
+   Each alert has a window in local hours for that day, and some close rides:
+   tornado or hurricane warning: every ride and show stops and guests shelter indoors;
+   severe thunderstorm, high wind or tropical storm warning: every outdoor ride;
+   flash flood or flood warning: the water rides; wind advisory: the most wind-sensitive outdoor rides. */
+const LIVE_ALERTS={list:null};
+function feedAlerts(rows){LIVE_ALERTS.list=(rows||[]).map(r=>({event:r.event,severity:r.severity,headline:r.headline,desc:r.description,instr:r.instruction,area:r.area,onset:r.onset?Date.parse(r.onset):null,ends:r.ends?Date.parse(r.ends):null,live:1}));LIVE.version++}
+const ALERT_RULES=[
+  [/tornado warning|hurricane warning|extreme wind warning/i,"all","Everything is closed while guests shelter indoors"],
+  [/severe thunderstorm warning|high wind warning|tropical storm warning/i,"outdoor","Outdoor rides are closed until it expires"],
+  [/flash flood warning|flood warning/i,"water","Water rides are closed until it expires"],
+  [/wind advisory/i,"windy","The most wind-sensitive rides are closed"],
+  [/watch|advisory|statement|warning/i,null,""]];
+function alertRule(ev){return ALERT_RULES.find(x=>x[0].test(ev))||[null,null,""]}
+const alertCache={};
+function alertsFor(di){
+  if(liveActive(di)&&LIVE_ALERTS.list){const ck="L"+LIVE.version;if(alertCache[di]&&alertCache[di].k===ck)return alertCache[di].a;
+    const out=LIVE_ALERTS.list.map(x=>{const A=x.onset?tzParts(x.onset):null,B=x.ends?tzParts(x.ends):null;
+      const a=!A||A.di<di?0:A.di>di?99:A.h,b=!B||B.di>di?24:B.di<di?-1:B.h;return Object.assign({a,b,eff:alertRule(x.event)[1],note:alertRule(x.event)[2]},x)}).filter(x=>x.b>x.a&&x.a<24);
+    alertCache[di]={k:ck,a:out};return out}
+  if(liveActive(di))return [];   // live weather without the NWS alert feed: never invent official warnings
+  if(alertCache[di]&&alertCache[di].k==="S")return alertCache[di].a;
+  const d=simDay(di),R=rng("alerts|"+di),out=[],add=(event,a,b,headline,desc)=>{const r=alertRule(event);out.push({event,a,b,headline,desc,eff:r[1],note:r[2],sim:1})};
+  const svr=d.map((w,i)=>w.lt&&w.gust>=40?i:-1).filter(i=>i>=0);
+  if(svr.length){const a=svr[0]/4-.25,b=(svr[svr.length-1]+1)/4+.5;add("Severe Thunderstorm Warning",a,b,"Severe thunderstorm warning until "+fmtShort(b),"A severe thunderstorm capable of 60 mph wind gusts and frequent lightning is moving over the area.");
+    if(Math.max(...svr.map(i=>d[i].gust))>=44&&R()<.08){const t=svr[0]/4+.25;add("Tornado Warning",t,t+.5,"Tornado warning until "+fmtShort(t+.5),"Radar indicated rotation in a thunderstorm near the resort. Take shelter in a sturdy building now.")}}
+  const lts=d.map((w,i)=>w.lt?i:-1).filter(i=>i>=0);
+  if(lts.length&&!svr.length&&R()<.5){const a=Math.max(0,lts[0]/4-1.5),b=(lts[lts.length-1]+1)/4+1;add("Severe Thunderstorm Watch",a,b,"Severe thunderstorm watch until "+fmtShort(b),"Conditions are right for strong storms this afternoon. Keep an eye on the sky and this screen.")}
+  let run=0,hv=-1;for(let i=0;i<96;i++){if(d[i].rain>=3){run++;if(run>=3)hv=i}else run=0}
+  if(hv>=0){const b=hv/4+1.5;add(run>=6||R()<.15?"Flash Flood Warning":"Flood Advisory",hv/4-.5,b,(run>=6?"Flash flood warning":"Flood advisory")+" until "+fmtShort(b),"Heavy rain is causing ponding on walkways and fast-rising water in low spots.")}
+  const windy=d.filter(w=>w.gust>=38&&!w.lt).length;if(windy>=8)add("Wind Advisory",8,20,"Wind advisory until 8 PM","Gusts up to 45 mph. Loose objects may blow around.");
+  const hot=d.filter(w=>w.temp>=93).length;if(hot)add("Heat Advisory",11,19,"Heat advisory until 7 PM","Heat index values up to 108. Drink plenty of water and take breaks in the air conditioning.");
+  if(Math.min(...d.slice(20,36).map(w=>w.temp))<=34)add("Cold Weather Advisory",0,10,"Cold weather advisory until 10 AM","Temperatures near freezing this morning.");
+  if(d.slice(24,40).filter(w=>w.fog).length>=10)add("Dense Fog Advisory",5,10,"Dense fog advisory until 10 AM","Visibility a quarter mile or less in dense fog.");
+  alertCache[di]={k:"S",a:out};return out}
+function alertsAt(di,h){return alertsFor(di).filter(x=>h>=x.a&&h<x.b)}
+function alertBlock(r,di,h){for(const x of alertsAt(di,h)){
+    if(x.eff==="all")return x.event;
+    if(x.eff==="outdoor"&&r.outdoor)return x.event;
+    if(x.eff==="water"&&r.water)return x.event;
+    if(x.eff==="windy"&&r.outdoor&&r.wind&&r.wind<=30)return x.event}
+  return null}
+/* Lightning: outdoor rides stay closed until their hold after the last strike (30 minutes; Tempest River
+   Rapids and Blackwater Expedition wait 45, and close as soon as a storm is on its way). On the live feed
+   the clock starts at the exact time of the last strike. Every other limit has its own hold too: wind has to
+   stay under the limit for 15 minutes, rides that close for rain need 15 minutes of test runs once it eases
+   (30 for Radiator Racers), and Mountain Ranger Rescue's magnets need 45 dry minutes. */
 const LIVE_STRIKE={};
 function noteStrike(ms){const t=tzParts(ms),k=t.di;if(!(LIVE_STRIKE[k]>=t.h))LIVE_STRIKE[k]=t.h}
-function wxBlock(r,di,s,h){const d=wxDay(di),w=d[s];if(!w)return null;
-  if(r.outdoor){const hold=(r.ltHold||30)/60,hh=h==null?(s+1)/4:h;
-    for(let k=s;k>=0&&k>=s-Math.ceil(hold*4)-1;k--)if(d[k].lt&&(k+1)/4+hold>hh-1e-6&&!(d[k].live&&LIVE_STRIKE[di]!=null))return "Lightning in the area";
-    if(LIVE_STRIKE[di]!=null&&liveActive(di)&&hh>=LIVE_STRIKE[di]&&hh<LIVE_STRIKE[di]+hold)return "Lightning in the area";
+function wxBlock(r,di,s,h){const d=wxDay(di),w=d[s];if(!w)return null;const hh=h==null?(s+.5)/4:h;
+  const al=alertBlock(r,di,hh);if(al)return al;
+  if(r.outdoor){const hold=(r.ltHold||30)/60,he=h==null?(s+1)/4:h;
+    for(let k=s;k>=0&&k>=s-Math.ceil(hold*4)-1;k--)if(d[k].lt&&(k+1)/4+hold>he-1e-6&&!(d[k].live&&LIVE_STRIKE[di]!=null))return "Lightning in the area";
+    if(LIVE_STRIKE[di]!=null&&liveActive(di)&&he>=LIVE_STRIKE[di]&&he<LIVE_STRIKE[di]+hold)return "Lightning in the area";
     if(r.ltLead)for(let k=s+1;k<=s+r.ltLead/15&&k<96;k++)if(d[k].lt&&!d[k].live)return "Storm approaching"}
-  if(r.wind&&w.gust>=r.wind)return "High winds";
-  if(r.rainMax!=null&&w.rain>r.rainMax)return w.rain>=3?"Heavy rain":"Rain";
+  if(r.wind)for(let k=s;k>=0&&k>=s-(r.windHold||15)/15;k--)if(d[k].gust>=r.wind)return "High winds";
+  if(r.rainMax!=null)for(let k=s;k>=0&&k>=s-(r.rainClear||15)/15;k--)if(d[k].rain>r.rainMax)return d[k].rain>=3?"Heavy rain":"Rain";
   if(r.rainHold){for(let k=s;k>=0&&k>=s-r.rainHold/15;k--)if(d[k].rain>=1)return "Rain in the area"}
   if(r.minTemp&&w.temp<r.minTemp)return "Cold temperatures";
   return null}
+/* When a weather-closed ride should be back, if the weather plays along (null if not within 4 hours) */
+function wxReopen(r,di,h){const s=slotOf(h);if(LIVE_STRIKE[di]!=null&&liveActive(di)&&r.outdoor){const t=LIVE_STRIKE[di]+(r.ltHold||30)/60;if(t>h&&!wxBlock(r,di,Math.min(95,slotOf(t)),t))return t}
+  for(let k=s+1;k<Math.min(96,s+17);k++)if(!wxBlock(r,di,k,k/4))return k/4;return null}
 const rate=r=>r.delay?(r.delay.perWeek?r.delay.perWeek/7:(r.delay.perMonth||0)/30):0;
 /* A brand-new resort breaks down more while crews learn its systems. Elemental Universe opened in
    early 2026; the extra delays fade steadily and are gone by California spring break (late March 2027). */
@@ -711,7 +760,7 @@ function statusOf(r,c){
 return {TUNING,RES,C,
   hash,rng,rnd,dowOf,shift,keyOf,dayIndex,fromIndex,clockIn,DOW,DOW1,MON,fmtTime,fmtShort,minsSince,dayName,slotOf,
   crowdFor,crowdLabel,crowdColor,horrorNight,hoursFor,
-  wxDay,simDay,wxNow,condOf,wxBlock,wxSource,feedLive,feedRows,feedError,LIVE,
+  wxDay,simDay,wxNow,condOf,wxBlock,wxReopen,alertsFor,alertsAt,alertBlock,feedAlerts,wxSource,feedLive,feedRows,feedError,LIVE,
   weatherDay,retention,guests,daySummary,seasonOf,sunsetOf,harborGuests,harborHours,venueOpen,venueClose,harborNight,newMult,hypeMult,ageDays,
   severeFor,maintFor,delaysFor,downIds,
   diningStatus,hotelOccupancy,showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,parkOf};

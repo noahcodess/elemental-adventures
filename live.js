@@ -10,11 +10,14 @@
     if(!core)return false;
     try{
       const since=new Date(Date.now()-30*3600e3).toISOString();
-      const [obs,fc]=await Promise.all([
+      const [obs,fc,al]=await Promise.all([
         get("weather_obs?select=observed_at,temp_f,wind_mph,gust_mph,rain,lightning,cloud,fog,phrase,humidity,feels_f&site=eq."+site+"&observed_at=gte."+encodeURIComponent(since)+"&order=observed_at.asc"),
-        get("weather_forecast?select=hour,temp_f,wind_mph,gust_mph,rain,lightning,cloud,pop,phrase,humidity,feels_f&site=eq."+site+"&order=hour.asc")
+        get("weather_forecast?select=hour,temp_f,wind_mph,gust_mph,rain,lightning,cloud,pop,phrase,humidity,feels_f&site=eq."+site+"&order=hour.asc"),
+        get("weather_alerts?select=event,severity,headline,description,instruction,area,onset,ends&site=eq."+site+"&order=onset.asc").catch(()=>null)
       ]);
-      return core.feedRows(cfg.weatherSource,obs,fc);
+      const ok=core.feedRows(cfg.weatherSource,obs,fc);
+      if(al&&core.feedAlerts)core.feedAlerts(al);
+      return ok;
     }catch(e){core.feedError("offline");return false}
   }
   async function pull(){
