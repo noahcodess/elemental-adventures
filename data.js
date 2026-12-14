@@ -137,7 +137,7 @@ rides: [
   ] } },
 
 /* ───────────── ELEMENT WATER ───────────── */
-{ id: "blackwater-expedition", name: "Blackwater Expedition", font: "Pirata One", park: "lands", area: "water", land: "Blackwater Bay",
+{ id: "blackwater-expedition", img: "images/blackwater-expedition.jpg", name: "Blackwater Expedition", font: "Pirata One", park: "lands", area: "water", land: "Blackwater Bay",
   type: "Story-based water dark ride", system: "Guided water boat ride system",
   kind: "family", opened: "Early 2024", ee: false, outdoor: true, water: true, family: true,
   wind: 40, ltHold: 45, ltLead: 15, w5: 9, w8: 19, min: 5, max: 45, height: "Any height", duration: "8 min", thr: 2, fam: 5,
@@ -190,7 +190,7 @@ rides: [
     { name: "Rotating Vehicle Fault", est: 35, w: 1, text: "A vehicle's rotation system reported a fault. When this ride goes down it usually takes a while." }
   ] } },
 
-{ id: "desert-runoff", name: "Desert Runoff", font: "Smokum", park: "lands", area: "water", land: "Tempest Ridge",
+{ id: "desert-runoff", img: "images/desert-runoff.jpg", name: "Desert Runoff", font: "Smokum", park: "lands", area: "water", land: "Tempest Ridge",
   type: "Mine train coaster", system: "Powered mine-train coaster system",
   kind: "family", opened: "Early 2024", ee: false, outdoor: true, family: true,
   wind: 42, minTemp: 40, w5: 25, w8: 38, min: 10, max: 60, height: "40 in", duration: "4 min", thr: 3, fam: 5,
@@ -464,6 +464,16 @@ shows: [
       "Icebound is a large-scale theatrical ice skating show centered around a hockey storyline, performed in the Canada-inspired Great North district. The production combines live skating performances, projection mapping, practical effects, and theatrical storytelling. It is considered one of the resort’s highest-rated entertainment offerings.",
       "Icebound is performed inside the Great North Arena, an indoor ice arena roughly 60 to 70 percent the size of a professional hockey arena. Forced perspective makes it feel close to full size, but it seats far fewer guests than a 20,000-seat hockey venue because it has only a lower bowl, no upper level, and just a few concession stands. The exterior is themed to colorful Canadian wooden architecture, and the interior blends that same style with a real arena feel.",
       "The roughly 60-minute show follows intense hockey games and the relationships between rival coaches. Its signature effect is the hockey boards, which roll down like windows all the way around the rink whenever the story moves away from the game. Because of the arena’s size, doors open 30 minutes before each performance instead of the usual 15."
+    ] },
+  { id: "firestarters", name: "Firestarters: The Ashfall City Talent Show", font: "Bungee", park: "lands", area: "fire", land: "Ashfall City",
+    type: "Live fire talent show", length: 30, seats: 750, draw: .022, doors: 15, opened: "Late 2024", first: 10.5, gap: 45, counts: [7, 8, 9, 10, 11],
+    delayP: .12, darkP: .015,
+    delays: ["Furnace pressure check", "Fire pipes cooling down", "Burner relight", "Fire marshal walk-through", "Flame effect sensor reset"],
+    dark: "Furnace and fire-pipe maintenance day",
+    desc: [
+      "Firestarters is a 30-minute live talent show in Ashfall City where every act plays with fire: fire dancers, fire breathers, jugglers, poi spinners and a few surprises from Ashfall's own locals. A host runs it like a hometown talent night, and the crowd cheers each act on.",
+      "In Ashfall City everything runs on fire, so the theater runs on a stronger one. A giant furnace hangs right above the 750-seat audience, and its flames travel through glowing pipes that wrap all the way around the theater, feeding the effects for every act. When an act hits its big moment, the whole room lights up and you can feel the heat.",
+      "The show opened with Ashfall City in late 2024. Because the furnace and fire pipes need constant checks, it has a long history of running late and gets delayed more than any other show at Elemental Lands. With only 750 seats, it fills up on busy days, so get there early."
     ] },
   { id: "pressure-point", img: "images/pressure-point.jpg", name: "Pressure Point: Live from Abyssal Station", font: "Russo One", park: "lands", area: "water", land: "Abyssal Point",
     type: "Immersive multi-stage show", length: 40, seats: 1800, draw: .035, doors: 15, opened: "Mid 2025", first: 10, gap: 45, counts: [7, 8, 9, 10, 11],
