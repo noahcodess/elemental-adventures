@@ -40,10 +40,10 @@ resorts: {
 
 rides: [
 /* ───────────── ELEMENT EARTH ───────────── */
-{ id: "cave-dweller", name: "Cave Dweller", font: "Michroma", minTemp: 40, park: "lands", area: "earth", land: "Tundra Forest",
+{ id: "cave-dweller", name: "Cave Dweller", font: "Michroma", park: "lands", area: "earth", land: "Tundra Forest",
   type: "Launched steel roller coaster", system: "Bolliger & Mabillard launched coaster system",
-  kind: "thrill", opened: "Late 2006", img: "images/cave-dweller.jpg", ee: true, outdoor: true, family: false, flagship: true, rainMax: 2, wind: 40,
-  w5: 35, w8: 55, min: 10, max: 90, eeWd: 20, eeWe: 30, height: "48 in", duration: "3 min", thr: 5, fam: 2,
+  kind: "thrill", opened: "Late 2006", img: "images/cave-dweller.jpg", ee: true, outdoor: true, family: false, flagship: true,
+  wind: 25, rainMax: 1, minTemp: 40, w5: 35, w8: 55, min: 10, max: 90, eeWd: 20, eeWe: 30, height: "48 in", duration: "3 min", thr: 5, fam: 2,
   desc: [
     "Cave Dweller opened with Elemental Lands in 2006 and remains one of the resort’s most iconic attractions. The science fiction-themed coaster takes guests through a hidden laboratory deep within a forest mountain range, where researchers attempt to retrieve a sample from the mysterious “Cave Dweller” creature.",
     "The coaster features one of the world’s largest drop tracks at approximately 64 feet, nearly double the height of most existing drop track systems. Following the drop sequence, the ride launches into a high-speed layout featuring inversions, rapid turns, and close encounters with the creature throughout the forest.",
@@ -56,8 +56,8 @@ rides: [
 
 { id: "mountain-ranger-rescue", name: "Mountain Ranger Rescue", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
   type: "Family trackless expedition ride", system: "Trackless magnetic-guided ride system",
-  kind: "family", opened: "Early 2023", img: "images/mountain-ranger-rescue.jpg", ee: true, outdoor: true, family: true, wind: 45,
-  w5: 47, w8: 73, min: 25, max: 100, summerMin: 30, eeWd: 30, eeWe: 47, height: "Any height", duration: "6 min", thr: 2, fam: 5,
+  kind: "family", opened: "Early 2023", img: "images/mountain-ranger-rescue.jpg", ee: true, outdoor: true, family: true,
+  wind: 50, rainHold: 45, w5: 47, w8: 73, min: 25, max: 100, summerMin: 30, eeWd: 30, eeWe: 47, height: "Any height", duration: "6 min", thr: 2, fam: 5,
   desc: [
     "Mountain Ranger Rescue is a family-oriented wilderness expedition attraction located within Tundra Forest. Guests board all-terrain ranger vehicles and travel through dense forest environments, research camps, waterfalls, caves, and creature observation zones connected to the mythology of the Cave Dweller.",
     "The attraction was developed following the success of Wonder Gardens and was designed to balance family capacity within Element Earth. Despite its short ride duration, Mountain Ranger Rescue regularly experiences high wait times due to its popularity with younger guests and even pulls in older guests as well due to its highly immersive outdoor scenery.",
@@ -68,10 +68,10 @@ rides: [
     { name: "Thermal Protection Hold", est: 25, w: 3, months: [2,3,4,5,6,7,8,9], text: "With every vehicle running at once, the drive units build up heat. Thermal sensors triggered a cool-down to protect the system long term." }
   ] } },
 
-{ id: "hagrids", name: "Hagrid’s Motorcycle Run", font: "Uncial Antiqua", minTemp: 40, park: "lands", area: "earth", land: "Europe · Eldermore",
+{ id: "hagrids", name: "Hagrid’s Motorcycle Run", font: "Uncial Antiqua", park: "lands", area: "earth", land: "Europe · Eldermore",
   type: "Story coaster", system: "Multi-launch coaster system",
-  kind: "thrill", opened: "Early 2021", ee: true, outdoor: true, family: false, flagship: true, wind: 40,
-  w5: 70, w8: 112, top: 136, min: 35, max: 165, summerMin: 50, eeWd: 55, eeWe: 70, height: "48 in", duration: "4.5 min", thr: 3.5, fam: 4.5,
+  kind: "thrill", opened: "Early 2021", ee: true, outdoor: true, family: false, flagship: true,
+  wind: 35, minTemp: 40, w5: 70, w8: 112, top: 136, min: 35, max: 165, summerMin: 50, eeWd: 55, eeWe: 70, height: "48 in", duration: "4.5 min", thr: 3.5, fam: 4.5,
   desc: [
     "Located within the Europe section of Element Earth, Hagrid’s Motorcycle Run is widely considered one of the world’s most immersive roller coasters. The attraction takes guests through a hidden magical world connected to the streets of 1940s Paris.",
     "The story follows Hagrid, an eccentric wizard known for experimenting with magical creatures. Throughout the attraction, riders encounter dangerous creatures and environments while racing through forests, ruins, caverns, and magical structures aboard enchanted motorcycles.",
@@ -111,10 +111,10 @@ rides: [
     { name: "Vehicle Safety Inspection", est: 20, w: 4, text: "An onboard sensor raised a minor flag. Elemental pulls vehicles for inspection at the slightest reading, even when the ride could technically keep running." }
   ] } },
 
-{ id: "rainbow-run", name: "Rainbow Run", font: "Chewy", minTemp: 40, park: "lands", area: "earth", land: "Wonder Gardens",
+{ id: "rainbow-run", name: "Rainbow Run", font: "Chewy", park: "lands", area: "earth", land: "Wonder Gardens",
   type: "Family launch coaster", system: "Outdoor family launch coaster",
-  kind: "family", opened: "Early 2021", img: "images/rainbow-run.jpg", ee: true, outdoor: true, family: true, rainMax: 2, wind: 38,
-  w5: 44, w8: 68, min: 15, max: 80, summerMin: 20, eeWd: 30, eeWe: 52, height: "40 in", duration: "2.5 min", thr: 3, fam: 5,
+  kind: "family", opened: "Early 2021", img: "images/rainbow-run.jpg", ee: true, outdoor: true, family: true,
+  wind: 35, rainMax: 2, minTemp: 40, w5: 44, w8: 68, min: 15, max: 80, summerMin: 20, eeWd: 30, eeWe: 52, height: "40 in", duration: "2.5 min", thr: 3, fam: 5,
   desc: [
     "A colorful outdoor family launch coaster featuring winding turns, playful scenery, and high-capacity operations designed for younger riders and families."
   ],
@@ -124,8 +124,8 @@ rides: [
 
 { id: "skyspinner", name: "Skyspinner Carousel", font: "Sansita Swashed:700", park: "lands", area: "earth", land: "Wonder Gardens",
   type: "Carousel", system: "Large-scale family carousel",
-  kind: "family", opened: "Mid 2026", ee: true, outdoor: true, family: true, rainMax: 0, wind: 30,
-  w5: 10, w8: 18, min: 5, max: 45, eeWd: 5, eeWe: 10, height: "Any height", duration: "3 min", thr: 1, fam: 5,
+  kind: "family", opened: "Mid 2026", ee: true, outdoor: true, family: true,
+  wind: 22, w5: 10, w8: 18, min: 5, max: 45, eeWd: 5, eeWe: 10, height: "Any height", duration: "3 min", thr: 1, fam: 5,
   desc: [
     "Skyspinner Carousel is a large-scale family carousel located at the center of Wonder Gardens. The attraction is surrounded by colorful flower gardens, decorative fountains, oversized landscaping features, and vibrant lighting packages that blend seamlessly with the whimsical atmosphere of the land.",
     "Guests board a variety of brightly colored mythical creatures, including fantasy birds, dragons, sea creatures, and other imaginative animals inspired by the themes of Wonder Gardens. Throughout the ride, animated lighting effects, music, and kinetic garden elements create a constantly moving environment filled with color and energy.",
@@ -139,8 +139,8 @@ rides: [
 /* ───────────── ELEMENT WATER ───────────── */
 { id: "blackwater-expedition", name: "Blackwater Expedition", font: "Pirata One", park: "lands", area: "water", land: "Blackwater Bay",
   type: "Story-based water dark ride", system: "Guided water boat ride system",
-  kind: "family", opened: "Early 2024", ee: false, outdoor: true, family: true, wind: 40,
-  w5: 9, w8: 19, min: 5, max: 45, height: "Any height", duration: "8 min", thr: 2, fam: 5,
+  kind: "family", opened: "Early 2024", ee: false, outdoor: true, family: true,
+  wind: 40, ltHold: 45, ltLead: 15, w5: 9, w8: 19, min: 5, max: 45, height: "Any height", duration: "8 min", thr: 2, fam: 5,
   desc: [
     "Blackwater Expedition is a slow-moving pirate-themed boat ride located within Blackwater Bay. The attraction takes guests through cursed ports, hidden caverns, pirate villages, storm environments, and large-scale practical sets connected to the mythology of the bay.",
     "The experience focuses heavily on environmental storytelling, practical scenery, atmospheric lighting, sound design, and large animatronic pirate sequences rather than thrill elements. The attraction acts as the emotional centerpiece of Blackwater Bay and is considered one of the resort’s most visually detailed family attractions.",
@@ -150,10 +150,10 @@ rides: [
     { name: "Underwater Mechanism Check", est: 30, w: 1, text: "Part of the boat guidance system sits underwater, so even small checks take a while." }
   ] } },
 
-{ id: "copper-climb", name: "Copper Climb", font: "Big Shoulders Stencil Display:800", minTemp: 45, park: "lands", area: "water", land: "Copper Harbor",
+{ id: "copper-climb", name: "Copper Climb", font: "Big Shoulders Stencil Display:800", park: "lands", area: "water", land: "Copper Harbor",
   type: "Multi-launch steel roller coaster", system: "Intamin multi-launch coaster system",
-  kind: "thrill", opened: "Early 2024", ee: true, outdoor: true, family: false, flagship: true, rainMax: 1, wind: 38,
-  w5: 60, w8: 90, min: 30, max: 140, summerMin: 35, eeWd: 40, eeWe: 60, height: "52 in", duration: "3.5 min", thr: 5, fam: 2,
+  kind: "thrill", opened: "Early 2024", ee: true, outdoor: true, family: false, flagship: true,
+  wind: 28, rainMax: 1, minTemp: 45, w5: 60, w8: 90, min: 30, max: 140, summerMin: 35, eeWd: 40, eeWe: 60, height: "52 in", duration: "3.5 min", thr: 5, fam: 2,
   desc: [
     "Copper Climb is a large-scale launch coaster located within the industrial waterfront district of Copper Harbor and is widely considered the flagship attraction of Element Water. The coaster is themed to a massive experimental energy facility built along the harbor shoreline.",
     "The attraction begins inside a towering industrial factory structure before launching riders through tight rock formations, elevated harbor track, near-water maneuvers, and multiple high-speed launch sequences. One of the ride’s signature elements is a large vertical elevator track system that transports riders upward before transitioning directly into a launch segment.",
@@ -206,8 +206,8 @@ rides: [
 
 { id: "tempest-rapids", name: "Tempest River Rapids", font: "Bungee", park: "lands", area: "water", land: "Tempest Ridge",
   type: "River rapids attraction", system: "River rapids ride system",
-  kind: "family", opened: "Early 2024", img: "images/tempest-rapids.jpg", ee: true, outdoor: true, family: false, seasonal: "water", minTemp: 50, wind: 40,
-  w5: 33, w8: 50, min: 5, max: 70, eeWd: 10, eeWe: 15, eeSummer: 10, height: "42 in", duration: "6 min", thr: 3.5, fam: 4,
+  kind: "family", opened: "Early 2024", img: "images/tempest-rapids.jpg", ee: true, outdoor: true, family: false, seasonal: "water",
+  wind: 40, minTemp: 50, ltHold: 45, ltLead: 15, w5: 33, w8: 50, min: 5, max: 70, eeWd: 10, eeWe: 15, eeSummer: 10, height: "42 in", duration: "6 min", thr: 3.5, fam: 4,
   desc: [
     "Tempest River Rapids is a large-scale raft ride attraction themed to dangerous floodwaters moving through unstable desert canyons. Guests board circular expedition rafts and travel through rushing rapids, collapsing structures, canyon waterfalls, and storm environments, with some dark ride parts.",
     "Tempest River Rapids is considered one of the most physically intense water rides at the resort and is known for soaking riders during peak operating conditions."
@@ -890,9 +890,9 @@ la: {
       desc: ["Race through caves, mineshafts and lava chambers as TNT goes off around you, with Redstone torches firing the launches up to about 40 mph.", "Four-seat minecarts keep capacity low, so it routinely tops 90 minutes at peak times."] },
     { id: "mob-adventure", kind: "family", family: true, outdoor: false, ee: true, w5: 35, w8: 50, min: 10, max: 80, eeWd: 15, eeWe: 20, height: "Any height", duration: "6 min", delay: { perWeek: 2, scenarios: [ { name: "Vehicle Recovery", est: 15, w: 1, text: "A mob vehicle stopped in a scene and is being moved back to the barn." } ] }, opened: "Early 2026", world: "minecraft", name: "Minecraft Mob Adventure", type: "Trackless family dark ride", system: "Dual-loading trackless ride system", typical: 40,
       desc: ["Ride a sheep, cow, pig or chicken through forests, villages, rivers and caves inside a giant barn. No big story, just the feeling of living in the Overworld.", "Usually 30 to 50 minutes, sometimes over an hour at peak."] },
-    { id: "creeper", kind: "family", family: true, outdoor: true, wind: 40, rainMax: 1, ee: true, w5: 35, w8: 55, min: 10, max: 90, eeWd: 15, eeWe: 25, height: "40 in", duration: "2 min", delay: { perWeek: 2, scenarios: [ { name: "Launch Check", est: 15, w: 1, text: "One of the family launches is being checked." } ] }, opened: "Early 2026", world: "minecraft", name: "Creeper Countdown", type: "Family launch coaster", system: "Multi-launch family coaster", typical: 45,
+    { id: "creeper", kind: "family", family: true, outdoor: true, ee: true, wind: 35, rainMax: 2, minTemp: 40, w5: 35, w8: 55, min: 10, max: 90, eeWd: 15, eeWe: 25, height: "40 in", duration: "2 min", delay: { perWeek: 2, scenarios: [ { name: "Launch Check", est: 15, w: 1, text: "One of the family launches is being checked." } ] }, opened: "Early 2026", world: "minecraft", name: "Creeper Countdown", type: "Family launch coaster", system: "Multi-launch family coaster", typical: 45,
       desc: ["Bright green Creeper cars race through the Overworld with onboard audio timed to every launch. Listen for the hiss and tick right before the first launch."] },
-    { id: "hagrids-la", kind: "thrill", family: false, flagship: true, outdoor: true, wind: 40, minTemp: 40, ee: true, w5: 85, w8: 105, min: 40, max: 160, eeWd: 50, eeWe: 65, height: "48 in", duration: "4.5 min", delay: { perWeek: 6, scenarios: [ { name: "Switch Track Alignment", est: 30, w: 1, text: "One switch reported out of position and is being reset." } ] }, opened: "Early 2026", world: "eldermore", name: "Hagrid’s Motorcycle Run", type: "Story coaster", system: "Multi-launch coaster system", typical: 120, flagship: true,
+    { id: "hagrids-la", kind: "thrill", family: false, flagship: true, outdoor: true, ee: true, wind: 35, minTemp: 40, w5: 85, w8: 105, min: 40, max: 160, eeWd: 50, eeWe: 65, height: "48 in", duration: "4.5 min", delay: { perWeek: 6, scenarios: [ { name: "Switch Track Alignment", est: 30, w: 1, text: "One switch reported out of position and is being reset." } ] }, opened: "Early 2026", world: "eldermore", name: "Hagrid’s Motorcycle Run", type: "Story coaster", system: "Multi-launch coaster system", typical: 120, flagship: true,
       desc: ["An exact copy of the Jacksonville coaster, with launches, switch tracks and the 22-foot drop track. The forest is a little thinner in the dry California climate, and the queue added extra indoor rooms.", "Regularly over 120 minutes."] },
     { id: "astrarium", kind: "family", family: true, outdoor: false, ee: true, w5: 40, w8: 60, min: 15, max: 100, eeWd: 20, eeWe: 30, height: "40 in", duration: "Just under 2 min", delay: { perWeek: 3, scenarios: [ { name: "Robot Arm Check", est: 20, w: 1, text: "A robotic arm is running a self-check before it can rejoin the ride." } ] }, opened: "Early 2026", world: "eldermore", name: "The Astrarium of Queen Elyria", type: "Robotic-arm dark ride", system: "KUKA robotic arm system", typical: 55,
       desc: ["Queen Elyria shows you the impossible wonders of her kingdom's wizards: upside-down forests, twisting staircases and rooms bigger inside than out. No villain, just illusions.", "Just under two minutes long, and often compared to a live magic show."] },

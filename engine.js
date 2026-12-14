@@ -160,11 +160,28 @@ function crowdColor(s){return s<3.8?"var(--w1)":s<5.2?"var(--w2)":s<6.6?"var(--w
 /* ── 4 PARK HOURS ─────────────────────────────────────────────────── */
 function horrorNight(y,m,d){const dow=dowOf(y,m,d),key=y*10000+m*100+d,start=y*10000+900+nthDow(y,9,5,1),end=y*10000+1101;
   if(key<start||key>end)return false;if(key>=y*10000+1023)return true;if(m===10)return dow>=3||dow===0;return dow>=4||dow===0}
+/* Jacksonville hours: Elemental Lands has 8 AM early entry, opens at 9 and closes at 10 PM Friday to Sunday,
+   9 PM the rest of the week (midnight on New Year's Eve). Elemental BETA always opens at 9 with no early entry
+   and closes at 9 PM, or 8 PM through the winter (a late-November day to a mid-March day, different each year).
+   A handful of holidays and busy days a year (6 to 9) it stays open until 10 PM. */
+function betaWinter(y,m,d){const k=keyOf({y,m,d});
+  if(m>=11){const R=rng("betawinter|"+y),st=y*10000+1100+18+Math.floor(R()*10);return k>=st}
+  if(m<=3){const R=rng("betaspring|"+y),en=y*10000+300+10+Math.floor(R()*10);return k<en}
+  return false}
+const betaLateCache={};
+function betaLateNights(y){if(betaLateCache[y])return betaLateCache[y];const R=rng("betalate|"+y),days=[];
+  for(let m=1;m<=12;m++){const n=new Date(Date.UTC(y,m,0)).getUTCDate();for(let d=1;d<=n;d++){const cr=crowdFor(y,m,d);days.push({k:keyOf({y,m,d}),s:cr.score+(cr.holiday?1:0)+R()*.6})}}
+  days.sort((a,b)=>b.s-a.s);const pool=days.slice(0,22),n=6+Math.floor(R()*4),pick=new Set();
+  while(pick.size<n&&pool.length)pick.add(pool.splice(Math.floor(R()*pool.length),1)[0].k);
+  return betaLateCache[y]=pick}
 function hoursFor(park,y,m,d){
   const dow=dowOf(y,m,d),c=crowdFor(y,m,d).score;
-  let close=(dow===5||dow===6||dow===0)?22:21;if(c>=9.5)close+=1;if(m===12&&d===31)close=24;
+  let close=(dow===5||dow===6||dow===0)?22:21,note=null;
+  if(JAX&&park.id==="beta"){close=betaWinter(y,m,d)?20:21;if(betaLateNights(y).has(keyOf({y,m,d}))){close=22;note="late"}else if(close===20)note="winter"}
+  else if(JAX){if(m===12&&d===31)close=24}
+  else{if(c>=9.5)close+=1;if(m===12&&d===31)close=24}
   const doy=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),dst=keyOf({y,m,d})>=y*10000+300+nthDow(y,3,0,2)&&keyOf({y,m,d})<y*10000+1100+nthDow(y,11,0,1);
-  return {ee:park.earlyEntry?8:null,open:9,close,horror:JAX&&park.id==="lands"&&horrorNight(y,m,d),doy,dst};
+  return {ee:park.earlyEntry?8:null,open:9,close,note,horror:JAX&&park.id==="lands"&&horrorNight(y,m,d),doy,dst};
 }
 
 /* ── Time of day: families leave at dinner, thrill lines hold later on weekends ── */
@@ -259,7 +276,8 @@ function feedLive(kind,payload){
     const x=payload.currentConditions,e=x.extended||{},ps=e.precipSummary||{};
     const w=fromAccu(x.iconCode,x.temperatureValue,num(e.gusts),num(ps.pastHour),null,num(e.cloudCover),null,x.realFeelValue,e.humidityValue);
     w.phrase=x.phrase;LIVE.current=w;LIVE.currentAt=c.ms;LIVE.source="AccuWeather";
-    const log=readLog(di);log[slotOf(c.h)]=w;writeLog(di,log);
+    const log=readLog(di),k=slotOf(c.h),was=log[k];log[k]=was?Object.assign({},w,{lt:w.lt||was.lt,rain:Math.max(w.rain||0,was.rain||0)}):w;writeLog(di,log);
+    if(w.lt)noteStrike(Date.now());
   }else if(kind==="hourly"&&Array.isArray(payload.hourlyForecast)){
     const fmt=new Intl.DateTimeFormat("en-US",{timeZone:RES.tz,year:"numeric",month:"numeric",day:"numeric",hour:"numeric",hourCycle:"h23"});
     LIVE.hourly=payload.hourlyForecast.map(h=>{const e=h.extended||{},q={};fmt.formatToParts(new Date(h.epoch*1000)).forEach(x=>q[x.type]=x.value);
@@ -279,7 +297,8 @@ function feedRows(source,obs,forecast){
   if(!obs.length)return false;
   const slots={};
   obs.forEach((r,i)=>{const t=tzParts(Date.parse(r.observed_at));if(t.di!==di)return;const s0=slotOf(t.h),next=obs[i+1]?tzParts(Date.parse(obs[i+1].observed_at)):null;
-    const s1=next&&next.di===di?Math.min(slotOf(next.h),s0+5):s0+4;for(let s=s0;s<s1&&s<96;s++)slots[s]=rowToSlot(r)});
+    const s1=Math.max(s0+1,next&&next.di===di?Math.min(slotOf(next.h),s0+5):s0+4),w=rowToSlot(r);if(w.lt)noteStrike(Date.parse(r.observed_at));
+    for(let s=s0;s<s1&&s<96;s++){const was=slots[s];slots[s]=was&&s===s0?Object.assign({},w,{lt:w.lt||was.lt,rain:Math.max(w.rain,was.rain)}):w}});
   const last=obs[obs.length-1];
   LIVE.current=rowToSlot(last);LIVE.currentAt=Date.parse(last.observed_at);LIVE.obsLog={di,slots};LIVE.source=source;
   LIVE.hourly=(forecast||[]).map(r=>{const t=tzParts(Date.parse(r.hour));return Object.assign(rowToSlot(r),{di:t.di,hour:Math.floor(t.h)})});
@@ -366,10 +385,20 @@ function guests(park,c,h){
    Weather limits per ride (from data.js): outdoor rides close for lightning;
    wind = gust limit in mph; rainMax = heaviest rain it runs in; minTemp = coldest °F it runs at
    (water rides 50°F, some coasters 40–45°F to avoid valleying on cold mornings). */
-function wxBlock(r,di,s){const d=wxDay(di),w=d[s];if(!w)return null;
-  if(r.outdoor){for(let k=0;k<=TUNING.lightningHoldSlots;k++)if(s-k>=0&&d[s-k].lt)return "Lightning in the area"}
+/* Lightning: outdoor rides stay closed until 30 minutes after the last strike (Tempest River Rapids and
+   Blackwater Expedition wait 45, and close as soon as a storm is on its way). On the live feed the clock
+   starts at the exact time of the last strike, not the 15-minute slot. rainHold rides (magnetic systems)
+   stay shut until a set time after the last drop of rain. */
+const LIVE_STRIKE={};
+function noteStrike(ms){const t=tzParts(ms),k=t.di;if(!(LIVE_STRIKE[k]>=t.h))LIVE_STRIKE[k]=t.h}
+function wxBlock(r,di,s,h){const d=wxDay(di),w=d[s];if(!w)return null;
+  if(r.outdoor){const hold=(r.ltHold||30)/60,hh=h==null?(s+1)/4:h;
+    for(let k=s;k>=0&&k>=s-Math.ceil(hold*4)-1;k--)if(d[k].lt&&(k+1)/4+hold>hh-1e-6&&!(d[k].live&&LIVE_STRIKE[di]!=null))return "Lightning in the area";
+    if(LIVE_STRIKE[di]!=null&&liveActive(di)&&hh>=LIVE_STRIKE[di]&&hh<LIVE_STRIKE[di]+hold)return "Lightning in the area";
+    if(r.ltLead)for(let k=s+1;k<=s+r.ltLead/15&&k<96;k++)if(d[k].lt&&!d[k].live)return "Storm approaching"}
   if(r.wind&&w.gust>=r.wind)return "High winds";
   if(r.rainMax!=null&&w.rain>r.rainMax)return w.rain>=3?"Heavy rain":"Rain";
+  if(r.rainHold){for(let k=s;k>=0&&k>=s-r.rainHold/15;k--)if(d[k].rain>=1)return "Rain in the area"}
   if(r.minTemp&&w.temp<r.minTemp)return "Cold temperatures";
   return null}
 const rate=r=>r.delay?(r.delay.perWeek?r.delay.perWeek/7:(r.delay.perMonth||0)/30):0;
@@ -667,7 +696,7 @@ function statusOf(r,c){
   }
   const dl=delaysFor(park,c,hours),now=dl.find(x=>x.id===r.id&&h>=x.start&&h<x.end);
   if(now)return {st:"delayed",label:"Delayed",since:now.start,s:now.s};
-  const s=slotOf(h),wb=wxBlock(r,di,s);
+  const s=slotOf(h),wb=wxBlock(r,di,s,h);
   if(wb){let k=s;while(k>0&&wxBlock(r,di,k-1))k--;return {st:"weather",label:"Weather",since:Math.max(k/4,opensAt),why:wb}}
   const win=Math.floor(h*4)/4,w=wxDay(di)[s];
   const rec=dl.find(x=>x.id===r.id&&win>=x.end&&win<x.end+.75);

@@ -315,6 +315,13 @@ select{font:600 14px "Instrument Sans",sans-serif;height:38px;border-radius:12px
 .mi .num{font-size:17px;white-space:nowrap}
 /* Resort home */
 .hchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.phours{margin-top:12px;padding:10px 14px;border-radius:16px;background:var(--bg2);display:grid;gap:6px}
+.phh{font-size:12px;font-weight:700;color:var(--muted)}
+.phr{display:flex;align-items:center;gap:8px;font-size:14px;min-width:0}
+.phr b{font-weight:700;white-space:nowrap}
+.pht{margin-left:auto;font-variant-numeric:tabular-nums;text-align:right}
+.pht i{font-style:normal;font-size:11px;font-weight:700;margin-left:6px;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand)}
+@media(max-width:400px){.phr{flex-wrap:wrap}.pht{margin-left:16px;text-align:left;width:100%}}
 .hchips .chip{height:32px;padding:0 11px}
 .hchips .chip .wxi{width:20px;height:20px}
 .sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 10px}
@@ -756,6 +763,9 @@ function showNext(sh,c){const day=showDay(sh,c);if(day.dark)return {tag:"Dark to
   const nx=day.perf.find(p=>perfState(p,sh,c.h)!=="past");if(!nx)return {tag:"Done for today",line:"Back tomorrow"};
   const si=seatInfo(sh,nx,c);return {tag:si.k==="now"?'<span class="dot live" style="background:var(--w1)"></span>Playing now':"Next "+fmtShort(nx.t+nx.delay/60),line:si.k==="now"?"In progress":si.t.replace(/ · starts in.*/,"")}}
 function dineTag(d){return d.st!=="open"?esc(d.label):d.wait?'<span class="dot" style="background:'+waitColor(d.wait)+'"></span>'+d.wait+' min':'<span class="dot" style="background:var(--w1)"></span>Walk in'}
+/* Today's park hours card for the home pages */
+function hoursCard(rows){return '<div class="phours"><div class="phh">Today\'s park hours</div>'+rows.map(x=>'<div class="phr"><span class="dot'+(x.live?" live":"")+'" style="background:'+x.col+'"></span><b>'+esc(x.name)+'</b><span class="pht">'+x.t+(x.tag?'<i>'+x.tag+'</i>':'')+'</span></div>').join("")+'</div>'}
+function parkHoursRow(park,h,st){return {name:park.name,col:st[1],live:st[1]==="var(--w1)",t:(h.ee?"Early entry "+fmtShort(h.ee)+" · ":"")+fmtShort(h.open)+" to "+fmtShort(h.close%24||24).replace("12 AM","midnight"),tag:h.note==="late"?"Open late":h.note==="winter"?"Winter hours":""}}
 function hubView(c){
   const cr=crowdFor(c.y,c.m,c.d),L=RES.parks[0],B=RES.parks[1],[ls,lc]=parkStatus(L,c),hl=hoursFor(L,c.y,c.m,c.d),w=wxNow(c);
   const greet=c.H<5||c.H>=17?"Good evening":c.H<12?"Good morning":"Good afternoon",late=c.h>=hl.close;
@@ -766,7 +776,7 @@ function hubView(c){
   const dine=D.dining.filter(r=>r.park!=="harbor").map(r=>({r,d:Core.diningStatus(r,c)})),hcount=D.dining.filter(r=>r.park==="harbor").length;
   const ents=D.districts.filter(d=>!d.seasonal||hhnSeason(c));
   return '<div class="stag"><div class="hello"><h2>'+greet+'</h2><div class="sub">'+(late?"The parks are closed for the night. Here's what's still going on at Elemental Jacksonville.":"There's a lot for you to do today at Elemental Jacksonville.")+'</div>'+
-    '<div class="hchips"><button class="chip press" data-act="wx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+cr.color+'"></span>'+cr.label+'</span><span class="chip"><span class="dot'+(lc==="var(--w1)"?" live":"")+'" style="background:'+lc+'"></span>'+ls+'</span></div></div>'+
+    '<div class="hchips"><button class="chip press" data-act="wx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+cr.color+'"></span>'+cr.label+'</span><span class="chip"><span class="dot'+(lc==="var(--w1)"?" live":"")+'" style="background:'+lc+'"></span>'+ls+'</span></div>'+hoursCard(RES.parks.map(p=>parkHoursRow(p,hoursFor(p,c.y,c.m,c.d),parkStatus(p,c))))+'</div>'+
     '<section class="sec-shows">'+sh("Shows","shows")+'<div class="rail">'+shows.map(({x,n})=>'<button class="hc press" data-show="'+x.id+'">'+cardArt(x,areaScene(x),n.tag)+'<span class="hcb"><b>'+esc(x.land)+'</b><span>'+x.length+' min'+(n.line?' · '+esc(n.line):'')+'</span></span></button>').join("")+'</div></section>'+
     '<section class="sec-dining">'+sh("Dining","dining")+'<div class="rail">'+dine.map(({r,d})=>'<button class="hc press" data-dine="'+r.id+'">'+cardArt(r,r.scene||areaScene(r),dineTag(d))+'<span class="hcb"><b>'+esc(r.cuisine)+'</b><span>'+r.price+' · '+(r.service==="host"?"Seated by a host":"Scan to order")+'</span></span></button>').join("")+
       '<button class="hc more press" data-to-harbor="1"><span class="hca">'+harborScene()+'<span class="ttl" style="font-family:Josefin Sans,system-ui,sans-serif;font-weight:600">Elemental Harbor</span></span><span class="hcb"><b>'+hcount+' more places to eat</b><span>Hard Rock Cafe, Nobu, Starbucks and more</span></span></button></div></section>'+
@@ -780,7 +790,7 @@ function hubView(c){
 const NAVSVG=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+NAVI[k][1]+'</svg>';
 function parksView(c){
   const park=RES.parks.find(p=>p.id===S.park),[st,col]=parkStatus(park,c),h=hoursFor(park,c.y,c.m,c.d),cr=crowdFor(c.y,c.m,c.d);
-  let out=seg()+'<div class="today"><h2>'+st+'</h2><div class="sub"><b style="color:'+cr.color+'">'+cr.label+'</b>'+(h.ee?' · Early entry from 8 AM':'')+'</div></div>';
+  let out=seg()+'<div class="today"><h2>'+st+'</h2><div class="sub"><b style="color:'+cr.color+'">'+cr.label+'</b> · Today '+(h.ee?'early entry '+fmtShort(h.ee)+', ':'')+fmtShort(h.open)+' to '+fmtShort(h.close%24||24).replace("12 AM","midnight")+(h.note==="late"?' (open late)':h.note==="winter"?' (winter hours)':'')+'</div></div>';
   out+='<div class="agrid stag">'+park.areas.map(a=>{const rides=D.rides.filter(r=>r.park===park.id&&r.area===a.id),open=rides.map(r=>statusOf(r,c)).filter(s=>s.st==="open"),hi=open.length?Math.max(...open.map(s=>s.wait)):null;
     return '<button class="acard press" data-area-open="'+a.id+'" style="--ac:'+cvar(a.color)+'"><span class="aart">'+scene(areaScene({area:a.id}))+'</span><span class="abody"><b>'+esc(a.name)+'</b><span>'+rides.length+' rides'+(hi?' · up to '+hi+' min':'')+'</span></span></button>'}).join("")+'</div>';
   D.comingSoon.filter(z=>z.park===park.id).forEach(z=>out+='<div class="soon"><b>'+esc(z.name)+'</b> · opening '+esc(z.when)+'<br>'+esc(z.text)+'</div>');
@@ -905,7 +915,7 @@ function laView(c){
   const sh=(t,to)=>'<div class="sh"><h3>'+t+'</h3>'+(to?'<button data-to="'+to+'">See all'+I.next+'</button>':'')+'</div>';
   const byW=id=>laRides().filter(r=>r.world===id).map(r=>LAC.statusOf(r,lc)).filter(s=>s.st==="open");
   return '<div class="stag"><div class="hello"><h2>'+greet+'</h2><div class="sub">There’s a lot to do today at Elemental L.A. It’s '+fmtTime(lh)+' in Los Angeles.</div>'+
-    '<div class="hchips"><button class="chip press" data-act="lawx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+ps.cr.color+'"></span>'+ps.cr.label+'</span><span class="chip"><span class="dot'+(ps.open?" live":"")+'" style="background:'+(ps.open?"var(--w1)":"var(--faint)")+'"></span>'+ps.st+'</span></div></div>'+
+    '<div class="hchips"><button class="chip press" data-act="lawx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+ps.cr.color+'"></span>'+ps.cr.label+'</span><span class="chip"><span class="dot'+(ps.open?" live":"")+'" style="background:'+(ps.open?"var(--w1)":"var(--faint)")+'"></span>'+ps.st+'</span></div>'+hoursCard([parkHoursRow(LAP(),ps.h,[ps.st,ps.open?"var(--w1)":"var(--faint)"])])+'</div>'+
     '<section class="sec-shows">'+sh("Shows","lashows")+'<div class="rail">'+laShowList().map(x=>laShowCard(x,lc)).join("")+'</div></section>'+
     '<section class="sec-ent">'+sh("Elemental Universe","universe")+'<div class="rail">'+L.worlds.map(wd=>{const o=byW(wd.id),hi=o.length?Math.max(...o.map(s=>s.wait)):null;return '<button class="hc press" data-law="'+wd.id+'"><span class="hca">'+laScene(wd.id)+(hi?'<span class="tag"><span class="dot" style="background:'+waitColor(hi)+'"></span>Up to '+hi+' min</span>':'')+'<span class="ttl" style="'+fontCss(wd.font)+'">'+esc(wd.name)+'</span></span><span class="hcb"><b>'+(wd.hub?"Free to enter":laRides().filter(r=>r.world===wd.id).length+" rides")+'</b><span>'+esc(wd.desc.split(". ")[0])+'</span></span></button>'}).join("")+'</div></section>'+
     '<section class="sec-dining">'+sh("Characters","lashows")+'<div class="rail">'+L.meets.slice().sort((a,b)=>(meetStatus(b,lc).st==="open")-(meetStatus(a,lc).st==="open")).map(m=>{const s=meetStatus(m,lc),wd=L.worlds.find(x=>x.id===m.world);return '<div class="hc"><span class="hca">'+laScene(m.world)+'<span class="tag">'+(s.st==="open"?'<span class="dot" style="background:'+waitColor(s.wait)+'"></span>'+s.wait+' min':esc(s.label))+'</span><span class="ttl">'+esc(m.name)+'</span></span><span class="hcb"><b>'+esc(wd.name)+'</b><span>'+esc(m.where)+'</span></span></div>'}).join("")+'</div></section>'+
@@ -1041,7 +1051,7 @@ function sheetLARide(r){const w=D.la.worlds.find(x=>x.id===r.world),lc=LAC.C(),s
   else if(s.st==="down"){wt='<div class="wt txt" style="--wc:var(--w5)"><b>Closed</b><small>for today</small></div>';note='<div class="note" style="--wc:var(--w5)"><b>Closed for the rest of the day</b>A technical issue is keeping it down today.</div>'}
   else wt='<div class="wt txt" style="--wc:var(--faint)"><b>'+esc(s.label)+'</b><small>'+esc(s.note||"")+'</small></div>';
   return '<div class="banner"><span class="art">'+laArt(w,1)+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland"><span class="dot" style="background:'+w.col+'"></span>'+esc(w.name)+' · Elemental Universe</div><div class="stitle"><h2>'+esc(r.name)+'</h2>'+wt+'</div>'+note+
-    '<div class="desc">'+r.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Type",esc(r.type))+tile("Height",esc(r.height||"Any height"))+tile("Length",esc(r.duration||""))+tile("Opened","Early 2026")+tile("Ride system",esc(r.system),1)+'</div></div>'}
+    '<div class="desc">'+r.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Type",esc(r.type))+tile("Height",esc(r.height||"Any height"))+tile("Length",esc(r.duration||""))+tile("Opened","Early 2026")+tile("Ride system",esc(r.system),1)+tile("Weather limits",esc(wxRules(r)),1)+'</div></div>'}
 function sheetLAWx(){const lc=LAC.C(),w=LAC.wxNow(lc),sum=LAC.daySummary(LAC.dayIndex(lc)),src=LAC.wxSource(),paused=laRides().filter(r=>LAC.wxBlock(r,w.di,w.s));
   return '<div class="sb gut" style="padding-top:30px;position:relative"><div class="grab" style="background:var(--line2)"></div><button class="xbtn" data-act="close" aria-label="Close" style="background:var(--bg2);color:var(--ink)">'+I.x+'</button>'+
     '<div class="sland">Elemental L.A. · Los Angeles</div><div class="stitle"><h2 style="display:flex;align-items:center;gap:10px">'+wxIcon(w.cond)+w.temp+'°</h2></div><p class="affn" style="margin-top:2px">'+esc(w.phrase||w.cond)+' · High '+sum.hi+'°, low '+sum.lo+'°</p>'+
@@ -1178,11 +1188,18 @@ function crowdView(c){
 const sheet=$("#sheet"),scrim=$("#scrim");
 function tile(l,v,wide){return '<div class="tl'+(wide?" wide":"")+'"><span>'+l+'</span><b>'+v+'</b></div>'}
 function wxWhy(r,why){
-  if(why==="Lightning in the area")return "Outdoor rides stop while lightning is within range and reopen 30 minutes after the last strike.";
-  if(why==="High winds")return r.windNote||"Wind gusts are above this ride's limit. It reopens once the wind settles.";
+  if(why==="Lightning in the area")return "Outdoor rides stop while lightning is in the area and can't reopen until "+(r.ltHold||30)+" minutes after the last strike. Every new strike restarts the clock.";
+  if(why==="Storm approaching")return "This ride is extra careful with lightning, so it closes as soon as a storm is on its way and reopens "+(r.ltHold||30)+" minutes after the last strike.";
+  if(why==="Rain in the area")return "Its magnetic ride system can't run within "+r.rainHold+" minutes of any rain. It reopens once it's been dry for "+r.rainHold+" minutes.";
+  if(why==="High winds")return r.windNote||"Wind gusts are above this ride's limit of "+r.wind+" mph. It reopens once the wind settles.";
   if(why==="Cold temperatures")return "This ride runs at "+r.minTemp+"°F and up"+(r.seasonal==="water"?". Water rides close below that so guests don't get soaked in the cold.":", the manufacturer's cold-weather limit. In the cold, trains can stall on the track.")+" It reopens once it warms up.";
-  return r.rainMax===0?"This ride can't run in any rain. It reopens once the rain stops and the ride is dried and checked.":"This ride pauses in heavier rain for traction and safety, and reopens once the rain lightens.";
+  return r.rainMax===0?"This ride can't run in any rain. It reopens once the rain stops and the ride is dried and checked.":r.rainMax===1?"This ride runs in light rain but closes in steady or heavy rain, and reopens once it lightens.":"This ride runs in rain but pauses in heavy rain, and reopens once it lightens.";
 }
+/* A plain summary of the ride's weather limits for its detail sheet */
+function wxRules(r){if(!r.outdoor)return "Indoors · runs in any weather";const p=[];
+  p.push(r.rainHold?"No rain within "+r.rainHold+" min":r.rainMax===0?"No rain":r.rainMax===1?"Light rain only":r.rainMax===2?"Rain OK, not heavy":"Any rain");
+  p.push("Lightning: "+(r.ltHold||30)+" min after last strike");
+  if(r.wind)p.push("Gusts under "+r.wind+" mph");if(r.minTemp)p.push(r.minTemp+"°F and up");return p.join(" · ")}
 function sheetRide(r,c){
   const s=statusOf(r,c),a=areaOf(r),park=parkOf(r);
   let wt,note="";
@@ -1198,7 +1215,7 @@ function sheetRide(r,c){
   return banner(r,areaScene(r))+'<div class="sb gut"><div class="sland"><span class="dot" style="background:'+cvar(a.color)+'"></span>'+esc(r.land)+' · '+esc(a.name)+'</div>'+
    '<div class="stitle"><h2 style="'+fontCss(r.font)+'">'+esc(r.name)+'</h2>'+wt+'</div>'+note+
    '<div class="desc">'+r.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+
-   '<div class="tiles">'+tile("Thrill",starsHTML(r.thr))+tile("Family",starsHTML(r.fam))+tile("Early entry",park.earlyEntry&&r.ee&&r.area!=="fire"?"Eligible":"Not eligible")+tile("Height",esc(r.height))+tile("Duration",esc(r.duration))+tile("Opened","Since "+esc(r.opened)+(r.reopened?" · reopened "+esc(r.reopened):""))+tile("Ride type",esc(r.type),1)+tile("Ride system",esc(r.system),1)+'</div>'+
+   '<div class="tiles">'+tile("Thrill",starsHTML(r.thr))+tile("Family",starsHTML(r.fam))+tile("Early entry",park.earlyEntry&&r.ee&&r.area!=="fire"?"Eligible":"Not eligible")+tile("Height",esc(r.height))+tile("Duration",esc(r.duration))+tile("Opened","Since "+esc(r.opened)+(r.reopened?" · reopened "+esc(r.reopened):""))+tile("Ride type",esc(r.type),1)+tile("Ride system",esc(r.system),1)+tile("Weather limits",esc(wxRules(r)),1)+'</div>'+
    '<button class="favb press'+(fav?" on":"")+'" data-fav="'+r.id+'">'+I.star+(fav?"Saved to favorites":"Add to favorites")+'</button></div>';
 }
 function sheetShow(sh,c){
