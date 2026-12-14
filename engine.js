@@ -301,7 +301,11 @@ function feedRows(source,obs,forecast){
     for(let s=s0;s<s1&&s<96;s++){const was=slots[s];slots[s]=was&&s===s0?Object.assign({},w,{lt:w.lt||was.lt,rain:Math.max(w.rain,was.rain)}):w}});
   const last=obs[obs.length-1];
   LIVE.current=rowToSlot(last);LIVE.currentAt=Date.parse(last.observed_at);LIVE.obsLog={di,slots};LIVE.source=source;
-  LIVE.hourly=(forecast||[]).map(r=>{const t=tzParts(Date.parse(r.hour));return Object.assign(rowToSlot(r),{di:t.di,hour:Math.floor(t.h)})});
+  // A forecast hour is a chance, not a certainty: "60% showers and thunderstorms" mostly means a dry hour with
+  // storms around. Only likely hours count as rain, and only very likely thunder hours count as lightning.
+  LIVE.hourly=(forecast||[]).map(r=>{const t=tzParts(Date.parse(r.hour)),w=rowToSlot(r),pop=+r.pop||0,ph=String(r.phrase||"").toLowerCase(),wet=/rain|shower|drizzle|thunder|storm/.test(ph);
+    w.pop=pop;w.rain=!wet?0:pop>=80?(ph.includes("heavy")?3:2):pop>=60?1:0;w.lt=ph.includes("thunder")&&pop>=85;if(w.rain&&w.cloud<.75)w.cloud=.8;
+    return Object.assign(w,{di:t.di,hour:Math.floor(t.h)})});
   LIVE.error=null;LIVE.version++;return true;
 }
 function liveActive(di){return !!LIVE.current&&di===dayIndex(C())&&(Date.now()-LIVE.currentAt)<150*60e3}
