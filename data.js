@@ -82,7 +82,7 @@ rides: [
     { name: "Switch Track Alignment", est: 30, w: 5, text: "With multiple launches, switch tracks and a drop track, every section has to confirm it is locked before a train can move. One switch reported out of position and is being reset." }
   ] } },
 
-{ id: "flyin-europe", name: "Flyin’ Through Europe", font: "Cinzel:700", minTemp: 0, park: "lands", area: "earth", land: "Europe · Downtown",
+{ id: "flyin-europe", img: "images/flyin-europe.jpg", imgTitle: true, name: "Flyin’ Through Europe", font: "Cinzel:700", minTemp: 0, park: "lands", area: "earth", land: "Europe · Downtown",
   type: "Flying theater", system: "Motorbike-style flight seats in front of a giant dome screen (the Flight of Passage system)",
   kind: "thrill", opened: "December 9, 2026", openDate: "2026-12-09", ee: true, outdoor: false, family: true, flagship: true, isNew: true,
   w5: 55, w8: 90, min: 30, max: 150, eeWd: 35, eeWe: 50, height: "44 in", duration: "About 5.5 min", thr: 4, fam: 4.5,
@@ -122,7 +122,7 @@ rides: [
     { name: "Restraint Computer Reset", est: 30, w: 1, text: "The restraint verification system flagged an error and stopped the ride. Maintenance has to fully reset the computer before guests can board again." }
   ] } },
 
-{ id: "skyspinner", name: "Skyspinner Carousel", font: "Sansita Swashed:700", park: "lands", area: "earth", land: "Wonder Gardens",
+{ id: "skyspinner", img: "images/skyspinner-carousel.jpg", name: "Skyspinner Carousel", font: "Sansita Swashed:700", park: "lands", area: "earth", land: "Wonder Gardens",
   type: "Carousel", system: "Large-scale family carousel",
   kind: "family", opened: "Mid 2026", ee: true, outdoor: true, family: true,
   wind: 22, w5: 10, w8: 18, min: 5, max: 45, eeWd: 5, eeWe: 10, height: "Any height", duration: "3 min", thr: 1, fam: 5,
@@ -465,7 +465,7 @@ shows: [
       "Icebound is performed inside the Great North Arena, an indoor ice arena roughly 60 to 70 percent the size of a professional hockey arena. Forced perspective makes it feel close to full size, but it seats far fewer guests than a 20,000-seat hockey venue because it has only a lower bowl, no upper level, and just a few concession stands. The exterior is themed to colorful Canadian wooden architecture, and the interior blends that same style with a real arena feel.",
       "The roughly 60-minute show follows intense hockey games and the relationships between rival coaches. Its signature effect is the hockey boards, which roll down like windows all the way around the rink whenever the story moves away from the game. Because of the arena’s size, doors open 30 minutes before each performance instead of the usual 15."
     ] },
-  { id: "pressure-point", name: "Pressure Point: Live from Abyssal Station", font: "Russo One", park: "lands", area: "water", land: "Abyssal Point",
+  { id: "pressure-point", img: "images/pressure-point.jpg", name: "Pressure Point: Live from Abyssal Station", font: "Russo One", park: "lands", area: "water", land: "Abyssal Point",
     type: "Immersive multi-stage show", length: 40, seats: 1800, draw: .035, doors: 15, opened: "Mid 2025", first: 10, gap: 50, counts: [5,6,7,8,9],
     delayP: .025, darkP: .006,
     delays: ["Pre-show descent chamber reset", "Effects system check", "Screen and lighting sync check"],
@@ -603,7 +603,7 @@ dining: [
       { group: "Sides & Desserts", items: [["Mac & Cheese, Baked Beans, Collard Greens or Coleslaw", "Each", 7], ["Pecan Pie", "Bourbon caramel", 11], ["Banana Pudding", "", 10]] },
       { group: "Drinks", items: [["Sweet Tea", "", 4.79], ["Fresh Lemonade", "", 5.49]] }
     ] },
-  { id: "timberline", seats: 380, turn: 35, util: .95, service: "qr", theme: { bg: "#1f1a17", ink: "#f5efe8", accent: "#f97316" }, name: "Timberline Grill", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
+  { id: "timberline", img: "images/timberline-grill.jpg", imgTitle: true, seats: 380, turn: 35, util: .95, service: "qr", theme: { bg: "#1f1a17", ink: "#f5efe8", accent: "#f97316" }, name: "Timberline Grill", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
     kind: "quick", cuisine: "American grill", price: "$$", opened: "Late 2006", open: 11, close: null, scene: "earth",
     desc: [
       "A timber-framed ranger lodge in Tundra Forest built around a huge open-flame grill. If it can go on a grill, it's on the menu: burgers, steaks, ribs, chicken, sausages, skewers, fish and grilled sides.",

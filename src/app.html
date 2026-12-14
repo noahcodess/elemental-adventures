@@ -125,7 +125,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .wxbig b{display:block;font-size:56px;line-height:1}
 .wxbig span{font-size:18px;font-weight:600}
 .tmrw{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.wx2hero{position:relative;padding-bottom:18px;color:#1b1b1b;border-radius:0}
+.wx2hero{position:relative;padding-bottom:18px;color:#18212e;border-radius:0}
 .wx2hero.dk{color:#fff}
 .wx2hero .grab{background:rgba(0,0,0,.25)}
 .wx2hero .xbtn{top:14px;background:rgba(255,255,255,.35);color:inherit}
@@ -153,10 +153,13 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .wxc small{font-size:12px;color:var(--w3);font-weight:600}
 .wxhours{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;margin-top:8px}
 .wxhours.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
-.wxh{flex:none;width:78px;scroll-snap-align:start;display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:14px;color:#1b1b1b;font-size:12px;font-weight:600}
+.wxh{flex:none;width:78px;scroll-snap-align:start;display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:14px;color:#18212e;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(20,30,50,.08);text-shadow:none}
 .wxh.sm{width:auto}
 .wxh.dk{color:#fff}
-.wxh .wxi{width:26px;height:26px;color:currentColor}
+.wxh .wxi,.wx2now .wxi{--cl:#fff;color:#18212e}
+.wxh.dk .wxi,.wx2hero.dk .wxi{--cl:rgba(255,255,255,.92);color:#fff}
+.wxh .wxi{width:26px;height:26px}
+.wxh.dk{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .wxh b{font-size:17px}
 .achip{background:color-mix(in srgb,var(--ac) 14%,var(--bg2));color:var(--ac)}
 .wxh i{font-style:normal;font-size:10px;font-weight:700;opacity:.9;white-space:nowrap}
@@ -814,7 +817,7 @@ function picksSec(list,attr,th){if(!list.length)return "";
   return '<section class="picks"><div class="sh"><h3>Good picks right now</h3></div><div class="group">'+list.map(x=>'<button class="ride press" '+attr+'="'+x.r.id+'">'+th(x.r)+'<span><div class="nm">'+esc(x.r.name)+'</div><div class="ld">'+esc(x.r.land||"")+(x.s.wait<x.r.w5*.8?' · <em>Shorter than usual</em>':'')+'</div></span>'+badge(x.s)+'</button>').join("")+'</div></section>'}
 /* Today's park hours card for the home pages */
 function hoursCard(rows){return '<div class="phours"><div class="phh">Today\'s park hours</div>'+rows.map(x=>'<div class="phr"><span class="dot'+(x.live?" live":"")+'" style="background:'+x.col+'"></span><b>'+esc(x.name)+'</b><span class="pht">'+x.t+(x.tag?'<i>'+x.tag+'</i>':'')+'</span></div>').join("")+'</div>'}
-function parkHoursRow(park,h,st){return {name:park.name,col:st[1],live:st[1]==="var(--w1)",t:(h.ee?"Early entry "+fmtShort(h.ee)+" · ":"")+fmtShort(h.open)+" to "+fmtShort(h.close%24||24).replace("12 AM","midnight"),tag:h.note==="late"?"Open late":h.note==="winter"?"Winter hours":""}}
+function parkHoursRow(park,h,st){return {name:park.name,col:st[1],live:st[1]==="var(--w1)",t:(h.ee?"Early entry "+fmtShort(h.ee)+" · ":"")+fmtShort(h.open)+" to "+fmtShort(h.close%24||24).replace("12 AM","midnight"),tag:h.note==="late"?"Open late":""}}
 function hubView(c){
   const cr=crowdFor(c.y,c.m,c.d),L=RES.parks[0],B=RES.parks[1],[ls,lc]=parkStatus(L,c),hl=hoursFor(L,c.y,c.m,c.d),w=wxNow(c);
   const greet=c.H<5||c.H>=17?"Good evening":c.H<12?"Good morning":"Good afternoon",late=c.h>=hl.close;
@@ -841,7 +844,7 @@ function hubView(c){
 const NAVSVG=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+NAVI[k][1]+'</svg>';
 function parksView(c){
   const park=RES.parks.find(p=>p.id===S.park),[st,col]=parkStatus(park,c),h=hoursFor(park,c.y,c.m,c.d),cr=crowdFor(c.y,c.m,c.d);
-  let out=seg()+'<div class="today"><h2>'+st+'</h2><div class="sub"><b style="color:'+cr.color+'">'+cr.label+'</b> · Today '+(h.ee?'early entry '+fmtShort(h.ee)+', ':'')+fmtShort(h.open)+' to '+fmtShort(h.close%24||24).replace("12 AM","midnight")+(h.note==="late"?' (open late)':h.note==="winter"?' (winter hours)':'')+'</div></div>';
+  let out=seg()+'<div class="today"><h2>'+st+'</h2><div class="sub"><b style="color:'+cr.color+'">'+cr.label+'</b> · Today '+(h.ee?'early entry '+fmtShort(h.ee)+', ':'')+fmtShort(h.open)+' to '+fmtShort(h.close%24||24).replace("12 AM","midnight")+(h.note==="late"?' (open late)':'')+'</div></div>';
   out+='<div class="agrid stag">'+park.areas.map(a=>{const rides=D.rides.filter(r=>r.park===park.id&&r.area===a.id),open=rides.map(r=>statusOf(r,c)).filter(s=>s.st==="open"),hi=open.length?Math.max(...open.map(s=>s.wait)):null;
     return '<button class="acard press" data-area-open="'+a.id+'" style="--ac:'+cvar(a.color)+'"><span class="aart">'+scene(areaScene({area:a.id}))+'</span><span class="abody"><b>'+esc(a.name)+'</b><span>'+rides.length+' rides'+(hi?' · up to '+hi+' min':'')+'</span></span></button>'}).join("")+'</div>';
   D.comingSoon.filter(z=>z.park===park.id).forEach(z=>out+='<div class="soon"><b>'+esc(z.name)+'</b> · opening '+esc(z.when)+'<br>'+esc(z.text)+'</div>');
@@ -1308,11 +1311,11 @@ function wxPill(c,inline){const w=wxNow(c),t=w.temp+"°";return inline?'<span cl
 /* ── Weather screen (both resorts) ──
    The hero and every hour sit on a gradient of that hour's weather; warnings come first, then the rides the
    weather has closed, then the hours ahead and tomorrow. */
-function wxGrad(cond,night){const g={
-  "Sunny":["#fff3c4","#ffcf6e"],"Clear":["#1b2a5c","#3b4f9a"],"Partly cloudy":["#fff0c9","#a9c6e8"],"Partly cloudy night":["#26345f","#5b6c95"],
-  "Cloudy":["#aeb9c7","#7d8ba0"],"Fog":["#c9cfd6","#9aa5b1"],"Windy":["#b7d3e6","#6d97b8"],"Light rain":["#8fb2d4","#5d7fa6"],"Rain":["#6b8ab0","#3f5878"],"Thunderstorms":["#5b5878","#2b2740"]}[cond]||["#9fb3c8","#6c839c"];
+function wxGrad(cond){const g={
+  "Sunny":["#fff4c8","#ffd27a"],"Clear":["#24356e","#121b3d"],"Partly cloudy":["#fff1cc","#bcd3ee"],"Partly cloudy night":["#33436f","#18213f"],
+  "Cloudy":["#e6ebf1","#c3ccd8"],"Fog":["#eceff2","#c9d0d8"],"Windy":["#e1eef7","#b2cde2"],"Light rain":["#6e93bd","#41638c"],"Rain":["#557aa5","#2c4766"],"Thunderstorms":["#4b4670","#1e1a33"]}[cond]||["#dfe6ee","#b8c4d2"];
   return "linear-gradient(160deg,"+g[0]+","+g[1]+")"}
-function wxDark(cond){return /Clear|Partly cloudy night|Rain|Thunder|Light rain/.test(cond)}
+function wxDark(cond){return /^(Clear|Partly cloudy night|Rain|Thunderstorms|Light rain)$/.test(cond)}
 const ALERT_STYLE=x=>/warning/i.test(x.event)?["#d62839","Warning"]:/watch/i.test(x.event)?["#e8890c","Watch"]:["#c9a200","Advisory"];
 function wxScreen(K,o){ // K: the resort's core, o: {place, rides, rideAttr, thumb, parks}
   const c=K.C(),w=K.wxNow(c),di=w.di,src=K.wxSource(),day=K.wxDay(di),night=c.h<7||c.h>=18.5;
