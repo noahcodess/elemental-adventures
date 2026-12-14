@@ -594,10 +594,10 @@ section .sh button{color:var(--sc2,var(--brand))}
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></section>
 
-<script src="data.js?v=73447d1a6c"></script>
-<script src="engine.js?v=73447d1a6c"></script>
-<script src="config.js?v=73447d1a6c"></script>
-<script src="live.js?v=73447d1a6c"></script>
+<script src="data.js?v=58e3cb9d82"></script>
+<script src="engine.js?v=58e3cb9d82"></script>
+<script src="config.js?v=58e3cb9d82"></script>
+<script src="live.js?v=58e3cb9d82"></script>
 <script>
 {
 "use strict";
@@ -1285,7 +1285,7 @@ function sheetShow(sh,c){
   if(!day.dark)nx=day.perf.find(p=>perfState(p,sh,c.h)!=="past");
   const now=nx&&perfState(nx,sh,c.h)==="now",si=nx?seatInfo(sh,nx,c):null;
   const wt=day.dark?'<div class="wt txt" style="--wc:var(--faint)"><b>Dark</b><small>today</small></div>':nx?'<div class="wt txt" style="--wc:'+(now?"var(--w1)":nx.delay?"var(--w3)":"var(--brand)")+'"><b>'+(now?"Now":fmtShort(nx.t+nx.delay/60))+'</b><small>'+(now?"playing":si&&si.short?si.short:nx.delay?"delayed":"next show")+'</small></div>':'<div class="wt txt" style="--wc:var(--faint)"><b>Done</b><small>for today</small></div>';
-  const note=day.dark?'<div class="note" style="--wc:var(--faint)"><b>Not performing today</b>'+esc(day.dark)+'. Performances return tomorrow.</div>':(nx&&nx.delay?'<div class="note" style="--wc:var(--w3)"><b>'+fmtShort(nx.t)+' show delayed '+nx.delay+' minutes</b>'+esc(nx.reason)+'.</div>':"");
+  const note=day.dark?'<div class="note" style="--wc:var(--faint)"><b>Not performing today</b>'+esc(day.dark)+'. Performances return tomorrow.</div>':(nx&&nx.delay?'<div class="note" style="--wc:var(--w3)"><b>'+fmtShort(nx.t)+' show delayed '+nx.delay+' minutes</b>'+esc(nx.reason)+'.</div>':"")+((day.canceled||[]).length?'<div class="note" style="--wc:var(--faint)"><b>'+day.canceled.map(p=>fmtShort(p.t)).join(" and ")+' show canceled</b>Earlier delays pushed it too close to closing, so it won\'t run tonight.</div>':"");
   const rows=day.dark?"":'<div class="stimes">'+day.perf.map(p=>{const ps=perfState(p,sh,c.h),q=seatInfo(sh,p,c);return '<div class="srow'+(ps==="past"?" past":"")+'"><span style="color:'+(q.k==="before"?"inherit":q.col)+'">'+(q.k==="before"?(p.delay?"Delayed "+p.delay+" min · ":"")+esc(q.t):esc(q.t))+'</span><b>'+fmtShort(p.t+p.delay/60)+'</b></div>'}).join("")+'</div>';
   return banner(sh,sh.area)+'<div class="sb gut"><div class="sland"><span class="dot" style="background:'+cvar(a.color)+'"></span>'+esc(sh.land)+' · '+esc(a.name)+'</div><div class="stitle"><h2 style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</h2>'+wt+'</div>'+note+rows+
     '<div class="desc">'+sh.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Length",sh.length+" min")+tile("Shows today",day.dark?"0":String(day.perf.length))+tile("Opened","Since "+esc(sh.opened))+tile("Show type",esc(sh.type),1)+'</div></div>';

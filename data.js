@@ -465,9 +465,9 @@ shows: [
       "Icebound is performed inside the Great North Arena, an indoor ice arena roughly 60 to 70 percent the size of a professional hockey arena. Forced perspective makes it feel close to full size, but it seats far fewer guests than a 20,000-seat hockey venue because it has only a lower bowl, no upper level, and just a few concession stands. The exterior is themed to colorful Canadian wooden architecture, and the interior blends that same style with a real arena feel.",
       "The roughly 60-minute show follows intense hockey games and the relationships between rival coaches. Its signature effect is the hockey boards, which roll down like windows all the way around the rink whenever the story moves away from the game. Because of the arena’s size, doors open 30 minutes before each performance instead of the usual 15."
     ] },
-  { id: "firestarters", name: "Firestarters: The Ashfall City Talent Show", font: "Bungee", park: "lands", area: "fire", land: "Ashfall City",
+  { id: "firestarters", name: "Firestarters", font: "Bungee", park: "lands", area: "fire", land: "Ashfall City",
     type: "Live fire talent show", length: 30, seats: 750, draw: .022, doors: 15, opened: "Late 2024", first: 10.5, gap: 45, counts: [7, 8, 9, 10, 11],
-    delayP: .12, darkP: .015,
+    delayP: .07, darkP: .015,
     delays: ["Furnace pressure check", "Fire pipes cooling down", "Burner relight", "Fire marshal walk-through", "Flame effect sensor reset"],
     dark: "Furnace and fire-pipe maintenance day",
     desc: [

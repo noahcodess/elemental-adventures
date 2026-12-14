@@ -549,9 +549,9 @@ function stagedDay(sh,c,hours,R){
     if(planned)bStart=Math.min(bPlan,s);
     else if(s<Math.min(A.b-.4,last))cover={a:s,b:A.b};
     else A.spin.none=true}
-  const run=(k,from,until)=>{let t=from;while(t<=Math.min(last,until)){const T=Math.round(t*12)/12,dn=down[k]&&T+len>down[k].a&&T<down[k].b,late=!dn&&R()<sh.delayP*boost;
-      out.push({t:T,stage:k,delay:late?5+Math.floor(R()*(boost>1.5?4:3))*5:0,reason:late?sh.delays[Math.floor(R()*sh.delays.length)]:null,down:dn?down[k]:null,cover:k===1&&mode==="one"});
-      t+=len+(15+R()*5)/60}};
+  const run=(k,from,until)=>{let t=from,prev=null;while(t<=Math.min(last,until)){const T=Math.round(t*12)/12,dn=down[k]&&T+len>down[k].a&&T<down[k].b,late=!dn&&R()<sh.delayP*boost;
+      out.push({t:T,stage:k,delay:late?5+Math.floor(R()*(boost>1.5?4:3))*5:0,reason:late?sh.delays[Math.floor(R()*sh.delays.length)]:null,reveal:late?(prev!=null?prev+len:T-.75):null,down:dn?down[k]:null,cover:k===1&&mode==="one"});
+      prev=T;t+=len+(15+R()*5)/60}};
   run(0,sh.first,99);
   if(mode==="both")run(1,sh.first+((len*60+17.5)/2)/60,99);else if(mode==="late")run(1,bStart,99);else if(cover)run(1,cover.a,cover.b-.1);
   out.sort((a,b)=>a.t-b.t);return {dark:null,perf:out,down,mode,bStart,bPlan,cover};
@@ -570,9 +570,18 @@ function rawShowDay(sh,c){
   // the last show usually starts about 90 minutes before closing and always ends at least an hour before it
   const RC=rng("close|"+ck),latest=Math.min(hours.close-1.5,hours.close-1-sh.length/60)-(RC()<.25?.25:0),gap=sh.gap/60;
   while(n>1&&(latest-first)/(n-1)<gap)n--;
-  const step=n>1?(latest-first)/(n-1):0,perf=[];
-  for(let i=0;i<n;i++){const t=Math.round((first+i*step)*4)/4,late=R()<sh.delayP*parkBoost(dayIndex(c));
-    perf.push({t,delay:late?10+Math.floor(R()*3)*5:0,reason:late?sh.delays[Math.floor(R()*sh.delays.length)]:null})}
+  const step=n>1?(latest-first)/(n-1):0,perf=[],len=sh.length/60,lim=hours.close-1,boost=parkBoost(dayIndex(c));
+  for(let i=0;i<n;i++)perf.push({t:Math.round((first+i*step)*4)/4,delay:0,reason:null,reveal:null});
+  // Delays work like a ride's: crews find a problem in the safety check between shows and hold the next one
+  // 30 to 40 minutes to fix it, so nobody knows until the show before it has ended (only a cast change is
+  // ever announced ahead). Every later show is flexed back behind it, and one that would end less than an hour
+  // before closing is canceled.
+  let root=null;
+  perf.forEach((p,i)=>{const own=R()<sh.delayP*boost?30+Math.floor(R()*3)*5:0,adv=own&&R()<.05,prev=perf[i-1],prevEnd=prev?prev.t+prev.delay/60+len:null;
+    let st=p.t+own/60;if(prevEnd!=null&&(root||own))st=Math.max(st,prevEnd+.25);const d=Math.round((st-p.t)*12)*5;
+    if(own){p.delay=d;p.reason=adv?"A cast change today":sh.delays[Math.floor(R()*sh.delays.length)];p.reveal=adv?0:prevEnd!=null?prevEnd:p.t-.75;root=p}
+    else if(d>0&&root){p.delay=d;p.reason="Pushed back after the "+fmtShort(root.t)+" show was delayed";p.reveal=root.reveal}
+    if(p.t+p.delay/60+len>lim+1e-6){p.cancel=true;p.reveal=root?root.reveal:0}});
   return showCache[ck]={dark:null,perf};
 }
 /* Shows in the same park never start within 15 minutes of each other, so guests aren't
@@ -587,14 +596,16 @@ function showDay(sh,c){
         if(!ok(p.t)){for(const dlt of [.25,-.25,.5,-.5,.75]){if(ok(p.t+dlt)){p.t+=dlt;break}}}taken.push(p.t)});
       out[x.id]=d});
     parkShowCache[pk]=out}
-  return parkShowCache[pk][sh.id];
+  const base=parkShowCache[pk][sh.id],h=c.h==null?0:c.h,known=p=>p.reveal==null||h>=p.reveal;
+  if(!base.perf.some(p=>p.reveal!=null))return base;
+  return Object.assign({},base,{perf:base.perf.filter(p=>!(p.cancel&&known(p))).map(p=>known(p)?p:Object.assign({},p,{delay:0,reason:null,cancel:false})),canceled:base.perf.filter(p=>p.cancel&&known(p))});
 }
 /* Seating: doors open 15 minutes before a show (30 for Icebound's arena). How fast it fills depends on
    how many guests are in the park at showtime and how much of the crowd wants this show. A packed
    house fills in about 5 minutes, never faster than 3; on quiet days some shows never fill. */
 const FILL=[[1,.9],[1.15,.5],[1.3,.3],[1.5,.18],[2,.12],[3,.1]],SHOW_PULL=[[1,.6],[5,.9],[7,1.2],[8,1.5],[9,1.8],[10,2.1]],seatCache={};
 function seating(sh,p,c){
-  const ck=sh.id+"|"+c.key+"|"+p.t;if(seatCache[ck])return seatCache[ck];
+  const ck=sh.id+"|"+c.key+"|"+p.t+"|"+p.delay;if(seatCache[ck])return seatCache[ck];
   const park=RES.parks.find(x=>x.id===sh.park),start=p.t+p.delay/60,W=sh.doors||15,doors=start-W/60;
   const R=rng("seat|"+ck),pull=interp(SHOW_PULL,crowdFor(c.y,c.m,c.d).score);  // packed parks send more people to shows
   const demand=guests(park,c,start).now*sh.draw*pull*(.9+R()*.2),ratio=demand/sh.seats;
