@@ -777,6 +777,15 @@ dining: [
       { group: "Add-ons", items: [["Wagyu Ribeye", "Carved tableside", 39], ["Seafood Tower", "Lobster, shrimp, crab, oysters", 79], ["Lobster Tail", "Cold-water tail, drawn butter", 29]] },
       { group: "Dessert & Drinks", items: [["Papaya Cream", "Fresh papaya blended with vanilla ice cream, cassis", 11], ["Tres Leches", "Three-milk sponge cake", 12], ["Caipirinha", "21+", 15]] }
     ] },
+  { id: "saltwater", hot: 0.95, curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Saltwater Oyster House", font: "Playfair Display:700", col: "#244c5a", close: [23, 23],
+    theme: { bg: "#f2f6f7", ink: "#12262d", accent: "#244c5a" }, service: "host", kind: "table", cuisine: "Oysters & seafood", price: "$$$", opened: "2025", open: 15, seats: 180, turn: 75, util: .93,
+    desc: ["An Elemental original in a white-tiled fish market at the end of the docks. Oysters from both coasts, whole fish and an ice-cold martini bar. Seated by a host."],
+    menu: [
+      { group: "Raw Bar", items: [["Oyster Dozen", "Chef's mix of six varieties", 39, "sig"], ["Shrimp Cocktail", "Jumbo shrimp, cocktail sauce", 21], ["Crudo of the Day", "Chef's pick from the morning catch", 24], ["Littleneck Clams", "Half dozen", 18]] },
+      { group: "Starters", items: [["New England Clam Chowder", "Cream, potato, bacon, oyster crackers", 12], ["Fried Ipswich Clams", "Whole-belly clams, tartar sauce", 19], ["Crab Louie", "Dungeness crab, egg, avocado, Louie dressing", 24]] },
+      { group: "Mains", items: [["Whole Grilled Branzino", "Lemon, herbs", 44], ["Lobster Roll", "Hot with butter or cold with mayo", 36], ["Seafood Linguine", "Shrimp, clams, mussels, white wine", 34], ["Fish & Chips", "Beer-battered cod", 27]] },
+      { group: "Martini Bar", items: [["Classic Martini", "21+", 17], ["Dirty Martini", "21+", 17], ["Espresso Martini", "21+", 18]] }
+    ] },
   { id: "mcdonalds", curve: "counter", park: "harbor", area: "harbor", land: "Elemental Harbor · Harbor Gate", name: "McDonald’s", font: "Oswald:600", col: "#da291c", brand: true, close: [27, 27],
     theme: { bg: "#da291c", ink: "#fff8e1", accent: "#ffc72c" }, service: "counter", kind: "quick", cuisine: "Fast food", price: "$", opened: "2025", open: 11, seats: 400, draw: 260, turn: 8, util: 1, maxWait: 20,
     desc: ["A huge two-story McDonald’s by the Harbor Gate with rows of kiosks, two kitchens, a walk-up window, a harbor-view upstairs and a patio. It moves more people an hour than anywhere else at the Harbor. It stays open until the Harbor closes, so it’s where the late crowd ends up after midnight."],
