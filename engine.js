@@ -767,9 +767,13 @@ const SNACK=[[8.5,.25],[10,.4],[11.5,.5],[13,.65],[14.5,.85],[16,1],[17.5,.85],[
 function landsW(r,h,c,w){const cv=r.id==="maple-ridge"||r.curve==="brunch"?BRUNCH:r.curve==="snack"?SNACK:MEAL,hol=usHoliday(c.y,c.m,c.d),t=w?w.temp:75;
   return Math.pow(r.seats,.75)*interp(cv,h)*Math.pow(r.hot||1,2.2)*(r.holPull&&hol?r.holPull[hol]:1)*(r.cold?(t>=88?1.5:t>=80?1.2:t<60?.45:t<70?.75:1):1)*(r.warm?(t<55?1.6:t<65?1.25:t>=85?.7:1):1)}
 const lwCache={};
+/* Planned closures (refurbishments, renovations). refurb: {from:"YYYY-MM-DD", reopen:"YYYY-MM-DD", what}
+   Shown from about five months out; closed from the first day until the reopening day. */
+function refurbOf(x,c){if(!x||!x.refurb)return null;const P=t=>{const [y,m,d]=t.split("-").map(Number);return dayIndex({y,m,d})},f=P(x.refurb.from),r=P(x.refurb.reopen),di=dayIndex(c);
+  if(di>=f&&di<r)return Object.assign({now:true},x.refurb);if(di<f&&f-di<=150)return Object.assign({soon:true},x.refurb);return null}
 function landsWeights(c){const k=c.key;if(lwCache[k])return lwCache[k];const di=dayIndex(c),park=RES.parks.find(p=>p.id==="lands"),hours=hoursFor(park,c.y,c.m,c.d),vs=D.dining.filter(r=>r.park==="lands");
   const all=new Array(96).fill(0),snk=new Array(96).fill(0),brk=new Array(96).fill(0);
-  for(let s=28;s<96;s++){const h=s/4,w=wxDay(di)[s];for(const r of vs){if(h<r.open||h>=closeOf(r,c,hours))continue;const x=landsW(r,h,c,w);all[s]+=x;if(r.kind==="snack")snk[s]+=x;if(r.id==="maple-ridge"||r.curve==="brunch")brk[s]+=x}}
+  for(let s=28;s<96;s++){const h=s/4,w=wxDay(di)[s];for(const r of vs){if(h<r.open||h>=closeOf(r,c,hours)||(refurbOf(r,c)||{}).now)continue;const x=landsW(r,h,c,w);all[s]+=x;if(r.kind==="snack")snk[s]+=x;if(r.id==="maple-ridge"||r.curve==="brunch")brk[s]+=x}}
   return lwCache[k]={all,snk,brk}}
 function harborWeights(c){const k=c.key;if(hwCache[k])return hwCache[k];const sum=new Array(96).fill(0),vs=D.dining.filter(r=>r.park==="harbor");
   for(let s=44;s<96;s++){const h=s/4;for(const r of vs)if(venueOpen(r,h,c))sum[s]+=harborW(r,h)}return hwCache[k]={sum}}
@@ -794,7 +798,7 @@ function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cache
   const cap=r.maxWait?(hol?r.maxWait+5:r.maxWait):r.holCap&&hol?r.holCap[hol]:45,patience=r.holCap&&hol?40:20;    // minutes before most people walk away
   const out=[],occ=new Array(96).fill(0),hist=[],span=Math.max(1,Math.round(r.turn/15));let q=0;
   for(let s=0;s<96;s++){const h=s/4;
-    if(harbor?!venueOpen(r,h,c):(h<r.open||h>=closeOf(r,c,hours))){q=0;hist.length=0;out.push(null);continue}
+    if(harbor?!venueOpen(r,h,c):(h<r.open||h>=closeOf(r,c,hours)||(refurbOf(r,c)||{}).now)){q=0;hist.length=0;out.push(null);continue}
     const g=harbor?harborGuests(c,h):r.ownHours?Math.max(guests(park,c,h).now,ref*.3):guests(park,c,h).now,w=wxDay(di)[s];
     const hPop=harbor&&HP&&h>=11&&h<24?Math.pow(Math.max(.2,HP.series.harbor[s]/Math.max(300,harborGuests(c,h))),.85)*1.3:1;   // more people at the Harbor, longer waits
     let arr=HW&&h>=11&&s<96&&HW.sum[s]>0?HP.series.hEat[s]*harborW(r,h)/HW.sum[s]*15/r.turn*(1+.08*smoothNoise(r.id,di*96+s)):harbor?perSlot*pull*harborNight(c)*interp(HCURVE[r.curve||"dine"],h<3?h+24:h)*hPop*(w&&w.rain>=1?1.1:1)*(1+.1*smoothNoise(r.id,di*96+s)):perSlot*pull*Math.pow(g/ref,.75)*interp(curve,h)*(w&&w.rain>=1?1.12:1)*(1+.1*smoothNoise(r.id,di*96+s));
@@ -817,9 +821,10 @@ function diningStatus(r,c){
     const wait=raw<5?0:Math.max(5,Math.round(raw/5)*5);
     return !wait?{st:"open",wait:0,label:r.service==="counter"?"No line":"Walk in",close:clTxt}:{st:"open",wait,label:r.service==="counter"?"min line":"min wait",close:clTxt}}
   const park=RES.parks.find(p=>p.id===r.park),hours=hoursFor(park,c.y,c.m,c.d),close=closeOf(r,c,hours),h=c.h,ctr=r.service==="counter";
+  if((refurbOf(r,c)||{}).now)return {st:"closed",label:"Closed for renovation",close,refurb:1};
   if(h<r.open)return {st:"closed",label:"Opens "+fmtShort(r.open),close};
   if(h>=close)return {st:"closed",label:r.close?"Closed for today":"Closed",close};
-  if(r.service==="host"&&r.hot&&h>=17&&resvOnly(r,c))return {st:"resv",label:"Reservations only",close};
+  if(r.service==="host"&&r.resv&&h>=17&&resvOnly(r,c))return {st:"resv",label:"Reservations only",close};
   const raw=dineDay(r,c)[slotOf(h)]||0,wait=raw<3?0:Math.max(5,Math.round(raw/5)*5);
   return !wait?{st:"open",wait:0,label:ctr?"No line":"Walk in",close}:{st:"open",wait,label:ctr?"min line":"min wait",close};
 }
@@ -843,6 +848,7 @@ function parkOf(r){return RES.parks.find(p=>p.id===r.park)}
 function opStatus(r,c){
   const park=parkOf(r),hours=hoursFor(park,c.y,c.m,c.d),h=Math.floor(c.h*4+1e-9)/4,di=dayIndex(c);
   const isEE=hours.ee&&r.ee&&r.area!=="fire",opensAt=isEE?hours.ee:hours.open;
+  if((refurbOf(r,c)||{}).now)return {st:"closed",label:"Closed for refurbishment",note:"Back "+MON[Number(r.refurb.reopen.split("-")[1])-1]+" "+Number(r.refurb.reopen.split("-")[2])};
   if(notOpenYet(r,di))return {st:"closed",label:"Coming soon",note:"Opens "+MON[Number(r.openDate.split("-")[1])-1]+" "+Number(r.openDate.split("-")[2])};
   const mt=maintFor(r,di);
   if(mt)return {st:"maint",label:"Maintenance",note:"Back "+dayName(mt.back).split(",")[0],back:mt.back};
@@ -1149,7 +1155,7 @@ return {TUNING,RES,C,
   hash,rng,rnd,dowOf,shift,keyOf,dayIndex,fromIndex,clockIn,DOW,DOW1,MON,fmtTime,fmtShort,minsSince,dayName,slotOf,
   crowdFor,crowdLabel,crowdColor,horrorNight,hoursFor,
   wxDay,simDay,wxNow,condOf,wxBlock,wxReopen,alertsFor,alertsAt,alertBlock,feedAlerts,wxSource,feedLive,feedRows,feedError,LIVE,
-  weatherDay,retention,guests,daySummary,seasonOf,sunsetOf,harborGuests,harborHours,venueOpen,venueClose,harborNight,harborCloseOf,shopBusy,shopLoad,dinePeople,dineLevel,harborNow,HARBOR_CAP,rooms,newMult,hypeMult,ageDays,
+  weatherDay,retention,guests,daySummary,seasonOf,sunsetOf,harborGuests,harborHours,venueOpen,venueClose,harborNight,harborCloseOf,shopBusy,shopLoad,dinePeople,dineLevel,refurbOf,harborNow,HARBOR_CAP,rooms,newMult,hypeMult,ageDays,
   severeFor,maintFor,delaysFor,downIds,
   diningStatus,hotelOccupancy,showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,opStatus,parkOf,popDay,popNow,rphNow,POP_ON};
 }
