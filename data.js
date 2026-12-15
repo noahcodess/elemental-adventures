@@ -649,8 +649,8 @@ dining: [
       { group: "Sweets & Drinks", items: [["Mochi Ice Cream", "Three: mango, strawberry, green tea", 6.99], ["Grilled Pineapple", "Coconut ice cream, toasted coconut", 6.99], ["Thai Iced Tea", "", 5.49], ["Yuzu Lemonade", "", 5.49], ["Fountain Drink", "", 4.29]] }
     ] },
   /* ── Elemental Harbor (park: "harbor") ── the resort's CityWalk, ship themed */
-  { id: "captains-table", hot: 1.3, curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Clipper", name: "The Captain’s Table", font: "Cinzel:700", col: "#0b2545",
-    theme: { bg: "#0b2545", ink: "#f3ead8", accent: "#c9a227" }, service: "host", kind: "table", cuisine: "Steak & seafood", price: "$$$$", opened: "2025", open: 17, close: [22, 23], seats: 260, turn: 95, util: .95,
+  { id: "captains-table", hot: 1.3, lux: true, curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Clipper", name: "The Captain’s Table", font: "Cinzel:700", col: "#0b2545",
+    theme: { bg: "#0b2545", ink: "#f3ead8", accent: "#c9a227" }, service: "host", kind: "table", cuisine: "Steak & seafood", price: "$$$$", opened: "2025", open: 17, close: [23, 23], seats: 420, turn: 95, util: .95,
     desc: [
       "The Harbor's flagship restaurant sits inside a full-size replica of a 19th-century clipper ship docked in the middle of the lagoon. Guests are seated by a host and dine below deck among brass lanterns, polished teak and the ship's original-style rigging.",
       "Dry-aged steaks, whole Maine lobster and a towering raw bar make it the most upscale table at Elemental Jacksonville. Dress is smart casual."
@@ -672,7 +672,7 @@ dining: [
       { group: "Omakase & Dessert", items: [["Nobu Omakase", "Chef's tasting menu, per guest", 185], ["Bento Box", "Chocolate fondant, green tea ice cream", 16], ["Mochi Trio", "Matcha, mango and strawberry", 12]] }
     ] },
   { id: "hard-rock-cafe", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "Hard Rock Cafe", font: "Oswald:600", col: "#1b1b1b", brand: true,
-    theme: { bg: "#151515", ink: "#f4f4f4", accent: "#d4a017" }, service: "qr", kind: "table", cuisine: "American", price: "$$", opened: "2025", open: 11, close: [23, 24], seats: 600, turn: 55, util: .92,
+    theme: { bg: "#151515", ink: "#f4f4f4", accent: "#d4a017" }, service: "qr", kind: "table", cuisine: "American", price: "$$", opened: "2025", open: 11, close: [23, 24], seats: 650, turn: 55, util: .92,
     desc: ["Three floors of rock memorabilia built into the hull of an old steel freighter, with a stage for live bands every night. Grab a table, scan to order."],
     menu: [
       { group: "Starters", items: [["Classic Nachos", "Cheese, jalapeños, pico, sour cream", 18.95], ["Wings", "Buffalo or barbecue, ten", 19.95], ["Onion Ring Tower", "Beer-battered rings, chipotle ranch", 14.95], ["Tupelo Chicken Tenders", "Honey mustard, barbecue sauce", 17.95], ["Moxie Mac Bites", "Fried mac and cheese, marinara", 13.95]] },
@@ -681,7 +681,7 @@ dining: [
       { group: "Sweets & Drinks", items: [["Hot Fudge Brownie", "Warm brownie, vanilla ice cream, hot fudge, whipped cream", 12.95], ["New York Cheesecake", "Strawberry sauce", 11.95], ["Milkshake", "Chocolate, vanilla or strawberry", 9.95], ["Hurricane", "21+", 15.95], ["Rock Star Lemonade", "Fresh lemonade with strawberry or mango", 6.95]] }
     ] },
   { id: "cheesecake-factory", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "The Cheesecake Factory", font: "Playfair Display:700", col: "#6b3e26", brand: true,
-    theme: { bg: "#fbf3e6", ink: "#3b2414", accent: "#8a5a2b" }, service: "qr", kind: "table", cuisine: "American", price: "$$", opened: "2025", open: 11, close: [23, 24], seats: 520, turn: 60, util: .9,
+    theme: { bg: "#fbf3e6", ink: "#3b2414", accent: "#8a5a2b" }, service: "qr", kind: "table", cuisine: "American", price: "$$", opened: "2025", open: 11, close: [23, 24], seats: 320, turn: 60, util: .9,
     desc: ["A two-level dining room with a wraparound deck over the water and the famous giant menu. Grab a table, scan to order."],
     menu: [
       { group: "Small Plates & Snacks", items: [["Avocado Egg Rolls", "Avocado, sun-dried tomato, cilantro, tamarind-cashew dip", 15.95, "sig"], ["Fried Mac & Cheese", "Crisp mac and cheese balls, marinara", 13.95], ["Crispy Brussels Sprouts", "Bacon, lemon, parmesan", 11.95], ["Buffalo Blasts", "Spicy chicken and cheese bites, blue cheese", 15.95], ["Factory Nachos", "Cheese, black beans, jalapeños, guacamole, sour cream", 16.95]] },
@@ -742,16 +742,16 @@ dining: [
       { group: "Small Plates", items: [["Truffle Fries", "Parmesan, white truffle oil", 12], ["Tuna Crudo", "Citrus, chili, olive oil", 19], ["Wagyu Sliders", "Three", 21], ["Shrimp Tacos", "Two", 17], ["Charcuterie Board", "Cured meats, cheeses, honeycomb, crostini", 26]] },
       { group: "Zero-Proof", items: [["Garden Spritz", "Cucumber, elderflower, soda", 9], ["Citrus Tonic", "Grapefruit, rosemary, tonic", 8]] }
     ] },
-  { id: "rum-room", curve: "bar", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "The Rum Room", font: "Kaushan Script", col: "#065f46",
-    theme: { bg: "#0e2a22", ink: "#f2ece0", accent: "#f2a93b" }, service: "qr", kind: "bar", cuisine: "Tiki bar", price: "$$", opened: "2025", open: 15, close: [26, 26], seats: 160, turn: 60, util: .88,
-    desc: ["A shipwrecked tiki bar in the hold of a sunken galleon, with storms that roll through the room every half hour. Find a seat and scan to order. 21+ after 9 PM, open until 2 AM."],
+  { id: "krakens-cove", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Kraken’s Cove", font: "Pirata One", col: "#0f5e6e",
+    theme: { bg: "#06303a", ink: "#eafcff", accent: "#ff8a3d" }, service: "qr", kind: "table", cuisine: "Family & teen hangout", price: "$$", opened: "2026", open: 11, close: [23, 24], seats: 380, turn: 50, util: .9,
+    desc: ["An Elemental original built for kids and teens, in the flooded hold of a ship that a giant kraken has wrapped itself around. Tentacles move through the dining room, a storm rolls in every 30 minutes, and every table has a screen for trivia and treasure hunts against the rest of the room.",
+      "Big shareable pizzas, loaded fries, burgers and towering milkshakes, plus a teen lounge in the back with arcade games and booths. Find a seat and scan to order. It replaced The Rum Room in 2026."],
     menu: [
-      { group: "Tiki Classics", items: [["Mai Tai", "Aged rum, orgeat, lime, curaçao", 15, "sig"], ["Painkiller", "Rum, pineapple, orange, coconut, nutmeg", 14], ["Zombie", "Limit two", 16], ["Jungle Bird", "Dark rum, Campari, pineapple, lime", 14], ["Navy Grog", "Rum, grapefruit, honey, lime", 15]] },
-      { group: "Rum Flights", items: [["Caribbean Flight", "Three pours", 22], ["Aged Rum Flight", "Three pours", 28]] },
-      { group: "Bites", items: [["Coconut Shrimp", "Coconut crust, sweet chili mango sauce", 14], ["Kalua Pork Sliders", "Smoked pork, pineapple slaw", 15], ["Spam Musubi", "Grilled Spam, rice, nori, teriyaki", 9], ["Pineapple Fried Rice", "Served in half a pineapple", 13]] },
-      { group: "No Rum", items: [["Virgin Piña Colada", "Pineapple, coconut, no rum", 8], ["Passion Fruit Cooler", "Passion fruit, lime, soda", 7]] }
-    ] }
-,
+      { group: "Share Plates", items: [["Kraken Fries", "Loaded with cheese sauce, bacon and ranch, enough for four", 16, "sig"], ["Treasure Chest Nachos", "Chips, queso, chicken, salsa, guac", 17], ["Mozzarella Sticks", "Marinara", 12], ["Boneless Wings", "Buffalo, BBQ or honey garlic", 15]] },
+      { group: "Big Eats", items: [["Captain's Cheeseburger", "Double patty, cheddar, pickles, special sauce, fries", 18], ["Shipwreck Pizza", "16-inch, pepperoni, sausage, peppers, onions", 26], ["Cheese Pizza", "16-inch", 22], ["Crispy Chicken Sandwich", "Pickles, honey mustard, fries", 16], ["Mac & Cheese Bowl", "Topped with crushed cheese crackers", 14]] },
+      { group: "Kids", items: [["Chicken Tenders", "With fries or fruit", 11], ["Mini Burgers", "Two sliders and fries", 11], ["Kids Pizza", "Personal cheese pizza", 10]] },
+      { group: "Shakes & Drinks", items: [["Ink Shake", "Black cookies-and-cream shake with a candy tentacle", 12, "sig"], ["Treasure Shake", "Strawberry, gold sprinkles, cotton candy", 12], ["Ocean Slushie", "Blue raspberry, glows under the lights", 8], ["Fountain Soda", "Free refills", 5]] }
+    ] },
   { id: "bubba-gump", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Bubba Gump Shrimp Co.", font: "Oswald:600", col: "#1d5f8a", brand: true, close: [23, 24],
     theme: { bg: "#f1f7fb", ink: "#12283a", accent: "#1d5f8a" }, service: "qr", kind: "table", cuisine: "Seafood", price: "$$", opened: "2025", open: 11, seats: 380, turn: 55, util: .9,
     desc: ["Shrimp every way you can think of, in a shrimp-boat dock house with a deck right on the lagoon. Grab a table, scan to order."],
@@ -761,7 +761,7 @@ dining: [
       { group: "Sweets & Drinks", items: [["Strawberry Shortcake", "Fresh strawberries, whipped cream", 10.99], ["Chocolate Chip Cookie Sundae", "Warm skillet cookie, vanilla ice cream", 10.99], ["Lemonade", "Souvenir cup", 7.99]] }
     ] },
   { id: "margaritaville", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "Jimmy Buffett’s Margaritaville", font: "Kaushan Script", col: "#0e8f8a", brand: true, close: [24, 26],
-    theme: { bg: "#effaf8", ink: "#103a38", accent: "#0e8f8a" }, service: "qr", kind: "table", cuisine: "Island American", price: "$$", opened: "2025", open: 11, seats: 520, turn: 60, util: .9,
+    theme: { bg: "#effaf8", ink: "#103a38", accent: "#0e8f8a" }, service: "qr", kind: "table", cuisine: "Island American", price: "$$", opened: "2025", open: 11, seats: 720, turn: 60, util: .9,
     desc: ["A three-level island party with a volcano that erupts margaritas, live music every night and dancing late. Grab a table, scan to order. Stays open until 2 AM on Fridays and Saturdays."],
     menu: [
       { group: "Island Eats", items: [["Cheeseburger in Paradise", "American cheese, lettuce, tomato, Heinz 57", 19.99, "sig"], ["Jerk Chicken Bowl", "Jerk chicken, rice and beans, mango salsa", 21.49], ["Fish Tacos", "Crisp fish, cabbage, chipotle cream, rice and beans", 19.99], ["Volcano Nachos", "Chips, queso, jalapeños, pico, sour cream", 18.49], ["Coconut Shrimp", "Coconut crust, sweet chili mango sauce", 19.49], ["Key West Chicken Sandwich", "Grilled chicken, key lime mayo, avocado", 18.49]] },
@@ -769,7 +769,7 @@ dining: [
       { group: "Dessert", items: [["Key Lime Pie", "Graham crust, toasted meringue", 9.99], ["Chocolate Volcano", "Molten chocolate cake, vanilla ice cream", 10.49]] }
     ] },
   { id: "fogo", hot: 1.0, curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · Lighthouse Point", name: "Fogo de Chão", font: "Cinzel:700", col: "#7a1f1f", brand: true, close: [22, 23],
-    theme: { bg: "#1f1111", ink: "#f6ece4", accent: "#d9a35b" }, service: "host", kind: "table", cuisine: "Brazilian steakhouse", price: "$$$$", opened: "2025", open: 11.5, seats: 300, turn: 95, util: .93,
+    theme: { bg: "#1f1111", ink: "#f6ece4", accent: "#d9a35b" }, service: "host", kind: "table", cuisine: "Brazilian steakhouse", price: "$$$$", opened: "2025", open: 12, seats: 500, turn: 95, util: .93,
     desc: ["A Brazilian churrascaria where gaucho chefs carve fire-roasted meats tableside until you flip your card to red. Guests are seated by a host."],
     menu: [
       { group: "Full Churrasco", items: [["Full Churrasco Experience", "Unlimited tableside meats and the Market Table, per guest", 64.95, "sig"], ["Lunch Churrasco", "Weekdays until 3 PM", 44.95], ["Market Table Only", "Salads, cheeses, cured meats, feijoada", 34.95]] },
@@ -777,8 +777,8 @@ dining: [
       { group: "Add-ons", items: [["Wagyu Ribeye", "Carved tableside", 39], ["Seafood Tower", "Lobster, shrimp, crab, oysters", 79], ["Lobster Tail", "Cold-water tail, drawn butter", 29]] },
       { group: "Dessert & Drinks", items: [["Papaya Cream", "Fresh papaya blended with vanilla ice cream, cassis", 11], ["Tres Leches", "Three-milk sponge cake", 12], ["Caipirinha", "21+", 15]] }
     ] },
-  { id: "saltwater", hot: 0.95, curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Saltwater Oyster House", font: "Playfair Display:700", col: "#244c5a", close: [22, 23],
-    theme: { bg: "#f2f6f7", ink: "#12262d", accent: "#244c5a" }, service: "host", kind: "table", cuisine: "Oysters & seafood", price: "$$$", opened: "2025", open: 16, seats: 180, turn: 75, util: .93,
+  { id: "saltwater", hot: 0.95, curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Saltwater Oyster House", font: "Playfair Display:700", col: "#244c5a", close: [23, 23],
+    theme: { bg: "#f2f6f7", ink: "#12262d", accent: "#244c5a" }, service: "host", kind: "table", cuisine: "Oysters & seafood", price: "$$$", opened: "2025", open: 15, seats: 180, turn: 75, util: .93,
     desc: ["An Elemental original in a white-tiled fish market at the end of the docks. Oysters from both coasts, whole fish and an ice-cold martini bar. Seated by a host."],
     menu: [
       { group: "Raw Bar", items: [["Oyster Dozen", "Chef's mix of six varieties", 39, "sig"], ["Shrimp Cocktail", "Jumbo shrimp, cocktail sauce", 21], ["Crudo of the Day", "Chef's pick from the morning catch", 24], ["Littleneck Clams", "Half dozen", 18]] },
@@ -864,29 +864,29 @@ dining: [
 
 /* Elemental Harbor shops: mostly big-name brands, plus a few Elemental stores */
 shops: [
-  { id: "emporium", name: "Elemental Harbor Emporium", font: "Cinzel:700", col: "#0b2545", cat: "Elemental", elemental: true, sig: true, desc: "The biggest Elemental store at the resort, two decks inside a converted cargo warehouse. Park merch, ride collectibles, Harbor exclusives and the full Elemental apparel line." },
-  { id: "shipwright", name: "Shipwright Supply Co.", font: "Rye", col: "#7c4a1e", cat: "Elemental", elemental: true, desc: "Elemental's nautical line: captain hats, rope bracelets, harbor sweatshirts, ship-in-a-bottle kits and brass keepsakes." },
-  { id: "chart-house", name: "The Chart House Gallery", font: "Playfair Display:700", col: "#334155", cat: "Elemental", elemental: true, desc: "Limited-edition art prints, concept art and signed pieces from Elemental's designers, plus custom framing." },
-  { id: "harbor-mercantile", name: "Harbor Mercantile", font: "Rye", col: "#9a3412", cat: "Gifts", elemental: true, desc: "The Harbor's main souvenir shop: postcards, magnets, snow globes of the clipper ship, Harbor mugs, sweatshirts and plush." },
-  { id: "lighthouse-gifts", name: "Lighthouse Gifts", font: "Cinzel:700", col: "#b23a3a", cat: "Gifts", elemental: true, desc: "Inside the base of the lighthouse: lighthouse lamps, keychains, ornaments and Harbor Lights night-light souvenirs." },
-  { id: "captains-keepsakes", name: "Captain’s Keepsakes", font: "Playfair Display:700", col: "#6b4a1f", cat: "Gifts", elemental: true, desc: "Ship models, brass compasses, spyglasses, captain's hats and nautical décor to take home." },
-  { id: "message-bottle", name: "Message in a Bottle", font: "Kaushan Script", col: "#0f766e", cat: "Gifts", desc: "Fill a bottle with colored sand and a handwritten note, or get any souvenir engraved while you wait." },
-  { id: "sea-glass", name: "The Sea Glass Shop", font: "Josefin Sans:600", col: "#2c7a8c", cat: "Gifts", desc: "Handmade sea glass jewelry, Florida artisan pieces, candles and coastal home goods." },
-  { id: "dockside-sundries", name: "Dockside Sundries", font: "Bebas Neue", col: "#475569", cat: "Gifts", desc: "Sunscreen, ponchos, snacks, cold drinks, phone chargers and last-minute Harbor souvenirs." },
-  { id: "louis-vuitton", name: "Louis Vuitton", font: "Cormorant SC:700", col: "#5b4636", cat: "Luxury", desc: "Leather goods, travel trunks and ready-to-wear." },
-  { id: "rolex", name: "Rolex", font: "Cormorant SC:700", col: "#0d4d2f", cat: "Luxury", desc: "Official Rolex boutique." },
-  { id: "tiffany", name: "Tiffany & Co.", font: "Cormorant SC:700", col: "#0abab5", cat: "Luxury", desc: "Jewelry, watches and gifts." },
-  { id: "apple", name: "Apple", font: "Josefin Sans:600", col: "#3a3a3c", cat: "Tech & Toys", desc: "iPhone, Mac, accessories and the Genius Bar." },
-  { id: "lego", name: "LEGO Store", font: "Bebas Neue", col: "#d01012", cat: "Tech & Toys", desc: "Sets, the Pick a Brick wall and a giant LEGO tall ship in the window." },
-  { id: "build-a-bear", name: "Build-A-Bear Workshop", font: "Chewy", col: "#c2185b", cat: "Tech & Toys", desc: "Make your own bear, with a Harbor sailor outfit you can only get here." },
-  { id: "vineyard-vines", name: "vineyard vines", font: "Josefin Sans:600", col: "#1f4e8c", cat: "Fashion", desc: "Coastal clothing that fits right in at the Harbor." },
-  { id: "sperry", name: "Sperry", font: "Oswald:600", col: "#6b4423", cat: "Fashion", desc: "Boat shoes and deck shoes." },
-  { id: "lululemon", name: "lululemon", font: "Josefin Sans:600", col: "#b71c1c", cat: "Fashion", desc: "Athletic wear and accessories." },
-  { id: "nike", name: "Nike", font: "Oswald:600", col: "#111111", cat: "Fashion", desc: "Shoes, apparel and gear." },
-  { id: "ray-ban", name: "Ray-Ban", font: "Kaushan Script", col: "#8b1a1a", cat: "Fashion", desc: "Sunglasses for Florida sun." },
-  { id: "pandora", name: "Pandora", font: "Cormorant SC:700", col: "#7a5c61", cat: "Fashion", desc: "Charms, bracelets and rings, with Elemental Harbor charms." },
-  { id: "sephora", name: "Sephora", font: "Josefin Sans:700", col: "#111111", cat: "Beauty & Sweets", desc: "Makeup, skincare and fragrance." },
-  { id: "itsugar", name: "IT’SUGAR", font: "Chewy", col: "#e91e63", cat: "Beauty & Sweets", desc: "Three floors of candy, giant gummies and sweets." }
+  { id: "emporium", cap: 600, name: "Elemental Harbor Emporium", font: "Cinzel:700", col: "#0b2545", cat: "Elemental", elemental: true, sig: true, desc: "The biggest Elemental store at the resort, two decks inside a converted cargo warehouse. Park merch, ride collectibles, Harbor exclusives and the full Elemental apparel line." },
+  { id: "shipwright", cap: 120, name: "Shipwright Supply Co.", font: "Rye", col: "#7c4a1e", cat: "Elemental", elemental: true, desc: "Elemental's nautical line: captain hats, rope bracelets, harbor sweatshirts, ship-in-a-bottle kits and brass keepsakes." },
+  { id: "chart-house", cap: 80, name: "The Chart House Gallery", font: "Playfair Display:700", col: "#334155", cat: "Elemental", elemental: true, desc: "Limited-edition art prints, concept art and signed pieces from Elemental's designers, plus custom framing." },
+  { id: "harbor-mercantile", cap: 220, name: "Harbor Mercantile", font: "Rye", col: "#9a3412", cat: "Gifts", elemental: true, desc: "The Harbor's main souvenir shop: postcards, magnets, snow globes of the clipper ship, Harbor mugs, sweatshirts and plush." },
+  { id: "lighthouse-gifts", cap: 90, name: "Lighthouse Gifts", font: "Cinzel:700", col: "#b23a3a", cat: "Gifts", elemental: true, desc: "Inside the base of the lighthouse: lighthouse lamps, keychains, ornaments and Harbor Lights night-light souvenirs." },
+  { id: "captains-keepsakes", cap: 100, name: "Captain’s Keepsakes", font: "Playfair Display:700", col: "#6b4a1f", cat: "Gifts", elemental: true, desc: "Ship models, brass compasses, spyglasses, captain's hats and nautical décor to take home." },
+  { id: "message-bottle", cap: 60, name: "Message in a Bottle", font: "Kaushan Script", col: "#0f766e", cat: "Gifts", desc: "Fill a bottle with colored sand and a handwritten note, or get any souvenir engraved while you wait." },
+  { id: "sea-glass", cap: 70, name: "The Sea Glass Shop", font: "Josefin Sans:600", col: "#2c7a8c", cat: "Gifts", desc: "Handmade sea glass jewelry, Florida artisan pieces, candles and coastal home goods." },
+  { id: "dockside-sundries", cap: 80, name: "Dockside Sundries", font: "Bebas Neue", col: "#475569", cat: "Gifts", desc: "Sunscreen, ponchos, snacks, cold drinks, phone chargers and last-minute Harbor souvenirs." },
+  { id: "louis-vuitton", cap: 60, name: "Louis Vuitton", font: "Cormorant SC:700", col: "#5b4636", cat: "Luxury", desc: "Leather goods, travel trunks and ready-to-wear." },
+  { id: "rolex", cap: 35, name: "Rolex", font: "Cormorant SC:700", col: "#0d4d2f", cat: "Luxury", desc: "Official Rolex boutique." },
+  { id: "tiffany", cap: 60, name: "Tiffany & Co.", font: "Cormorant SC:700", col: "#0abab5", cat: "Luxury", desc: "Jewelry, watches and gifts." },
+  { id: "apple", cap: 300, close: 22, name: "Apple", font: "Josefin Sans:600", col: "#3a3a3c", cat: "Tech & Toys", desc: "iPhone, Mac, accessories and the Genius Bar." },
+  { id: "lego", cap: 250, name: "LEGO Store", font: "Bebas Neue", col: "#d01012", cat: "Tech & Toys", desc: "Sets, the Pick a Brick wall and a giant LEGO tall ship in the window." },
+  { id: "build-a-bear", cap: 120, close: 22, name: "Build-A-Bear Workshop", font: "Chewy", col: "#c2185b", cat: "Tech & Toys", desc: "Make your own bear, with a Harbor sailor outfit you can only get here." },
+  { id: "vineyard-vines", cap: 90, name: "vineyard vines", font: "Josefin Sans:600", col: "#1f4e8c", cat: "Fashion", desc: "Coastal clothing that fits right in at the Harbor." },
+  { id: "sperry", cap: 70, name: "Sperry", font: "Oswald:600", col: "#6b4423", cat: "Fashion", desc: "Boat shoes and deck shoes." },
+  { id: "lululemon", cap: 110, name: "lululemon", font: "Josefin Sans:600", col: "#b71c1c", cat: "Fashion", desc: "Athletic wear and accessories." },
+  { id: "nike", cap: 200, name: "Nike", font: "Oswald:600", col: "#111111", cat: "Fashion", desc: "Shoes, apparel and gear." },
+  { id: "ray-ban", cap: 50, close: 22, name: "Ray-Ban", font: "Kaushan Script", col: "#8b1a1a", cat: "Fashion", desc: "Sunglasses for Florida sun." },
+  { id: "pandora", cap: 60, name: "Pandora", font: "Cormorant SC:700", col: "#7a5c61", cat: "Fashion", desc: "Charms, bracelets and rings, with Elemental Harbor charms." },
+  { id: "sephora", cap: 180, name: "Sephora", font: "Josefin Sans:700", col: "#111111", cat: "Beauty & Sweets", desc: "Makeup, skincare and fragrance." },
+  { id: "itsugar", cap: 260, name: "IT’SUGAR", font: "Chewy", col: "#e91e63", cat: "Beauty & Sweets", desc: "Three floors of candy, giant gummies and sweets." }
 ],
 harbor: {
   opened: "2025", where: "Just south of Elemental Lands, right outside the parking lot",
@@ -1122,10 +1122,10 @@ districts: [
     tagline: "Dining, shops and nightlife",
     desc: ["Elemental Harbor is the resort's CityWalk: a huge waterfront district of restaurants, bars, gift shops, nightlife and fountain shows, with futuristic architecture inspired by luxury coastal cities. It's free to walk around, no park ticket needed.", "The Mariner hotel sits right on the lagoon. Full dining and shop listings are coming soon."] },
   { id: "vallee", name: "Vallée Reserve Elemental Jacksonville", font: "Cormorant SC:700", opened: "2013", scene: "earth", tagline: "Luxury golf and the Range",
-    cap: 2400, course: { open: 7, golfers: 300 }, range: { open: 10, close: 24, daily: 3200, bays: 120 },
+    cap: 4000, course: { open: 7, golfers: 360 }, range: { open: 10, close: 24, daily: 5600, bays: 180 },
     prices: [["The Course", "18 holes with cart", "$295 to $425"], ["The Range bays", "Per bay per hour, up to 6 players", "$95 to $160"], ["The Lounge", "Steaks, sushi and a full bar on the deck", "$$$$"]],
     desc: ["A luxury golf club and a high-end take on Topgolf. The championship course opens at 7 AM and the last tee time is 30 minutes before sunset. The Range, three decks of climate-controlled hitting bays with food and drink brought to your bay, opens at 10 AM and runs until midnight.",
-      "It's very expensive, so it mostly draws the richest resort guests and a lot of people who aren't staying at the resort at all. It holds a lot of people, which helps spread out the evening crowds when Elemental Harbor gets full. Originally opened in 2013 and rebranded in 2019 with the creation of the Vallée Reserve brand."] },
+      "It's very expensive, so it mostly draws the richest resort guests and a lot of people who aren't staying at the resort at all. It holds a lot of people, which helps spread out the evening crowds when Elemental Harbor gets full. It holds about 4,000 people across the course, the Range and the Lounge. Originally opened in 2013 and rebranded in 2019 with the creation of the Vallée Reserve brand."] },
   { id: "horror", name: "Elemental Horror Nights", font: "Permanent Marker", opened: "Annual", scene: "fire", seasonal: "horror",
     desc: ["An annual after-hours Halloween event held during September and October, with scare zones, specialty food, live entertainment, and no fewer than ten haunted houses each year. It is one of the resort's most popular seasonal offerings and draws visitors from around the world.", "Separate ticket required. Element Fire closes at 5 PM on event nights."] }
 ],

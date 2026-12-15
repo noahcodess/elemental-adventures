@@ -712,17 +712,28 @@ function harborCloseOf(c){const n=nightOf(c);if(harborLateNight(n))return 27;con
 function harborHours(c){const n=nightOf(c),dow=dowOf(n.y,n.m,n.d),late=dow===5||dow===6;return {open:11,close:harborCloseOf(c),shops:[11,late?24:23],luxury:[11,22]}}
 function venueClose(r,c){const n=nightOf(c),dow=dowOf(n.y,n.m,n.d),own=Array.isArray(r.close)?r.close[dow===5||dow===6?1:0]:(r.close==null?24:r.close);
   if(r.park!=="harbor")return own;const hc=harborCloseOf(c);
-  return (r.curve==="bar"||r.curve==="club")&&own>=26?hc:Math.min(own,hc)}   // bars and the club stay until the Harbor closes
+  if(r.curve==="club")return hc;                                       // Mainsail runs right up to closing
+  if(r.curve==="bar"&&own>=25)return barLateNight(n)?hc:hc-.5;         // bars stop 30 minutes before the Harbor closes, except on big nights
+  return Math.min(own,hc)}
+// The 10 to 15 big nights a year when the bars stay open right until the Harbor closes
+function barLateNight(n){if(harborLateNight(n))return true;const m=n.m,d=n.d,dow=dowOf(n.y,n.m,n.d);
+  if((m===2&&d===14)||(m===3&&d===17)||(m===5&&d===5)||(m===7&&d===3)||(m===12&&d===30))return true;
+  if(m===11&&dow===3&&d>=21&&d<=27)return true;                          // the night before Thanksgiving
+  if(dow===0&&((m===5&&d>=24&&d<=30)||(m===9&&d>=1&&d<=6)))return true;   // Sundays of Memorial Day and Labor Day weekends
+  return false}
 // Shop busyness: 0 not busy, 1 a little busy, 2 busy, 3 packed
 const SHOP_PULL={Luxury:.45,Elemental:1.2,Gifts:1,"Tech & Toys":1.1,Fashion:.8,"Beauty & Sweets":1.05};
 function harborNow(c){const P=POP_ON&&c.h>=6?popDay(dayIndex(c)):null;return P?P.series.harbor[slotOf(Math.floor(c.h*4)/4)]:harborGuests(c)}
-function shopBusy(sh,c){const g=harborNow(c),pull=(sh.sig?1.45:1)*(SHOP_PULL[sh.cat]||1)*(.85+.3*smoothNoise("shop|"+sh.id,dayIndex(c)*96+slotOf(c.h)));
-  const x=g/HARBOR_CAP*pull/.62;return x<.28?0:x<.55?1:x<.85?2:3}
+function shopLoad(sh,c){const g=harborNow(c),pull=(sh.sig?1.45:1)*(SHOP_PULL[sh.cat]||1)*(.85+.3*smoothNoise("shop|"+sh.id,dayIndex(c)*96+slotOf(c.h)));
+  const x=g/HARBOR_CAP*pull/.62,cap=sh.cap||100;return {l:x<.28?0:x<.55?1:x<.85?2:3,n:Math.round(Math.min(cap,cap*Math.min(1,x)*.92)),cap}}
+function shopBusy(sh,c){return shopLoad(sh,c).l}
 function venueOpen(r,h,c){const cl=c?venueClose(r,c):(Array.isArray(r.close)?r.close[0]:r.close==null?24:r.close);return h<3?(cl>24&&h<cl-24):(h>=r.open&&h<Math.min(cl,24.01)||cl>24&&h>=r.open)}
 /* Reservations-only nights: on the most popular nights the seated restaurants stop taking walk-ups from
    5 PM. It comes from how hungry the Harbor will be after the parks (crowd level, weekends, holidays)
    and how in-demand each restaurant is; The Captain's Table is the hardest table to get. */
+function dinePeople(r,c){const d=dineDay(r,c),s=slotOf(c.h);return {n:d.occ?d.occ[s]||0:0,cap:r.seats}}
 function resvOnly(r,c){const n=nightOf(c),dem=harborNight(c)*(r.hot||1),hol=crowdFor(n.y,n.m,n.d).hol;
+  if(r.lux)return rnd("resv|"+r.id+"|"+keyOf(n))<(usHoliday(n.y,n.m,n.d)?.55:.02);
   const p=Math.max(0,Math.min(.95,(dem-1.1)*1.3+(hol?.15:0)));return rnd("resv|"+r.id+"|"+keyOf(n))<p}
 const dineCache={};
 function closeOf(r,c,hours){return r.ownHours?venueClose(r,c):r.close==null?hours.close:Math.min(r.close,hours.close)}
@@ -732,20 +743,23 @@ function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cache
   const HP=harbor&&POP_ON?popDay(di):null;
   const perSlot=r.seats/(r.turn/15),curve=r.id==="maple-ridge"||r.curve==="brunch"?BRUNCH:MEAL;  // guests seated per 15 minutes
   const ref=harbor?9000:TUNING.parks[park.id].avg*(SOCAL?.95:.95*31000/(JAX&&park.id==='beta'?15000:33000));   // keeps restaurant waits where they were when attendance was retuned                                           // guests around at lunch on an average day
-  const pull=r.util*(r.holPull&&hol?r.holPull[hol]:1);
+  let pull=r.util*(r.holPull&&hol?r.holPull[hol]:1);
+  // a huge luxury room: plenty of people look, far fewer pay. Busy on holidays, otherwise rarely full
+  if(r.lux)pull*=hol?1.05:Math.min(.85,.42+.3*Math.max(0,harborNight(c)-.8));
   const cap=r.holCap&&hol?r.holCap[hol]:45,patience=r.holCap&&hol?40:20;    // minutes before most people walk away
-  const out=[];let q=0;
+  const out=[],occ=new Array(96).fill(0),hist=[],span=Math.max(1,Math.round(r.turn/15));let q=0;
   for(let s=0;s<96;s++){const h=s/4;
-    if(harbor?!venueOpen(r,h,c):(h<r.open||h>=closeOf(r,c,hours))){q=0;out.push(null);continue}
+    if(harbor?!venueOpen(r,h,c):(h<r.open||h>=closeOf(r,c,hours))){q=0;hist.length=0;out.push(null);continue}
     const g=harbor?harborGuests(c,h):r.ownHours?Math.max(guests(park,c,h).now,ref*.3):guests(park,c,h).now,w=wxDay(di)[s];
     const hPop=harbor&&HP&&h>=11&&h<24?Math.pow(Math.max(.2,HP.series.harbor[s]/Math.max(300,harborGuests(c,h))),.85)*1.3:1;   // more people at the Harbor, longer waits
     let arr=harbor?perSlot*pull*harborNight(c)*interp(HCURVE[r.curve||"dine"],h<3?h+24:h)*hPop*(w&&w.rain>=1?1.1:1)*(1+.1*smoothNoise(r.id,di*96+s)):perSlot*pull*Math.pow(g/ref,.75)*interp(curve,h)*(w&&w.rain>=1?1.12:1)*(1+.1*smoothNoise(r.id,di*96+s));
     const wait0=q/perSlot*15;arr*=Math.max(.3,1-Math.max(0,wait0-patience*.5)/patience); // long lines turn people away
     q=Math.max(0,q+arr-perSlot);
-    const rho=Math.min(1,(arr+Math.min(q,perSlot))/perSlot);
+    const rho=Math.min(1,(arr+Math.min(q,perSlot))/perSlot);hist.push(rho);if(hist.length>span)hist.shift();
+    occ[s]=Math.round(r.seats*Math.min(1,hist.reduce((a,b)=>a+b,0)/span)*(q>0?1:.94));   // people seated right now
     const lo=SOCAL?.5:.32,seat=harbor||r.bigHall?(rho<.8?0:10*Math.min(1,(rho-.8)/.2)):rho<lo?0:4+8*Math.min(1,(rho-lo)/(1-lo));  // a huge hall almost always has an open table                       // hunting for an open table
-    out.push(harbor&&r.service==="host"&&rho>=.98&&q>perSlot*.5?-1:Math.min(cap,seat+q/perSlot*15))}  // -1: booked solid
-  return dineCache[ck]=out;
+    out.push(harbor&&r.service==="host"&&(!r.lux||hol)&&rho>=.98&&q>perSlot*.5?-1:Math.min(cap,seat+q/perSlot*15))}  // -1: booked solid
+  out.occ=occ;return dineCache[ck]=out;
 }
 function diningStatus(r,c){
   if(r.park==="harbor"){const h=c.h,cl=venueClose(r,c),clTxt=cl>=24?cl-24:cl;
@@ -926,7 +940,7 @@ function popDay(di){
       a.offLunch=a.hotel==null&&!local&&R()<.05;                          // a drive into downtown DeLand for lunch
       a.hop=!local&&R()<.09;
       a.harbor=R()<pr.harbor;a.tol=pr.tol*(.75+R()*.5)}
-    a.rich=a.hotel!=null?R()<(hotels[a.hotel].tier==="Deluxe"?.3:.05):R()<.04;
+    a.rich=a.hotel!=null?R()<(hotels[a.hotel].tier==="Deluxe"?.42:.08):R()<.06;
     return a};
   parks.forEach(p=>{const n=Math.round(P[p.id].day/W);for(let i=0;i<n;i++)A.push(mk(p.id))});
   // hotel guests with no park today: pool days, DeLand, the Harbor
@@ -945,7 +959,7 @@ function popDay(di){
   const posted=new Float64Array(NR),zoneS=[0,1,2].map(()=>new Array(96).fill(0));
   const areaOf=r=>r.area,profRide=PROFILES.map(pr=>rides.map(r=>Math.pow((pr.thr*(r.thr||2)+pr.fam*(r.fam||3))/5,1.6)));
   const ridesBy={};parks.forEach(p=>ridesBy[p.id]=rides.map((r,i)=>r.park===p.id?i:-1).filter(i=>i>=0));
-  const exitPark=(a,t)=>{a.loc="transit";a.until=t+a.trip+.05;a.next=a.harbor&&t<23?(a.rich&&R()<.4&&rvOpen(t+.5)?"reserve":"harbor"):a.hotel!=null?"hotel":"gone";a.left=1};
+  const exitPark=(a,t)=>{a.loc="transit";a.until=t+a.trip+.05;a.next=a.harbor&&t<23?(a.rich&&R()<.55&&rvOpen(t+.5)?"reserve":"harbor"):a.hotel!=null?"hotel":"gone";a.left=1};
   // the Harbor holds people at the gate when it's full; the ones with money head to Vallée Reserve instead
   const enterHarbor=(a,t,stay)=>{if((hc+1)*W>HARBOR_CAP){turned[Math.min(95,Math.floor(t*4))]+=W;
       if(a.rich&&rvOpen(t)&&(rc+1)<=rvCap){a.loc="reserve";rc++;a.leaveR=t+1.5+R()*1.5;a.until=t;return}
@@ -1047,7 +1061,7 @@ function popDay(di){
   // fill in any slot a ride was open but the tick logic missed (start of day)
   for(let i=0;i<NR;i++)for(let s=0;s<96;s++)if(op[i][s]>0&&wait[i][s]==null)wait[i][s]=5;
   const lzNext=new Array(96).fill(null);if(lz)for(let k=0;k<96;k++){const t=k/4;if(t<lz.open-.5||t>=lz.close)continue;for(let st=Math.max(lz.open,Math.ceil(t*2-1e-9)/2);st<lz.close-.74;st+=.5)if(lzOcc[Math.round(st*2)]+1<=lzCap*.97){lzNext[k]=st;break}}
-  const out={ck,W,agents:A.length,wait:{},series,parkIn,shows:{},fw,fwCancel,lz:{next:lzNext,cap:lz?lz.cap:0,booked:Array.from(lzOcc,x=>x*W)},turned,rph:{},zones:zoneS,hotelPeople:Math.round(hotelTotal),parkDay:{}};
+  const out={ck,W,agents:A.length,wait:{},series,parkIn,shows:{},fw,fwCancel,lz:{next:lzNext,cap:lz?lz.cap:0,booked:Array.from(lzOcc,x=>x*W)},turned,rph:{},zones:zoneS,hotelPeople:Math.round(hotelTotal),hotelRooms:hotels.reduce((a,h)=>a+rooms(h),0),hotelBooked:Math.round(hotels.reduce((a,h,i)=>a+hotelPeople[i]/PARTY_PER_ROOM,0)),partySize:PARTY_PER_ROOM,parkDay:{}};
   parks.forEach(p=>out.parkDay[p.id]=P[p.id].day);
   rides.forEach((r,i)=>{out.wait[r.id]=wait[i];out.rph[r.id]=Math.round(rph[i])});
   shows.forEach(x=>{if(!x.canceled)out.shows[x.key]={fill:x.fill,taken:x.taken*W,seats:x.seats}});
@@ -1060,7 +1074,7 @@ return {TUNING,RES,C,
   hash,rng,rnd,dowOf,shift,keyOf,dayIndex,fromIndex,clockIn,DOW,DOW1,MON,fmtTime,fmtShort,minsSince,dayName,slotOf,
   crowdFor,crowdLabel,crowdColor,horrorNight,hoursFor,
   wxDay,simDay,wxNow,condOf,wxBlock,wxReopen,alertsFor,alertsAt,alertBlock,feedAlerts,wxSource,feedLive,feedRows,feedError,LIVE,
-  weatherDay,retention,guests,daySummary,seasonOf,sunsetOf,harborGuests,harborHours,venueOpen,venueClose,harborNight,harborCloseOf,shopBusy,harborNow,HARBOR_CAP,newMult,hypeMult,ageDays,
+  weatherDay,retention,guests,daySummary,seasonOf,sunsetOf,harborGuests,harborHours,venueOpen,venueClose,harborNight,harborCloseOf,shopBusy,shopLoad,dinePeople,harborNow,HARBOR_CAP,rooms,newMult,hypeMult,ageDays,
   severeFor,maintFor,delaysFor,downIds,
   diningStatus,hotelOccupancy,showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,opStatus,parkOf,popDay,popNow,rphNow,POP_ON};
 }

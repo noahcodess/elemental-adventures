@@ -478,6 +478,26 @@ select{font:600 14px "Instrument Sans",sans-serif;height:38px;border-radius:12px
 @keyframes flagW{to{transform:skewY(-8deg) scaleX(.9)}}
 .dball{animation:ballR 2.4s cubic-bezier(.3,.6,.4,1) infinite}
 @keyframes ballR{0%{transform:translate(0,0)}60%{transform:translate(14px,4px)}100%{transform:translate(14px,4px)}}
+.pbar2{display:grid;gap:7px;margin:8px 0 4px;padding:11px 12px;border-radius:14px;background:var(--bg2)}
+.pb-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:600}
+.pb-top b{white-space:nowrap}.pb-top small{font-weight:600;color:var(--muted)}
+.pb-tr{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.pb-tr i{display:block;height:100%;border-radius:99px;animation:pbIn .8s cubic-bezier(.2,.8,.3,1) backwards;transform-origin:left}
+@keyframes pbIn{from{transform:scaleX(0)}}
+.closedc{margin-top:14px;padding:16px;border-radius:20px;background:var(--bg2);display:grid;gap:12px;animation:fade .4s backwards}
+.cc-h{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;color:#b8860b}
+.cc-ic .dart{width:56px;height:56px}
+.cc-h b{display:block;font-size:22px;line-height:1.1;letter-spacing:-.02em;color:#b8860b}
+.cc-h span{font-size:14px;color:var(--muted)}
+.cc-list{display:grid;gap:6px}
+.crow{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:11px 12px;border-radius:14px;background:var(--card);color:var(--ink)}
+.crow.sub{margin-left:14px}
+.crow>span:nth-child(2){display:grid;gap:2px;min-width:0}.crow b{font-size:15px}.crow small{font-size:12px;color:var(--muted)}
+.crow .bmeter{color:var(--bmc)}.crow em{font-style:normal;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.crow svg{width:16px;height:16px;color:var(--faint)}
+.crd{width:10px;height:10px;border-radius:50%}
+.crow.more b{font-size:14px;color:var(--muted)}
+.dstats .dsub{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
 .zones{display:grid;gap:10px;margin:14px 0 4px}
 .zone{padding:14px;border-radius:16px;background:var(--bg2);border-left:4px solid var(--zc);display:grid;gap:6px}
 .zone h4{margin:0;font-size:20px;line-height:1.1}
@@ -717,10 +737,10 @@ section .sh button{color:var(--sc2,var(--brand))}
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></section>
 
-<script src="data.js?v=75b287b5d0"></script>
-<script src="engine.js?v=75b287b5d0"></script>
-<script src="config.js?v=75b287b5d0"></script>
-<script src="live.js?v=75b287b5d0"></script>
+<script src="data.js?v=8d728ebaf4"></script>
+<script src="engine.js?v=8d728ebaf4"></script>
+<script src="config.js?v=8d728ebaf4"></script>
+<script src="live.js?v=8d728ebaf4"></script>
 <script>
 {
 "use strict";
@@ -963,7 +983,7 @@ function hubView(c){
   const dine=D.dining.filter(r=>r.park!=="harbor").map(r=>({r,d:Core.diningStatus(r,c)})),hcount=D.dining.filter(r=>r.park==="harbor").length;
   const ents=D.districts.filter(d=>!d.seasonal||hhnSeason(c));
   return '<div class="stag"><div class="hello"><h2>'+greet+'</h2><div class="sub">'+(late?"The parks are closed for the night. Here's what's still going on at Elemental Jacksonville.":"There's a lot for you to do today at Elemental Jacksonville.")+'</div>'+
-    '<div class="hchips"><button class="chip press" data-act="wx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+cr.color+'"></span>'+cr.label+'</span>'+alertChip(Core,c,"wx")+'</div>'+hoursCard(RES.parks.map(p=>parkHoursRow(p,hoursFor(p,c.y,c.m,c.d),parkStatus(p,c))))+'</div>'+picksSec(goodPicks(Core,D.rides,c),"data-ride",thumb)+
+    '<div class="hchips"><button class="chip press" data-act="wx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+cr.color+'"></span>'+cr.label+'</span>'+alertChip(Core,c,"wx")+'</div>'+hoursCard(RES.parks.map(p=>parkHoursRow(p,hoursFor(p,c.y,c.m,c.d),parkStatus(p,c))))+closedCard(c)+'</div>'+picksSec(goodPicks(Core,D.rides,c),"data-ride",thumb)+
     '<section class="sec-shows">'+sh("Shows","shows")+'<div class="rail">'+shows.map(({x,n})=>'<button class="hc press" data-show="'+x.id+'">'+cardArt(x,areaScene(x),n.tag)+'<span class="hcb"><b>'+esc(x.land)+'</b><span>'+x.length+' min'+(n.line?' · '+esc(n.line):'')+'</span></span></button>').join("")+'</div></section>'+
     '<section class="sec-dining">'+sh("Dining","dining")+'<div class="rail">'+dine.map(({r,d})=>'<button class="hc press" data-dine="'+r.id+'">'+cardArt(r,r.scene||areaScene(r),dineTag(d))+'<span class="hcb"><b>'+esc(r.cuisine)+'</b><span>'+r.price+' · '+(r.service==="host"?"Seated by a host":"Scan to order")+'</span></span></button>').join("")+
       '<button class="hc more press" data-to-harbor="1"><span class="hca">'+harborScene()+'<span class="ttl" style="font-family:Josefin Sans,system-ui,sans-serif;font-weight:600">Elemental Harbor</span></span><span class="hcb"><b>'+hcount+' more places to eat</b><span>Hard Rock Cafe, Nobu, Starbucks and more</span></span></button></div></section>'+
@@ -1005,9 +1025,10 @@ function sheetDine(r,c){
   const wt=d.st==="resv"?'<div class="wt txt" style="--wc:#7c3aed"><b>Reserved</b><small>reservations only tonight</small></div>'+'':d.st==="open"&&!d.wait?'<div class="wt txt" style="--wc:var(--w1)"><b>Walk in</b><small>no line now</small></div>':d.st==="open"?'<div class="wt" style="--wc:'+waitColor(d.wait)+'"><b class="num">'+d.wait+'</b><small>'+esc(d.label)+'</small></div>':'<div class="wt txt" style="--wc:'+(d.st==="full"?"var(--w4)":"var(--faint)")+'"><b>'+(d.st==="full"?"Booked":"Closed")+'</b><small>'+esc(d.label)+'</small></div>';
   const money=v=>"$"+(v%1?v.toFixed(2):v);
   return banner(r,r.park==="harbor"?"harbor":r.scene)+'<div class="sb gut"><div class="sland"><span class="dot" style="background:'+cvar(a.color)+'"></span>'+esc(r.land)+' · '+esc(a.name)+'</div><div class="stitle"><h2 style="'+fontCss(r.font)+'">'+esc(r.name)+'</h2>'+wt+'</div>'+
+    (r.seats&&d.st!=="closed"&&Core.dinePeople?(()=>{const pp=Core.dinePeople(r,c);return '<div class="busyrow"><span>Right now</span>'+busyMeter(lvlOf(pp.n/pp.cap),1)+'</div>'})():'')+
     '<div class="desc">'+r.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+
     menuCard(r,money)+
-    '<div class="tiles" style="margin-top:16px">'+tile("Service",svcText(r))+tile("Price",r.price)+tile("Hours",fmtShort(r.open)+" to "+fmtShort(d.close))+tile("Cuisine",esc(r.cuisine))+tile("Opened","Since "+esc(r.opened),1)+'</div></div>';
+    '<div class="tiles" style="margin-top:16px">'+tile("Service",svcText(r))+tile("Price",r.price)+tile("Hours",fmtShort(r.open)+" to "+fmtShort(d.close))+tile("Cuisine",esc(r.cuisine))+(r.seats?tile("Seats",r.seats.toLocaleString()):"")+tile("Opened","Since "+esc(r.opened),r.seats?0:1)+'</div></div>';
 }
 function menuCard(r,money){
   const t=r.theme||{bg:"#f7f4ee",ink:"#1d2433",accent:cvar(areaOf(r).color)},f=fontCss(r.font);
@@ -1263,7 +1284,7 @@ function harborScene(){
 const WHEEL='<svg class="wh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4M4.6 4.6l2.8 2.8M16.6 16.6l2.8 2.8M4.6 19.4l2.8-2.8M16.6 7.4l2.8-2.8"/></svg>';
 function harborShowTimes(c){const ss=Core.sunsetOf(hoursFor(RES.parks[0],c.y,c.m,c.d)),hh=Core.harborHours(c),end=hh.close>=26?24:23,t=[];
   for(let x=Math.ceil((ss+.25)*2)/2;x<=end;x+=.5)t.push(x);return t}
-function shopOpen(sh,c){const hh=Core.harborHours(c),[o,cl]=sh.cat==="Luxury"?hh.luxury:hh.shops;return {on:c.h>=o&&c.h<cl,o,cl}}
+function shopOpen(sh,c){const hh=Core.harborHours(c);let [o,cl]=sh.cat==="Luxury"?hh.luxury:hh.shops;if(sh.close)cl=Math.min(cl,sh.close);return {on:c.h>=o&&c.h<cl,o,cl}}
 /* ── Around the resort: where everyone is right now (Jacksonville population model) ── */
 const fmtK=n=>n>=10000?(Math.round(n/100)/10).toFixed(1).replace(/\.0$/,"")+"k":n>=1000?(Math.round(n/100)/10)+"k":String(Math.round(n/10)*10);
 function popCard(c){const P=Core.popNow?Core.popNow(c):null;if(!P)return "";const a=P.at,tot=a.lands+a.beta+a.harbor+a.hotel+a.transit+a.offsite;if(tot<500)return "";
@@ -1288,6 +1309,23 @@ function sheetPop(c){const P=Core.popNow(c),a=P.at,day=P.day,s=slotOf(Math.floor
     '<div class="poplist">'+places.map(p=>'<div class="pl"><span class="dot" style="background:'+p[2]+'"></span><span><b>'+p[0]+'</b>'+(p[3]?'<small>'+esc(p[3])+'</small>':'')+'</span><b class="num">'+Math.round(p[1]/10)*10+'</b></div>').join("")+'</div>'+
     (inPark?'<h3 class="affh">Inside the parks</h3><div class="pbar">'+acts.map(x=>'<i style="flex:'+x[1]+';background:'+x[2]+'"></i>').join("")+'</div><div class="pacts">'+acts.map(x=>'<span><span class="dot" style="background:'+x[2]+'"></span>'+x[0]+' <b>'+Math.round(x[1]/inPark*100)+'%</b></span>').join("")+'</div>':'')+
     '<h3 class="affh">Today, hour by hour</h3>'+chart+'<div class="pacts">'+[["Lands","var(--earth)"],["BETA","var(--brand)"],["Harbor","#c9a227"],["Hotels","#5b8def"],["Travel","#b8c0c8"],["DeLand","#9aa3ad"]].map(x=>'<span><span class="dot" style="background:'+x[1]+'"></span>'+x[0]+'</span>').join("")+'</div></div>'}
+/* ── People intake: how many people a place holds and how many are there now ── */
+function peopleBar(n,cap,label,unit){const r=cap?Math.min(1,n/cap):0,col=r>=.95?"var(--w5)":r>=.8?"var(--w4)":r>=.6?"var(--w3)":r>=.35?"var(--w2)":"var(--w1)";
+  const nn=n>=1000?fmtK(n):String(Math.round(n/5)*5);
+  return '<div class="pbar2"><div class="pb-top"><span>'+esc(label||"Inside now")+'</span><b>About '+nn+' <small>of '+cap.toLocaleString()+(unit?' '+unit:'')+'</small></b></div><span class="pb-tr"><i style="width:'+(r*100).toFixed(1)+'%;background:'+col+'"></i></span></div>'}
+/* ── Home: when the parks are closed, what's open around the resort right now ── */
+function closedCard(c){if(!parksClosedNow(c))return "";
+  const hh=Core.harborHours(c),hOpen=c.h>=hh.open||c.h<hh.close-24,rows=[];
+  const L=RES.parks[0],hl=hoursFor(L,c.y,c.m,c.d),reopen=c.h<(hl.ee||hl.open)?(hl.ee?'Elemental Lands opens for early entry at '+fmtShort(hl.ee)+'.':'Elemental Lands opens at '+fmtShort(hl.open)+'.'):'';
+  if(hOpen){const n=Math.round(Core.harborNow(c));rows.push('<button class="crow press" data-to-harbor="1"><span class="crd" style="background:#c9a227"></span><span><b>Elemental Harbor</b><small>Open until '+hClose(c)+'</small></span>'+busyMeter(lvlOf(n/Core.HARBOR_CAP/.85))+'</button>');
+    const dn=D.dining.filter(r=>r.park==="harbor").map(r=>({r,d:Core.diningStatus(r,c)})).filter(x=>x.d.st!=="closed");
+    if(dn.length){const bars=dn.filter(x=>x.r.kind==="bar"),eat=dn.filter(x=>x.r.kind!=="bar");
+      [...bars,...eat].slice(0,5).forEach(({r,d})=>rows.push('<button class="crow press sub" data-dine="'+r.id+'"><span class="crd" style="background:'+(r.col||"#888")+'"></span><span><b>'+esc(r.name)+'</b><small>'+esc(r.cuisine)+' · until '+fmtShort(d.close>=24?d.close-24:d.close).replace("12 AM","midnight")+'</small></span><em>'+(d.st==="resv"?"Reservations":d.wait?d.wait+' min':'Walk in')+'</em></button>'));
+      if(dn.length>5)rows.push('<button class="crow press sub more" data-to-harbor="1"><span></span><span><b>'+(dn.length-5)+' more places to eat and drink</b></span>'+I.next+'</button>')}
+    const so=D.shops.filter(sh=>shopOpen(sh,c).on).length;if(so)rows.push('<button class="crow press sub" data-to-harbor="1" data-htab-go="shop"><span class="crd" style="background:#0b2545"></span><span><b>'+so+' shops open</b><small>at the Harbor</small></span>'+I.next+'</button>')}
+  const z=D.harbor.launchZone?lzNow(c):null;if(z&&z.open)rows.push('<button class="crow press" data-act="lz"><span class="crd" style="background:#7c3aed"></span><span><b>'+esc(D.harbor.launchZone.name)+'</b><small>Open until midnight · '+(z.none?'sold out tonight':z.soldTo?'next session '+fmtShort(z.soldTo):'sessions open')+'</small></span>'+I.next+'</button>');
+  const v=reserveNow(c);if(v.course||v.range)rows.push('<button class="crow press" data-dist="vallee"><span class="crd" style="background:#7a6a3a"></span><span><b>Vallée Reserve</b><small>'+(v.range?'The Range until midnight':'The Course is open')+'</small></span>'+I.next+'</button>');
+  return '<section class="closedc"><div class="cc-h"><span class="cc-ic">'+doingArt("harbor")+'</span><div><b>Parks are closed right now</b><span>'+(rows.length?'Check out other things to do at the resort.':'Everything is closed for the night. Elemental Harbor opens at 11 AM.')+(reopen?' '+reopen:'')+'</span></div></div>'+(rows.length?'<div class="cc-list">'+rows.join("")+'</div>':'')+'</section>'}
 /* ── Busyness meter: four steps, for shops, the Launch Zone and Vallée Reserve ── */
 const BUSY=["Not busy","A little busy","Busy","Packed"];
 function busyMeter(l,big){return '<span class="bmeter'+(big?' big':'')+'" data-l="'+l+'" role="img" aria-label="'+BUSY[l]+'"><span class="bm-bars"><i></i><i></i><i></i><i></i></span><span class="bm-lab">'+BUSY[l]+'</span></span>'}
@@ -1307,7 +1345,7 @@ function sheetLZ(c){const L=D.harbor.launchZone,z=lzNow(c);
     '<div class="sb gut"><div class="sland"><span class="dot" style="background:#c9a227"></span>Elemental Harbor · Opened '+esc(L.opened)+'</div><div class="stitle"><h2 style="'+fontCss(L.font)+'">'+esc(L.name)+'</h2></div>'+launchCard(c)+
     '<div class="desc">'+L.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+
     '<h3 class="affh">Passes</h3><div class="plist">'+L.passes.map(p=>'<div class="pl2"><span><b>'+esc(p[0])+'</b><small>'+esc(p[1])+'</small></span><b class="pp">'+esc(p[2])+'</b></div>').join("")+'</div>'+
-    '<div class="tiles">'+tile("Hours",fmtShort(L.open)+" to midnight")+tile("Inside at once","Up to "+L.cap.toLocaleString())+tile("Sessions","Start every 30 minutes")+tile("Right now",z.open?fmtK(z.inside)+" inside":"Closed")+'</div></div>'}
+    '<div class="tiles">'+tile("Hours",fmtShort(L.open)+" to midnight")+tile("Inside at once","Up to "+L.cap.toLocaleString())+tile("Sessions","Start every 30 minutes")+tile("Busy times","Rainy afternoons, weekends and nights")+'</div></div>'}
 function sheetVallee(dd,c){const v=reserveNow(c),ssT=fmtShort(Math.floor((v.ss-.5)*4)/4);
   return banner(dd,dd.scene)+'<div class="sb gut"><div class="sland">Elemental Jacksonville Resort</div><div class="stitle"><h2 style="'+fontCss(dd.font)+'">'+esc(dd.name)+'</h2><div class="wt txt" style="--wc:'+(v.course||v.range?"var(--w1)":"var(--faint)")+'"><b>'+(v.course||v.range?"Open":"Closed")+'</b><small>'+esc(v.label.replace("Open until","until").replace("Course open","course only"))+'</small></div></div>'+
     (v.course||v.range?'<div class="busyrow"><span>Right now</span>'+busyMeter(v.level,1)+'</div>':'')+
@@ -1320,6 +1358,7 @@ function harborView(c){
   const nx=times.find(t=>t+HS.length/60>c.h);
   let out='<div class="hb-hero">'+harborScene()+'<div class="hb-mark">'+WHEEL+'<h2>Elemental Harbor</h2><p>Dining, shopping and nightlife on the water</p></div></div>';
   out+='<div class="hb-info"><span class="chip"><span class="dot'+(nowOpen?' live':'')+'" style="background:'+(nowOpen?'var(--w1)':'var(--w5)')+'"></span>'+(nowOpen?'Open now · until '+hClose(c):'Closed · opens 11 AM')+'</span><span class="chip">Tonight 11 AM to '+hClose(c)+'</span><span class="chip">Free · no ticket needed</span></div>';
+  if(nowOpen)out+='<div class="busyrow"><span>Right now</span>'+busyMeter(lvlOf(Core.harborNow(c)/Core.HARBOR_CAP/.85),1)+'</div>';
   out+='<p class="hb-about">'+esc(H.about)+' '+esc(H.where)+'.</p>';
   out+=launchCard(c);
   out+='<div class="rope"></div><div class="seg hb-tabs'+(tab==="shop"?" r":"")+'"><span class="pill"></span><button data-htab="eat" class="'+(tab==="eat"?"on":"")+'">Eat & Drink</button><button data-htab="shop" class="'+(tab==="shop"?"on":"")+'">Shops</button></div>';
@@ -1334,7 +1373,7 @@ function harborView(c){
 function sheetShop(sh,c){const o=shopOpen(sh,c);
   return '<div class="banner"><span class="art" style="display:grid;place-items:center;background:'+sh.col+';color:#fff"><b style="'+fontCss(sh.font)+';font-size:clamp(30px,9vw,46px);font-weight:400;padding:0 24px;text-align:center;line-height:1.05">'+esc(sh.name)+'</b></span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div>'+
     '<div class="sb gut"><div class="sland"><span class="dot" style="background:#c9a227"></span>Elemental Harbor · '+esc(sh.cat)+'</div><div class="stitle"><h2 style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</h2><div class="wt txt" style="--wc:'+(o.on?"var(--w1)":"var(--faint)")+'"><b>'+(o.on?"Open":"Closed")+'</b><small>'+(o.on?"until "+fmtShort(o.cl%24||24).replace("12 AM","midnight"):"opens "+fmtShort(o.o))+'</small></div></div>'+
-    (o.on?'<div class="busyrow"><span>Right now</span>'+busyMeter(Core.shopBusy(sh,c),1)+'</div>':'')+'<div class="desc"><p>'+esc(sh.desc)+'</p></div><div class="tiles">'+tile("Type",sh.elemental?"Elemental store":"Brand store")+tile("Category",esc(sh.cat))+tile("Hours",fmtShort(o.o)+" to "+fmtShort(o.cl%24||24).replace("12 AM","midnight"))+tile("Where","Elemental Harbor",1)+'</div></div>';
+    (o.on?(()=>{const L=Core.shopLoad(sh,c);return '<div class="busyrow"><span>Right now</span>'+busyMeter(L.l,1)+'</div>'})():'')+'<div class="desc"><p>'+esc(sh.desc)+'</p></div><div class="tiles">'+tile("Type",sh.elemental?"Elemental store":"Brand store")+tile("Category",esc(sh.cat))+tile("Hours",fmtShort(o.o)+" to "+fmtShort(o.cl%24||24).replace("12 AM","midnight"))+tile("Where","Elemental Harbor",1)+'</div></div>';
 }
 function sheetDist(dd,c){
   if(dd.id==="vallee"&&dd.range)return sheetVallee(dd,c);
@@ -1461,11 +1500,7 @@ function nowPanel(day,s){const d=doingAt(day,s),D2=DOING[d.k],S=day.series,g=k=>
 const LIVE_PULL=4;
 function liveSlot(c){return Math.max(28,Math.min(95,Math.floor(c.h*4)))}
 function parksClosedNow(c){const ps=RES.parks.map(p=>hoursFor(p,c.y,c.m,c.d)),first=Math.min(...ps.map(h=>h.ee||h.open)),last=Math.max(...ps.map(h=>h.close));return c.h<first||c.h>=last}
-function headHtml(n,mode,c){
-  if(mode==="closed"){const hh=Core.harborHours(c),hOpen=c.h>=hh.open||c.h<hh.close-24,rv=D.districts&&D.districts.find(d=>d.id==="vallee");
-    return '<span class="dicon" data-k="closed">'+doingArt("closed")+'</span><div><small>Right now</small><b class="dtxt">Parks are closed right now</b><span class="dline">Check out other things to do at the resort.</span>'+
-      '<div class="dgo"><button class="press" data-to-harbor="1">Elemental Harbor<small>'+(hOpen?'Open until '+fmtShort(hh.close-24).replace("12 AM","midnight"):'Opens 11 AM')+'</small></button>'+(rv?'<button class="press" data-dist="vallee">Vallée Reserve<small>'+esc(reserveNow(c).label)+'</small></button>':'')+'</div></div>'}
-  return '<span class="dicon" data-k="'+n.k+'">'+doingArt(n.k)+'</span><div><small>'+(mode==="live"?'Right now, most people are':'Most people are')+'</small><b class="dtxt">'+n.text+'</b><span class="dline">'+n.line+'</span></div>'}
+function headHtml(n,mode,c){return '<span class="dicon" data-k="'+n.k+'">'+doingArt(n.k)+'</span><div><small>'+(mode==="live"?'Right now, most people are':'Most people are')+'</small><b class="dtxt">'+n.text+'</b><span class="dline">'+n.line+'</span></div>'}
 function tlHtml(s,live,isToday,ls){const pct=k=>((Math.max(28,Math.min(95,k))-28)/67*100).toFixed(2)+'%';
   const ticks=[9,12,15,18,21].map(h=>'<span class="tk" style="left:'+pct(h*4)+'"><i></i><small>'+(h===12?'12 PM':(h%12)+(h<12?' AM':' PM'))+'</small></span>').join("");
   return '<div class="tline'+(live?' islive':'')+(isToday?' today':'')+'" style="--p:'+pct(s)+';--lp:'+pct(ls)+'">'+
@@ -1487,13 +1522,13 @@ function crowdView(c){
   if(P){const L=P.parkIn.lands,B=P.parkIn.beta;let pk=0,ps=0;for(let s=0;s<96;s++){const v=L[s]+B[s];if(v>pk){pk=v;ps=s}}
     let lw=null;for(const id in P.wait){const w=P.wait[id];for(let s=36;s<92;s++)if(w[s]!=null&&(!lw||w[s]>lw.w))lw={id,w:w[s],s}}const lr=lw&&D.rides.find(r=>r.id===lw.id);
     const fw=P.fw,zs=fw?Math.round(fw.start*4):0,watch=fw?P.zones.reduce((a,z)=>a+(z[zs]||0),0):0;
-    g+='<div class="dstats">'+[["Lands today",fmtK(P.parkDay.lands)+' guests'],["BETA today",fmtK(P.parkDay.beta)+' guests'],["Busiest moment",fmtK(pk)+' in the parks at '+fmtShort(ps/4)],["In the hotels",fmtK(P.hotelPeople)+' guests'],
+    g+='<div class="dstats">'+[["Lands today",fmtK(P.parkDay.lands)+' guests'],["BETA today",fmtK(P.parkDay.beta)+' guests'],["Busiest moment",fmtK(pk)+' in the parks at '+fmtShort(ps/4)],["In the hotels",fmtK(P.hotelPeople)+' guests<small class="dsub">'+P.hotelBooked.toLocaleString()+' of '+P.hotelRooms.toLocaleString()+' rooms booked × '+P.partySize+' people a room</small>'],
       lr?["Longest line",esc(lr.name)+' · '+lw.w+' min around '+fmtShort(lw.s/4)]:null,["Elements Unite",fw?fmtShort(fw.start)+' · about '+fmtK(watch)+' watching':P.fwCancel?'Canceled tonight':'Not tonight']].filter(Boolean).map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join("")+'</div>'}
   g+='</div>';
   if(P){const isToday=sk===todayKey,ls=liveSlot(c),def=isToday?ls:56;
     if(!S.scrub||S.scrub.k!==sk)S.scrub={k:sk,s:def,user:false};if(isToday&&!S.scrub.user)S.scrub.s=ls;
-    const live=isToday&&!S.scrub.user,s=S.scrub.s,n=nowPanel(P,s),mode=live?(parksClosedNow(c)?"closed":"live"):"scrub";
-    g+='<section class="doing'+(live?' live':'')+'" style="--dc:'+(mode==="closed"?'#c9a227':n.col)+'"><div class="dhead" data-mode="'+mode+'">'+headHtml(n,mode,c)+'</div>'+
+    const live=isToday&&!S.scrub.user,s=S.scrub.s,n=nowPanel(P,s),mode=live?"live":"scrub";
+    g+='<section class="doing'+(live?' live':'')+'" style="--dc:'+n.col+'"><div class="dhead" data-mode="'+mode+'">'+headHtml(n,mode,c)+'</div>'+
       '<div class="dwalkers">'+walkers(n.walk)+'</div>'+
       '<div class="pbar dbar">'+n.bar+'</div><div class="pacts dleg">'+n.legend+'</div>'+
       crowdChart(P,s)+tlHtml(s,live,isToday,ls)+'</section>'}
@@ -1503,11 +1538,11 @@ function scrubTo(s,fromLive){const sk=S.scrub&&S.scrub.k;if(!sk)return;const sy=
   const c=C(),isToday=sk===c.key,ls=liveSlot(c);
   let live=false;if(isToday&&(fromLive||Math.abs(s-ls)<=LIVE_PULL)){s=ls;live=true}           // the live magnet
   S.scrub.s=s;S.scrub.user=!live;const n=nowPanel(P,s),sec=$(".doing");if(!sec)return;
-  const mode=live?(parksClosedNow(c)?"closed":"live"):"scrub",hd=sec.querySelector(".dhead");
-  sec.classList.toggle("live",live);sec.style.setProperty("--dc",mode==="closed"?"#c9a227":n.col);
+  const mode=live?"live":"scrub",hd=sec.querySelector(".dhead");
+  sec.classList.toggle("live",live);sec.style.setProperty("--dc",n.col);
   const ic=hd.querySelector(".dicon");
-  if(hd.dataset.mode!==mode||ic.dataset.k!==(mode==="closed"?"closed":n.k)){hd.dataset.mode=mode;hd.innerHTML=headHtml(n,mode,c);const t=hd.querySelector(".dtxt");t.classList.add("swap")}
-  else if(mode!=="closed"){hd.querySelector("small").textContent=live?"Right now, most people are":"Most people are";hd.querySelector(".dline").textContent=n.line}
+  if(ic.dataset.k!==n.k){hd.dataset.mode=mode;hd.innerHTML=headHtml(n,mode,c);hd.querySelector(".dtxt").classList.add("swap")}
+  else{hd.dataset.mode=mode;hd.querySelector("small").textContent=live?"Right now, most people are":"Most people are";hd.querySelector(".dline").textContent=n.line}
   sec.querySelector(".dbar").innerHTML=n.bar;sec.querySelector(".dleg").innerHTML=n.legend;
   sec.querySelectorAll(".dwalkers i").forEach((w,i)=>w.hidden=i>=n.walk);
   const tl=sec.querySelector(".tline"),pct=((s-28)/67*100).toFixed(2)+"%",sc=sec.querySelector("#scrub");
@@ -1570,7 +1605,7 @@ function zonesHtml(sh,c){if(!sh.zones)return "";const P=Core.popDay?Core.popDay(
     return '<div class="zone" style="--zc:'+col[z.id]+'"><span class="zd">'+esc(z.draw)+'</span><h4 style="'+fontCss(z.font)+'">'+esc(z.name)+'</h4><span class="zw">'+esc(z.where)+(z.opened?' · since '+esc(z.opened):'')+'</span><p>'+esc(z.text)+'</p><ul>'+z.spots.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+(n?'<span class="zn">About '+fmtK(n)+' expected here tonight</span>':'')+'</div>'}).join("")+'</div>'}
 function sheetHotel(ht){
   return banner(ht,"hotel")+'<div class="sb gut"><div class="sland">'+esc(ht.tier)+' resort hotel</div><div class="stitle"><h2 style="'+fontCss(ht.font)+'">'+esc(ht.name)+'</h2><div class="wt txt" style="--wc:'+(ht.closed?"var(--faint)":"var(--brand)")+'"><b>'+(ht.closed?"Closed":esc(ht.tier))+'</b><small>'+(ht.closed?esc(ht.closed):"resort")+'</small></div></div>'+
-    (Core.hotelOccupancy(ht,C())?occBar(Core.hotelOccupancy(ht,C())):"")+'<div class="desc">'+ht.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Rooms",esc(ht.rooms))+tile("Level",esc(ht.tier))+tile("Opened","Since "+esc(ht.opened))+tile("Getting to the parks",esc(ht.perk),1)+'</div></div>';
+    (Core.hotelOccupancy(ht,C())?(()=>{const o=Core.hotelOccupancy(ht,C()),rm=Core.rooms(ht),bk=Math.round(rm*o.pct/100);return occBar(o)})():"")+'<div class="desc">'+ht.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Rooms",esc(ht.rooms))+tile("Level",esc(ht.tier))+tile("Opened","Since "+esc(ht.opened))+tile("Getting to the parks",esc(ht.perk),1)+'</div></div>';
 }
 function sheetDubai(){
   return '<div class="banner"><span class="art">'+scene("dxb")+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland">Coming 2027</div><div class="stitle"><h2>Elemental Resort Dubai</h2><div class="wt txt" style="--wc:var(--brand)"><b>Mar 2027</b><small>park opens</small></div></div><div class="desc">'+
@@ -1683,7 +1718,7 @@ document.addEventListener("click",e=>{
   if(d.to){if(S.sheet)closeSheet();if(d.parkset){S.park=d.parkset;store.set("park",S.park);S.area="all";return go(d.to,{},true)}go(d.to);return}
   if(d.parkOpen){S.park=d.parkOpen;store.set("park",S.park);go("parks");return}
   if(d.areaOpen){go("area",{park:S.park,area:d.areaOpen},true);return}
-  if(d.toHarbor){if(S.sheet)closeSheet();S.hTab=S.hTab||"eat";S.hF="all";go("harbor",{},true);return}
+  if(d.toHarbor){if(S.sheet)closeSheet();S.hTab=d.htabGo||S.hTab||"eat";S.hF="all";go("harbor",{},true);return}
   if(d.htab){if(d.htab===S.hTab)return;S.hTab=d.htab;S.hF="all";const sg=t.closest(".seg");if(sg){sg.classList.toggle("r",d.htab==="shop");sg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t));setTimeout(render,230)}else render();return}
   if(d.hf){S.hF=d.hf;render();return}
   if(d.shop){openSheet("shop",d.shop);return}
