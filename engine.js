@@ -688,7 +688,7 @@ function usHoliday(y,m,d){if(m===7&&d===4)return "july4";if(m===12&&d===25)retur
 const H_EAT=[[11,.25],[12.5,.48],[14.5,.22],[17,.36],[18.5,.58],[20,.58],[21.5,.48],[23,.44],[24,.48],[26,.52]];
 const H_SHOP=[[11,.38],[15,.42],[18,.32],[20,.3],[22,.26],[23.5,.05]];
 // How much people want each Harbor spot (1 = average). Big names and cheap eats pull harder.
-const HPOP={"cheesecake-factory":1.4,"shake-shack":1.35,"raising-canes":1.3,"voodoo":1.25,"krakens-cove":1.2,"hard-rock-cafe":1.1,"margaritaville":1.1,"crumbl":1.15,"bubba-gump":1,"cantina":.9,"anchor-ember":.85,"galley":.8,"tidepool-tea":.9,"cinnabon":.95,"auntie-annes":1,"ben-jerrys":1.1,"starbucks":1.1};
+const HPOP={"mcdonalds":1.3,"cheesecake-factory":1.4,"shake-shack":1.35,"raising-canes":1.3,"voodoo":1.25,"krakens-cove":1.2,"hard-rock-cafe":1.1,"margaritaville":1.1,"crumbl":1.15,"bubba-gump":1,"cantina":.9,"anchor-ember":.85,"galley":.8,"tidepool-tea":.9,"cinnabon":.95,"auntie-annes":1,"ben-jerrys":1.1,"starbucks":1.1};
 const HCURVE={
   dine:[[11,.25],[12.5,.45],[14,.2],[16.5,.18],[17.5,.45],[18.5,.85],[19.5,1],[20.5,.9],[21.5,.6],[23,.3],[24,.15]],
   fine:[[11.5,.25],[13,.35],[15,.1],[17,.45],[18.5,.9],[19.5,1],[20.5,.95],[21.5,.55],[23,.2]],

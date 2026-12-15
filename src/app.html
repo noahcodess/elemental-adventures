@@ -300,10 +300,14 @@ select{font:600 14px "Instrument Sans",sans-serif;height:38px;border-radius:12px
 @keyframes hubRip{0%{opacity:.9;box-shadow:0 0 0 0 rgba(77,150,255,.65),0 0 22px rgba(0,87,243,.8)}100%{opacity:0;box-shadow:0 0 0 18px rgba(77,150,255,0),0 0 6px rgba(0,87,243,0)}}
 .hring{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);transform:rotate(-90deg);pointer-events:none;overflow:visible}
 .hring circle{fill:none;stroke:#4d96ff;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .25s ease-out,opacity .2s}
-.hubc.holding .hring circle{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 2s linear,opacity .15s}
-.hubc.holding img{animation:hubHold 2s cubic-bezier(.5,0,.6,1) forwards}
+.hubc.holding .hring circle{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1),opacity .1s}
+.hubc.holding img{animation:hubHold 1s cubic-bezier(.5,0,.6,1) forwards}
+.hubc.holding .hring{animation:ringGlow .5s ease-in-out infinite alternate}
+@keyframes ringGlow{to{filter:drop-shadow(0 0 6px #4d96ff)}}
+.cfx{position:fixed;z-index:60;width:6px;height:9px;margin:-3px 0 0 -4.5px;border-radius:2px;pointer-events:none;animation:cfx .8s cubic-bezier(.15,.7,.35,1) forwards}
+@keyframes cfx{0%{transform:translate(0,0) rotate(0) scale(.6);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 26px)) rotate(var(--r)) scale(1);opacity:0}}
 .hubc.holding{transform:scale(1.06);box-shadow:0 6px 24px rgba(0,87,243,.6),0 0 0 6px rgba(77,150,255,.15)}
-@keyframes hubHold{from{transform:rotate(0)}to{transform:rotate(1080deg)}}
+@keyframes hubHold{from{transform:rotate(0) scale(1)}60%{transform:rotate(500deg) scale(1.08)}to{transform:rotate(720deg) scale(1.12)}}
 .hubc.launch{animation:hubLaunch .55s cubic-bezier(.3,0,.2,1)}
 @keyframes hubLaunch{40%{transform:scale(1.25);box-shadow:0 0 0 14px rgba(77,150,255,.25),0 0 40px rgba(0,87,243,.9)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.hubc.tap img,.hubc.holding img{animation:none}}
@@ -537,7 +541,7 @@ select{font:600 14px "Instrument Sans",sans-serif;height:38px;border-radius:12px
 .hq::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0,rgba(255,255,255,.2),transparent 55%);pointer-events:none}
 .hq.lz{background:linear-gradient(140deg,#0f172a,#5b21b6 60%,#0e7490)}
 .hq.lights{background:linear-gradient(150deg,#0b2545,#1d4e89 55%,#7c3aed)}
-.hq.vallee{background:linear-gradient(150deg,#1f3a24,#3f6a3a 60%,#8a7a3a)}
+.hq.club{background:linear-gradient(150deg,#1e1033,#4c1d95 55%,#db2777)}
 .hq.mariner{background:linear-gradient(150deg,#0b2545,#1e3a5f 60%,#b8860b)}
 .hq-ic .dart{width:40px;height:40px}
 .hq-t{display:grid;gap:3px;align-content:end;min-width:0;position:relative}
@@ -967,14 +971,19 @@ function syncAnims(root){
 }
 function replay(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
 const hub=$("#hub");
-/* The center button: tap for this resort's home, press and hold for 2 seconds for every resort */
+/* The center button: tap for this resort's home, press and hold for a second for every resort */
+function confetti(b,n){const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cols=["#4d96ff","#ffd166","#ef476f","#06d6a0","#ffffff","#c9a227"];
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  for(let i=0;i<n;i++){const p=document.createElement("i");p.className="cfx";const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.3,d=30+Math.random()*(n>10?70:34);
+    p.style.cssText="left:"+cx+"px;top:"+cy+"px;background:"+cols[i%cols.length]+";--dx:"+(Math.cos(a)*d).toFixed(1)+"px;--dy:"+(Math.sin(a)*d).toFixed(1)+"px;--r:"+(Math.random()*540-270).toFixed(0)+"deg;animation-duration:"+(520+Math.random()*380).toFixed(0)+"ms;"+(i%3?"":"border-radius:50%;");
+    document.body.appendChild(p);setTimeout(()=>p.remove(),1000)}}
 function allResorts(){if(S.sheet)closeSheet();S.view="home";hub.hidden=true;try{history.replaceState(null,"",location.pathname+location.search)}catch(_){location.hash=""}render();window.scrollTo(0,0)}
 (function(){let tm=null,held=false,btn=null;
   const end=()=>{if(tm){clearTimeout(tm);tm=null}if(btn)btn.classList.remove("holding")};
   hub.addEventListener("pointerdown",e=>{const b=e.target.closest(".hubc");if(!b)return;btn=b;held=false;b.classList.remove("tap");
     tm=setTimeout(()=>{tm=null;held=true;b.classList.remove("holding");b.classList.add("launch");try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}
-      setTimeout(()=>{b.classList.remove("launch");allResorts()},380)},2000);
-    requestAnimationFrame(()=>{if(tm)b.classList.add("holding")})});
+      confetti(b,22);setTimeout(()=>{b.classList.remove("launch");allResorts()},420)},1000);
+    confetti(b,6);requestAnimationFrame(()=>{if(tm)b.classList.add("holding")})});
   ["pointerup","pointercancel","pointerleave"].forEach(ev=>hub.addEventListener(ev,end));
   hub.addEventListener("contextmenu",e=>{if(e.target.closest(".hubc"))e.preventDefault()});
   hub.addEventListener("click",e=>{const b=e.target.closest(".hubc");if(!b)return;
@@ -1467,12 +1476,12 @@ function harborView(c){
   let out='<div class="hb-hero">'+harborScene()+'<div class="hb-mark">'+WHEEL+'<h2>Elemental Harbor</h2><p>Dining, shopping and nightlife on the water</p></div></div>';
   out+='<div class="hb-status"><div><small>'+(nowOpen?'Open now':'Closed')+'</small><b>'+(nowOpen?'Until '+hClose(c):'Opens 11 AM')+'</b></div><div><small>Right now</small>'+(nowOpen?busyMeter(lvl):'<b>Quiet</b>')+'</div><div><small>'+esc(HS.name)+'</small><b>'+(nx!=null?(nx<=c.h?'On now':fmtShort(nx)):'After sunset')+'</b></div></div>';
   // quick rail: the Harbor's big things to do
-  const L=H.launchZone,z=L?lzNow(c):null,v=reserveNow(c);
+  const L=H.launchZone,z=L?lzNow(c):null,MS=D.dining.find(r=>r.id==="mainsail"),msd=MS?Core.diningStatus(MS,c):null;
   const qt=(attr,cls,icon,name,sub,meter)=>'<button class="hq press '+cls+'" '+attr+'><span class="hq-ic">'+doingArt(icon)+'</span><span class="hq-t"><b>'+esc(name)+'</b><small>'+esc(sub)+'</small>'+(meter!=null?busyMeter(meter):'')+'</span></button>';
   out+='<div class="hq-rail">'+
     (L?qt('data-act="lz"',"lz","launch",L.name,!z.open?'Opens '+fmtShort(L.open):z.none?'Sold out tonight':z.soldTo?'Next session '+fmtShort(z.soldTo):'Sessions open',z.open?z.level:null):'')+
     qt('data-act="hlights"',"lights","harbor",HS.name,nx!=null?(nx<=c.h?'On now · every 30 min':'Next '+fmtShort(nx)+' · every 30 min'):'Every 30 min after sunset',null)+
-    qt('data-dist="vallee"',"vallee","reserve","Vallée Reserve",v.range?'Range until midnight':v.course?'Course open':'Opens 7 AM',v.course||v.range?v.level:null)+
+    (MS?qt('data-dine="mainsail"',"club","bar",MS.name,msd.st==="closed"?'Opens '+fmtShort(MS.open):'Nightclub · until '+fmtShort(msd.close>=24?msd.close-24:msd.close),msd.st==="closed"?null:Core.dineLevel(MS,c)):'')+
     qt('data-hotel="mariner"',"mariner","hotel","The Mariner","The Harbor's own hotel",null)+'</div>';
   out+='<details class="hb-more"><summary><span>About the Harbor</span>'+I.next+'</summary><p>'+esc(H.about)+' '+esc(H.where)+'.</p></details>';
   out+='<div class="rope"></div><div class="seg hb-tabs'+(tab==="shop"?" r":"")+'"><span class="pill"></span><button data-htab="eat" class="'+(tab==="eat"?"on":"")+'">Eat & Drink</button><button data-htab="shop" class="'+(tab==="shop"?"on":"")+'">Shops</button></div>';

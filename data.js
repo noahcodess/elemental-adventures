@@ -777,14 +777,14 @@ dining: [
       { group: "Add-ons", items: [["Wagyu Ribeye", "Carved tableside", 39], ["Seafood Tower", "Lobster, shrimp, crab, oysters", 79], ["Lobster Tail", "Cold-water tail, drawn butter", 29]] },
       { group: "Dessert & Drinks", items: [["Papaya Cream", "Fresh papaya blended with vanilla ice cream, cassis", 11], ["Tres Leches", "Three-milk sponge cake", 12], ["Caipirinha", "21+", 15]] }
     ] },
-  { id: "saltwater", hot: 0.95, curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Saltwater Oyster House", font: "Playfair Display:700", col: "#244c5a", close: [23, 23],
-    theme: { bg: "#f2f6f7", ink: "#12262d", accent: "#244c5a" }, service: "host", kind: "table", cuisine: "Oysters & seafood", price: "$$$", opened: "2025", open: 15, seats: 180, turn: 75, util: .93,
-    desc: ["An Elemental original in a white-tiled fish market at the end of the docks. Oysters from both coasts, whole fish and an ice-cold martini bar. Seated by a host."],
+  { id: "mcdonalds", curve: "counter", park: "harbor", area: "harbor", land: "Elemental Harbor · Harbor Gate", name: "McDonald’s", font: "Oswald:600", col: "#da291c", brand: true, close: [27, 27],
+    theme: { bg: "#da291c", ink: "#fff8e1", accent: "#ffc72c" }, service: "counter", kind: "quick", cuisine: "Fast food", price: "$", opened: "2026", open: 11, seats: 180, turn: 15, util: 1,
+    desc: ["A big two-story McDonald’s by the Harbor Gate with kiosks, a harbor-view upstairs and a walk-up window. It stays open until the Harbor closes, so it’s where the late crowd ends up after midnight. It replaced Saltwater Oyster House in 2026."],
     menu: [
-      { group: "Raw Bar", items: [["Oyster Dozen", "Chef's mix of six varieties", 39, "sig"], ["Shrimp Cocktail", "Jumbo shrimp, cocktail sauce", 21], ["Crudo of the Day", "Chef's pick from the morning catch", 24], ["Littleneck Clams", "Half dozen", 18]] },
-      { group: "Starters", items: [["New England Clam Chowder", "Cream, potato, bacon, oyster crackers", 12], ["Fried Ipswich Clams", "Whole-belly clams, tartar sauce", 19], ["Crab Louie", "Dungeness crab, egg, avocado, Louie dressing", 24]] },
-      { group: "Mains", items: [["Whole Grilled Branzino", "Lemon, herbs", 44], ["Lobster Roll", "Hot with butter or cold with mayo", 36], ["Seafood Linguine", "Shrimp, clams, mussels, white wine", 34], ["Fish & Chips", "Beer-battered cod", 27]] },
-      { group: "Martini Bar", items: [["Classic Martini", "21+", 17], ["Dirty Martini", "21+", 17], ["Espresso Martini", "21+", 18]] }
+      { group: "Burgers", items: [["Big Mac", "Two patties, special sauce, lettuce, cheese", 7], ["Quarter Pounder with Cheese", "Fresh beef, onions, pickles", 7.5], ["Double Cheeseburger", "", 4]] },
+      { group: "Chicken", items: [["10 pc Chicken McNuggets", "With two sauces", 6.5], ["McCrispy", "Crispy chicken sandwich", 6.5]] },
+      { group: "Sides & Sweets", items: [["Large Fries", "", 4.5], ["McFlurry", "Oreo or M&M’s", 5], ["Apple Pie", "", 2]] },
+      { group: "Drinks", items: [["Soft Drink", "Any size", 2.5], ["Iced Coffee", "", 3.5]] }
     ] },
   { id: "cantina", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Promenade", name: "Cantina del Puerto", font: "Rye", col: "#b45309", close: [24, 26],
     theme: { bg: "#fff6ea", ink: "#3b1f08", accent: "#b45309" }, service: "qr", kind: "table", cuisine: "Coastal Mexican", price: "$$", opened: "2025", open: 11, seats: 300, turn: 50, util: .9,
@@ -870,7 +870,6 @@ shops: [
   { id: "lighthouse-gifts", cap: 90, name: "Lighthouse Gifts", font: "Cinzel:700", col: "#b23a3a", cat: "Gifts", elemental: true, desc: "Inside the base of the lighthouse: lighthouse lamps, keychains, ornaments and Harbor Lights night-light souvenirs." },
   { id: "message-bottle", cap: 60, name: "Message in a Bottle", font: "Kaushan Script", col: "#0f766e", cat: "Gifts", desc: "Fill a bottle with colored sand and a handwritten note, or get any souvenir engraved while you wait." },
   { id: "sea-glass", cap: 70, name: "The Sea Glass Shop", font: "Josefin Sans:600", col: "#2c7a8c", cat: "Gifts", desc: "Handmade sea glass jewelry, Florida artisan pieces, candles and coastal home goods." },
-  { id: "dockside-sundries", cap: 80, name: "Dockside Sundries", font: "Bebas Neue", col: "#475569", cat: "Gifts", desc: "Sunscreen, ponchos, snacks, cold drinks, phone chargers and last-minute Harbor souvenirs." },
   { id: "louis-vuitton", cap: 60, name: "Louis Vuitton", font: "Cormorant SC:700", col: "#5b4636", cat: "Luxury", desc: "Leather goods, travel trunks and ready-to-wear." },
   { id: "rolex", cap: 35, name: "Rolex", font: "Cormorant SC:700", col: "#0d4d2f", cat: "Luxury", desc: "Official Rolex boutique." },
   { id: "tiffany", cap: 60, name: "Tiffany & Co.", font: "Cormorant SC:700", col: "#0abab5", cat: "Luxury", desc: "Jewelry, watches and gifts." },
