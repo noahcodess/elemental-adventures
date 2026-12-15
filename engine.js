@@ -965,7 +965,12 @@ function popDay(di){
   for(let i=0;i<restN;i++){const a=mk("none");a.hotel=a.hotel==null?Math.floor(R()*hotels.length):a.hotel;a.arr=8.5+R()*2;a.harbor=R()<.3;a.off=R()<.3?10.5+R()*4:null;a.leave=a.harbor?17.5+R()*2.5:22;A.push(a)}
   // locals and visitors who only come for the Harbor
   const harborLocals=Math.round(harborGuests(Object.assign({},c0,{h:21}),21)*.3/W);
-  for(let i=0;i<harborLocals;i++){const a=mk("harbor");a.hotel=null;a.arr=11+R()*11;if(R()<.55)a.arr=17+R()*4.5;a.stay=1.5+R()*3;A.push(a)}
+  // Fri/Sat the Harbor goes crazy from about 9:30 to 11 PM; other nights it peaks a little earlier
+  const wkndNight=c0.dow===5||c0.dow===6;
+  for(let i=0;i<harborLocals*(wkndNight?1.25:1);i++){const a=mk("harbor");a.hotel=null;const u=R();
+    if(wkndNight){a.arr=u<.1?11+R()*6:u<.28?17+R()*3:20.25+R()*2;a.party=u>=.28&&R()<.6}
+    else{a.arr=u<.2?11+R()*6:u<.65?17+R()*3:20+R()*2;a.party=u>=.65&&R()<.4}
+    a.stay=a.party?2.5+R()*2.5:1.5+R()*2;A.push(a)}
   if(RV){const busy=(c0.dow===0||c0.dow===5||c0.dow===6?1.3:1)*(usHoliday(o.y,o.m,o.d)?1.2:1),golfers=Math.round(RV.course.golfers*busy/W),range=Math.round(RV.range.daily*busy/W);
     for(let i=0;i<golfers;i++){const a=mk("reserve");a.hotel=R()<.25?Math.floor(R()*hotels.length):null;a.arr=7+R()*Math.max(1,ssT-12);a.stay=4+R()*1.2;a.golf=1;A.push(a)}
     for(let i=0;i<range;i++){const a=mk("reserve");a.hotel=R()<.3?Math.floor(R()*hotels.length):null;const u=R();a.arr=u<.25?10+R()*6:u<.85?16.5+R()*4.5:21+R()*1.8;a.stay=1.75+R()*1.5;A.push(a)}}
@@ -978,8 +983,9 @@ function popDay(di){
   const ridesBy={};parks.forEach(p=>ridesBy[p.id]=rides.map((r,i)=>r.park===p.id?i:-1).filter(i=>i>=0));
   const DIN={family:.18,teens:.2,thrill:.16,couple:.25,senior:.12,local:.08};
   const exitPark=(a,t)=>{a.loc="transit";a.until=t+a.trip+.05;a.left=1;
-    if(a.harbor&&t<23){a.next=a.rich&&R()<.55&&rvOpen(t+.5)?"reserve":"harbor";return}
-    if(t>=16.5&&t<20.5&&R()<DIN[PROFILES[a.pi].id]){a.next="harbor";a.wantEat=1;a.harborTil=t+a.trip+1.25+R()*.75;return}   // dinner at the Harbor on the way out
+    if(a.harbor&&t<23){if(t<21&&a.hotel!=null&&R()<.65){a.next="hotel";a.harborLater=t+a.trip+.75+R()*1;return}   // back to the room to change first, then out for the night
+      a.next=a.rich&&R()<.55&&rvOpen(t+.5)?"reserve":"harbor";return}
+    if(t>=16.5&&t<19.75&&R()<DIN[PROFILES[a.pi].id]){a.next="harbor";a.wantEat=1;a.harborTil=t+a.trip+1+R()*.6;return}   // dinner at the Harbor on the way out
     a.next=a.hotel!=null?"hotel":"gone"};
   // the Harbor holds people at the gate when it's full; the ones with money head to Vallée Reserve instead
   const enterHarbor=(a,t,stay)=>{if((hc+1)*W>HARBOR_CAP){turned[Math.min(95,Math.floor(t*4))]+=W;
@@ -1017,13 +1023,16 @@ function popDay(di){
         if(a.tk==="none"){if(a.off&&t>=a.off&&!a.offDone){a.offDone=1;a.loc="offsite";a.until=t+2+R()*1.5;a.back="hotel";continue}
           if(!a.hDay&&t>=11&&t<16&&R()<.008){a.hDay=1;a.loc="transit";a.until=t+.3;a.next="harbor";a.harborTil=t+1.8+R()*1.5;continue}   // an afternoon at the Harbor
           if(a.harbor&&t>=a.leave&&!a.hDone){a.hDone=1;a.loc="transit";a.until=t+.3;a.next="harbor";a.harborTil=t+2+R()*3;continue}}
-        if(a.left&&a.harbor&&!a.hDone&&t<22.5&&R()<.02){a.hDone=1;a.loc="transit";a.until=t+.3;a.next="harbor";continue}
+        if(a.harborLater&&t>=a.harborLater&&!a.hDone){a.hDone=1;a.loc="transit";a.until=t+.3;a.next=a.rich&&R()<.55&&rvOpen(t+.5)?"reserve":"harbor";continue}
+        if(a.left&&a.harbor&&!a.hDone&&!a.harborLater&&t<22.5&&R()<.02){a.hDone=1;a.loc="transit";a.until=t+.3;a.next="harbor";continue}
         a.act=t>=10&&t<Math.min(18.5,dusk)&&!raining&&w.temp>=72?"pool":"";a.until=t+.25;continue}
       if(a.loc==="reserve"){if(t>=(a.leaveR||0)||!rvOpen(t)){rc--;a.loc="transit";a.until=t+.35;a.next=a.hotel!=null?"hotel":"gone";continue}
         a.act=a.golf?"golf":R()<.35?"eat":"range";a.until=t+.25;continue}
       if(a.loc==="harbor"){
         if(a.lzS!=null){if(t>=a.lzE){a.lzS=null}else if(t>=a.lzS){a.act="launch";a.until=a.lzE;continue}}
         if(a.wantEat){a.wantEat=0;a.act="eat";a.until=t+.8+R()*.6;continue}
+        // when the shops and restaurants start closing, everyone but the party crowd heads out
+        if(!a.cw&&t>=(c0.dow===5||c0.dow===6?23:22.5)){a.cw=1;const pid=pr.id;if(!(a.party&&R()<.75||(pid==="teens"||pid==="thrill")&&R()<.45))a.leaveH=Math.min(a.leaveH,t+R()*.45)}
         if(t>=(a.leaveH||0)&&a.lzS==null){hc--;a.loc="transit";a.until=t+.3;a.next=a.hotel!=null?"hotel":"gone";continue}
         if(lz&&!a.jumped&&(pr.id==="teens"||pr.id==="family"||pr.id==="thrill"||(pr.id==="couple"&&R()<.3))&&R()<(raining?.3:.12)&&t>=lz.open&&t<lz.close-.75){a.jumped=1;
           if(lzBook(a,t)){a.leaveH=Math.max(a.leaveH,a.lzE+.25+R()*.75);if(t>=a.lzS){a.act="launch";a.until=a.lzE;continue}}}
