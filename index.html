@@ -429,6 +429,55 @@ select{font:600 14px "Instrument Sans",sans-serif;height:38px;border-radius:12px
 .scrub::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--card);border:3px solid var(--dc)}
 .scrub:focus-visible{outline:2px solid var(--dc);outline-offset:4px;border-radius:6px}
 .dfoot{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin-top:-6px}
+/* busyness meter */
+.bmeter{display:inline-flex;align-items:center;gap:7px;font:700 12px/1 system-ui,sans-serif;white-space:nowrap}
+.bm-bars{display:inline-flex;align-items:flex-end;gap:3px;height:14px}
+.bm-bars i{width:5px;border-radius:2px;background:currentColor;opacity:.25;transform-origin:bottom;transition:opacity .4s,background .4s;animation:bmIn .5s cubic-bezier(.2,.8,.3,1) backwards}
+.bm-bars i:nth-child(1){height:5px}.bm-bars i:nth-child(2){height:8px;animation-delay:.06s}.bm-bars i:nth-child(3){height:11px;animation-delay:.12s}.bm-bars i:nth-child(4){height:14px;animation-delay:.18s}
+@keyframes bmIn{from{transform:scaleY(.1)}}
+.bmeter[data-l="0"] i:nth-child(-n+1),.bmeter[data-l="1"] i:nth-child(-n+2),.bmeter[data-l="2"] i:nth-child(-n+3),.bmeter[data-l="3"] i{opacity:1}
+.bmeter[data-l="3"] i:nth-child(4){animation:bmIn .5s .18s backwards,bmPulse 1.6s 1s ease-in-out infinite}
+@keyframes bmPulse{50%{opacity:.55}}
+.bmeter.big{font-size:14px;gap:9px}.bmeter.big .bm-bars{height:20px;gap:4px}.bmeter.big i{width:7px}.bmeter.big i:nth-child(1){height:7px}.bmeter.big i:nth-child(2){height:11px}.bmeter.big i:nth-child(3){height:15px}.bmeter.big i:nth-child(4){height:20px}
+.sb .bmeter,.busyrow .bmeter{color:var(--bmc)}
+.bmeter[data-l="0"]{--bmc:var(--w1)}.bmeter[data-l="1"]{--bmc:var(--w2)}.bmeter[data-l="2"]{--bmc:var(--w3)}.bmeter[data-l="3"]{--bmc:var(--w5)}
+.busyrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 2px;padding:10px 12px;border-radius:14px;background:var(--bg2);font-size:14px;font-weight:600}
+.shop .bmeter{position:relative;margin-top:8px;color:#fff;padding:5px 8px;border-radius:999px;background:rgba(0,0,0,.22);justify-self:start}
+.lz-t{display:grid;gap:3px;min-width:0}.lz-t .bmeter{margin-top:5px;color:#fff;justify-self:start}
+.plist{display:grid;gap:8px;margin:8px 0 14px}
+.pl2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--bg2)}
+.pl2>span{display:grid;gap:2px;min-width:0}.pl2 small{font-size:12px;color:var(--muted)}.pl2 .pp{font-size:14px;text-align:right;max-width:46%;line-height:1.3}
+/* live timeline */
+.tline{position:relative;padding:30px 0 4px;--tc:var(--dc)}
+.tl-bar{position:relative;height:10px;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,transparent);pointer-events:none}
+.tline.today .tl-past{position:absolute;left:0;top:0;bottom:0;width:var(--lp);border-radius:999px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 14%,transparent) 0 4px,transparent 4px 8px)}
+.tl-sel{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:999px;background:var(--tc);opacity:.85;transition:width .12s}
+.tl-now{position:absolute;left:var(--lp);top:50%;transform:translate(-50%,-50%);display:grid;place-items:center}
+.tl-now i{width:10px;height:10px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 3px var(--bg2);animation:lvp 1.8s ease-out infinite}
+.tl-now b{position:absolute;bottom:14px;font-size:11px;font-weight:800;color:#ef4444;letter-spacing:.02em}
+@keyframes lvp{0%{box-shadow:0 0 0 3px var(--bg2),0 0 0 3px rgba(239,68,68,.5)}100%{box-shadow:0 0 0 3px var(--bg2),0 0 0 12px rgba(239,68,68,0)}}
+.tl-knob{position:absolute;left:var(--p);top:50%;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;background:var(--card);border:3px solid var(--tc);box-shadow:0 2px 8px rgba(0,0,0,.22);transition:left .12s,border-color .3s,box-shadow .3s}
+.tl-time{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--tc);color:#fff}
+.tline.islive{--tc:#ef4444}
+.tline.islive .tl-knob{box-shadow:0 0 0 6px rgba(239,68,68,.22),0 0 18px rgba(239,68,68,.55);animation:knobLive 1.8s ease-in-out infinite}
+.tline.islive .tl-now b{opacity:0}
+@keyframes knobLive{50%{box-shadow:0 0 0 9px rgba(239,68,68,.12),0 0 24px rgba(239,68,68,.6)}}
+.tline .scrub{position:absolute;left:-13px;right:-13px;width:calc(100% + 26px);top:18px;height:36px;margin:0;opacity:0;cursor:grab;-webkit-appearance:none;appearance:none}
+.tl-ticks{position:relative;height:22px;margin-top:6px}
+.tl-ticks .tk{position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;gap:3px}
+.tl-ticks i{width:1.5px;height:5px;background:var(--faint);border-radius:1px}
+.tl-ticks small{font-size:11px;color:var(--faint);font-weight:600;white-space:nowrap}
+.golive{justify-self:end;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.golive .lvdot{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.golive.on{color:#ef4444;box-shadow:inset 0 0 0 1.5px rgba(239,68,68,.45)}.golive.on .lvdot{background:#ef4444;animation:lvp 1.8s ease-out infinite}
+.doing.live{box-shadow:inset 0 0 0 1.5px rgba(239,68,68,.35),0 0 0 4px rgba(239,68,68,.06)}
+.dgo{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dgo button{display:grid;gap:2px;text-align:left;padding:10px 14px;border-radius:14px;background:var(--card);font-weight:800;font-size:14px;color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--dc) 45%,transparent)}
+.dgo small{font-size:12px;font-weight:600;color:var(--muted)}
+.dflag{transform-box:fill-box;transform-origin:left center;animation:flagW 1.4s ease-in-out infinite alternate}
+@keyframes flagW{to{transform:skewY(-8deg) scaleX(.9)}}
+.dball{animation:ballR 2.4s cubic-bezier(.3,.6,.4,1) infinite}
+@keyframes ballR{0%{transform:translate(0,0)}60%{transform:translate(14px,4px)}100%{transform:translate(14px,4px)}}
 .zones{display:grid;gap:10px;margin:14px 0 4px}
 .zone{padding:14px;border-radius:16px;background:var(--bg2);border-left:4px solid var(--zc);display:grid;gap:6px}
 .zone h4{margin:0;font-size:20px;line-height:1.1}
@@ -497,11 +546,11 @@ select{font:600 14px "Instrument Sans",sans-serif;height:38px;border-radius:12px
 .hb-tabs{margin-top:18px}
 .shopgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 @media(min-width:620px){.shopgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.shop{display:grid;align-content:end;min-height:118px;padding:12px;border-radius:18px;background:var(--sc);color:#fff;text-align:left;position:relative;overflow:hidden}
+.shop{display:grid;align-content:end;min-height:132px;padding:12px;border-radius:18px;background:var(--sc);color:#fff;text-align:left;position:relative;overflow:hidden}
 .shop::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0,rgba(255,255,255,.18),transparent 60%)}
 .shop b{position:relative;font-size:19px;line-height:1.1;font-weight:400}
 .shop small{position:relative;font:600 12px/1.3 system-ui,sans-serif;opacity:.85;margin-top:5px}
-.shop .eb{position:absolute;top:10px;left:10px;padding:3px 8px;border-radius:99px;background:#d9b44a;color:#0b2545;font:800 10.5px/1.3 system-ui,sans-serif}
+.shop .eb{position:relative;justify-self:start;margin-bottom:8px;padding:3px 8px;border-radius:99px;background:#d9b44a;color:#0b2545;font:800 10.5px/1.3 system-ui,sans-serif}
 .shop.closedS{filter:grayscale(.6) brightness(.85)}
 .dsec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 2px}
 .dsec h3{margin:0;font-size:19px}
@@ -668,10 +717,10 @@ section .sh button{color:var(--sc2,var(--brand))}
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></section>
 
-<script src="data.js?v=10e39aeb12"></script>
-<script src="engine.js?v=10e39aeb12"></script>
-<script src="config.js?v=10e39aeb12"></script>
-<script src="live.js?v=10e39aeb12"></script>
+<script src="data.js?v=75b287b5d0"></script>
+<script src="engine.js?v=75b287b5d0"></script>
+<script src="config.js?v=75b287b5d0"></script>
+<script src="live.js?v=75b287b5d0"></script>
 <script>
 {
 "use strict";
@@ -1239,19 +1288,38 @@ function sheetPop(c){const P=Core.popNow(c),a=P.at,day=P.day,s=slotOf(Math.floor
     '<div class="poplist">'+places.map(p=>'<div class="pl"><span class="dot" style="background:'+p[2]+'"></span><span><b>'+p[0]+'</b>'+(p[3]?'<small>'+esc(p[3])+'</small>':'')+'</span><b class="num">'+Math.round(p[1]/10)*10+'</b></div>').join("")+'</div>'+
     (inPark?'<h3 class="affh">Inside the parks</h3><div class="pbar">'+acts.map(x=>'<i style="flex:'+x[1]+';background:'+x[2]+'"></i>').join("")+'</div><div class="pacts">'+acts.map(x=>'<span><span class="dot" style="background:'+x[2]+'"></span>'+x[0]+' <b>'+Math.round(x[1]/inPark*100)+'%</b></span>').join("")+'</div>':'')+
     '<h3 class="affh">Today, hour by hour</h3>'+chart+'<div class="pacts">'+[["Lands","var(--earth)"],["BETA","var(--brand)"],["Harbor","#c9a227"],["Hotels","#5b8def"],["Travel","#b8c0c8"],["DeLand","#9aa3ad"]].map(x=>'<span><span class="dot" style="background:'+x[1]+'"></span>'+x[0]+'</span>').join("")+'</div></div>'}
-function launchCard(c){const L=D.harbor.launchZone;if(!L)return "";const P=Core.popDay(Core.dayIndex(c));if(!P)return "";
-  const s=slotOf(Math.floor(c.h*4)/4),dow=c.dow,cl=L.close[dow===5||dow===6?1:0],open=c.h>=L.open&&c.h<cl,w=P.lz.wait[s]||0,next=Math.ceil(c.h*2)/2+Math.ceil(w/30)*.5;
-  return '<button class="lzcard press" data-act="lz"><span class="lz-t"><b style="'+fontCss(L.font)+'">'+esc(L.name)+'</b><small>LED trampoline park · opened '+esc(L.opened)+'</small></span><span class="lz-s">'+(open?(w>=10?'<b>'+w+' min</b><small>next open session '+fmtShort(next)+'</small>':'<b>Jump now</b><small>next session '+fmtShort(Math.ceil(c.h*2)/2)+'</small>'):'<b>Closed</b><small>'+(c.h<L.open?"opens "+fmtShort(L.open):"opens 10 AM")+'</small>')+'</span></button>'}
-function sheetLZ(c){const L=D.harbor.launchZone,dow=c.dow,cl=L.close[dow===5||dow===6?1:0];
+/* ── Busyness meter: four steps, for shops, the Launch Zone and Vallée Reserve ── */
+const BUSY=["Not busy","A little busy","Busy","Packed"];
+function busyMeter(l,big){return '<span class="bmeter'+(big?' big':'')+'" data-l="'+l+'" role="img" aria-label="'+BUSY[l]+'"><span class="bm-bars"><i></i><i></i><i></i><i></i></span><span class="bm-lab">'+BUSY[l]+'</span></span>'}
+const lvlOf=x=>x<.4?0:x<.68?1:x<.9?2:3;
+function hClose(c){const hh=Core.harborHours(c);return fmtShort(hh.close-24).replace("12 AM","midnight")}
+function lzNow(c){const L=D.harbor.launchZone,P=Core.popDay?Core.popDay(Core.dayIndex(c)):null,s=slotOf(Math.floor(c.h*4)/4);
+  const open=c.h>=L.open&&c.h<L.close,inside=P?P.series.launch[s]||0:0,next=P?P.lz.next[s]:null,half=Math.ceil(c.h*2-1e-9)/2;
+  return {open,inside,next,half,level:lvlOf(inside/L.cap),soldTo:next!=null&&next>half?next:null,none:open&&next==null}}
+function reserveNow(c){const RV=D.districts.find(d=>d.id==="vallee"),ss=Core.sunsetOf(hoursFor(RES.parks[0],c.y,c.m,c.d)),P=Core.popDay?Core.popDay(Core.dayIndex(c)):null,s=slotOf(Math.floor(c.h*4)/4);
+  const course=c.h>=RV.course.open&&c.h<ss-.5,range=c.h>=RV.range.open&&c.h<RV.range.close,n=P&&P.series.reserve?P.series.reserve[s]:0;
+  return {course,range,ss,n,level:lvlOf(n/RV.cap/.85),label:range||course?(range?'Open until midnight':'Course open'):c.h<RV.course.open?'Opens 7 AM':'Closed'}}
+function launchCard(c){const L=D.harbor.launchZone;if(!L||!Core.popDay)return "";const z=lzNow(c);
+  const right=!z.open?'<b>Closed</b><small>opens '+fmtShort(L.open)+'</small>':z.none?'<b>Sold out</b><small>for tonight</small>':z.soldTo?'<b>Next: '+fmtShort(z.soldTo)+'</b><small>sold out until then</small>':'<b>Sessions open</b><small>next starts '+fmtShort(z.half>=L.close?L.open:z.half)+'</small>';
+  return '<button class="lzcard press" data-act="lz"><span class="lz-t"><b style="'+fontCss(L.font)+'">'+esc(L.name)+'</b><small>Indoor adventure park · opened '+esc(L.opened)+'</small>'+(z.open?busyMeter(z.level):'')+'</span><span class="lz-s">'+right+'</span></button>'}
+function sheetLZ(c){const L=D.harbor.launchZone,z=lzNow(c);
   return '<div class="banner"><span class="art" style="display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#22d3ee,#7c3aed 55%,#111827);color:#fff"><b style="'+fontCss(L.font)+';font-size:clamp(28px,8vw,40px);text-align:center;padding:0 20px;line-height:1.1">'+esc(L.name)+'</b></span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div>'+
     '<div class="sb gut"><div class="sland"><span class="dot" style="background:#c9a227"></span>Elemental Harbor · Opened '+esc(L.opened)+'</div><div class="stitle"><h2 style="'+fontCss(L.font)+'">'+esc(L.name)+'</h2></div>'+launchCard(c)+
-    '<div class="desc">'+L.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Sessions","Every 30 minutes")+tile("Jump time",L.session+" minutes")+tile("Jumpers","Up to "+L.jumpers+" at once")+tile("Hours",fmtShort(L.open)+" to "+fmtShort(cl%24||24).replace("12 AM","midnight"))+tile("Price",esc(L.price),1)+'</div></div>'}
+    '<div class="desc">'+L.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+
+    '<h3 class="affh">Passes</h3><div class="plist">'+L.passes.map(p=>'<div class="pl2"><span><b>'+esc(p[0])+'</b><small>'+esc(p[1])+'</small></span><b class="pp">'+esc(p[2])+'</b></div>').join("")+'</div>'+
+    '<div class="tiles">'+tile("Hours",fmtShort(L.open)+" to midnight")+tile("Inside at once","Up to "+L.cap.toLocaleString())+tile("Sessions","Start every 30 minutes")+tile("Right now",z.open?fmtK(z.inside)+" inside":"Closed")+'</div></div>'}
+function sheetVallee(dd,c){const v=reserveNow(c),ssT=fmtShort(Math.floor((v.ss-.5)*4)/4);
+  return banner(dd,dd.scene)+'<div class="sb gut"><div class="sland">Elemental Jacksonville Resort</div><div class="stitle"><h2 style="'+fontCss(dd.font)+'">'+esc(dd.name)+'</h2><div class="wt txt" style="--wc:'+(v.course||v.range?"var(--w1)":"var(--faint)")+'"><b>'+(v.course||v.range?"Open":"Closed")+'</b><small>'+esc(v.label.replace("Open until","until").replace("Course open","course only"))+'</small></div></div>'+
+    (v.course||v.range?'<div class="busyrow"><span>Right now</span>'+busyMeter(v.level,1)+'</div>':'')+
+    '<div class="desc">'+dd.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+
+    '<div class="tiles">'+tile("The Course","7 AM to "+ssT)+tile("The Range","10 AM to midnight")+tile("Hitting bays",dd.range.bays+" on three decks")+tile("Holds","About "+dd.cap.toLocaleString()+" people")+'</div>'+
+    '<h3 class="affh">Prices</h3><div class="plist">'+dd.prices.map(p=>'<div class="pl2"><span><b>'+esc(p[0])+'</b><small>'+esc(p[1])+'</small></span><b class="pp">'+esc(p[2])+'</b></div>').join("")+'</div></div>'}
 function harborView(c){
   const H=D.harbor,hh=Core.harborHours(c),tab=S.hTab||"eat",f=S.hF||"all",times=harborShowTimes(c),HS=H.show;
   const nowOpen=c.h>=hh.open||c.h<hh.close-24;
   const nx=times.find(t=>t+HS.length/60>c.h);
   let out='<div class="hb-hero">'+harborScene()+'<div class="hb-mark">'+WHEEL+'<h2>Elemental Harbor</h2><p>Dining, shopping and nightlife on the water</p></div></div>';
-  out+='<div class="hb-info"><span class="chip"><span class="dot'+(nowOpen?' live':'')+'" style="background:'+(nowOpen?'var(--w1)':'var(--w5)')+'"></span>'+(nowOpen?'Open now · until 2 AM':'Closed · opens 11 AM')+'</span><span class="chip">Daily 11 AM to 2 AM</span><span class="chip">Free · no ticket needed</span></div>';
+  out+='<div class="hb-info"><span class="chip"><span class="dot'+(nowOpen?' live':'')+'" style="background:'+(nowOpen?'var(--w1)':'var(--w5)')+'"></span>'+(nowOpen?'Open now · until '+hClose(c):'Closed · opens 11 AM')+'</span><span class="chip">Tonight 11 AM to '+hClose(c)+'</span><span class="chip">Free · no ticket needed</span></div>';
   out+='<p class="hb-about">'+esc(H.about)+' '+esc(H.where)+'.</p>';
   out+=launchCard(c);
   out+='<div class="rope"></div><div class="seg hb-tabs'+(tab==="shop"?" r":"")+'"><span class="pill"></span><button data-htab="eat" class="'+(tab==="eat"?"on":"")+'">Eat & Drink</button><button data-htab="shop" class="'+(tab==="shop"?"on":"")+'">Shops</button></div>';
@@ -1260,15 +1328,16 @@ function harborView(c){
       list.filter(r=>f==="all"||r.kind===f).map(r=>dineRow(r,c)).join("")}
   else{const cats=["all","Gifts","Elemental","Luxury","Fashion","Tech & Toys","Beauty & Sweets"];
     out+='<div class="filters" style="position:static"><div class="scroller">'+cats.map(x=>'<button class="fchip'+(f===x?" on":"")+'" data-hf="'+x+'">'+(x==="all"?"All":x)+'</button>').join("")+'</div></div>'+
-      '<div class="shopgrid">'+D.shops.filter(sh=>f==="all"||sh.cat===f||(f==="Elemental"&&sh.elemental)).map(sh=>{const o=shopOpen(sh,c);return '<button class="shop press'+(o.on?'':' closedS')+'" data-shop="'+sh.id+'" style="--sc:'+sh.col+'">'+(sh.elemental?'<span class="eb">Elemental</span>':'')+'<b style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</b><small>'+esc(sh.cat)+' · '+(o.on?'Open until '+fmtShort(o.cl%24||24).replace("12 AM","midnight"):'Opens '+fmtShort(o.o))+'</small></button>'}).join("")+'</div>'}
+      '<div class="shopgrid">'+D.shops.filter(sh=>f==="all"||sh.cat===f||(f==="Elemental"&&sh.elemental)).map(sh=>{const o=shopOpen(sh,c);return '<button class="shop press'+(o.on?'':' closedS')+'" data-shop="'+sh.id+'" style="--sc:'+sh.col+'">'+(sh.elemental?'<span class="eb">Elemental</span>':'')+'<b style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</b><small>'+esc(sh.cat)+' · '+(o.on?'Open until '+fmtShort(o.cl%24||24).replace("12 AM","midnight"):'Opens '+fmtShort(o.o))+'</small>'+(o.on?busyMeter(Core.shopBusy(sh,c)):'')+'</button>'}).join("")+'</div>'}
   return out;
 }
 function sheetShop(sh,c){const o=shopOpen(sh,c);
   return '<div class="banner"><span class="art" style="display:grid;place-items:center;background:'+sh.col+';color:#fff"><b style="'+fontCss(sh.font)+';font-size:clamp(30px,9vw,46px);font-weight:400;padding:0 24px;text-align:center;line-height:1.05">'+esc(sh.name)+'</b></span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div>'+
     '<div class="sb gut"><div class="sland"><span class="dot" style="background:#c9a227"></span>Elemental Harbor · '+esc(sh.cat)+'</div><div class="stitle"><h2 style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</h2><div class="wt txt" style="--wc:'+(o.on?"var(--w1)":"var(--faint)")+'"><b>'+(o.on?"Open":"Closed")+'</b><small>'+(o.on?"until "+fmtShort(o.cl%24||24).replace("12 AM","midnight"):"opens "+fmtShort(o.o))+'</small></div></div>'+
-    '<div class="desc"><p>'+esc(sh.desc)+'</p></div><div class="tiles">'+tile("Type",sh.elemental?"Elemental store":"Brand store")+tile("Category",esc(sh.cat))+tile("Hours",fmtShort(o.o)+" to "+fmtShort(o.cl%24||24).replace("12 AM","midnight"))+tile("Where","Elemental Harbor",1)+'</div></div>';
+    (o.on?'<div class="busyrow"><span>Right now</span>'+busyMeter(Core.shopBusy(sh,c),1)+'</div>':'')+'<div class="desc"><p>'+esc(sh.desc)+'</p></div><div class="tiles">'+tile("Type",sh.elemental?"Elemental store":"Brand store")+tile("Category",esc(sh.cat))+tile("Hours",fmtShort(o.o)+" to "+fmtShort(o.cl%24||24).replace("12 AM","midnight"))+tile("Where","Elemental Harbor",1)+'</div></div>';
 }
 function sheetDist(dd,c){
+  if(dd.id==="vallee"&&dd.range)return sheetVallee(dd,c);
   const hhn=hoursFor(RES.parks[0],c.y,c.m,c.d).horror;
   return banner(dd,dd.scene)+'<div class="sb gut"><div class="sland">Elemental Jacksonville Resort</div><div class="stitle"><h2 style="'+fontCss(dd.font)+'">'+esc(dd.name)+'</h2>'+(dd.seasonal?'<div class="wt txt" style="--wc:'+(hhn?"var(--fire)":"var(--faint)")+'"><b>'+(hhn?"Tonight":"Sep–Oct")+'</b><small>'+(hhn?"after dark":"seasonal")+'</small></div>':'')+'</div><div class="desc">'+dd.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div><div class="tiles">'+tile("Opened",dd.seasonal?"Every fall":"Since "+esc(dd.opened))+'</div></div>';
 }
@@ -1349,17 +1418,18 @@ const DOING={
   pool:{t:"at the hotel pool",col:"#0ea5c6"},
   sleep:{t:"back at the hotel",col:"#5b8def"},
   harbor:{t:"at Elemental Harbor",col:"#c9a227"},
+  reserve:{t:"at Vallée Reserve",col:"#7a6a3a"},
   transit:{t:"on their way",col:"var(--faint)"},
   offsite:{t:"out in DeLand",col:"#9aa3ad"}};
-function doingAt(day,s){const S=day.series,g=k=>S[k][s]||0;
-  const v={rides:g("queue")+g("ride"),show:g("show"),closing:g("fireworks"),eat:g("eat"),explore:g("walk"),harbor:g("harbor"),transit:g("transit"),offsite:g("offsite")};
+function doingAt(day,s){const S=day.series,g=k=>(S[k]&&S[k][s])||0;
+  const v={rides:g("queue")+g("ride"),show:g("show"),closing:g("fireworks"),eat:g("eat"),explore:g("walk"),harbor:g("harbor"),reserve:g("reserve"),transit:g("transit"),offsite:g("offsite")};
   const ht=g("hotel"),pl=g("pool");if(s/4>=21.5||s/4<8)v.sleep=ht;else if(pl>ht*.5){v.pool=pl;v.hotel=ht-pl}else v.hotel=ht;
   let best="hotel",bv=-1,nx=null,nv=-1;for(const k in v)if(v[k]>bv){nx=best;nv=bv;bv=v[k];best=k}else if(v[k]>nv){nv=v[k];nx=k}
-  const tot=g("lands")+g("beta")+g("harbor")+g("hotel")+g("transit")+g("offsite");return {k:best,n:bv,tot,v,nx,nv}}
+  const tot=g("lands")+g("beta")+g("harbor")+g("reserve")+g("hotel")+g("transit")+g("offsite");return {k:best,n:bv,tot,v,nx,nv}}
 // Line-style icons, drawn in and gently moving (same family as the tab bar icons)
 function doingArt(k){const o='<svg viewBox="0 0 64 64" class="dart" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';let g;
   switch(k){
-    case "rides":g='<path pathLength="1" id="trk" d="M4 50 C14 50 16 14 28 14 S38 44 46 34 S56 20 60 22"/><path pathLength="1" d="M10 50v8M22 26v32M34 30v28M46 36v22M56 24v34"/><circle r="3.6" fill="currentColor" stroke="none"><animateMotion dur="2.6s" repeatCount="indefinite" path="M4 47 C14 47 16 11 28 11 S38 41 46 31 S56 17 60 19"/></circle>';break;
+    case "rides":g='<path pathLength="1" d="M4 50 C14 50 16 14 28 14 S38 44 46 34 S56 20 60 22"/><path pathLength="1" d="M10 50v8M22 26v32M34 30v28M46 36v22M56 24v34"/><circle r="3.6" fill="currentColor" stroke="none"><animateMotion dur="2.6s" repeatCount="indefinite" path="M4 47 C14 47 16 11 28 11 S38 41 46 31 S56 17 60 19"/></circle>';break;
     case "show":case "closing":g=k==="show"?'<path pathLength="1" d="M8 54h48M12 54V18h40v36"/><path pathLength="1" d="M12 18c6 10 10 10 14 0M38 18c4 10 8 10 14 0"/><g class="dsway"><path d="M32 6l-10 40h20z" opacity=".35" fill="currentColor" stroke="none"/></g><circle cx="32" cy="42" r="3"/><path d="M32 45v6"/>':
       '<g class="dburst"><path d="M20 22v-8M20 30v8M12 26h-8M28 26h8M14 20l-5-5M26 32l5 5M14 32l-5 5M26 20l5-5"/></g><g class="dburst b2"><path d="M44 14v-6M44 22v6M38 18h-6M50 18h6M40 14l-4-4M48 22l4 4M40 22l-4 4M48 14l4-4"/></g><path pathLength="1" d="M8 58h48M18 58V46h28v12M24 46V38h16v8M32 38v-6"/>';break;
     case "eat":g='<path pathLength="1" d="M10 34h40a20 20 0 0 1-40 0z"/><path pathLength="1" d="M50 34h6M18 58h24"/><path class="dsteam" d="M22 26c-3-4 3-6 0-10M30 26c-3-4 3-6 0-10M38 26c-3-4 3-6 0-10"/>';break;
@@ -1367,26 +1437,42 @@ function doingArt(k){const o='<svg viewBox="0 0 64 64" class="dart" fill="none" 
       '<g class="dwalk"><circle cx="30" cy="12" r="5"/><path d="M30 18v18"/><path class="armA" d="M30 22v12"/><path class="armB" d="M30 22v12"/><path class="legA" d="M30 36v17"/><path class="legB" d="M30 36v17"/></g><path class="droad" d="M2 56h60" stroke-dasharray="3 7"/>';break;
     case "pool":g='<path pathLength="1" d="M14 10v34M30 10v34M14 18h16M14 28h16"/><path class="dwave" d="M-4 46q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0"/><path class="dwave w2" d="M-4 56q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0"/>';break;
     case "hotel":case "sleep":g='<path pathLength="1" d="M10 58V18h28v40M38 30h16v28M6 58h52"/><path d="M17 26h4M27 26h4M17 36h4M27 36h4M17 46h4M27 46h4M44 38h4M44 48h4"/>'+(k==="sleep"?'<g class="dzz"><path d="M44 8h8l-8 8h8"/><path d="M52 2h5l-5 5h5" stroke-width="2"/></g>':'<circle cx="51" cy="12" r="5" class="dsun"/>');break;
-    case "harbor":g='<g class="dbeam"><path d="M32 13L2 4v18z" fill="currentColor" stroke="none" opacity=".28"/><path d="M32 13L62 4v18z" fill="currentColor" stroke="none" opacity=".12"/></g><path pathLength="1" d="M26 58l3-36h6l3 36M24 22h16l-3-7h-10zM27 15v-4h10v4M32 11V7"/><path d="M27.5 34h9M26.6 46h10.8"/><path class="dwave" d="M-4 60q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0"/>';break;
+    case "harbor":case "closed":g='<g class="dbeam"><path d="M32 13L2 4v18z" fill="currentColor" stroke="none" opacity=".28"/><path d="M32 13L62 4v18z" fill="currentColor" stroke="none" opacity=".12"/></g><path pathLength="1" d="M26 58l3-36h6l3 36M24 22h16l-3-7h-10zM27 15v-4h10v4M32 11V7"/><path d="M27.5 34h9M26.6 46h10.8"/><path class="dwave" d="M-4 60q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0"/>';break;
+    case "reserve":g='<path pathLength="1" d="M4 56c14-6 42-6 56 0"/><path pathLength="1" d="M30 52V8"/><path class="dflag" d="M30 8l18 6-18 6z" fill="currentColor" fill-opacity=".25"/><g class="dball"><circle cx="14" cy="46" r="2.6" fill="currentColor" stroke="none"/></g>';break;
   }
   return o+g+'</svg>'}
-function walkers(n){let h="";for(let i=0;i<7;i++)h+='<i'+(i>=n?' hidden':'')+' style="animation-delay:-'+(i*13/n+((i*37)%7)*.4).toFixed(1)+'s;animation-duration:'+(11+(i*5)%6)+'s"><svg viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="3.2" r="2.2"/><path d="M7 5.5v7"/><path class="armA" d="M7 7.5v5"/><path class="armB" d="M7 7.5v5"/><path class="legA" d="M7 12.5v8.5"/><path class="legB" d="M7 12.5v8.5"/></svg></i>';return h}
+function walkers(n){let h="";for(let i=0;i<7;i++)h+='<i'+(i>=n?' hidden':'')+' style="animation-delay:-'+(i*13/7+((i*37)%7)*.4).toFixed(1)+'s;animation-duration:'+(11+(i*5)%6)+'s"><svg viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="3.2" r="2.2"/><path d="M7 5.5v7"/><path class="armA" d="M7 7.5v5"/><path class="armB" d="M7 7.5v5"/><path class="legA" d="M7 12.5v8.5"/><path class="legB" d="M7 12.5v8.5"/></svg></i>';return h}
 function slotLabel(s){const h=s/4;return h>=24?fmtShort(h-24).replace("12 AM","midnight"):fmtShort(h)}
-function crowdChart(day,s){const keys=[["lands","var(--earth)"],["beta","var(--brand)"],["harbor","#c9a227"],["hotel","#5b8def"],["transit","#b8c0c8"],["offsite","#9aa3ad"]],S=day.series,s0=28,s1=96;
-  let mx=1;for(let k=s0;k<s1;k++){let v=0;keys.forEach(([n])=>v+=S[n][k]);mx=Math.max(mx,v)}
+const PLACES=[["Lands","lands","var(--earth)"],["BETA","beta","var(--brand)"],["Harbor","harbor","#c9a227"],["Vallée Reserve","reserve","#7a6a3a"],["Hotels","hotel","#5b8def"],["Travel","transit","#b8c0c8"],["DeLand","offsite","#9aa3ad"]];
+function crowdChart(day,s){const S=day.series,s0=28,s1=96;
+  let mx=1;for(let k=s0;k<s1;k++){let v=0;PLACES.forEach(([,n])=>v+=(S[n]?S[n][k]:0));mx=Math.max(mx,v)}
   const W=600,H=150,x=k=>(k-s0)/(s1-1-s0)*W;let paths="",base=new Array(96).fill(0);
-  keys.forEach(([n,col])=>{let top="",bot="";for(let k=s0;k<s1;k++){const y0=base[k],y1=y0+S[n][k];top+=(k===s0?"M":"L")+x(k).toFixed(1)+","+(H-y1/mx*H).toFixed(1);bot="L"+x(k).toFixed(1)+","+(H-y0/mx*H).toFixed(1)+bot;base[k]=y1}
+  PLACES.forEach(([,n,col])=>{if(!S[n])return;let top="",bot="";for(let k=s0;k<s1;k++){const y0=base[k],y1=y0+S[n][k];top+=(k===s0?"M":"L")+x(k).toFixed(1)+","+(H-y1/mx*H).toFixed(1);bot="L"+x(k).toFixed(1)+","+(H-y0/mx*H).toFixed(1)+bot;base[k]=y1}
     paths+='<path d="'+top+bot+'Z" fill="'+col+'" opacity=".82"/>'});
   const px=x(Math.max(s0,Math.min(s1-1,s)));
-  return '<svg viewBox="0 0 '+W+' '+(H+18)+'" class="popchart" preserveAspectRatio="none" aria-hidden="true">'+paths+'<line id="cph" x1="'+px+'" x2="'+px+'" y1="0" y2="'+H+'" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/>'+
-    [8,12,16,20].map(h=>'<text x="'+x(h*4)+'" y="'+(H+14)+'" text-anchor="middle">'+(h===12?"12 PM":(h%12)+(h<12?" AM":" PM"))+'</text>').join("")+'</svg>'}
-function nowPanel(day,s){const d=doingAt(day,s),D2=DOING[d.k],S=day.series,g=k=>S[k][s]||0;
-  const inPark=g("lands")+g("beta"),share=d.tot?Math.round(d.n/d.tot*100):0;
-  const places=[["Lands",g("lands"),"var(--earth)"],["BETA",g("beta"),"var(--brand)"],["Harbor",g("harbor"),"#c9a227"],["Hotels",g("hotel"),"#5b8def"],["Travel",g("transit"),"#b8c0c8"],["DeLand",g("offsite"),"#9aa3ad"]];
-  return {k:d.k,col:D2.col,text:D2.t,line:slotLabel(s)+' · '+(d.tot?d.tot.toLocaleString()+' people around the resort ('+share+'%)'+(d.nx&&d.nv>0?'. Next most: '+DOING[d.nx].t+', '+fmtK(d.nv):''):'the resort is asleep'),
+  return '<svg viewBox="0 0 '+W+' '+H+'" class="popchart" preserveAspectRatio="none" aria-hidden="true">'+paths+'<line id="cph" x1="'+px+'" x2="'+px+'" y1="0" y2="'+H+'" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'}
+function nowPanel(day,s){const d=doingAt(day,s),D2=DOING[d.k],S=day.series,g=k=>(S[k]&&S[k][s])||0;
+  const inPark=g("lands")+g("beta"),share=d.tot?Math.round(d.n/d.tot*100):0,places=PLACES.map(p=>[p[0],g(p[1]),p[2]]);
+  return {k:d.k,col:D2.col,text:D2.t,line:(d.tot?d.tot.toLocaleString()+' people around the resort ('+share+'%)'+(d.nx&&d.nv>0?'. Next most: '+DOING[d.nx].t+', '+fmtK(d.nv):''):'the resort is asleep'),
     bar:places.map(p=>p[1]?'<i style="flex:'+p[1]+';background:'+p[2]+'"></i>':'').join(""),
-    legend:places.map(p=>'<span><span class="dot" style="background:'+p[2]+'"></span>'+p[0]+' <b>'+fmtK(p[1])+'</b></span>').join(""),
+    legend:places.filter(p=>p[1]>=20||p[0]!=="Vallée Reserve").map(p=>'<span><span class="dot" style="background:'+p[2]+'"></span>'+p[0]+' <b>'+fmtK(p[1])+'</b></span>').join(""),
     walk:Math.max(1,Math.min(7,Math.round(inPark/Math.max(1,d.tot)*9)))}}
+// Live: when the slider is within an hour of right now it snaps to now and locks there
+const LIVE_PULL=4;
+function liveSlot(c){return Math.max(28,Math.min(95,Math.floor(c.h*4)))}
+function parksClosedNow(c){const ps=RES.parks.map(p=>hoursFor(p,c.y,c.m,c.d)),first=Math.min(...ps.map(h=>h.ee||h.open)),last=Math.max(...ps.map(h=>h.close));return c.h<first||c.h>=last}
+function headHtml(n,mode,c){
+  if(mode==="closed"){const hh=Core.harborHours(c),hOpen=c.h>=hh.open||c.h<hh.close-24,rv=D.districts&&D.districts.find(d=>d.id==="vallee");
+    return '<span class="dicon" data-k="closed">'+doingArt("closed")+'</span><div><small>Right now</small><b class="dtxt">Parks are closed right now</b><span class="dline">Check out other things to do at the resort.</span>'+
+      '<div class="dgo"><button class="press" data-to-harbor="1">Elemental Harbor<small>'+(hOpen?'Open until '+fmtShort(hh.close-24).replace("12 AM","midnight"):'Opens 11 AM')+'</small></button>'+(rv?'<button class="press" data-dist="vallee">Vallée Reserve<small>'+esc(reserveNow(c).label)+'</small></button>':'')+'</div></div>'}
+  return '<span class="dicon" data-k="'+n.k+'">'+doingArt(n.k)+'</span><div><small>'+(mode==="live"?'Right now, most people are':'Most people are')+'</small><b class="dtxt">'+n.text+'</b><span class="dline">'+n.line+'</span></div>'}
+function tlHtml(s,live,isToday,ls){const pct=k=>((Math.max(28,Math.min(95,k))-28)/67*100).toFixed(2)+'%';
+  const ticks=[9,12,15,18,21].map(h=>'<span class="tk" style="left:'+pct(h*4)+'"><i></i><small>'+(h===12?'12 PM':(h%12)+(h<12?' AM':' PM'))+'</small></span>').join("");
+  return '<div class="tline'+(live?' islive':'')+(isToday?' today':'')+'" style="--p:'+pct(s)+';--lp:'+pct(ls)+'">'+
+    '<div class="tl-bar"><span class="tl-past"></span><span class="tl-sel"></span>'+(isToday?'<span class="tl-now"><i></i><b>Now</b></span>':'')+'<span class="tl-knob"><b class="tl-time">'+(live?'Live':slotLabel(s))+'</b></span></div>'+
+    '<input id="scrub" class="scrub" type="range" min="28" max="95" step="1" value="'+s+'" aria-label="Time of day" aria-valuetext="'+(live?'Live, ':'')+slotLabel(s)+'">'+
+    '<div class="tl-ticks">'+ticks+'</div></div>'+
+    (isToday?'<button class="golive press'+(live?' on':'')+'" data-live="1"><span class="lvdot"></span>'+(live?'Live':'Back to live')+'</button>':'')}
 function crowdView(c){
   if(!S.calM)S.calM={y:c.y,m:c.m};
   const {y,m}=S.calM,first=dowOf(y,m,1),days=new Date(Date.UTC(y,m,0)).getUTCDate(),todayKey=c.key,mi=y*12+m-1,atMin=mi<=CAL_MIN,atMax=mi>=calMax(c);
@@ -1404,22 +1490,32 @@ function crowdView(c){
     g+='<div class="dstats">'+[["Lands today",fmtK(P.parkDay.lands)+' guests'],["BETA today",fmtK(P.parkDay.beta)+' guests'],["Busiest moment",fmtK(pk)+' in the parks at '+fmtShort(ps/4)],["In the hotels",fmtK(P.hotelPeople)+' guests'],
       lr?["Longest line",esc(lr.name)+' · '+lw.w+' min around '+fmtShort(lw.s/4)]:null,["Elements Unite",fw?fmtShort(fw.start)+' · about '+fmtK(watch)+' watching':P.fwCancel?'Canceled tonight':'Not tonight']].filter(Boolean).map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join("")+'</div>'}
   g+='</div>';
-  if(P){const live=sk===todayKey,def=live?Math.max(28,Math.min(95,Math.floor(c.h*4))):56;
-    if(!S.scrub||S.scrub.k!==sk)S.scrub={k:sk,s:def,user:false};if(live&&!S.scrub.user)S.scrub.s=def;
-    const s=S.scrub.s,n=nowPanel(P,s);
-    g+='<section class="doing" style="--dc:'+n.col+'"><div class="dhead"><span class="dicon" data-k="'+n.k+'">'+doingArt(n.k)+'</span><div><small>'+(live&&!S.scrub.user?'Right now, most people are':'Most people are')+'</small><b class="dtxt">'+n.text+'</b><span class="dline">'+n.line+'</span></div></div>'+
+  if(P){const isToday=sk===todayKey,ls=liveSlot(c),def=isToday?ls:56;
+    if(!S.scrub||S.scrub.k!==sk)S.scrub={k:sk,s:def,user:false};if(isToday&&!S.scrub.user)S.scrub.s=ls;
+    const live=isToday&&!S.scrub.user,s=S.scrub.s,n=nowPanel(P,s),mode=live?(parksClosedNow(c)?"closed":"live"):"scrub";
+    g+='<section class="doing'+(live?' live':'')+'" style="--dc:'+(mode==="closed"?'#c9a227':n.col)+'"><div class="dhead" data-mode="'+mode+'">'+headHtml(n,mode,c)+'</div>'+
       '<div class="dwalkers">'+walkers(n.walk)+'</div>'+
       '<div class="pbar dbar">'+n.bar+'</div><div class="pacts dleg">'+n.legend+'</div>'+
-      crowdChart(P,s)+'<input id="scrub" class="scrub" type="range" min="28" max="95" step="1" value="'+s+'" style="--p:'+((s-28)/67*100).toFixed(1)+'%" aria-label="Time of day" aria-valuetext="'+slotLabel(s)+'">'+
-      '<div class="dfoot"><span>7 AM</span><span>Slide to scrub through the day</span><span>midnight</span></div></section>'}
+      crowdChart(P,s)+tlHtml(s,live,isToday,ls)+'</section>'}
   return g;
 }
-function scrubTo(s){const sk=S.scrub&&S.scrub.k;if(!sk)return;const sy=Math.floor(sk/10000),sm=Math.floor(sk/100)%100,sd=sk%100,P=Core.popDay(dayIndex({y:sy,m:sm,d:sd}));if(!P)return;
-  S.scrub.s=s;S.scrub.user=true;const n=nowPanel(P,s),sec=$(".doing");if(!sec)return;
-  sec.style.setProperty("--dc",n.col);const ic=sec.querySelector(".dicon");if(ic.dataset.k!==n.k){ic.dataset.k=n.k;ic.innerHTML=doingArt(n.k);const t=sec.querySelector(".dtxt");t.textContent=n.text;t.classList.remove("swap");void t.offsetWidth;t.classList.add("swap")}
-  sec.querySelector("small").textContent="Most people are";sec.querySelector(".dline").textContent=n.line;sec.querySelector(".dbar").innerHTML=n.bar;sec.querySelector(".dleg").innerHTML=n.legend;
+function scrubTo(s,fromLive){const sk=S.scrub&&S.scrub.k;if(!sk)return;const sy=Math.floor(sk/10000),sm=Math.floor(sk/100)%100,sd=sk%100,P=Core.popDay(dayIndex({y:sy,m:sm,d:sd}));if(!P)return;
+  const c=C(),isToday=sk===c.key,ls=liveSlot(c);
+  let live=false;if(isToday&&(fromLive||Math.abs(s-ls)<=LIVE_PULL)){s=ls;live=true}           // the live magnet
+  S.scrub.s=s;S.scrub.user=!live;const n=nowPanel(P,s),sec=$(".doing");if(!sec)return;
+  const mode=live?(parksClosedNow(c)?"closed":"live"):"scrub",hd=sec.querySelector(".dhead");
+  sec.classList.toggle("live",live);sec.style.setProperty("--dc",mode==="closed"?"#c9a227":n.col);
+  const ic=hd.querySelector(".dicon");
+  if(hd.dataset.mode!==mode||ic.dataset.k!==(mode==="closed"?"closed":n.k)){hd.dataset.mode=mode;hd.innerHTML=headHtml(n,mode,c);const t=hd.querySelector(".dtxt");t.classList.add("swap")}
+  else if(mode!=="closed"){hd.querySelector("small").textContent=live?"Right now, most people are":"Most people are";hd.querySelector(".dline").textContent=n.line}
+  sec.querySelector(".dbar").innerHTML=n.bar;sec.querySelector(".dleg").innerHTML=n.legend;
   sec.querySelectorAll(".dwalkers i").forEach((w,i)=>w.hidden=i>=n.walk);
-  const sc=sec.querySelector("#scrub");sc.style.setProperty("--p",((s-28)/67*100).toFixed(1)+"%");sc.setAttribute("aria-valuetext",slotLabel(s));const ph=sec.querySelector("#cph"),x=(Math.max(28,Math.min(95,s))-28)/(95-28)*600;ph.setAttribute("x1",x);ph.setAttribute("x2",x)}
+  const tl=sec.querySelector(".tline"),pct=((s-28)/67*100).toFixed(2)+"%",sc=sec.querySelector("#scrub");
+  tl.style.setProperty("--p",pct);tl.classList.toggle("islive",live);if(+sc.value!==s)sc.value=s;sc.setAttribute("aria-valuetext",(live?"Live, ":"")+slotLabel(s));
+  tl.querySelector(".tl-time").textContent=live?"Live":slotLabel(s);
+  const gl=sec.querySelector(".golive");if(gl){gl.classList.toggle("on",live);gl.innerHTML='<span class="lvdot"></span>'+(live?'Live':'Back to live')}
+  if(live&&!sec.dataset.buzz){sec.dataset.buzz=1;try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}else if(!live)delete sec.dataset.buzz;
+  const ph=sec.querySelector("#cph"),x=(s-28)/(95-28)*600;ph.setAttribute("x1",x);ph.setAttribute("x2",x)}
 
 /* ── Detail sheet ── */
 const sheet=$("#sheet"),scrim=$("#scrim");
@@ -1580,7 +1676,7 @@ function tick(only){
 
 /* ── Events ── */
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-latag],[data-lash],[data-ladine],[data-lashop],[data-ladtag],[data-oline],[data-to-harbor],[data-htab],[data-hf],[data-shop]");if(!t)return;
+  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-live],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-latag],[data-lash],[data-ladine],[data-lashop],[data-ladtag],[data-oline],[data-to-harbor],[data-htab],[data-hf],[data-shop]");if(!t)return;
   const d=t.dataset;
   if(d.back){if(S.sheet)closeSheet();back();return}
   if(d.to==="laweather"){openSheet("la-wx");return}
@@ -1620,6 +1716,7 @@ document.addEventListener("click",e=>{
   if(d.fav){S.favs.has(d.fav)?S.favs.delete(d.fav):S.favs.add(d.fav);store.set("favs",[...S.favs]);fillSheet();render();return}
   if(d.cal){let {y,m}=S.calM;m+=+d.cal;if(m<1){m=12;y--}if(m>12){m=1;y++}const mi=y*12+m-1;if(mi<CAL_MIN||mi>calMax(C()))return;S.calM={y,m};S.calSel=null;S.scrub=null;render();return}
   if(d.day){S.calSel=+d.day;S.scrub=null;render();return}
+  if(d.live){scrubTo(0,true);return}
 });
 scrim.addEventListener("click",closeSheet);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.sheet)closeSheet()});

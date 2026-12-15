@@ -695,10 +695,29 @@ const HCURVE={
 const nightOf=c=>{const back=c.h<3?shift(c.y,c.m,c.d,-1):{y:c.y,m:c.m,d:c.d};return back};  // 1 AM belongs to last night
 function harborNight(c){const n=nightOf(c),cr=crowdFor(n.y,n.m,n.d),dow=dowOf(n.y,n.m,n.d);
   return interp([[1,.55],[4,.72],[6,.86],[8,1],[10,1.12]],cr.score)*(dow===5||dow===6?1.42:dow===0?.85:1)}
-function harborGuests(c,h){const hh=h==null?c.h:h;return Math.round(14000*harborNight(c)*interp(HARBOR_DAY,hh<3?hh+24:hh))}
-const HARBOR_DAY=[[11,.18],[12.5,.35],[14,.22],[16.5,.25],[18,.6],[19.5,.95],[21,1],[22.5,.85],[24,.6],[25,.4],[26,.15]];
-function harborHours(c){const n=nightOf(c),dow=dowOf(n.y,n.m,n.d),late=dow===5||dow===6;return {open:11,close:26,shops:[11,late?24:23],luxury:[11,22]}}
-function venueClose(r,c){const n=nightOf(c),dow=dowOf(n.y,n.m,n.d);return Array.isArray(r.close)?r.close[dow===5||dow===6?1:0]:(r.close==null?24:r.close)}
+// The Harbor holds about 12,000 people at once. There's no ticket, but when it nears its fire-code limit
+// security holds people at the gates until others leave (Elemental's own number; CityWalk-sized districts
+// don't publish theirs).
+const HARBOR_CAP=12000;
+function harborGuests(c,h){const hh=h==null?c.h:h;return Math.round(9000*harborNight(c)*interp(HARBOR_DAY,hh<3?hh+24:hh))}
+const HARBOR_DAY=[[11,.12],[12.5,.3],[14,.22],[16.5,.25],[18,.6],[19.5,.95],[21,1],[22.5,.85],[24,.55],[25,.32],[26,.12],[27,.05]];
+// Nothing at the Harbor opens before 11 AM. It closes at 1 AM on quieter nights (about half of them), 2 AM on
+// busy nights and some random quiet ones, and 3 AM on about five big nights a year.
+function harborLateNight(n){const dow=dowOf(n.y,n.m,n.d);if((n.m===12&&n.d===31)||(n.m===7&&n.d===4)||(n.m===10&&n.d===31))return true;
+  if(dow===6&&n.m===5&&n.d>=23&&n.d<=29)return true;             // Saturday of Memorial Day weekend
+  if(dow===6&&((n.m===8&&n.d>=30)||(n.m===9&&n.d<=5)))return true; // Saturday of Labor Day weekend
+  return false}
+function harborCloseOf(c){const n=nightOf(c);if(harborLateNight(n))return 27;const hn=harborNight({y:n.y,m:n.m,d:n.d,h:20});
+  return hn>=1.06||rnd("hclose|"+keyOf(n))<.28?26:25}
+function harborHours(c){const n=nightOf(c),dow=dowOf(n.y,n.m,n.d),late=dow===5||dow===6;return {open:11,close:harborCloseOf(c),shops:[11,late?24:23],luxury:[11,22]}}
+function venueClose(r,c){const n=nightOf(c),dow=dowOf(n.y,n.m,n.d),own=Array.isArray(r.close)?r.close[dow===5||dow===6?1:0]:(r.close==null?24:r.close);
+  if(r.park!=="harbor")return own;const hc=harborCloseOf(c);
+  return (r.curve==="bar"||r.curve==="club")&&own>=26?hc:Math.min(own,hc)}   // bars and the club stay until the Harbor closes
+// Shop busyness: 0 not busy, 1 a little busy, 2 busy, 3 packed
+const SHOP_PULL={Luxury:.45,Elemental:1.2,Gifts:1,"Tech & Toys":1.1,Fashion:.8,"Beauty & Sweets":1.05};
+function harborNow(c){const P=POP_ON&&c.h>=6?popDay(dayIndex(c)):null;return P?P.series.harbor[slotOf(Math.floor(c.h*4)/4)]:harborGuests(c)}
+function shopBusy(sh,c){const g=harborNow(c),pull=(sh.sig?1.45:1)*(SHOP_PULL[sh.cat]||1)*(.85+.3*smoothNoise("shop|"+sh.id,dayIndex(c)*96+slotOf(c.h)));
+  const x=g/HARBOR_CAP*pull/.62;return x<.28?0:x<.55?1:x<.85?2:3}
 function venueOpen(r,h,c){const cl=c?venueClose(r,c):(Array.isArray(r.close)?r.close[0]:r.close==null?24:r.close);return h<3?(cl>24&&h<cl-24):(h>=r.open&&h<Math.min(cl,24.01)||cl>24&&h>=r.open)}
 /* Reservations-only nights: on the most popular nights the seated restaurants stop taking walk-ups from
    5 PM. It comes from how hungry the Harbor will be after the parks (crowd level, weekends, holidays)
@@ -710,6 +729,7 @@ function closeOf(r,c,hours){return r.ownHours?venueClose(r,c):r.close==null?hour
 function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cached
   const ck=r.id+"|"+c.key;if(dineCache[ck])return dineCache[ck];
   const harbor=r.park==="harbor",park=harbor?null:RES.parks.find(p=>p.id===r.park),hours=harbor?{close:24}:hoursFor(park,c.y,c.m,c.d),di=dayIndex(c),hol=usHoliday(c.y,c.m,c.d);
+  const HP=harbor&&POP_ON?popDay(di):null;
   const perSlot=r.seats/(r.turn/15),curve=r.id==="maple-ridge"||r.curve==="brunch"?BRUNCH:MEAL;  // guests seated per 15 minutes
   const ref=harbor?9000:TUNING.parks[park.id].avg*(SOCAL?.95:.95*31000/(JAX&&park.id==='beta'?15000:33000));   // keeps restaurant waits where they were when attendance was retuned                                           // guests around at lunch on an average day
   const pull=r.util*(r.holPull&&hol?r.holPull[hol]:1);
@@ -718,7 +738,8 @@ function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cache
   for(let s=0;s<96;s++){const h=s/4;
     if(harbor?!venueOpen(r,h,c):(h<r.open||h>=closeOf(r,c,hours))){q=0;out.push(null);continue}
     const g=harbor?harborGuests(c,h):r.ownHours?Math.max(guests(park,c,h).now,ref*.3):guests(park,c,h).now,w=wxDay(di)[s];
-    let arr=harbor?perSlot*pull*harborNight(c)*interp(HCURVE[r.curve||"dine"],h<3?h+24:h)*(w&&w.rain>=1?1.1:1)*(1+.1*smoothNoise(r.id,di*96+s)):perSlot*pull*Math.pow(g/ref,.75)*interp(curve,h)*(w&&w.rain>=1?1.12:1)*(1+.1*smoothNoise(r.id,di*96+s));
+    const hPop=harbor&&HP&&h>=11&&h<24?Math.pow(Math.max(.2,HP.series.harbor[s]/Math.max(300,harborGuests(c,h))),.85)*1.3:1;   // more people at the Harbor, longer waits
+    let arr=harbor?perSlot*pull*harborNight(c)*interp(HCURVE[r.curve||"dine"],h<3?h+24:h)*hPop*(w&&w.rain>=1?1.1:1)*(1+.1*smoothNoise(r.id,di*96+s)):perSlot*pull*Math.pow(g/ref,.75)*interp(curve,h)*(w&&w.rain>=1?1.12:1)*(1+.1*smoothNoise(r.id,di*96+s));
     const wait0=q/perSlot*15;arr*=Math.max(.3,1-Math.max(0,wait0-patience*.5)/patience); // long lines turn people away
     q=Math.max(0,q+arr-perSlot);
     const rho=Math.min(1,(arr+Math.min(q,perSlot))/perSlot);
@@ -809,13 +830,13 @@ function statusOf(r,c){
 const POP_ON=JAX,POP_STEP=1/12,POP_T0=6,POP_T1=26;let POP_WANDER=(D0.popTune&&D0.popTune.wander)||1.5;
 const PROFILES=[
   // share, liking for thrill / family rides, shows, wait tolerance (min), hours in the park (average, spread),
-  // hotel pool break, Harbor night, closing show. Real parks average 8 to 9 hours a visit (TheParkDB).
-  {id:"family",  share:.38,thr:.45,fam:1.35,show:1.15,tol:60, stay:[8,2],    brk:.42,harbor:.10,fw:.72,lunch:[11.5,13],  dinner:[17,18.5]},
-  {id:"teens",   share:.15,thr:1.3, fam:.85, show:.55, tol:105,stay:[9.5,2],  brk:.10,harbor:.30,fw:.42,lunch:[12,14],    dinner:[17.5,19.5]},
-  {id:"thrill",  share:.13,thr:1.65,fam:.55, show:.35, tol:150,stay:[10,2.2], brk:.04,harbor:.55,fw:.32,lunch:[12,14.5],  dinner:[18,20]},
-  {id:"couple",  share:.17,thr:.95, fam:1,   show:1,   tol:80, stay:[8.75,2], brk:.18,harbor:.45,fw:.62,lunch:[11.75,13.75],dinner:[17.5,19.5]},
-  {id:"senior",  share:.07,thr:.25, fam:1.1, show:1.6, tol:40, stay:[6.5,1.8],brk:.35,harbor:.15,fw:.45,lunch:[11.25,12.75],dinner:[16.75,18]},
-  {id:"local",   share:.10,thr:1.05,fam:.95, show:.6,  tol:45, stay:[3.5,1.2],brk:0,  harbor:.22,fw:.3, lunch:[12,14],    dinner:[17.5,19.5]}];
+  // hotel pool break, Harbor night, closing show, staying into the night. Real parks average 8 to 9 hours a visit (TheParkDB).
+  {id:"family",  share:.38,thr:.45,fam:1.35,show:1.15,tol:60, stay:[8,2],    brk:.42,harbor:.04,fw:.72,night:.45,lunch:[11.5,13],  dinner:[17,18.5]},
+  {id:"teens",   share:.15,thr:1.3, fam:.85, show:.55, tol:105,stay:[9.5,2],  brk:.10,harbor:.12,fw:.42,night:.2,lunch:[12,14],    dinner:[17.5,19.5]},
+  {id:"thrill",  share:.13,thr:1.65,fam:.55, show:.35, tol:150,stay:[10,2.2], brk:.04,harbor:.2,fw:.32,night:.2,lunch:[12,14.5],  dinner:[18,20]},
+  {id:"couple",  share:.17,thr:.95, fam:1,   show:1,   tol:80, stay:[8.75,2], brk:.18,harbor:.16,fw:.62,night:.2,lunch:[11.75,13.75],dinner:[17.5,19.5]},
+  {id:"senior",  share:.07,thr:.25, fam:1.1, show:1.6, tol:40, stay:[6.5,1.8],brk:.35,harbor:.05,fw:.45,night:.15,lunch:[11.25,12.75],dinner:[16.75,18]},
+  {id:"local",   share:.10,thr:1.05,fam:.95, show:.6,  tol:45, stay:[3.5,1.2],brk:0,  harbor:.08,fw:.3,night:.2, lunch:[12,14],    dinner:[17.5,19.5]}];
 // People per booked room: mostly families of four, some couples, some bigger groups
 // (50% four, 15% three, 8% five, 17% two, 10% groups of 5 to 8) = about 3.8.
 const PARTY_PER_ROOM=3.8,HOTEL_TO_PARK=.85;   // on a given day about 85% of resort hotel guests go to a park
@@ -852,6 +873,14 @@ function popDay(di){
   // what each ride is doing, slot by slot (same rules the app shows: hours, early entry, breakdowns, weather)
   const op=rides.map(r=>{const a=new Array(96);for(let s=0;s<96;s++){const st=opStatus(r,Object.assign({},c0,{h:s/4}));a[s]=st.st==="open"?(st.ee?2:1):st.st==="delayed"?-1:st.st==="weather"?-2:0}return a});
   const rph=rides.map(r=>rphNow(r,di,cr)),dur=rides.map(durOf),appeal=rides.map(rideAppeal);
+  // When a ride is down for a while, people come back for it: a rush right when it reopens (bigger if it was
+  // down most of the morning) and extra interest for the rest of the day.
+  const cu=rides.map((r,i)=>{const o=new Float64Array(96).fill(1);let run=0,from=-1;
+    for(let k=0;k<96;k++){const st=op[i][k];if(st<0){if(!run)from=k;run++;continue}
+      if(run>=2&&st>0){const L=run/4,B=Math.min(1.5,.25+L*.5)*(k/4<13?1.35:1),fast=k/4<13?1:1.4;
+        for(let j=k;j<96;j++){const dt=(j-k)/4;o[j]+=B*Math.exp(-dt/fast)+.18*B}}
+      run=0}
+    return o});
   const isNew=rides.map(r=>{const g=ageDays(r,di);return g!=null&&g>=0&&g<120}),balkC=isNew.map(n=>n?175:118),balkS=isNew.map(n=>n?16:12);
   const dusk=P.lands?sunsetOf(P.lands.hours)+.25:19;
   // shows and the fireworks
@@ -863,6 +892,16 @@ function popDay(di){
   const hotels=(D.hotels||[]).filter(h=>!h.closed),hotelPeople=hotels.map(h=>{const oc=hotelOccupancy(h,c0);return oc?rooms(h)*oc.pct/100*PARTY_PER_ROOM:0});
   const hotelTotal=hotelPeople.reduce((a,b)=>a+b,0),parkTotal=parks.reduce((a,p)=>a+P[p.id].day,0);
   const W=Math.max(8,Math.round((parkTotal+hotelTotal*.25)/5000));     // real people per modeled party
+  // Launch Zone: timed sessions; people book the first session with room in the next 90 minutes, or skip it
+  const lz=D.harbor&&D.harbor.launchZone,lzOcc=new Float64Array(56),lzCap=lz?lz.cap/W:0;
+  const lzLen=st=>{const hol=usHoliday(o.y,o.m,o.d)||cr.score>=8;return c0.dow>=1&&c0.dow<=4&&!hol&&st<16?2:1.5};
+  const lzBook=(a,t)=>{let st=Math.ceil(t*2-1e-9)/2;for(;st<=t+1.5&&st<lz.close;st+=.5){const len=Math.min(lzLen(st),lz.close-st);if(len<.75)break;let ok=true;
+      for(let h=st;h<st+len-1e-9;h+=.5)if(lzOcc[Math.round(h*2)]+1>lzCap){ok=false;break}
+      if(ok){for(let h=st;h<st+len-1e-9;h+=.5)lzOcc[Math.round(h*2)]++;a.lzS=st;a.lzE=st+len;return true}}return false};
+  // Vallée Reserve: luxury golf and a Topgolf-style range, mostly locals and the richest resort guests
+  const RV=(D.districts||[]).find(d=>d.id==="vallee"),rvCap=RV&&RV.cap?RV.cap/W:0,ssT=P.lands?sunsetOf(P.lands.hours):19;
+  const rvOpen=t=>RV&&((t>=RV.course.open&&t<ssT-.5)||(t>=RV.range.open&&t<RV.range.close));
+  let hc=0,rc=0;const turned=new Array(96).fill(0);
   const A=[],pick=(arr,f)=>{let t=0;arr.forEach(x=>t+=f(x));let u=R()*t;for(const x of arr){u-=f(x);if(u<=0)return x}return arr[arr.length-1]};
   const hotelShare=Math.max(.2,Math.min(.7,hotelTotal*HOTEL_TO_PARK/Math.max(1,parkTotal)));
   const rainyDay=wx.slice(36,76).filter(w=>w.rain>=2||w.lt).length,coldDay=Math.max(...wx.slice(40,72).map(w=>w.temp))<62;
@@ -877,6 +916,8 @@ function popDay(di){
       const g=(R()+R()+R()-1.5)*2;                                         // roughly bell-shaped
       a.leave=Math.min(ph.close,a.arr+Math.max(local?1.5:2.5,pr.stay[0]+g*pr.stay[1]));
       if(a.ee&&R()<.5)a.leave-=1.2*R();                                 // early risers fade earlier
+      // a lot of people make a full day of it: about half of families with kids are still there at night
+      if(!local&&R()<pr.night*(tk==="beta"?.5:1))a.leave=Math.max(a.leave,ph.close-.25-R()*R()*2.5);   // BETA has no closing show to stay for
       if(rainyDay>12&&R()<.25)a.leave-=1.5;if(coldDay&&R()<.2)a.leave-=1;
       a.lunch=pr.lunch[0]-.5+R()*(pr.lunch[1]-pr.lunch[0]+1.25);a.dinner=pr.dinner[0]+R()*(pr.dinner[1]-pr.dinner[0]);
       if(a.hotel!=null&&R()<pr.brk*(wx[56]&&wx[56].temp>=88?1.3:1)){a.brk=13+R()*2;a.brkLen=1.75+R()*1.25}
@@ -885,46 +926,55 @@ function popDay(di){
       a.offLunch=a.hotel==null&&!local&&R()<.05;                          // a drive into downtown DeLand for lunch
       a.hop=!local&&R()<.09;
       a.harbor=R()<pr.harbor;a.tol=pr.tol*(.75+R()*.5)}
+    a.rich=a.hotel!=null?R()<(hotels[a.hotel].tier==="Deluxe"?.3:.05):R()<.04;
     return a};
   parks.forEach(p=>{const n=Math.round(P[p.id].day/W);for(let i=0;i<n;i++)A.push(mk(p.id))});
   // hotel guests with no park today: pool days, DeLand, the Harbor
   const restN=Math.round(Math.max(0,hotelTotal-hotelShare*parkTotal*.95)/W);
-  for(let i=0;i<restN;i++){const a=mk("none");a.hotel=a.hotel==null?Math.floor(R()*hotels.length):a.hotel;a.arr=8.5+R()*2;a.harbor=R()<.45;a.off=R()<.3?10.5+R()*4:null;a.leave=a.harbor?17.5+R()*2.5:22;A.push(a)}
+  for(let i=0;i<restN;i++){const a=mk("none");a.hotel=a.hotel==null?Math.floor(R()*hotels.length):a.hotel;a.arr=8.5+R()*2;a.harbor=R()<.3;a.off=R()<.3?10.5+R()*4:null;a.leave=a.harbor?17.5+R()*2.5:22;A.push(a)}
   // locals and visitors who only come for the Harbor
-  const harborLocals=Math.round(harborGuests(Object.assign({},c0,{h:21}),21)*.45/W);
+  const harborLocals=Math.round(harborGuests(Object.assign({},c0,{h:21}),21)*.3/W);
   for(let i=0;i<harborLocals;i++){const a=mk("harbor");a.hotel=null;a.arr=11+R()*11;if(R()<.55)a.arr=17+R()*4.5;a.stay=1.5+R()*3;A.push(a)}
+  if(RV){const busy=(c0.dow===0||c0.dow===5||c0.dow===6?1.3:1)*(usHoliday(o.y,o.m,o.d)?1.2:1),golfers=Math.round(RV.course.golfers*busy/W),range=Math.round(RV.range.daily*busy/W);
+    for(let i=0;i<golfers;i++){const a=mk("reserve");a.hotel=R()<.25?Math.floor(R()*hotels.length):null;a.arr=7+R()*Math.max(1,ssT-12);a.stay=4+R()*1.2;a.golf=1;A.push(a)}
+    for(let i=0;i<range;i++){const a=mk("reserve");a.hotel=R()<.3?Math.floor(R()*hotels.length):null;const u=R();a.arr=u<.25?10+R()*6:u<.85?16.5+R()*4.5:21+R()*1.8;a.stay=1.75+R()*1.5;A.push(a)}}
   // ride lines
   const Q=rides.map(()=>[]),carry=new Float64Array(NR),wait=rides.map(()=>new Array(96).fill(null)),served=new Float64Array(NR),down=new Int16Array(NR),upFor=new Int16Array(NR);
-  const where={},WK=["lands","beta","harbor","hotel","pool","transit","offsite","queue","ride","show","eat","walk","fireworks","launch"];
+  const where={},WK=["lands","beta","harbor","hotel","pool","transit","offsite","queue","ride","show","eat","walk","fireworks","launch","reserve"];
   const series={};WK.forEach(k=>series[k]=new Array(96).fill(0));const parkIn={lands:new Array(96).fill(0),beta:new Array(96).fill(0)};
-  const lz=D.harbor&&D.harbor.launchZone,lzQ=[];let lzIn=[],lzWait=new Array(96).fill(null),lzNext=new Array(96).fill(null);
   const posted=new Float64Array(NR),zoneS=[0,1,2].map(()=>new Array(96).fill(0));
   const areaOf=r=>r.area,profRide=PROFILES.map(pr=>rides.map(r=>Math.pow((pr.thr*(r.thr||2)+pr.fam*(r.fam||3))/5,1.6)));
   const ridesBy={};parks.forEach(p=>ridesBy[p.id]=rides.map((r,i)=>r.park===p.id?i:-1).filter(i=>i>=0));
-  const exitPark=(a,t)=>{a.loc="transit";a.until=t+a.trip+.05;a.next=a.harbor&&t<23?"harbor":a.hotel!=null?"hotel":"gone";a.left=1};
+  const exitPark=(a,t)=>{a.loc="transit";a.until=t+a.trip+.05;a.next=a.harbor&&t<23?(a.rich&&R()<.4&&rvOpen(t+.5)?"reserve":"harbor"):a.hotel!=null?"hotel":"gone";a.left=1};
+  // the Harbor holds people at the gate when it's full; the ones with money head to Vallée Reserve instead
+  const enterHarbor=(a,t,stay)=>{if((hc+1)*W>HARBOR_CAP){turned[Math.min(95,Math.floor(t*4))]+=W;
+      if(a.rich&&rvOpen(t)&&(rc+1)<=rvCap){a.loc="reserve";rc++;a.leaveR=t+1.5+R()*1.5;a.until=t;return}
+      a.loc="transit";a.until=t+.3;a.next=a.hotel!=null?"hotel":"gone";return}
+    hc++;a.loc="harbor";a.until=t;a.leaveH=stay};
+  const enterReserve=(a,t,stay)=>{if(!rvOpen(t)||(rc+1)>rvCap){a.loc="transit";a.until=t+.3;a.next=a.hotel!=null?"hotel":"gone";return}rc++;a.loc="reserve";a.until=t;a.leaveR=stay};
   for(let t=POP_T0;t<POP_T1-1e-9;t+=POP_STEP){
     const s=Math.min(95,Math.floor(t*4+1e-9)),w=wx[s]||wx[95],raining=w.rain>=1||w.lt,tick=Math.abs(t*4-Math.round(t*4))<1e-6;
     // 1) rides load their lines
     for(let i=0;i<NR;i++){const st=s<96?op[i][s]:0,q=Q[i];
       if(st===-2||st===0){if(q.length){q.forEach(a=>{a.act="";a.until=t});q.length=0}down[i]=0;upFor[i]=0;continue}   // a weather closure or closing time empties the line
       if(st===-1){down[i]++;if(down[i]>2)for(let k=q.length-1;k>=0;k--)if(R()<.08){const a=q[k];a.act="";a.until=t;q.splice(k,1)}continue}  // breakdown: the line holds, some give up
+      if(s>0&&op[i][s-1]<0&&tick){const pk=rides[i].park;for(const a of A)if(a.want&&a.want[i]&&a.loc===pk&&a.act==="walk"&&R()<.7)a.until=t}   // the app says it's back up: people who wanted it head over now
       const warm=upFor[i]<6?.85:1;upFor[i]++;down[i]=0;
       carry[i]+=rph[i]*POP_STEP*warm/W;let n=Math.floor(carry[i]);carry[i]-=n;
       if(n>q.length){carry[i]=0;n=q.length}
-      for(let k=0;k<n;k++){const a=q.shift();a.act="ride";a.until=t+dur[i]+.05+R()*.05;a.rides[i]++;served[i]++}}
+      for(let k=0;k<n;k++){const a=q.shift();a.act="ride";a.until=t+dur[i]+.05+R()*.05;a.rides[i]++;served[i]++;if(a.want)a.want[i]=0}}
     // posted waits on the 15-minute tick
     if(tick)for(let i=0;i<NR;i++){const st=op[i][s];if(st>0){const v=Q[i].length*W/Math.max(200,rph[i])*60+2;posted[i]=v;wait[i][s]=Math.max(5,Math.round(v/5)*5)}}
-    if(tick&&lz){const cl=lz.close[c0.dow===5||c0.dow===6?1:0];if(t>=lz.open&&t<cl){const v=lzQ.length*W/(lz.jumpers/lz.session*60)*60;lzWait[s]=Math.round(v/5)*5}}
-    // the Launch Zone lets a new session in every 30 minutes
-    if(lz&&Math.abs(t*2-Math.round(t*2))<1e-6){lzIn=lzIn.filter(a=>a.until>t);const room=Math.floor(lz.jumpers/2/W);for(let k=0;k<room&&lzQ.length;k++){const a=lzQ.shift();a.act="launch";a.until=t+lz.session/60;lzIn.push(a)}}
     // 2) everyone else decides what's next
     for(const a of A){
       if(a.loc==="gone")continue;
       if(a.act==="queue"){continue}
       if(a.until>t+1e-9)continue;
       const pr=PROFILES[a.pi];
-      if(a.loc==="away"){if(t>=a.arr){if(a.tk==="harbor"){a.loc="harbor";a.until=t;a.leaveH=t+a.stay}else if(a.tk==="none"){a.loc="hotel";a.until=t}else{a.loc="transit";a.until=t+a.trip;a.next=a.tk}}continue}
-      if(a.loc==="transit"){if(a.next==="gone"){a.loc="gone";continue}if(a.next==="hotel"){a.loc="hotel";a.until=t;continue}if(a.next==="harbor"){a.loc="harbor";a.leaveH=Math.max(t+1,a.harborTil||(pr.id==="thrill"||pr.id==="teens"?t+2+R()*3.5:t+1.5+R()*2));a.until=t;continue}
+      if(a.loc==="away"){if(t>=a.arr){if(a.tk==="harbor"){if(t>=11)enterHarbor(a,t,t+a.stay);else a.arr=11+R()*.5}else if(a.tk==="reserve")enterReserve(a,t,t+a.stay);else if(a.tk==="none"){a.loc="hotel";a.until=t}else{a.loc="transit";a.until=t+a.trip;a.next=a.tk}}continue}
+      if(a.loc==="transit"){if(a.next==="gone"){a.loc="gone";continue}if(a.next==="hotel"){a.loc="hotel";a.until=t;continue}
+        if(a.next==="harbor"){enterHarbor(a,t,Math.max(t+1,a.harborTil||(pr.id==="thrill"||pr.id==="teens"?t+2+R()*3.5:t+1.5+R()*2)));continue}
+        if(a.next==="reserve"){enterReserve(a,t,t+1.75+R()*1.5);continue}
         a.loc=a.next;a.park=a.next;a.act="walk";a.until=t+.05;continue}
       if(a.loc==="offsite"){a.loc="transit";a.until=t+.3;a.next=a.back||(a.hotel!=null?"hotel":"gone");continue}
       if(a.loc==="hotel"){
@@ -934,10 +984,14 @@ function popDay(di){
           if(a.harbor&&t>=a.leave&&!a.hDone){a.hDone=1;a.loc="transit";a.until=t+.3;a.next="harbor";a.harborTil=t+2+R()*3;continue}}
         if(a.left&&a.harbor&&!a.hDone&&t<22.5&&R()<.02){a.hDone=1;a.loc="transit";a.until=t+.3;a.next="harbor";continue}
         a.act=t>=10&&t<Math.min(18.5,dusk)&&!raining&&w.temp>=72?"pool":"";a.until=t+.25;continue}
+      if(a.loc==="reserve"){if(t>=(a.leaveR||0)||!rvOpen(t)){rc--;a.loc="transit";a.until=t+.35;a.next=a.hotel!=null?"hotel":"gone";continue}
+        a.act=a.golf?"golf":R()<.35?"eat":"range";a.until=t+.25;continue}
       if(a.loc==="harbor"){
-        if(t>=(a.leaveH||0)){a.loc="transit";a.until=t+.3;a.next=a.hotel!=null?"hotel":"gone";continue}
-        if(lz&&!a.jumped&&(pr.id==="teens"||pr.id==="family"||pr.id==="thrill")&&R()<(raining?.3:.1)&&t>=lz.open&&t<lz.close[1]-1){a.jumped=1;a.act="queue";a.lz=1;lzQ.push(a);continue}
-        a.act=R()<.35?"eat":"walk";a.until=t+.25+R()*.5;continue}
+        if(a.lzS!=null){if(t>=a.lzE){a.lzS=null}else if(t>=a.lzS){a.act="launch";a.until=a.lzE;continue}}
+        if(t>=(a.leaveH||0)&&a.lzS==null){hc--;a.loc="transit";a.until=t+.3;a.next=a.hotel!=null?"hotel":"gone";continue}
+        if(lz&&!a.jumped&&(pr.id==="teens"||pr.id==="family"||pr.id==="thrill"||(pr.id==="couple"&&R()<.3))&&R()<(raining?.3:.12)&&t>=lz.open&&t<lz.close-.75){a.jumped=1;
+          if(lzBook(a,t)){a.leaveH=Math.max(a.leaveH,a.lzE+.25+R()*.75);if(t>=a.lzS){a.act="launch";a.until=a.lzE;continue}}}
+        a.act=R()<.35?"eat":"walk";a.until=Math.min(t+.25+R()*.5,a.lzS!=null&&a.lzS>t?a.lzS:99);continue}
       // in a park
       const pk=P[a.park],ph=pk.hours;
       // still here at the end of the night? most people stay for the closing show, wherever they are
@@ -957,18 +1011,26 @@ function popDay(di){
         if(best&&R()<.32*pr.show*(best.sh.draw*20)*(raining?1.5:1)){a.seen[best.sh.id]=1;best.taken++;if(best.fill==null&&best.taken>=best.seats/W)best.fill=t;a.act="show";a.until=best.start+best.len+.05;continue}}
       // pick a ride
       const ids=ridesBy[a.park];let tot=0;const sc=[];
-      for(const i of ids){const st=op[i][s];if(st<=0||(st===2&&!a.ee)){sc.push(0);continue}
-        const r=rides[i],seen=a.rides[i];let u=appeal[i]*profRide[a.pi][i]*(seen===0?1:seen===1?.3:seen===2?.12:.04);
+      const downNow=[];
+      for(const i of ids){const st=op[i][s];if(st<=0||(st===2&&!a.ee)){sc.push(0);if(st<0&&!a.rides[i])downNow.push(i);continue}
+        const r=rides[i],seen=a.rides[i];let u=appeal[i]*profRide[a.pi][i]*(seen===0?1:seen===1?.3:seen===2?.12:.04)*cu[i][s];
+        if(a.want&&a.want[i])u*=3;                                          // they tried earlier and it was down
         if(raining)u*=r.outdoor?.55:1.2;
-        if(r.wet){   // the two rides that soak you: nobody wants to be wet when it's cool, and even less after dark
+        if(r.wet===true){   // Tempest soaks you: nobody wants that when it's cool, and even less after dark
           u*=w.temp<60?.1:w.temp<68?.25:w.temp<75?.5:w.temp<82?.8:w.temp<88?1:w.temp<93?1.35:1.5;
           if(t>=dusk)u*=w.temp>=85?.65:w.temp>=78?.45:.3}
+        else if(r.wet)u*=w.temp<60?.35:w.temp<68?.55:w.temp<75?.75:w.temp>=88?1.2:1;   // a lighter soaking
+        if(r.sunsetRush&&t>=dusk-1.15&&t<dusk+.35)u*=2.8;                   // everyone wants Blackwater Bay at sunset
+        else if(r.sunsetRush&&t>=dusk+.35)u*=1.25;
+        if(r.nightScenic&&t>=dusk-.25)u*=1.6;                               // a scenic ride is nicer lit up at night
+        if(r.kids&&t>=dusk&&pr.id==="family")u*=1.3;                        // the kids who stay still want their rides
         else if(r.seasonal==="water")u*=w.temp<62?.2:w.temp<72?.5:w.temp>=88?1.4:1;
         else if(w.temp>=90&&!r.outdoor)u*=1.15;
         if(a.area&&r.area!==a.area)u*=.72;
         const pw=wait[i][s]!=null?wait[i][s]:posted[i]||5;u/=1+Math.pow(pw/a.tol,2.2);u*=balk(pw,balkC[i]+(pr.id==="thrill"?8:0),balkS[i]);
         if(a.fw&&fw&&a.park==="lands"&&t+pw/60>fw.start-a.fwEarly)u*=.08;   // a line that would make them miss the show
         sc.push(u);tot+=u}
+      for(const i of downNow){const u0=appeal[i]*profRide[a.pi][i];if(R()<u0/(tot+u0)*.9){if(!a.want)a.want=new Uint8Array(NR);a.want[i]=1}}   // wanted it, it's down: try again later
       let shut=0;for(const i of ids)if(op[i][s]<=0)shut++;
       const wnd=POP_WANDER*(raining?2.2:1)*(1+2.5*shut/ids.length);   // in the rain, or with half the rides shut, a lot of people duck into shops and restaurants instead
       if(tot<=0||R()<wnd/(wnd+tot)){a.act="walk";a.until=t+.2+R()*.4;continue}     // shops, snacks, photos, a bench in the shade
@@ -979,11 +1041,13 @@ function popDay(di){
         if(k==="lands"||k==="beta"){series[k][s]+=W;parkIn[k][s]+=W;const ak=a.act==="queue"?"queue":a.act==="ride"?"ride":a.act==="show"?"show":a.act==="eat"?"eat":a.act==="fireworks"?"fireworks":"walk";series[ak][s]+=W}
         else if(k==="hotel"){series.hotel[s]+=W;if(a.act==="pool")series.pool[s]+=W}
         else if(k==="harbor"){series.harbor[s]+=W;if(a.act==="launch")series.launch[s]+=W}
+        else if(k==="reserve")series.reserve[s]+=W
         else if(series[k])series[k][s]+=W}}
   }
   // fill in any slot a ride was open but the tick logic missed (start of day)
   for(let i=0;i<NR;i++)for(let s=0;s<96;s++)if(op[i][s]>0&&wait[i][s]==null)wait[i][s]=5;
-  const out={ck,W,agents:A.length,wait:{},series,parkIn,shows:{},fw,fwCancel,lz:{wait:lzWait},rph:{},zones:zoneS,hotelPeople:Math.round(hotelTotal),parkDay:{}};
+  const lzNext=new Array(96).fill(null);if(lz)for(let k=0;k<96;k++){const t=k/4;if(t<lz.open-.5||t>=lz.close)continue;for(let st=Math.max(lz.open,Math.ceil(t*2-1e-9)/2);st<lz.close-.74;st+=.5)if(lzOcc[Math.round(st*2)]+1<=lzCap*.97){lzNext[k]=st;break}}
+  const out={ck,W,agents:A.length,wait:{},series,parkIn,shows:{},fw,fwCancel,lz:{next:lzNext,cap:lz?lz.cap:0,booked:Array.from(lzOcc,x=>x*W)},turned,rph:{},zones:zoneS,hotelPeople:Math.round(hotelTotal),parkDay:{}};
   parks.forEach(p=>out.parkDay[p.id]=P[p.id].day);
   rides.forEach((r,i)=>{out.wait[r.id]=wait[i];out.rph[r.id]=Math.round(rph[i])});
   shows.forEach(x=>{if(!x.canceled)out.shows[x.key]={fill:x.fill,taken:x.taken*W,seats:x.seats}});
@@ -996,7 +1060,7 @@ return {TUNING,RES,C,
   hash,rng,rnd,dowOf,shift,keyOf,dayIndex,fromIndex,clockIn,DOW,DOW1,MON,fmtTime,fmtShort,minsSince,dayName,slotOf,
   crowdFor,crowdLabel,crowdColor,horrorNight,hoursFor,
   wxDay,simDay,wxNow,condOf,wxBlock,wxReopen,alertsFor,alertsAt,alertBlock,feedAlerts,wxSource,feedLive,feedRows,feedError,LIVE,
-  weatherDay,retention,guests,daySummary,seasonOf,sunsetOf,harborGuests,harborHours,venueOpen,venueClose,harborNight,newMult,hypeMult,ageDays,
+  weatherDay,retention,guests,daySummary,seasonOf,sunsetOf,harborGuests,harborHours,venueOpen,venueClose,harborNight,harborCloseOf,shopBusy,harborNow,HARBOR_CAP,newMult,hypeMult,ageDays,
   severeFor,maintFor,delaysFor,downIds,
   diningStatus,hotelOccupancy,showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,opStatus,parkOf,popDay,popNow,rphNow,POP_ON};
 }
