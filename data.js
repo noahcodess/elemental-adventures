@@ -778,7 +778,7 @@ dining: [
       { group: "Dessert & Drinks", items: [["Papaya Cream", "Fresh papaya blended with vanilla ice cream, cassis", 11], ["Tres Leches", "Three-milk sponge cake", 12], ["Caipirinha", "21+", 15]] }
     ] },
   { id: "mcdonalds", curve: "counter", park: "harbor", area: "harbor", land: "Elemental Harbor · Harbor Gate", name: "McDonald’s", font: "Oswald:600", col: "#da291c", brand: true, close: [27, 27],
-    theme: { bg: "#da291c", ink: "#fff8e1", accent: "#ffc72c" }, service: "counter", kind: "quick", cuisine: "Fast food", price: "$", opened: "2026", open: 11, seats: 180, turn: 15, util: 1,
+    theme: { bg: "#da291c", ink: "#fff8e1", accent: "#ffc72c" }, service: "counter", kind: "quick", cuisine: "Fast food", price: "$", opened: "2026", open: 11, seats: 180, turn: 15, util: 1, maxWait: 20,
     desc: ["A big two-story McDonald’s by the Harbor Gate with kiosks, a harbor-view upstairs and a walk-up window. It stays open until the Harbor closes, so it’s where the late crowd ends up after midnight. It replaced Saltwater Oyster House in 2026."],
     menu: [
       { group: "Burgers", items: [["Big Mac", "Two patties, special sauce, lettuce, cheese", 7], ["Quarter Pounder with Cheese", "Fresh beef, onions, pickles", 7.5], ["Double Cheeseburger", "", 4]] },

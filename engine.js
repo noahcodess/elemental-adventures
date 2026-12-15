@@ -763,7 +763,7 @@ function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cache
   let pull=r.util*(r.holPull&&hol?r.holPull[hol]:1);
   // a huge luxury room: plenty of people look, far fewer pay. Busy on holidays, otherwise rarely full
   if(r.lux)pull*=hol?1.05:Math.min(.85,.42+.3*Math.max(0,harborNight(c)-.8));
-  const cap=r.holCap&&hol?r.holCap[hol]:45,patience=r.holCap&&hol?40:20;    // minutes before most people walk away
+  const cap=r.maxWait?(hol?r.maxWait+5:r.maxWait):r.holCap&&hol?r.holCap[hol]:45,patience=r.holCap&&hol?40:20;    // minutes before most people walk away
   const out=[],occ=new Array(96).fill(0),hist=[],span=Math.max(1,Math.round(r.turn/15));let q=0;
   for(let s=0;s<96;s++){const h=s/4;
     if(harbor?!venueOpen(r,h,c):(h<r.open||h>=closeOf(r,c,hours))){q=0;hist.length=0;out.push(null);continue}
