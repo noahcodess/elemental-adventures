@@ -822,6 +822,8 @@ section .sh button{color:var(--sc2,var(--brand))}
 .tl.maint{background:color-mix(in srgb,#f59e0b 14%,var(--bg2));border:1px solid color-mix(in srgb,#f59e0b 40%,transparent)}
 .tl.maint>span{color:#b45309;font-weight:700}
 .tl.maint small{display:block;margin-top:4px;font-size:13px;color:var(--muted);line-height:1.4}
+.tline.today .tl-future{position:absolute;left:var(--lp);right:0;top:-3px;bottom:-3px;border-radius:999px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line2);opacity:.9}
+.tl-lock{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.4}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1692,13 +1694,15 @@ function doingArt(k){const o='<svg viewBox="0 0 64 64" class="dart" fill="none" 
 function walkers(n){let h="";for(let i=0;i<7;i++)h+='<i'+(i>=n?' hidden':'')+' style="animation-delay:-'+(i*13/7+((i*37)%7)*.4).toFixed(1)+'s;animation-duration:'+(11+(i*5)%6)+'s"><svg viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="3.2" r="2.2"/><path d="M7 5.5v7"/><path class="armA" d="M7 7.5v5"/><path class="armB" d="M7 7.5v5"/><path class="legA" d="M7 12.5v8.5"/><path class="legB" d="M7 12.5v8.5"/></svg></i>';return h}
 function slotLabel(s){const h=s/4;return h>=24?fmtShort(h-24).replace("12 AM","midnight"):fmtShort(h)}
 const PLACES=[["Lands","lands","var(--earth)"],["BETA","beta","var(--brand)"],["Harbor","harbor","#c9a227"],["Vallée Reserve","reserve","#7a6a3a"],["Hotels","hotel","#5b8def"],["Travel","transit","#b8c0c8"],["DeLand","offsite","#9aa3ad"]];
-function crowdChart(day,s){const S=day.series,s0=28,s1=96;
-  let mx=1;for(let k=s0;k<s1;k++){let v=0;PLACES.forEach(([,n])=>v+=(S[n]?S[n][k]:0));mx=Math.max(mx,v)}
+// today the chart stops at right now: what happens later depends on the weather and everything else, so it isn't drawn yet
+function crowdChart(day,s,cut){const S=day.series,s0=28,s1=96,e=cut!=null?Math.max(s0+1,Math.min(s1,cut+1)):s1;
+  let mx=1;for(let k=s0;k<e;k++){let v=0;PLACES.forEach(([,n])=>v+=(S[n]?S[n][k]:0));mx=Math.max(mx,v)}
   const W=600,H=150,x=k=>(k-s0)/(s1-1-s0)*W;let paths="",base=new Array(96).fill(0);
-  PLACES.forEach(([,n,col])=>{if(!S[n])return;let top="",bot="";for(let k=s0;k<s1;k++){const y0=base[k],y1=y0+S[n][k];top+=(k===s0?"M":"L")+x(k).toFixed(1)+","+(H-y1/mx*H).toFixed(1);bot="L"+x(k).toFixed(1)+","+(H-y0/mx*H).toFixed(1)+bot;base[k]=y1}
+  PLACES.forEach(([,n,col])=>{if(!S[n])return;let top="",bot="";for(let k=s0;k<e;k++){const y0=base[k],y1=y0+S[n][k];top+=(k===s0?"M":"L")+x(k).toFixed(1)+","+(H-y1/mx*H).toFixed(1);bot="L"+x(k).toFixed(1)+","+(H-y0/mx*H).toFixed(1)+bot;base[k]=y1}
     paths+='<path d="'+top+bot+'Z" fill="'+col+'" opacity=".82"/>'});
-  const px=x(Math.max(s0,Math.min(s1-1,s)));
-  return '<svg viewBox="0 0 '+W+' '+H+'" class="popchart" preserveAspectRatio="none" aria-hidden="true">'+paths+'<line id="cph" x1="'+px+'" x2="'+px+'" y1="0" y2="'+H+'" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'}
+  const px=x(Math.max(s0,Math.min(s1-1,s))),fx=x(e-1);
+  const later=cut!=null&&e<s1?'<rect x="'+fx.toFixed(1)+'" y="0" width="'+(W-fx).toFixed(1)+'" height="'+H+'" fill="url(#lt)"/><line x1="'+fx.toFixed(1)+'" x2="'+fx.toFixed(1)+'" y1="0" y2="'+H+'" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>':"";
+  return '<svg viewBox="0 0 '+W+' '+H+'" class="popchart" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="lt" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="none"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--line2)" stroke-width="2"/></pattern></defs>'+paths+later+'<line id="cph" x1="'+px+'" x2="'+px+'" y1="0" y2="'+H+'" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'}
 function nowPanel(day,s){const d=doingAt(day,s),D2=DOING[d.k],S=day.series,g=k=>(S[k]&&S[k][s])||0;
   const inPark=g("lands")+g("beta"),share=d.tot?Math.round(d.n/d.tot*100):0,places=PLACES.map(p=>[p[0],g(p[1]),p[2]]);
   return {k:d.k,col:D2.col,text:D2.t,line:(d.tot?d.tot.toLocaleString()+' people around the resort ('+share+'%)'+(d.nx&&d.nv>0?'. Next most: '+DOING[d.nx].t+', '+fmtK(d.nv):''):'the resort is asleep'),
@@ -1713,7 +1717,7 @@ function headHtml(n,mode,c){return '<span class="dicon" data-k="'+n.k+'">'+doing
 function tlHtml(s,live,isToday,ls){const pct=k=>((Math.max(28,Math.min(95,k))-28)/67*100).toFixed(2)+'%';
   const ticks=[9,12,15,18,21].map(h=>'<span class="tk" style="left:'+pct(h*4)+'"><i></i><small>'+(h===12?'12 PM':(h%12)+(h<12?' AM':' PM'))+'</small></span>').join("");
   return '<div class="tline'+(live?' islive':'')+(isToday?' today':'')+'" style="--p:'+pct(s)+';--lp:'+pct(ls)+'">'+
-    '<div class="tl-bar"><span class="tl-past"></span><span class="tl-sel"></span>'+(isToday?'<span class="tl-now"><i></i><b>Now</b></span>':'')+'<span class="tl-knob"><b class="tl-time">'+(live?'Live':slotLabel(s))+'</b></span></div>'+
+    '<div class="tl-bar"><span class="tl-past"></span>'+(isToday?'<span class="tl-future"></span>':'')+'<span class="tl-sel"></span>'+(isToday?'<span class="tl-now"><i></i><b>Now</b></span>':'')+'<span class="tl-knob"><b class="tl-time">'+(live?'Live':slotLabel(s))+'</b></span></div>'+
     '<input id="scrub" class="scrub" type="range" min="28" max="95" step="1" value="'+s+'" aria-label="Time of day" aria-valuetext="'+(live?'Live, ':'')+slotLabel(s)+'">'+
     '<div class="tl-ticks">'+ticks+'</div></div>'+
     (isToday?'<button class="golive press'+(live?' on':'')+'" data-live="1"><span class="lvdot"></span>'+(live?'Live':'Back to live')+'</button>':'')}
@@ -1740,12 +1744,12 @@ function crowdView(c){
     g+='<section class="doing'+(live?' live':'')+'" style="--dc:'+n.col+'"><div class="dhead" data-mode="'+mode+'">'+headHtml(n,mode,c)+'</div>'+
       '<div class="dwalkers">'+walkers(n.walk)+'</div>'+
       '<div class="pbar dbar">'+n.bar+'</div><div class="pacts dleg">'+n.legend+'</div>'+
-      crowdChart(P,s)+tlHtml(s,live,isToday,ls)+'</section>'}
+      (isToday?'':'')+crowdChart(P,s,isToday?ls:null)+tlHtml(s,live,isToday,ls)+(isToday&&ls<95?'<p class="tl-lock">Later today isn\'t shown yet. It depends on the weather and everything else, and fills in every 15 minutes.</p>':'')+'</section>'}
   return g;
 }
 function scrubTo(s,fromLive){const sk=S.scrub&&S.scrub.k;if(!sk)return;const sy=Math.floor(sk/10000),sm=Math.floor(sk/100)%100,sd=sk%100,P=Core.popDay(dayIndex({y:sy,m:sm,d:sd}));if(!P)return;
   const c=C(),isToday=sk===c.key,ls=liveSlot(c);
-  let live=false;if(isToday&&(fromLive||Math.abs(s-ls)<=LIVE_PULL)){s=ls;live=true}           // the live magnet
+  let live=false;if(isToday&&(fromLive||s>=ls||Math.abs(s-ls)<=LIVE_PULL)){s=ls;live=true}           // the live magnet; you can't go past right now
   S.scrub.s=s;S.scrub.user=!live;const n=nowPanel(P,s),sec=$(".doing");if(!sec)return;
   const mode=live?"live":"scrub",hd=sec.querySelector(".dhead");
   sec.classList.toggle("live",live);sec.style.setProperty("--dc",n.col);

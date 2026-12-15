@@ -1107,8 +1107,9 @@ function popDay(di){
       if(!(a.ate&1)&&t>=a.lunch){a.ate|=1;if(a.offLunch){a.loc="offsite";a.until=t+1.4+R()*.5;a.back=a.park;continue}a.act="eat";a.until=t+(R()<(rainy?.2:.55)?.15+R()*.1:(rainy?.55+R()*.4:.4+R()*.25));continue}   // a quick bite from a cart or stand, or a sit-down lunch (a long sit-down if it's pouring)
       if(!(a.ate&2)&&t>=a.dinner&&a.leave>t+1.2){a.ate|=2;a.act="eat";a.until=t+(R()<(rainy?.2:.45)?.2+R()*.12:(rainy?.55+R()*.4:.5+R()*.3));continue}
       // a show starting soon?
-      if(R()<.5){let best=null;for(const x of shows){if(x.canceled||x.nightly||x.park!==a.park||a.seen[x.sh.id])continue;if(t>=x.doors-.25&&t<x.start-.03&&x.taken<x.seats/W){best=x;break}}
-        if(best&&R()<.32*pr.show*(best.sh.draw*20)*(raining?1.5:1)){a.seen[best.sh.id]=1;best.taken++;if(best.fill==null&&best.taken>=best.seats/W)best.fill=t;a.act="show";a.until=best.start+best.len+.05;continue}}
+      // shows are the other big rain refuge: people head over earlier and fill them up
+      if(R()<(raining?.8:.5)){let best=null;for(const x of shows){if(x.canceled||x.nightly||x.park!==a.park||a.seen[x.sh.id])continue;if(t>=x.doors-(raining?.6:.25)&&t<x.start-.03&&x.taken<x.seats/W){best=x;break}}
+        if(best&&R()<.32*pr.show*(best.sh.draw*20)*(raining?(w.lt||w.rain>=2?2.6:2.1):1)){a.seen[best.sh.id]=1;best.taken++;if(best.fill==null&&best.taken>=best.seats/W)best.fill=t;a.act="show";a.until=best.start+best.len+.05;continue}}
       // cool off in the land's chill zone: more on hot or rainy afternoons, mostly families and older guests
       if(!a.rd&&t>=11&&t<18.5&&R()<(.016+(w.temp>=93?.07:w.temp>=88?.045:w.temp>=84?.02:0)+(raining?.045:0))*(CHILL[pr.id]||1)){a.act="chill";a.until=t+.33+R()*.42;continue}
       // pick a ride
