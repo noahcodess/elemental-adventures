@@ -30,7 +30,7 @@ const JAX=RES.id==="jacksonville",SOCAL=RES.weather==="socal";
 const TUNING={
   // Guests. Annual attendance is about avg × 365. For scale, in 2024 Magic Kingdom drew 17.8M
   // (~49k a day) and Universal Studios Florida 9.5M (~26k a day), per TEA/AECOM.
-  parks:{ lands:{avg:44500,cap:85000}, beta:{avg:25000,cap:45000}, universe:{avg:24000,cap:44000} },
+  parks:{ lands:{avg:44500,cap:85000}, beta:{avg:33000,cap:45000}, universe:{avg:24000,cap:44000} },
   attendanceByScore:[[1,.5],[3,.72],[5,.95],[7,1.25],[8,1.45],[9,1.7],[10,2.0]],
   // Jacksonville's population model: lines grow faster than linearly with people, so the top end is flatter
   attendancePop:[[1,.55],[3,.76],[5,.95],[7,1.13],[8,1.25],[9,1.38],[10,1.52]],
@@ -513,6 +513,13 @@ function delaysFor(park,c,hours){
       if(out.every(o=>st+dur+.4<o.start||st>o.end+.4))start=st}
     if(start!==null){const st=Math.ceil(start*4)/4;out.push({id:r.id,start:st,end:st+Math.max(.25,Math.round(dur*4)/4),s:pick})}   // every delay starts and ends on the 15-minute tick, so the shortest is 15 minutes
   });
+  // glitchy rides (Defying Gravity) stop for a few minutes a couple of times a day; a day with none is rare
+  rides.filter(r=>r.glitch).forEach(r=>{const G=rng("glitch|"+r.id+"|"+c.key),g=r.glitch,L=Math.exp(-g.perDay);let n=0,p=1;do{n++;p*=G()}while(p>L);n--;
+    if(n===0&&G()<.6)n=1;
+    for(let k=0;k<n;k++){const mins=g.est[0]+G()*(g.est[1]-g.est[0]),sc=g.scenarios[Math.floor(G()*g.scenarios.length)];
+      for(let t=0;t<6;t++){const st=Math.ceil((9.3+G()*Math.max(.5,hours.close-.7-9.3))*4)/4;
+        if(out.every(o=>o.id!==r.id||st+.25+.25<o.start||st>o.end+.25)){out.push({id:r.id,start:st,end:st+.25,s:Object.assign({est:Math.round(mins),w:1},sc),glitch:1});break}}}});
+  out.sort((a,b)=>a.start-b.start);
   return delayCache[ck]=out;
 }
 
@@ -892,7 +899,7 @@ function rphNow(r,di,cr){   // riders per hour it can load today
   v*=.96+rnd("rph|"+r.id+"|"+di)*.08;
   return Math.min(th,v)}
 function parseD(s){const p=s.split("-").map(Number);return {y:p[0],m:p[1],d:p[2]}}
-function durOf(r){const m=String(r.duration||"4").match(/[\d.]+/);return Math.min(30,m?+m[0]:4)/60}
+function durOf(r){const m=String(r.duration||"4").match(/[\d.]+/);return Math.min(60,m?+m[0]:4)/60}
 function rooms(h){const m=String(h.rooms||"0").replace(/,/g,"").match(/\d+/);return m?+m[0]:0}
 function guestsDay(park,c){const p=TUNING.parks[park.id]||TUNING.parks.lands,cr=crowdFor(c.y,c.m,c.d),di=dayIndex(c),wd=weatherDay(di);
   const bump=D.rides.reduce((a,r)=>{const g=r.park===park.id&&r.flagship?ageDays(r,di):null;return g!=null&&g>=0?a+.04*Math.exp(-g/240):a},0);
@@ -1070,7 +1077,7 @@ function popDay(di){
       const ids=ridesBy[a.park];let tot=0;const sc=[];
       const downNow=[];
       for(const i of ids){const st=op[i][s];if(st<=0||(st===2&&!a.ee)){sc.push(0);if(st<0&&!a.rides[i])downNow.push(i);continue}
-        const r=rides[i],seen=a.rides[i];let u=appeal[i]*profRide[a.pi][i]*(seen===0?1:seen===1?.3:seen===2?.12:.04)*cu[i][s];
+        const r=rides[i],seen=a.rides[i];let u=appeal[i]*profRide[a.pi][i]*(seen===0?1:seen===1?(r.reride?.65:.3):seen===2?(r.reride?.2:.12):.04)*cu[i][s];
         if(a.want&&a.want[i])u*=3;                                          // they tried earlier and it was down
         if(a.rd&&(r.eticket||(r.familyMust&&pr.id==="family")))u*=2;        // rope droppers run straight for the headliners
         if(raining)u*=r.outdoor?.55:1.2;
@@ -1086,6 +1093,7 @@ function popDay(di){
         else if(w.temp>=90&&!r.outdoor)u*=1.15;
         if(a.area&&r.area!==a.area)u*=.72;
         const pw=Math.max(wait[i][s]!=null?wait[i][s]:posted[i]||5,Q[i].length*W/Math.max(1,rph[i])*60);u/=1+Math.pow(pw/a.tol,2.2);u*=balk(pw,balkC[i]+(pr.id==="thrill"?8:0),balkS[i]);   // the line they can actually see counts, not just the posted time
+        if(pw<=10)u*=1.8;else if(pw<=20)u*=1.35;                            // "it's only 10 minutes, let's do it": people grab short lines they spot in the app
         if(a.fw&&fw&&a.park==="lands"&&t+pw/60>fw.start-a.fwEarly)u*=.08;   // a line that would make them miss the show
         sc.push(u);tot+=u}
       for(const i of downNow){const u0=appeal[i]*profRide[a.pi][i];if(R()<u0/(tot+u0)*.9){if(!a.want)a.want=new Uint8Array(NR);a.want[i]=1}}   // wanted it, it's down: try again later

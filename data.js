@@ -42,7 +42,7 @@ resorts: {
 
 rides: [
 /* ───────────── ELEMENT EARTH ───────────── */
-{ id: "cave-dweller", pop: { appeal: 151.27 }, rph: [1750, 1350], name: "Cave Dweller", font: "Michroma", park: "lands", area: "earth", land: "Tundra Forest",
+{ id: "cave-dweller", pop: { appeal: 224.09 }, rph: [1750, 1350], name: "Cave Dweller", font: "Michroma", park: "lands", area: "earth", land: "Tundra Forest",
   type: "Launched steel roller coaster", system: "Bolliger & Mabillard launched coaster system",
   kind: "thrill", opened: "Late 2006", img: "images/cave-dweller.jpg", ee: true, outdoor: true, family: false, flagship: true,
   wind: 25, rainMax: 1, minTemp: 40, w5: 35, w8: 55, min: 10, max: 90, eeWd: 20, eeWe: 30, height: "48 in", duration: "3 min", thr: 5, fam: 2,
@@ -56,7 +56,7 @@ rides: [
     { name: "Launch Cooling Period", est: 15, w: 2, months: [4,5,6,7,8], text: "The launch motors reached their temperature limit in the summer heat. The system needs about 15 minutes to cool before launches resume." }
   ] } },
 
-{ id: "mountain-ranger-rescue", pop: { appeal: 101.05 }, rph: [1400, 1000], name: "Mountain Ranger Rescue", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
+{ id: "mountain-ranger-rescue", pop: { appeal: 152.31 }, rph: [1400, 1000], name: "Mountain Ranger Rescue", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
   type: "Family trackless expedition ride", system: "Trackless magnetic-guided ride system",
   kind: "family", opened: "Early 2023", img: "images/mountain-ranger-rescue.jpg", ee: true, outdoor: true, family: true,
   wind: 50, puddle: 30, w5: 47, w8: 73, min: 25, max: 100, summerMin: 30, eeWd: 30, eeWe: 47, height: "Any height", duration: "6 min", thr: 2, fam: 5,
@@ -70,7 +70,7 @@ rides: [
     { name: "Thermal Protection Hold", est: 25, w: 3, months: [2,3,4,5,6,7,8,9], text: "With every vehicle running at once, the drive units build up heat. Thermal sensors triggered a cool-down to protect the system long term." }
   ] } },
 
-{ id: "hagrids", pop: { appeal: 230.60 }, eticket: true, rph: [1900, 1700], name: "Hagrid’s Motorcycle Run", font: "Uncial Antiqua", park: "lands", area: "earth", land: "Europe · Eldermore",
+{ id: "hagrids", pop: { appeal: 344.93 }, eticket: true, rph: [1900, 1700], name: "Hagrid’s Motorcycle Run", font: "Uncial Antiqua", park: "lands", area: "earth", land: "Europe · Eldermore",
   type: "Story coaster", system: "Multi-launch coaster system",
   kind: "thrill", opened: "Early 2021", ee: true, outdoor: true, family: false, flagship: true,
   wind: 35, minTemp: 40, w5: 70, w8: 112, top: 136, min: 35, max: 165, summerMin: 50, eeWd: 55, eeWe: 70, height: "48 in", duration: "4.5 min", thr: 3.5, fam: 4.5,
@@ -84,7 +84,7 @@ rides: [
     { name: "Switch Track Alignment", est: 30, w: 5, text: "With multiple launches, switch tracks and a drop track, every section has to confirm it is locked before a train can move. One switch reported out of position and is being reset." }
   ] } },
 
-{ id: "flyin-europe", pop: { appeal: 137.34 }, eticket: true, rph: [1600, 1150], rphRamp: { to: 1500, from: "2026-12-09", until: "2027-11-15" }, img: "images/flyin-europe.jpg", imgTitle: true, name: "Flyin’ Through Europe", font: "Cinzel:700", minTemp: 0, park: "lands", area: "earth", land: "Europe · Downtown",
+{ id: "flyin-europe", pop: { appeal: 211.15 }, eticket: true, rph: [1600, 1150], rphRamp: { to: 1500, from: "2026-12-09", until: "2027-11-15" }, img: "images/flyin-europe.jpg", imgTitle: true, name: "Flyin’ Through Europe", font: "Cinzel:700", minTemp: 0, park: "lands", area: "earth", land: "Europe · Downtown",
   type: "Flying theater", system: "Motorbike-style flight seats in front of a giant dome screen (the Flight of Passage system)",
   kind: "thrill", opened: "December 9, 2026", openDate: "2026-12-09", ee: true, outdoor: false, family: true, flagship: true, isNew: true,
   w5: 55, w8: 90, min: 30, max: 150, eeWd: 35, eeWe: 50, height: "44 in", duration: "About 5.5 min", thr: 4, fam: 4.5,
@@ -100,7 +100,7 @@ rides: [
     { name: "Restraint Check", est: 15, w: 2, text: "A rider restraint didn't confirm it was locked, so that theater is paused while the team checks it." }
   ] } },
 
-{ id: "presidential-protection", pop: { appeal: 169.16 }, eticket: true, rph: [2400, 2050], name: "Presidential Protection", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
+{ id: "presidential-protection", pop: { appeal: 231.00 }, eticket: true, rph: [2400, 2050], name: "Presidential Protection", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
   type: "Indoor launched dark ride coaster", system: "Linear induction launch dark ride coaster system",
   kind: "thrill", opened: "Mid 2017", img: "images/presidential-protection.jpg", ee: false, outdoor: false, family: false,
   w5: 27, w8: 42, min: 10, max: 58, height: "48 in", duration: "4 min", thr: 3, fam: 4.5,
@@ -113,7 +113,7 @@ rides: [
     { name: "Vehicle Safety Inspection", est: 20, w: 4, text: "An onboard sensor raised a minor flag. Elemental pulls vehicles for inspection at the slightest reading, even when the ride could technically keep running." }
   ] } },
 
-{ id: "rainbow-run", pop: { appeal: 86.38 }, familyMust: true, kids: true, rph: [1200, 1000], name: "Rainbow Run", font: "Chewy", park: "lands", area: "earth", land: "Wonder Gardens",
+{ id: "rainbow-run", pop: { appeal: 128.85 }, familyMust: true, kids: true, rph: [1200, 1000], name: "Rainbow Run", font: "Chewy", park: "lands", area: "earth", land: "Wonder Gardens",
   type: "Family launch coaster", system: "Outdoor family launch coaster",
   kind: "family", opened: "Early 2021", img: "images/rainbow-run.jpg", ee: true, outdoor: true, family: true,
   wind: 35, rainMax: 2, minTemp: 40, w5: 44, w8: 68, min: 15, max: 80, summerMin: 20, eeWd: 30, eeWe: 52, height: "40 in", duration: "2.5 min", thr: 3, fam: 5,
@@ -124,7 +124,7 @@ rides: [
     { name: "Restraint Computer Reset", est: 30, w: 1, text: "The restraint verification system flagged an error and stopped the ride. Maintenance has to fully reset the computer before guests can board again." }
   ] } },
 
-{ id: "skyspinner", pop: { appeal: 42.49 }, kids: true, nightScenic: true, rph: [1000, 575], img: "images/skyspinner-carousel.jpg", name: "Skyspinner Carousel", font: "Sansita Swashed:700", park: "lands", area: "earth", land: "Wonder Gardens",
+{ id: "skyspinner", pop: { appeal: 50.09 }, kids: true, nightScenic: true, rph: [1000, 575], img: "images/skyspinner-carousel.jpg", name: "Skyspinner Carousel", font: "Sansita Swashed:700", park: "lands", area: "earth", land: "Wonder Gardens",
   type: "Carousel", system: "Large-scale family carousel",
   kind: "family", opened: "Mid 2026", ee: true, outdoor: true, family: true,
   wind: 22, w5: 10, w8: 18, min: 5, max: 45, eeWd: 5, eeWe: 10, height: "Any height", duration: "3 min", thr: 1, fam: 5,
@@ -152,7 +152,7 @@ rides: [
     { name: "Underwater Mechanism Check", est: 30, w: 1, text: "Part of the boat guidance system sits underwater, so even small checks take a while." }
   ] } },
 
-{ id: "copper-climb", pop: { appeal: 136.72 }, eticket: true, rph: [1300, 1050], name: "Copper Climb", font: "Big Shoulders Stencil Display:800", park: "lands", area: "water", land: "Copper Harbor",
+{ id: "copper-climb", pop: { appeal: 202.65 }, eticket: true, rph: [1300, 1050], name: "Copper Climb", font: "Big Shoulders Stencil Display:800", park: "lands", area: "water", land: "Copper Harbor",
   type: "Multi-launch steel roller coaster", system: "Intamin multi-launch coaster system",
   kind: "thrill", opened: "Early 2024", ee: true, outdoor: true, family: false, flagship: true,
   wind: 28, rainMax: 1, minTemp: 45, w5: 60, w8: 90, min: 30, max: 140, summerMin: 35, eeWd: 40, eeWe: 60, height: "52 in", duration: "3.5 min", thr: 5, fam: 2,
@@ -165,7 +165,7 @@ rides: [
     { name: "Launch System Check", est: 22, w: 1, text: "One of the high-speed launches reported a fault and is being checked before trains run again." }
   ] } },
 
-{ id: "age-of-industry", pop: { appeal: 108.05 }, rph: [2000, 1850], name: "Age of Industry: A Ride Through Time", font: "Limelight", park: "lands", area: "water", land: "Copper Harbor",
+{ id: "age-of-industry", pop: { appeal: 165.24 }, rph: [2000, 1850], name: "Age of Industry: A Ride Through Time", font: "Limelight", park: "lands", area: "water", land: "Copper Harbor",
   type: "Immersive motion-based dark ride", system: "Motion-base dark ride vehicle system",
   kind: "family", opened: "Early 2024", ee: false, outdoor: false, family: true,
   w5: 15, w8: 32, min: 5, max: 50, height: "Any height", duration: "7 min", thr: 2, fam: 5,
@@ -178,7 +178,7 @@ rides: [
     { name: "Motion Base Calibration", est: 20, w: 1, text: "The vehicle motion bases are being recalibrated." }
   ] } },
 
-{ id: "hydro-protocol", pop: { appeal: 253.06 }, eticket: true, rph: [2250, 2050], name: "Hydro Protocol: Mission Recovery", font: "Orbitron:700", park: "lands", area: "water", land: "Abyssal Point",
+{ id: "hydro-protocol", pop: { appeal: 374.25 }, eticket: true, rph: [2250, 2050], name: "Hydro Protocol: Mission Recovery", font: "Orbitron:700", park: "lands", area: "water", land: "Abyssal Point",
   type: "Indoor rotating dark ride coaster", system: "Omnicoaster rotating ride system",
   kind: "thrill", opened: "Early 2024", ee: true, outdoor: false, family: false, flagship: true,
   w5: 75, w8: 100, min: 40, max: 130, eeWd: 60, eeWe: 85, height: "48 in", duration: "5 min", thr: 4, fam: 4,
@@ -192,7 +192,7 @@ rides: [
     { name: "Rotating Vehicle Fault", est: 35, w: 1, text: "A vehicle's rotation system reported a fault. When this ride goes down it usually takes a while." }
   ] } },
 
-{ id: "desert-runoff", pop: { appeal: 89.18 }, rph: [1700, 1500], img: "images/desert-runoff.jpg", name: "Desert Runoff", font: "Smokum", park: "lands", area: "water", land: "Tempest Ridge",
+{ id: "desert-runoff", pop: { appeal: 136.28 }, rph: [1700, 1500], img: "images/desert-runoff.jpg", name: "Desert Runoff", font: "Smokum", park: "lands", area: "water", land: "Tempest Ridge",
   type: "Mine train coaster", system: "Powered mine-train coaster system",
   kind: "family", opened: "Early 2024", ee: false, outdoor: true, family: true,
   wind: 42, minTemp: 40, w5: 25, w8: 38, min: 10, max: 60, height: "40 in", duration: "4 min", thr: 3, fam: 5,
@@ -206,7 +206,7 @@ rides: [
     { name: "Track Inspection", est: 15, w: 1, text: "A quick track walk is underway." }
   ] } },
 
-{ id: "tempest-rapids", pop: { appeal: 138.83 }, rph: [2000, 1850], name: "Tempest River Rapids", font: "Bungee", park: "lands", area: "water", land: "Tempest Ridge",
+{ id: "tempest-rapids", pop: { appeal: 177.23 }, rph: [2000, 1850], name: "Tempest River Rapids", font: "Bungee", park: "lands", area: "water", land: "Tempest Ridge",
   type: "River rapids attraction", system: "River rapids ride system",
   kind: "family", opened: "Early 2024", img: "images/tempest-rapids.jpg", ee: true, outdoor: true, water: true, wet: true, family: false, seasonal: "water",
   wind: 40, minTemp: 50, ltHold: 45, ltLead: 15, w5: 33, w8: 50, min: 5, max: 70, eeWd: 10, eeWe: 15, eeSummer: 10, height: "42 in", duration: "6 min", thr: 3.5, fam: 4,
@@ -219,7 +219,7 @@ rides: [
   ] } },
 
 /* ───────────── ELEMENT FIRE ───────────── */
-{ id: "ember-grand", pop: { appeal: 203.02 }, eticket: true, rph: [1700, 1450], name: "Ember Grand Hotel: Fall of the Forgotten", font: "Cinzel Decorative:700", park: "lands", area: "fire", land: "Ashfall City",
+{ id: "ember-grand", pop: { appeal: 312.14 }, eticket: true, rph: [1700, 1450], name: "Ember Grand Hotel: Fall of the Forgotten", font: "Cinzel Decorative:700", park: "lands", area: "fire", land: "Ashfall City",
   type: "Drop tower / dark ride hybrid", system: "Elevator dark ride system with integrated Scoop Ride technology",
   kind: "thrill", opened: "Late 2024", ee: false, outdoor: false, family: false, flagship: true, nightDrop: true, windNote: "The hotel’s open-window drop is sealed with sliding storm glass during lightning, but the ride stops in very high winds to protect the glass.",
   w5: 80, w8: 120, min: 40, max: 150, height: "48 in", duration: "10 min", thr: 4, fam: 4,
@@ -234,7 +234,7 @@ rides: [
     { name: "Elevator Sync Check", est: 15, w: 1, text: "The Scoop Ride vehicles and the elevator have to stay perfectly in sync. A short check is underway." }
   ] } },
 
-{ id: "vault-recovery", pop: { appeal: 157.78 }, rph: [1850, 1650], name: "Operation Vault Recovery", font: "Black Ops One", park: "lands", area: "fire", land: "Ashfall City",
+{ id: "vault-recovery", pop: { appeal: 227.94 }, rph: [1850, 1650], name: "Operation Vault Recovery", font: "Black Ops One", park: "lands", area: "fire", land: "Ashfall City",
   type: "Interactive dark ride", system: "Robotic-arm dark ride system with onboard interactive blasters",
   kind: "thrill", opened: "Late 2024", ee: false, outdoor: false, family: true,
   w5: 55, w8: 90, min: 25, max: 120, height: "42 in", duration: "6 min", thr: 3, fam: 4.5,
@@ -277,7 +277,7 @@ rides: [
   ] } },
 
 /* ───────────── ELEMENTAL BETA ───────────── */
-{ id: "chronicle-of-elements", pop: { appeal: 2.56 }, rph: [2400, 2000], name: "Chronicle of Elements", font: "Marcellus SC", park: "beta", area: "campus", land: "Archives Sphere",
+{ id: "chronicle-of-elements", pop: { appeal: 4.29 }, rph: [1800, 1500], name: "Chronicle of Elements", font: "Marcellus SC", park: "beta", area: "campus", land: "Archives Sphere",
   type: "Rotating dark ride", system: "Motion-base rotating dark ride system",
   kind: "family", opened: "Early 2012", ee: false, outdoor: false, family: true,
   w5: 15, w8: 25, min: 5, max: 40, height: "Any height", duration: "9 min", thr: 1, fam: 4,
@@ -286,95 +286,103 @@ rides: [
     "The attraction originally began development in 1998 as part of the company’s cancelled first theme park project. Much of the ride’s original infrastructure, layout, and queue environment still remain in operation today, including several ancient temple-inspired sections designed during the attraction’s earliest development phase.",
     "Guests board rotating ride vehicles that travel through a mixture of practical sets, projection environments, historical recreations, and large-scale industrial scenes. While the attraction received multiple upgrades following the opening of Elemental BETA in 2012, the ride is often regarded as technologically outdated compared to newer Elemental attractions.",
     "Despite remaining one of Elemental BETA’s most historically significant attractions, Chronicle of Elements has been the subject of persistent closure rumors since 2020. Much of the speculation stems from the attraction’s aging infrastructure, inconsistent maintenance quality, and increasingly outdated presentation systems compared to newer Elemental attractions. Guests have frequently criticized unreliable effects, aging animatronics, lighting inconsistencies, and operational issues that have become more noticeable in recent years.",
-    "The attraction’s low hourly capacity and the increasingly high maintenance costs associated with the aging rotating ride system have further fueled speculation that Elemental Adventures may eventually replace or fully modernize the experience. As of 2026, however, the company has made no official announcements regarding the attraction’s future, and Chronicle of Elements continues operating daily as one of the park’s original legacy experiences."
+    "Demand is low, so its line is usually short. The increasingly high maintenance costs associated with the aging rotating ride system have further fueled speculation that Elemental Adventures may eventually replace or fully modernize the experience. As of 2026, however, the company has made no official announcements regarding the attraction’s future, and Chronicle of Elements continues operating daily as one of the park’s original legacy experiences."
   ],
   delay: { perWeek: 2, scenarios: [
     { name: "Aging Effects Reset", est: 25, w: 1, text: "Several older effects need a manual reset." }
   ] } },
 
-{ id: "thunder-mesa", pop: { appeal: 1.55 }, rph: [1500, 1250], name: "Thunder Mesa Rally", font: "Holtwood One SC", park: "beta", area: "radiator", land: "Radiator Valley",
-  type: "Multi-direction launch coaster", system: "Steel terrain coaster system",
-  kind: "thrill", opened: "Early 2012", ee: false, outdoor: true, family: false,
-  wind: 42, minTemp: 40, w5: 40, w8: 65, min: 15, max: 90, height: "44 in", duration: "3 min", thr: 4, fam: 3,
+{ id: "thunder-mesa", pop: { appeal: 10.52 }, rph: [2050, 1800], name: "Thunder Mesa Rally", font: "Holtwood One SC", park: "beta", area: "radiator", land: "Radiator Valley",
+  type: "Family thrill mountain coaster", system: "Steel mountain coaster with a reversing track switch",
+  kind: "thrill", opened: "Early 2012", ee: false, outdoor: true, family: true,
+  wind: 42, minTemp: 40, w5: 35, w8: 60, min: 10, max: 90, height: "44 in", duration: "3 min", thr: 3.5, fam: 3.5,
   desc: [
-    "Thunder Mesa Rally is a large-scale desert mountain coaster located deep within the canyon environments of Radiator Valley. The attraction places guests aboard experimental mining transport vehicles traveling through unstable canyon terrain surrounding a mysterious abandoned excavation site.",
-    "The experience features high-speed launches, backward sections, canyon tunnels, near-collision effects, and a large mountain structure dominating the land’s skyline. The attraction quickly became one of Elemental BETA’s signature thrill rides following the park’s public opening in 2012.",
-    "Although the attraction is now considered visually dated compared to newer Elemental coasters, Thunder Mesa Rally remains highly popular among longtime guests and is frequently praised for its aggressive layout and nighttime atmosphere."
+    "Thunder Mesa Rally is a large-scale mountain coaster located deep within the canyon environments of Radiator Valley. Guests board rugged mining transport trains and climb into the unstable cliffs of Thunder Mesa, home to an abandoned excavation site that the old mining crews left in a hurry.",
+    "Trains climb a long lift hill up the face of the mesa before racing along cliffside track and through canyon tunnels. Near the summit the train stops short at a torn-up section of track, then plunges backward into the dark heart of the mountain. After a sudden stop, riders head forward again and drop 80 feet down the mesa at nearly 50 mph before winding back through the canyon to the station.",
+    "Thunder Mesa Rally opened with the park in 2012 and runs on newer safety and control systems than most coasters of its age. Its theming is now considered visually dated next to newer Elemental coasters, but it remains one of BETA's most popular rides with families and longtime guests, and is frequently praised for its backward plunge and nighttime atmosphere."
   ],
   delay: { perWeek: 2, scenarios: [
     { name: "Launch Reset", est: 20, w: 1, text: "The launch system is being reset." }
   ] } },
 
-{ id: "radiator-racers", pop: { appeal: 1.72 }, rph: [1550, 1200], name: "Radiator Racers", font: "Racing Sans One", park: "beta", area: "radiator", land: "Radiator Valley",
+{ id: "radiator-racers", pop: { appeal: 10.31 }, rph: [1500, 1200], name: "Radiator Racers", font: "Racing Sans One", park: "beta", area: "radiator", land: "Radiator Valley",
   type: "High-speed scenic racing dark ride", system: "Slot-guided racing ride system",
   kind: "thrill", opened: "Late 2015", ee: false, outdoor: true, family: true, flagship: true,
-  wind: 32, rainMax: 1, rainClear: 30, w5: 60, w8: 95, min: 25, max: 130, height: "40 in", duration: "5 min", thr: 3.5, fam: 4.5,
+  wind: 32, rainMax: 1, rainClear: 30, w5: 60, w8: 95, min: 25, max: 130, height: "40 in", duration: "4.5 min", thr: 3.5, fam: 4.5,
   desc: [
-    "Radiator Racers is a large-scale dark ride attraction combining scenic storytelling sequences with high-speed outdoor racing elements. Guests board stylized canyon racing vehicles before traveling through desert highways, neon-lit town environments, rock caverns, and detailed canyon scenery.",
+    "Radiator Racers is a large-scale dark ride attraction combining scenic storytelling sequences with high-speed outdoor racing elements. Guests board six-seat stylized canyon racing cars before traveling through desert highways, neon-lit town environments, rock caverns, and detailed canyon scenery.",
     "Radiator Racers was also used internally by Elemental Adventures as a large-scale technology test for future attraction systems. The attraction’s ride vehicles operate using a hidden track guidance system concealed beneath a fake roadway surface, allowing the experience to simulate free-moving vehicle motion while still maintaining precise ride control and safety systems.",
     "The company considered the technology a major success following the attraction’s opening in 2015. Since then, Elemental Adventures has continued refining the ride system for future projects and has licensed variations of the technology to select clients, including several attractions at Elemental Universe in Los Angeles.",
-    "Following the indoor dark ride portion, vehicles accelerate into a side-by-side outdoor race sequence reaching speeds of approximately 45 mph through the cliffs of Radiator Valley.",
+    "Following the indoor dark ride portion, vehicles accelerate into a side-by-side outdoor race sequence reaching speeds of approximately 40 mph through the cliffs of Radiator Valley.",
+    "Because each car only seats six, the ride leans on a long chain of block zones that lets many cars run the course at once. Even so, capacity struggles to keep up with demand.",
     "The attraction is widely considered one of the best rides in Elemental BETA and consistently maintains some of the park’s highest wait times. Guests frequently praise the attraction’s large-scale rockwork, smooth ride system, and immersive desert environments."
   ],
   delay: { perWeek: 3, scenarios: [
     { name: "Race Sync Fault", est: 20, w: 1, text: "The two racing cars have to launch in perfect sync. A timing fault is being cleared." }
   ] } },
 
-{ id: "elphaba-glinda-flight", pop: { appeal: 0.98 }, rph: [1300, 1100], name: "Elphaba & Glinda’s Flight", font: "Berkshire Swash", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
-  type: "KUKA robotic-arm dark ride", system: "Advanced multi-axis robotic ride system",
+{ id: "elphaba-glinda-flight", pop: { appeal: 8.41 }, rph: [1700, 1500], name: "Elphaba & Glinda’s Flight", font: "Berkshire Swash", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
+  type: "Track-based robotic-arm dark ride", system: "Banking-track robotic arm system",
   kind: "family", opened: "May 18, 2025", ee: false, outdoor: false, family: true,
-  w5: 35, w8: 58, min: 15, max: 80, height: "40 in", duration: "5 min", thr: 2.5, fam: 5,
+  w5: 45, w8: 70, min: 15, max: 100, height: "40 in", duration: "4 min", thr: 2.5, fam: 5,
   desc: [
     "Located inside the iconic Wicked Tower, Elphaba & Glinda’s Flight is a large-scale dark ride that follows Elphaba and Glinda’s journey through the castle and surrounding lands of Oz. Guests travel through towering chambers, magical laboratories, castle courtyards, clock towers, and hidden passageways while encountering characters and creatures from throughout the Wicked storyline.",
-    "The attraction utilizes a next-generation robotic arm system capable of weaving between physical scenery, rotating riders around large practical sets, and performing movements rarely seen on traditional dark rides. Throughout the experience, guests soar around moving environments, near massive animatronics, and through rapidly changing scenes designed to create the sensation of flight."
+    "Each four-seat robotic arm rides on a flexible track that can bank and twist, so instead of flying past the castle, riders swerve through it, dodging physical scenery and passing inches from sets and animatronics. It uses the same banking-track technology as The Astrarium of Queen Elyria at Elemental Universe, but the arm here is far more flexible and sells the effect much better.",
+    "The ride was built for immersion, not raw capacity, since Emerald City Railway carries most of the land's crowds. Arms are spaced out so each one gets its scenes to itself, and the ride runs close to its limit of about 1,700 riders an hour, usually around 1,500.",
+    "Guests widely call it one of the most immersive rides at the resort. The main complaint is length: at about four minutes it runs twice as long as the Astrarium, but most riders still wish it were longer."
   ],
   delay: { perWeek: 2, scenarios: [
     { name: "Robotic Arm Check", est: 20, w: 1, text: "A robotic arm is being checked." }
   ] } },
 
-{ id: "defying-gravity", pop: { appeal: 2.27 }, rph: [1300, 1000], name: "Defying Gravity: Spellbound", font: "Federant", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
+{ id: "defying-gravity", pop: { appeal: 11.01 }, rph: [1300, 1050], name: "Defying Gravity: Spellbound", font: "Federant", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
   type: "Launch coaster / dark ride hybrid", system: "Multi-launch rotating coaster system",
   kind: "thrill", opened: "May 18, 2025", ee: false, outdoor: true, family: false, flagship: true,
   wind: 27, rainMax: 1, minTemp: 45, w5: 75, w8: 120, min: 35, max: 160, height: "48 in", duration: "4 min", thr: 4.5, fam: 3,
   desc: [
-    "Defying Gravity: Spellbound is a hybrid dark ride and launched roller coaster attraction located within Wicked's Emerald City. Unlike most dark ride attractions that utilize large multi-row ride vehicles, Defying Gravity: Spellbound uses sleek coaster-style vehicles that appear similar to those found on a traditional launched coaster. Each vehicle is equipped with an advanced motion system capable of rotating and pitching riders through dark ride scenes before locking into place for high-speed coaster maneuvers. Elemental Adventures developed the technology over several years as part of one of the company's largest research and development projects to date. Elemental BETA was chosen as its debut as part of the park's long standing role as a testing ground for experimental attractions.",
+    "Defying Gravity: Spellbound is a hybrid dark ride and launched roller coaster attraction located within Wicked's Emerald City. Unlike most dark ride attractions that utilize large multi-row ride vehicles, Defying Gravity: Spellbound uses sleek coaster-style vehicles that appear similar to those found on a traditional launched coaster. Every car in the train has its own motor and motion base, so each one moves through the dark ride scenes as its own small ride vehicle, rotating and pitching riders, before the cars lock together in record time for the launch. Elemental Adventures developed the technology over several years as part of one of the company's largest research and development projects to date. Elemental BETA was chosen as its debut as part of the park's long standing role as a testing ground for experimental attractions.",
     "Guests begin their journey inside the Wizard's dungeons, boarding continuously moving ride vehicles that rotate and pitch through a series of dark ride scenes. After escaping the castle's underground corridors, riders enter a massive tower chamber where a highly advanced Elphaba animatronic defeats approaching guards and sends guests soaring out of the castle with a 55 mph vertical launch.",
-    "The attraction continues through a series of aerial maneuvers around Wicked's Emerald City before slowing within a mysterious red mist. Here, riders witness a confrontation between Glinda and a pursuing villain using large moving animatronics mounted on hidden track systems. Following the battle, Glinda shatters a magical barrier, triggering a final 40 mph rolling launch through the rooftops and towers of the city before returning to the station."
+    "The attraction continues through a series of aerial maneuvers around Wicked's Emerald City before slowing within a mysterious red mist. Here, riders witness a confrontation between Glinda and a pursuing villain using large moving animatronics mounted on hidden track systems. Following the battle, Glinda shatters a magical barrier, triggering a final 40 mph rolling launch through the rooftops and towers of the city before returning to the station.",
+    "That same system makes it the least reliable ride Elemental has ever run. The motors sit inches below riders’ legs, so any sensor fault stops everything until it clears. It goes down about twice a day on average, usually for just a few minutes, and a day with no stops at all is rare. It is better than it was when it opened in May 2025, and Elemental is still easing the system in."
   ],
+  glitch: { perDay: 2, est: [4, 12], scenarios: [
+    { name: "Motor Fault Reset", text: "One of the cars’ motors reported a fault. These usually clear in a few minutes." },
+    { name: "Lock-In Sensor", text: "A car didn’t confirm its lock before the launch. Crews are clearing it." },
+    { name: "Motion Base Check", text: "A car’s motion base is being reset. This is a quick stop." } ] },
   delay: { perWeek: 4, scenarios: [
     { name: "Vehicle Lock Check", est: 25, w: 1, text: "The rotating vehicles must lock in place before each launch. A lock sensor is being checked." }
   ] } },
 
-{ id: "emerald-railway", pop: { appeal: 2.88 }, rph: [3000, 2400], name: "Emerald City Railway", font: "Poiret One", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
-  type: "Family sightseeing attraction", system: "Guided rail transportation system",
+{ id: "emerald-railway", pop: { appeal: 14.68 }, rph: [4000, 3500], name: "Emerald City Railway", font: "Poiret One", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
+  type: "Scenic railway", system: "Dual-station guided train system",
   kind: "family", opened: "May 18, 2025", ee: false, outdoor: true, family: true,
-  wind: 45, w5: 10, w8: 19, min: 5, max: 30, height: "Any height", duration: "12 min", thr: 1, fam: 5,
+  wind: 45, w5: 10, w8: 20, min: 5, max: 30, height: "Any height", duration: "9 min", thr: 1, fam: 5,
   desc: [
-    "Emerald City Railway is a family-friendly attraction that provides guests with a scenic tour of Wicked's Emerald City and its surrounding environments. Riders board ornate Emerald City rail vehicles through an absolutely stunning dual loading station that looks like a train station, and travel through gardens, marketplaces, castle grounds, and several indoor show scenes inspired by locations from the Wicked universe.",
-    "Designed as both an attraction and a sightseeing experience, the railway offers unique views of the district's architecture while also providing access to several story-driven scenes featuring practical effects, animated figures, and environmental storytelling.",
-    "Due to its high capacity and relaxing nature, Emerald City Railway serves as one of the land's most accessible attractions for families and younger guests."
+    "Emerald City Railway is a scenic train ride through Wicked's Emerald City. Guests enter a huge, ornate dual station built like a grand Emerald City rail terminal, get assigned a train, and take a seat in mostly open-air carriages.",
+    "The trip starts inside, rolling through a series of large indoor show sets with practical effects, animated figures, and scenes from the Wicked universe, then heads outside for a loop around the gardens, marketplaces, and castle grounds of the land. It isn't transportation: the train returns to the station it left. The carriages have no air conditioning, so it can be a warm ride in summer.",
+    "Nearly everyone who visits the land rides it, but with two stations and trains loading constantly it carries more people an hour than anything else in BETA, so the line rarely gets long."
   ],
   delay: { perMonth: 2, scenarios: [
     { name: "Track Check", est: 15, w: 1, text: "A routine track check." }
   ] } },
 
-{ id: "bubble-flight", pop: { appeal: 0.36 }, rph: [700, 550], name: "Glinda’s Bubble Flight", font: "Pacifico", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
-  type: "Family aerial carousel", system: "Elevated rotating ride system",
+{ id: "bubble-flight", pop: { appeal: 3.64 }, rph: [1300, 1100], name: "Glinda’s Bubble Flight", font: "Pacifico", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
+  type: "Elevated family spinner", system: "Elevated rotating ride system",
   kind: "family", opened: "May 18, 2025", ee: false, outdoor: true, family: true,
-  wind: 25, rainMax: 1, w5: 15, w8: 30, min: 5, max: 40, height: "Any height", duration: "2 min", thr: 1, fam: 5,
+  wind: 25, rainMax: 1, w5: 15, w8: 30, min: 5, max: 40, height: "Any height", duration: "1.5 min", thr: 1, fam: 5,
   desc: [
     "Glinda's Bubble Flight is a family attraction themed to Glinda's iconic magical bubbles. Guests board colorful bubble vehicles and soar above the gardens of Emerald City while controlling their own ride height throughout the experience.",
-    "The attraction features two identical ride systems operating simultaneously to increase capacity, making it one of the highest-throughput attractions within the district. Decorative fountains, music, lighting effects, and themed landscaping surround the attraction, creating a whimsical atmosphere inspired by Glinda's arrival in Oz.",
+    "Two identical spinners run side by side on a raised platform, but each one only holds a small number of bubbles, so the line moves slower than it looks. Decorative fountains, music, lighting effects, and themed landscaping surround the attraction, creating a whimsical atmosphere inspired by Glinda's arrival in Oz.",
     "Although primarily designed for younger guests and families, Glinda's Bubble Flight remains a popular attraction due to its location, visuals, and views of Wicked Tower."
   ],
   delay: { perMonth: 2, scenarios: [
     { name: "Routine Inspection", est: 15, w: 1, text: "A quick inspection." }
   ] } },
 
-{ id: "puppet-parade", pop: { appeal: 1.46 }, rph: [1900, 1650], name: "Puppet Parade River Run", font: "Luckiest Guy", park: "beta", area: "puppets", land: "Puppet’s Paradise",
+{ id: "puppet-parade", pop: { appeal: 7.38 }, rph: [2100, 1800], name: "Puppet Parade River Run", font: "Luckiest Guy", park: "beta", area: "puppets", land: "Puppet’s Paradise",
   type: "Indoor/outdoor musical flume ride", system: "Advanced audio-animatronic log flume system",
   kind: "family", opened: "Mid 2020", ee: false, outdoor: true, water: true, family: true, seasonal: "water",
-  wind: 40, minTemp: 50, w5: 45, w8: 85, min: 5, max: 100, height: "42 in", duration: "8 min", thr: 3, fam: 5,
+  wind: 40, minTemp: 50, w5: 40, w8: 75, min: 5, max: 100, height: "40 in", duration: "11 min", thr: 3, fam: 5,
   desc: [
     "Puppet Parade River Run is a family water attraction located within Puppets Paradise, one of Elemental BETA’s fictional districts. The attraction follows a group of energetic puppets as they prepare for the annual “Parade of Smiles,” a massive celebration held deep within the hidden valleys of Puppet’s Paradise.",
     "The experience begins with guests entering a lively puppet workshop where the puppets introduce visitors to a newly created shrinking device built to allow humans to experience the world from a puppet’s perspective. Shortly after departure, riders unexpectedly descend a steep 25-foot drop that launches the boats directly into the experimental machine. Guests then emerge “smaller than a puppet,” suddenly surrounded by massive scenery, oversized furniture, giant lanterns, towering puppet homes, and enormous animatronic figures that now appear far larger than life.",
@@ -385,56 +393,60 @@ rides: [
     { name: "Flume Pump Check", est: 25, w: 1, text: "A flume pump is being checked." }
   ] } },
 
-{ id: "skykite-flyers", pop: { appeal: 1.33 }, rph: [1600, 1400], name: "SkyKite Flyers", font: "Fredoka:700", park: "beta", area: "puppets", land: "Puppet’s Paradise",
-  type: "Suspended family dark ride", system: "Overhead suspended rail ride system",
+{ id: "skykite-flyers", pop: { appeal: 5.32 }, rph: [1300, 1150], name: "SkyKite Flyers", font: "Fredoka:700", park: "beta", area: "puppets", land: "Puppet’s Paradise",
+  type: "Suspended family dark ride", system: "Overhead suspended rail with lifting kite vehicles",
   kind: "family", opened: "Mid 2020", ee: false, outdoor: false, family: true,
   w5: 25, w8: 40, min: 10, max: 55, height: "36 in", duration: "3 min", thr: 2, fam: 5,
   desc: [
-    "SkyKite Flyers is a family-oriented suspended attraction located within Puppet’s Paradise. Guests board colorful flying kites suspended beneath an overhead track system before gliding through a whimsical world constructed entirely by the land’s puppet residents.",
-    "The attraction places a heavy emphasis on vertical movement, smooth swooping transitions, and fast directional changes designed to simulate the feeling of flying through the skies above the puppet village. Throughout the experience, riders travel through oversized toy workshops, floating lantern fields, spinning windmills, giant fabric canopies, and colorful nighttime festival scenes.",
-    "Although designed primarily for younger guests and families, SkyKite Flyers became widely praised for its fluid ride system, immersive environments, and unusually dynamic movement compared to traditional suspended dark rides. The attraction is often considered one of the most visually charming experiences within Elemental BETA."
+    "SkyKite Flyers is a family dark ride located within Puppet’s Paradise. Guests board small flying kites hung beneath an overhead track and fly through a world built entirely by the land’s puppet residents.",
+    "The sets are built at puppet scale, so instead of soaring high above everything, riders weave close past oversized toy workshops, lantern fields, spinning windmills, fabric canopies, and festival streets, narrowly missing props along the way. Each kite can rise and dip on its own as it flies, adding to the feeling of being airborne.",
+    "It isn't a big-budget ride, but guests find it charming. The kites only seat a few riders each, which keeps capacity low, but crews dispatch them quickly, so the line moves better than you'd expect."
   ],
   delay: { perMonth: 3, scenarios: [
     { name: "Rail Check", est: 15, w: 1, text: "A quick rail check." }
   ] } },
 
-{ id: "blueprints", pop: { appeal: 1.74 }, rph: [2400, 2100], name: "Blueprints: The Elemental Campus Experience", font: "Architects Daughter", park: "beta", area: "campus", land: "Elemental Campus",
-  type: "Elevated studio tour / behind-the-scenes attraction", system: "Guided electric tour vehicles with synchronized show-scene control systems",
+{ id: "blueprints", pop: { appeal: 16.47 }, rph: [3600, 3200], name: "Blueprints: The Elemental Campus Experience", font: "Architects Daughter", park: "beta", area: "campus", land: "Elemental Campus",
+  type: "Studio tour", system: "Tour trams with a central routing and show-timing computer",
   kind: "family", opened: "Early 2012", reopened: "Late 2024", ee: false, outdoor: true, family: true,
-  wind: 45, w5: 10, w8: 20, min: 5, max: 30, height: "Any height", duration: "25 min", thr: 1, fam: 4.5,
+  wind: 45, w5: 20, w8: 35, min: 5, max: 50, height: "Any height", duration: "45 min", thr: 1, fam: 4.5,
+  reride: true,
   desc: [
     "Originally opening alongside Elemental BETA in 2012 as a simple campus bus tour, the attraction allowed guests to travel directly through the streets of Elemental Campus, the company’s headquarters and creative center. While initially popular, increasing construction activity, growing campus operations, and privacy concerns gradually reduced operating schedules throughout the late 2010s before the attraction officially closed in 2018.",
     "Following several years of redesigns, construction delays caused by COVID-19, and extensive planning to minimize disruptions to campus operations, the attraction officially reopened in late 2024 as Blueprints: The Elemental Campus Experience, a significantly expanded and more immersive version of the original tour.",
-    "Guests now board modern electric vehicles and travel along a dedicated elevated route built above portions of Elemental Campus. Throughout the experience, riders pass over landscaped courtyards, creative workspaces, testing facilities, and design buildings while entering multiple show scenes that explore how Elemental Adventures creates its attractions. Several indoor sequences feature animatronics, special effects, prototype ride systems, and behind-the-scenes recreations of the creative process used to develop future projects.",
+    "Elemental Campus is a district of brick buildings in classic American architecture where everyone at Elemental Adventures works, and where some employees live. Guests board open-air tour trams that drive the campus’s real streets, past offices, workshops, design studios, and testing facilities, so seeing a tram roll by is part of a normal workday there. A few areas stay off-limits.",
+    "Along the way, trams pull into large show buildings for staged scenes, from full-scale disasters to effects and ride demos, that explore how Elemental Adventures creates its attractions. Several indoor sequences feature animatronics, special effects, prototype ride systems, and behind-the-scenes recreations of the creative process used to develop future projects.",
     "One of the attraction’s most celebrated scenes features the first-ever Adrian Vallée animatronic, which guides guests through the early stages of attraction development while demonstrating how concepts evolve from simple sketches into fully realized experiences. Additional scenes showcase animatronic testing, ride programming, special effects development, and attraction engineering.",
-    "Unlike the original version, which relied on live tour guides, the modern attraction uses pre-recorded narration synchronized directly with each vehicle. As of 2026, guests can receive one of seven different tour hosts, each delivering the same tour with their own unique personality and style. A limited-time holiday version featuring a Santa narrator operated during Winter 2025 before being retired in early 2026.",
-    "At Elemental Nexus 2026, the company announced plans to convert the attraction into one of the world’s first fully autonomous theme park transportation experiences. Using advanced sensor technology, roadway guidance systems, vehicle-to-vehicle communication, and AI-assisted synchronization software, the upgraded vehicles will be capable of operating without drivers while maintaining extremely smooth ride quality and precise timing throughout show scenes. Testing began in 2026, with the full rollout expected later that year.",
+    "What sets it apart is the routing. A central computer tells each driver where to go and times every tram so it reaches each show building right as the tram ahead finishes. If a scene is running long, the system quietly sends the next tram around one more block. That lets Blueprints send out trams far more often than a normal studio tour, giving it a very high hourly capacity, and the line rarely gets long even though demand is very high. Plenty of guests ride it twice.",
+    "Each tram has a driver at the wheel and narration synchronized with the route. As of 2026, guests can receive one of seven different tour hosts, each delivering the same tour with their own unique personality and style. A limited-time holiday version featuring a Santa narrator operated during Winter 2025 before being retired in early 2026.",
+    "At Elemental Nexus 2026, the company announced plans to convert the attraction into one of the world’s first fully autonomous theme park transportation experiences. Using advanced sensor technology, roadway guidance systems, vehicle-to-vehicle communication, and AI-assisted synchronization software, the upgraded vehicles will be capable of operating without drivers while maintaining extremely smooth ride quality and precise timing throughout show scenes. Testing began in 2026, and Elemental has not announced when driverless trams will carry guests.",
     "Since reopening, Blueprints: The Elemental Campus Experience has become one of Elemental BETA’s most unique attractions. While not a thrill ride, guests frequently praise its behind-the-scenes access, immersive storytelling, technological innovation, and rare opportunity to experience the creative heart of Elemental Adventures itself."
   ],
   delay: { perMonth: 2, scenarios: [
     { name: "Vehicle Sync Check", est: 15, w: 1, text: "The tour vehicles are being resynced with the show scenes." }
   ] } },
 
-{ id: "tron-lightcycle", pop: { appeal: 2.35 }, rph: [1600, 1300], name: "TRON: Light Cycle Run", font: "Tektur:700", park: "beta", area: "grid", land: "Tron’s Grid District",
+{ id: "tron-lightcycle", pop: { appeal: 14.70 }, rph: [1680, 1500], name: "TRON: Light Cycle Run", font: "Tektur:700", park: "beta", area: "grid", land: "Tron’s Grid District",
   type: "High-speed launched roller coaster", system: "Dual-launch steel coaster system",
   kind: "thrill", opened: "Early 2019", ee: false, outdoor: true, family: false, flagship: true,
   wind: 35, rainMax: 2, minTemp: 45, w5: 55, w8: 90, min: 25, max: 120, height: "48 in", duration: "2 min", thr: 4.5, fam: 2.5,
   desc: [
     "TRON: Light Cycle Run is a high-speed roller coaster attraction located within the futuristic Grid District section of Elemental BETA. Based on the TRON film franchise, the attraction places guests inside a digital racing simulation where riders compete aboard futuristic light cycles through the computerized world of the Grid.",
-    "Guests board individual light cycle vehicles in a forward-leaning motorcycle riding position before launching into a high-speed outdoor race sequence illuminated by synchronized lighting effects and digital scenery. Unlike similar versions of the attraction, Elemental BETA’s version features an extended layout including a second high-speed indoor launch sequence deep within the show building.",
+    "Guests board individual light cycle vehicles in a forward-leaning motorcycle riding position before launching into a high-speed outdoor race sequence illuminated by synchronized lighting effects and digital scenery. After the opening outdoor race, the layout dives back into the show building for a long indoor section and a second high-speed launch. Extra block zones keep trains moving, so the longer ride doesn't cost capacity.",
     "The attraction is regarded as one of the resort’s fastest and most technologically advanced roller coasters and is frequently praised for its smooth launches, immersive lighting systems, and futuristic atmosphere. Despite the relatively small size of the surrounding Grid District, the coaster dominates nearly the entire land and serves as one of Elemental BETA’s signature attractions."
   ],
   delay: { perWeek: 3, scenarios: [
     { name: "Launch System Check", est: 20, w: 1, text: "One of the launches reported a fault." }
   ] } },
 
-{ id: "tron-server-breach", pop: { appeal: 1.89 }, rph: [1800, 1550], name: "TRON: Server Breach", font: "Share Tech Mono", park: "beta", area: "grid", land: "Tron’s Grid District",
+{ id: "tron-server-breach", pop: { appeal: 8.15 }, rph: [850, 750], name: "TRON: Server Breach", font: "Share Tech Mono", park: "beta", area: "grid", land: "Tron’s Grid District",
   type: "Interactive trackless dark ride", system: "Trackless interactive shooting ride system",
   kind: "thrill", opened: "Early 2019", ee: false, outdoor: false, family: true,
-  w5: 35, w8: 55, min: 15, max: 75, height: "40 in", duration: "5 min", thr: 2.5, fam: 4,
+  w5: 60, w8: 95, min: 25, max: 150, height: "40 in", duration: "About 18 min with pre-show", thr: 2.5, fam: 4,
   desc: [
     "TRON: Server Breach is an interactive dark ride attraction located within Grid District. The experience combines competitive gameplay elements, projection environments, practical sets, and trackless ride technology as guests race through a corrupted digital tournament controlled by rogue AI systems.",
-    "Guests board real, futuristic four-passenger Light-Runners (seating two in the front and two in the back to prevent target screen confusion). Dispatched in groups of four, these allied vehicles work together as a team, continuously swerving in and out of each other's paths. As they navigate practical sets of glitched servers in real life, riders use their onboard targeting devices to shoot corrupted code, battle rogue AI programs, and fire upon physical animatronic enemies to restore the network.",
+    "Guests board real, futuristic four-passenger Light-Runners (seating two in the front and two in the back to prevent target screen confusion). Dispatched in groups of four, so 16 riders at a time, these allied vehicles work together as a team, continuously swerving in and out of each other's paths. As they navigate practical sets of glitched servers in real life, riders use their onboard targeting devices to shoot corrupted code, battle rogue AI programs, and fire upon physical animatronic enemies to restore the network.",
+    "The full experience runs about 18 minutes, from the briefing where a rogue program takes over the tournament, through the boarding scene, to the battle itself. With only 16 riders per dispatch, the ride carries around 750 guests an hour, which is why its line gets so long.",
     "The attraction was originally developed as an experimental test platform for future large-scale trackless ride systems being researched by Elemental Adventures in the late 2010s. Due to this, the attraction places a heavy emphasis on ride technology, synchronized motion programming between the four intertwined vehicles, and real-time gameplay interactions rather than large-scale storytelling.",
     "The attraction is also highly regarded for its ingenious dispatch sequence, where a solid projection screen utilizes pitch-black lighting misdirection and a high-speed lift to seemingly vanish into thin air, instantly thrusting riders into the massive physical sets. This flawless illusion perfectly sets the attraction's unpredictable, high-tech tone and remains a fan-favorite moment, with one reviewer noting, “I never even saw the wall move—one second we were staring at a screen, and the next, we were literally inside the Grid.”",
     "At opening, the trackless movement was exceptionally smooth, but the system fatigued very quickly. Within two years, the fluid motions devolved into noticeably robotic and rigid movements. While Elemental Adventures actively tried to fix this, and successfully eliminated the issue on future trackless rides developed with this technology, they have stated there is not much that can be done for this attraction unless the entire magnetic system is completely redone. As a result, the robotic movement remains a permanent problem, though not as bad as it could be. The ride is still highly regarded for its highly entertaining, chaotic, multi-vehicle gameplay."
