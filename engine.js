@@ -765,7 +765,7 @@ const hwCache={};
    Ice cream sells on hot days, hot chocolate on cold ones. */
 const SNACK=[[8.5,.25],[10,.4],[11.5,.5],[13,.65],[14.5,.85],[16,1],[17.5,.85],[19,.7],[20.5,.6],[22,.35]];
 function landsW(r,h,c,w){const cv=r.id==="maple-ridge"||r.curve==="brunch"?BRUNCH:r.curve==="snack"?SNACK:MEAL,hol=usHoliday(c.y,c.m,c.d),t=w?w.temp:75;
-  return Math.pow(r.seats,.75)*interp(cv,h)*Math.pow(r.hot||1,2.2)*(r.holPull&&hol?r.holPull[hol]:1)*(r.cold?(t>=88?1.5:t>=80?1.2:t<60?.45:t<70?.75:1):1)*(r.warm?(t<55?1.6:t<65?1.25:t>=85?.7:1):1)}
+  return Math.pow(r.seats,.75)*interp(cv,h)*Math.pow(r.hot||1,2.2)*(r.holPull&&hol?r.holPull[hol]:1)*(r.cold?(t>=88?1.5:t>=80?1.2:t<60?.45:t<70?.75:1):1)*(r.warm?(t<55?1.6:t<65?1.25:t>=85?.7:1):1)*(w&&(w.rain>=1||w.lt)?(r.kind==="table"?1.5:r.kind==="snack"?.45:1.15):1)}
 const lwCache={};
 /* Planned closures (refurbishments, renovations). refurb: {from:"YYYY-MM-DD", reopen:"YYYY-MM-DD", what}
    Shown from about five months out; closed from the first day until the reopening day. */
@@ -907,6 +907,7 @@ const PROFILES=[
 // Share of each kind of guest who rope drops the park opening
 const ROPE={thrill:.35,teens:.25,couple:.2,family:.22,senior:.08,local:0};
 // Chill zones: unofficial air-conditioned lounges themed to each land, with benches and a movie on a big screen
+const RAINEAT={family:1.25,senior:1.35,couple:1.1,teens:.75,thrill:.6,local:.9};   // who heads inside to eat when it rains
 const CHILL={family:1.4,senior:1.6,couple:1,teens:.8,thrill:.5,local:.7};
 // People per booked room: mostly families of four, some couples, some bigger groups
 // (50% four, 15% three, 8% five, 17% two, 10% groups of 5 to 8) = about 3.8.
@@ -1079,7 +1080,7 @@ function popDay(di){
         if(t>=(a.leaveH||0)&&a.lzS==null){hc--;a.loc="transit";a.until=t+.3;a.next=a.hotel!=null?"hotel":"gone";continue}
         if(lz&&!a.jumped&&(pr.id==="teens"||pr.id==="family"||pr.id==="thrill"||(pr.id==="couple"&&R()<.3))&&R()<(raining?.3:.12)&&t>=lz.open&&t<lz.close-.75){a.jumped=1;
           if(lzBook(a,t)){a.leaveH=Math.max(a.leaveH,a.lzE+.25+R()*.75);if(t>=a.lzS){a.act="launch";a.until=a.lzE;continue}}}
-        {const fe=interp(H_EAT,t),fs=t<23.5?interp(H_SHOP,t):0,u=R();
+        {const wet=raining?(w.lt||w.rain>=2?1.6:1.35):1,fe=Math.min(.85,interp(H_EAT,t)*wet),fs=t<23.5?Math.min(.9,interp(H_SHOP,t)*wet):0,u=R();   // rain: fewer people stroll the boardwalk, more sit down to eat or duck into shops
          if(u<fe){a.act="eat";a.until=t+(R()<.3?.3+R()*.3:.7+R()*.8)}else if(u<fe+fs*(1-fe)){a.act="shop";a.until=t+.25+R()*.4}else{a.act="walk";a.until=t+.2+R()*.35}
          a.until=Math.min(a.until,a.lzS!=null&&a.lzS>t?a.lzS:99)}continue}
       // in a park
@@ -1095,8 +1096,16 @@ function popDay(di){
         if(R()<base*tf*(pr.id==="thrill"||pr.id==="teens"?.5:1)*(a.fw?.3:1)){a.leave=t;a.fw=false;exitPark(a,t);continue}}
       if(a.hop&&!a.hopped&&t>=a.lunch+.8){a.hopped=1;const other=a.park==="lands"?"beta":"lands";if(P[other]&&t<P[other].hours.close-2){a.loc="transit";a.until=t+.45;a.next=other;continue}}
       if(a.brk&&!a.brkDone&&t>=a.brk){a.brkDone=1;a.loc="transit";a.until=t+a.trip;a.next="hotel";a.brkBack=t+a.trip+a.brkLen;continue}
-      if(!(a.ate&1)&&t>=a.lunch){a.ate|=1;if(a.offLunch){a.loc="offsite";a.until=t+1.4+R()*.5;a.back=a.park;continue}a.act="eat";a.until=t+(R()<.55?.15+R()*.1:.4+R()*.25);continue}   // a quick bite from a cart or stand, or a sit-down lunch
-      if(!(a.ate&2)&&t>=a.dinner&&a.leave>t+1.2){a.ate|=2;a.act="eat";a.until=t+(R()<.45?.2+R()*.12:.5+R()*.3);continue}
+      /* Rain sends people inside to eat. Close to a mealtime most people move the meal up and sit down somewhere
+         indoors to wait it out; even far from a meal some duck in for coffee or dessert. Thunder makes it more likely.
+         Families and older guests do it most; thrill-seekers and teens keep riding the indoor rides. */
+      const rainy=raining&&t>=10&&!a.offLunch,hard=w.lt||w.rain>=3?1.35:w.rain===2?1.15:1,rf=hard*(RAINEAT[pr.id]||1);
+      if(rainy){
+        if(!(a.ate&1)&&t>=a.lunch-1.25&&t<a.lunch){if(R()<(.18+.24*(1-(a.lunch-t)/1.25))*rf){a.ate|=1;a.act="eat";a.until=t+(R()<.2?.2+R()*.1:.55+R()*.4);continue}}
+        else if((a.ate&1)&&!(a.ate&2)&&t>=a.dinner-1.25&&t<a.dinner&&a.leave>t+1.2){if(R()<(.18+.24*(1-(a.dinner-t)/1.25))*rf){a.ate|=2;a.act="eat";a.until=t+(R()<.2?.2+R()*.1:.55+R()*.4);continue}}
+        else if(t-(a.rainSnack||0)>3&&R()<.035*rf){a.rainSnack=t;a.act="eat";a.until=t+.3+R()*.35;continue}}
+      if(!(a.ate&1)&&t>=a.lunch){a.ate|=1;if(a.offLunch){a.loc="offsite";a.until=t+1.4+R()*.5;a.back=a.park;continue}a.act="eat";a.until=t+(R()<(rainy?.2:.55)?.15+R()*.1:(rainy?.55+R()*.4:.4+R()*.25));continue}   // a quick bite from a cart or stand, or a sit-down lunch (a long sit-down if it's pouring)
+      if(!(a.ate&2)&&t>=a.dinner&&a.leave>t+1.2){a.ate|=2;a.act="eat";a.until=t+(R()<(rainy?.2:.45)?.2+R()*.12:(rainy?.55+R()*.4:.5+R()*.3));continue}
       // a show starting soon?
       if(R()<.5){let best=null;for(const x of shows){if(x.canceled||x.nightly||x.park!==a.park||a.seen[x.sh.id])continue;if(t>=x.doors-.25&&t<x.start-.03&&x.taken<x.seats/W){best=x;break}}
         if(best&&R()<.32*pr.show*(best.sh.draw*20)*(raining?1.5:1)){a.seen[best.sh.id]=1;best.taken++;if(best.fill==null&&best.taken>=best.seats/W)best.fill=t;a.act="show";a.until=best.start+best.len+.05;continue}}
