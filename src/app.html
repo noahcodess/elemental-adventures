@@ -566,6 +566,10 @@ select{font:600 14px "Instrument Sans",sans-serif;height:38px;border-radius:12px
 .shop .bm-bars{height:11px}.shop .bm-bars i{width:4px}
 .shop .sh-closed{font:700 11px system-ui,sans-serif;padding:4px 8px;border-radius:99px;background:rgba(0,0,0,.22)}
 .shop .sh-bag{position:absolute;right:-8px;top:-6px;width:74px;height:74px;color:#fff;opacity:.12;transform:rotate(12deg)}
+.drope{animation:dropeSw 1.4s ease-in-out infinite alternate}@keyframes dropeSw{to{d:path("M12 30q20 4 40 0")}}
+.dshuf{animation:dshuf .7s ease-in-out infinite alternate}@keyframes dshuf{to{transform:translateY(-1.5px)}}
+.dflick{animation:dflick 2.2s steps(4) infinite}@keyframes dflick{50%{fill-opacity:.32}}
+.dsnow{transform-box:fill-box;transform-origin:center;animation:dsnow 4s linear infinite}@keyframes dsnow{to{transform:rotate(360deg)}}
 .zones{display:grid;gap:10px;margin:14px 0 4px}
 .zone{padding:14px;border-radius:16px;background:var(--bg2);border-left:4px solid var(--zc);display:grid;gap:6px}
 .zone h4{margin:0;font-size:20px;line-height:1.1}
@@ -1584,10 +1588,12 @@ const DOING={
   sleep:{t:"back at the hotel",col:"#5b8def"},
   harbor:{t:"at Elemental Harbor",col:"#c9a227"},
   reserve:{t:"at Vallée Reserve",col:"#7a6a3a"},
+  ropedrop:{t:"waiting for rope drop",col:"#f97316"},
+  chill:{t:"cooling off in a chill zone",col:"#06b6d4"},
   transit:{t:"on their way",col:"var(--faint)"},
   offsite:{t:"out in DeLand",col:"#9aa3ad"}};
 function doingAt(day,s){const S=day.series,g=k=>(S[k]&&S[k][s])||0;
-  const v={rides:g("queue")+g("ride"),show:g("show"),closing:g("fireworks"),eat:g("eat"),explore:g("walk"),harbor:g("harbor"),reserve:g("reserve"),transit:g("transit"),offsite:g("offsite")};
+  const v={rides:g("queue")+g("ride"),show:g("show"),closing:g("fireworks"),eat:g("eat"),explore:g("walk"),ropedrop:g("ropedrop"),chill:g("chill"),harbor:g("harbor"),reserve:g("reserve"),transit:g("transit"),offsite:g("offsite")};
   const ht=g("hotel"),pl=g("pool");if(s/4>=21.5||s/4<8)v.sleep=ht;else if(pl>ht*.5){v.pool=pl;v.hotel=ht-pl}else v.hotel=ht;
   let best="hotel",bv=-1,nx=null,nv=-1;for(const k in v)if(v[k]>bv){nx=best;nv=bv;bv=v[k];best=k}else if(v[k]>nv){nv=v[k];nx=k}
   const tot=g("lands")+g("beta")+g("harbor")+g("reserve")+g("hotel")+g("transit")+g("offsite");return {k:best,n:bv,tot,v,nx,nv}}
@@ -1603,6 +1609,8 @@ function doingArt(k){const o='<svg viewBox="0 0 64 64" class="dart" fill="none" 
     case "pool":g='<path pathLength="1" d="M14 10v34M30 10v34M14 18h16M14 28h16"/><path class="dwave" d="M-4 46q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0"/><path class="dwave w2" d="M-4 56q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0"/>';break;
     case "hotel":case "sleep":g='<path pathLength="1" d="M10 58V18h28v40M38 30h16v28M6 58h52"/><path d="M17 26h4M27 26h4M17 36h4M27 36h4M17 46h4M27 46h4M44 38h4M44 48h4"/>'+(k==="sleep"?'<g class="dzz"><path d="M44 8h8l-8 8h8"/><path d="M52 2h5l-5 5h5" stroke-width="2"/></g>':'<circle cx="51" cy="12" r="5" class="dsun"/>');break;
     case "harbor":case "closed":g='<g class="dbeam"><path d="M32 13L2 4v18z" fill="currentColor" stroke="none" opacity=".28"/><path d="M32 13L62 4v18z" fill="currentColor" stroke="none" opacity=".12"/></g><path pathLength="1" d="M26 58l3-36h6l3 36M24 22h16l-3-7h-10zM27 15v-4h10v4M32 11V7"/><path d="M27.5 34h9M26.6 46h10.8"/><path class="dwave" d="M-4 60q6-5 12 0t12 0 12 0 12 0 12 0 12 0 12 0"/>';break;
+    case "ropedrop":g='<path pathLength="1" d="M6 58h52"/><path pathLength="1" d="M10 58V30M54 58V30"/><circle cx="10" cy="28" r="2.5"/><circle cx="54" cy="28" r="2.5"/><path class="drope" d="M12 30q20 10 40 0"/>'+[18,28,38,48].map((x,i)=>'<g class="dshuf" style="animation-delay:-'+(i*.18)+'s"><circle cx="'+x+'" cy="42" r="3"/><path d="M'+x+' 45v8"/></g>').join("");break;
+    case "chill":g='<path pathLength="1" d="M8 12h48v28H8z"/><path class="dflick" d="M14 18h36v16H14z" fill="currentColor" fill-opacity=".18" stroke="none"/><path pathLength="1" d="M12 56h40M18 50h28M20 50v6M44 50v6"/><g class="dsnow"><path d="M50 4v10M45 9h10M46.5 5.5l7 7M53.5 5.5l-7 7" stroke-width="1.8"/></g>';break;
     case "bar":g='<path pathLength="1" d="M14 12h36L32 34z"/><path pathLength="1" d="M32 34v18M22 54h20"/><g class="dsway2"><path d="M42 8l6-6" /><circle cx="44" cy="18" r="3"/></g>';break;
     case "shop":g='<path pathLength="1" d="M12 22h40l-3 34H15z"/><path pathLength="1" d="M24 22v-6a8 8 0 0 1 16 0v6"/><path class="dsteam" d="M26 34l3 3 8-8" />';break;
     case "launch":g='<g class="djump"><circle cx="32" cy="12" r="5"/><path d="M32 18v14M32 22l-10-6M32 22l10-6M32 32l-7 10M32 32l7 10"/></g><path pathLength="1" d="M8 56c8-6 40-6 48 0"/><path d="M12 56v6M52 56v6"/>';break;

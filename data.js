@@ -42,7 +42,7 @@ resorts: {
 
 rides: [
 /* ───────────── ELEMENT EARTH ───────────── */
-{ id: "cave-dweller", pop: { appeal: 9.94 }, rph: [1750, 1350], name: "Cave Dweller", font: "Michroma", park: "lands", area: "earth", land: "Tundra Forest",
+{ id: "cave-dweller", pop: { appeal: 151.27 }, rph: [1750, 1350], name: "Cave Dweller", font: "Michroma", park: "lands", area: "earth", land: "Tundra Forest",
   type: "Launched steel roller coaster", system: "Bolliger & Mabillard launched coaster system",
   kind: "thrill", opened: "Late 2006", img: "images/cave-dweller.jpg", ee: true, outdoor: true, family: false, flagship: true,
   wind: 25, rainMax: 1, minTemp: 40, w5: 35, w8: 55, min: 10, max: 90, eeWd: 20, eeWe: 30, height: "48 in", duration: "3 min", thr: 5, fam: 2,
@@ -56,7 +56,7 @@ rides: [
     { name: "Launch Cooling Period", est: 15, w: 2, months: [4,5,6,7,8], text: "The launch motors reached their temperature limit in the summer heat. The system needs about 15 minutes to cool before launches resume." }
   ] } },
 
-{ id: "mountain-ranger-rescue", pop: { appeal: 7.19 }, rph: [1400, 1000], name: "Mountain Ranger Rescue", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
+{ id: "mountain-ranger-rescue", pop: { appeal: 101.05 }, rph: [1400, 1000], name: "Mountain Ranger Rescue", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
   type: "Family trackless expedition ride", system: "Trackless magnetic-guided ride system",
   kind: "family", opened: "Early 2023", img: "images/mountain-ranger-rescue.jpg", ee: true, outdoor: true, family: true,
   wind: 50, puddle: 30, w5: 47, w8: 73, min: 25, max: 100, summerMin: 30, eeWd: 30, eeWe: 47, height: "Any height", duration: "6 min", thr: 2, fam: 5,
@@ -70,7 +70,7 @@ rides: [
     { name: "Thermal Protection Hold", est: 25, w: 3, months: [2,3,4,5,6,7,8,9], text: "With every vehicle running at once, the drive units build up heat. Thermal sensors triggered a cool-down to protect the system long term." }
   ] } },
 
-{ id: "hagrids", pop: { appeal: 17.40 }, rph: [1900, 1700], name: "Hagrid’s Motorcycle Run", font: "Uncial Antiqua", park: "lands", area: "earth", land: "Europe · Eldermore",
+{ id: "hagrids", pop: { appeal: 230.60 }, eticket: true, rph: [1900, 1700], name: "Hagrid’s Motorcycle Run", font: "Uncial Antiqua", park: "lands", area: "earth", land: "Europe · Eldermore",
   type: "Story coaster", system: "Multi-launch coaster system",
   kind: "thrill", opened: "Early 2021", ee: true, outdoor: true, family: false, flagship: true,
   wind: 35, minTemp: 40, w5: 70, w8: 112, top: 136, min: 35, max: 165, summerMin: 50, eeWd: 55, eeWe: 70, height: "48 in", duration: "4.5 min", thr: 3.5, fam: 4.5,
@@ -84,7 +84,7 @@ rides: [
     { name: "Switch Track Alignment", est: 30, w: 5, text: "With multiple launches, switch tracks and a drop track, every section has to confirm it is locked before a train can move. One switch reported out of position and is being reset." }
   ] } },
 
-{ id: "flyin-europe", pop: { appeal: 10.18 }, rph: [1600, 1150], rphRamp: { to: 1500, from: "2026-12-09", until: "2027-11-15" }, img: "images/flyin-europe.jpg", imgTitle: true, name: "Flyin’ Through Europe", font: "Cinzel:700", minTemp: 0, park: "lands", area: "earth", land: "Europe · Downtown",
+{ id: "flyin-europe", pop: { appeal: 137.34 }, eticket: true, rph: [1600, 1150], rphRamp: { to: 1500, from: "2026-12-09", until: "2027-11-15" }, img: "images/flyin-europe.jpg", imgTitle: true, name: "Flyin’ Through Europe", font: "Cinzel:700", minTemp: 0, park: "lands", area: "earth", land: "Europe · Downtown",
   type: "Flying theater", system: "Motorbike-style flight seats in front of a giant dome screen (the Flight of Passage system)",
   kind: "thrill", opened: "December 9, 2026", openDate: "2026-12-09", ee: true, outdoor: false, family: true, flagship: true, isNew: true,
   w5: 55, w8: 90, min: 30, max: 150, eeWd: 35, eeWe: 50, height: "44 in", duration: "About 5.5 min", thr: 4, fam: 4.5,
@@ -100,7 +100,7 @@ rides: [
     { name: "Restraint Check", est: 15, w: 2, text: "A rider restraint didn't confirm it was locked, so that theater is paused while the team checks it." }
   ] } },
 
-{ id: "presidential-protection", pop: { appeal: 10.09 }, rph: [2400, 2050], name: "Presidential Protection", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
+{ id: "presidential-protection", pop: { appeal: 169.16 }, eticket: true, rph: [2400, 2050], name: "Presidential Protection", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
   type: "Indoor launched dark ride coaster", system: "Linear induction launch dark ride coaster system",
   kind: "thrill", opened: "Mid 2017", img: "images/presidential-protection.jpg", ee: false, outdoor: false, family: false,
   w5: 27, w8: 42, min: 10, max: 58, height: "48 in", duration: "4 min", thr: 3, fam: 4.5,
@@ -113,7 +113,7 @@ rides: [
     { name: "Vehicle Safety Inspection", est: 20, w: 4, text: "An onboard sensor raised a minor flag. Elemental pulls vehicles for inspection at the slightest reading, even when the ride could technically keep running." }
   ] } },
 
-{ id: "rainbow-run", pop: { appeal: 5.34 }, kids: true, rph: [1200, 1000], name: "Rainbow Run", font: "Chewy", park: "lands", area: "earth", land: "Wonder Gardens",
+{ id: "rainbow-run", pop: { appeal: 86.38 }, familyMust: true, kids: true, rph: [1200, 1000], name: "Rainbow Run", font: "Chewy", park: "lands", area: "earth", land: "Wonder Gardens",
   type: "Family launch coaster", system: "Outdoor family launch coaster",
   kind: "family", opened: "Early 2021", img: "images/rainbow-run.jpg", ee: true, outdoor: true, family: true,
   wind: 35, rainMax: 2, minTemp: 40, w5: 44, w8: 68, min: 15, max: 80, summerMin: 20, eeWd: 30, eeWe: 52, height: "40 in", duration: "2.5 min", thr: 3, fam: 5,
@@ -124,7 +124,7 @@ rides: [
     { name: "Restraint Computer Reset", est: 30, w: 1, text: "The restraint verification system flagged an error and stopped the ride. Maintenance has to fully reset the computer before guests can board again." }
   ] } },
 
-{ id: "skyspinner", pop: { appeal: 2.26 }, kids: true, nightScenic: true, rph: [1000, 575], img: "images/skyspinner-carousel.jpg", name: "Skyspinner Carousel", font: "Sansita Swashed:700", park: "lands", area: "earth", land: "Wonder Gardens",
+{ id: "skyspinner", pop: { appeal: 42.49 }, kids: true, nightScenic: true, rph: [1000, 575], img: "images/skyspinner-carousel.jpg", name: "Skyspinner Carousel", font: "Sansita Swashed:700", park: "lands", area: "earth", land: "Wonder Gardens",
   type: "Carousel", system: "Large-scale family carousel",
   kind: "family", opened: "Mid 2026", ee: true, outdoor: true, family: true,
   wind: 22, w5: 10, w8: 18, min: 5, max: 45, eeWd: 5, eeWe: 10, height: "Any height", duration: "3 min", thr: 1, fam: 5,
@@ -139,7 +139,7 @@ rides: [
   ] } },
 
 /* ───────────── ELEMENT WATER ───────────── */
-{ id: "blackwater-expedition", pop: { appeal: 5.50 }, sunsetRush: true, rph: [1900, 1650], img: "images/blackwater-expedition.jpg", name: "Blackwater Expedition", font: "Pirata One", park: "lands", area: "water", land: "Blackwater Bay",
+{ id: "blackwater-expedition", pop: { appeal: 75.00 }, sunsetRush: true, rph: [1900, 1650], img: "images/blackwater-expedition.jpg", name: "Blackwater Expedition", font: "Pirata One", park: "lands", area: "water", land: "Blackwater Bay",
   type: "Story-based water dark ride", system: "Guided water boat ride system",
   kind: "family", opened: "Early 2024", ee: false, outdoor: true, water: true, wet: "mild", family: true,
   wind: 40, ltHold: 45, ltLead: 15, w5: 9, w8: 19, min: 5, max: 45, height: "Any height", duration: "8 min", thr: 2, fam: 5,
@@ -152,7 +152,7 @@ rides: [
     { name: "Underwater Mechanism Check", est: 30, w: 1, text: "Part of the boat guidance system sits underwater, so even small checks take a while." }
   ] } },
 
-{ id: "copper-climb", pop: { appeal: 10.50 }, rph: [1300, 1050], name: "Copper Climb", font: "Big Shoulders Stencil Display:800", park: "lands", area: "water", land: "Copper Harbor",
+{ id: "copper-climb", pop: { appeal: 136.72 }, eticket: true, rph: [1300, 1050], name: "Copper Climb", font: "Big Shoulders Stencil Display:800", park: "lands", area: "water", land: "Copper Harbor",
   type: "Multi-launch steel roller coaster", system: "Intamin multi-launch coaster system",
   kind: "thrill", opened: "Early 2024", ee: true, outdoor: true, family: false, flagship: true,
   wind: 28, rainMax: 1, minTemp: 45, w5: 60, w8: 90, min: 30, max: 140, summerMin: 35, eeWd: 40, eeWe: 60, height: "52 in", duration: "3.5 min", thr: 5, fam: 2,
@@ -165,7 +165,7 @@ rides: [
     { name: "Launch System Check", est: 22, w: 1, text: "One of the high-speed launches reported a fault and is being checked before trains run again." }
   ] } },
 
-{ id: "age-of-industry", pop: { appeal: 7.59 }, rph: [2000, 1850], name: "Age of Industry: A Ride Through Time", font: "Limelight", park: "lands", area: "water", land: "Copper Harbor",
+{ id: "age-of-industry", pop: { appeal: 108.05 }, rph: [2000, 1850], name: "Age of Industry: A Ride Through Time", font: "Limelight", park: "lands", area: "water", land: "Copper Harbor",
   type: "Immersive motion-based dark ride", system: "Motion-base dark ride vehicle system",
   kind: "family", opened: "Early 2024", ee: false, outdoor: false, family: true,
   w5: 15, w8: 32, min: 5, max: 50, height: "Any height", duration: "7 min", thr: 2, fam: 5,
@@ -178,7 +178,7 @@ rides: [
     { name: "Motion Base Calibration", est: 20, w: 1, text: "The vehicle motion bases are being recalibrated." }
   ] } },
 
-{ id: "hydro-protocol", pop: { appeal: 20.49 }, rph: [2250, 2050], name: "Hydro Protocol: Mission Recovery", font: "Orbitron:700", park: "lands", area: "water", land: "Abyssal Point",
+{ id: "hydro-protocol", pop: { appeal: 253.06 }, eticket: true, rph: [2250, 2050], name: "Hydro Protocol: Mission Recovery", font: "Orbitron:700", park: "lands", area: "water", land: "Abyssal Point",
   type: "Indoor rotating dark ride coaster", system: "Omnicoaster rotating ride system",
   kind: "thrill", opened: "Early 2024", ee: true, outdoor: false, family: false, flagship: true,
   w5: 75, w8: 100, min: 40, max: 130, eeWd: 60, eeWe: 85, height: "48 in", duration: "5 min", thr: 4, fam: 4,
@@ -192,7 +192,7 @@ rides: [
     { name: "Rotating Vehicle Fault", est: 35, w: 1, text: "A vehicle's rotation system reported a fault. When this ride goes down it usually takes a while." }
   ] } },
 
-{ id: "desert-runoff", pop: { appeal: 6.21 }, rph: [1700, 1500], img: "images/desert-runoff.jpg", name: "Desert Runoff", font: "Smokum", park: "lands", area: "water", land: "Tempest Ridge",
+{ id: "desert-runoff", pop: { appeal: 89.18 }, rph: [1700, 1500], img: "images/desert-runoff.jpg", name: "Desert Runoff", font: "Smokum", park: "lands", area: "water", land: "Tempest Ridge",
   type: "Mine train coaster", system: "Powered mine-train coaster system",
   kind: "family", opened: "Early 2024", ee: false, outdoor: true, family: true,
   wind: 42, minTemp: 40, w5: 25, w8: 38, min: 10, max: 60, height: "40 in", duration: "4 min", thr: 3, fam: 5,
@@ -206,7 +206,7 @@ rides: [
     { name: "Track Inspection", est: 15, w: 1, text: "A quick track walk is underway." }
   ] } },
 
-{ id: "tempest-rapids", pop: { appeal: 9.00 }, rph: [2000, 1850], name: "Tempest River Rapids", font: "Bungee", park: "lands", area: "water", land: "Tempest Ridge",
+{ id: "tempest-rapids", pop: { appeal: 138.83 }, rph: [2000, 1850], name: "Tempest River Rapids", font: "Bungee", park: "lands", area: "water", land: "Tempest Ridge",
   type: "River rapids attraction", system: "River rapids ride system",
   kind: "family", opened: "Early 2024", img: "images/tempest-rapids.jpg", ee: true, outdoor: true, water: true, wet: true, family: false, seasonal: "water",
   wind: 40, minTemp: 50, ltHold: 45, ltLead: 15, w5: 33, w8: 50, min: 5, max: 70, eeWd: 10, eeWe: 15, eeSummer: 10, height: "42 in", duration: "6 min", thr: 3.5, fam: 4,
@@ -219,7 +219,7 @@ rides: [
   ] } },
 
 /* ───────────── ELEMENT FIRE ───────────── */
-{ id: "ember-grand", pop: { appeal: 16.34 }, rph: [1700, 1450], name: "Ember Grand Hotel: Fall of the Forgotten", font: "Cinzel Decorative:700", park: "lands", area: "fire", land: "Ashfall City",
+{ id: "ember-grand", pop: { appeal: 203.02 }, eticket: true, rph: [1700, 1450], name: "Ember Grand Hotel: Fall of the Forgotten", font: "Cinzel Decorative:700", park: "lands", area: "fire", land: "Ashfall City",
   type: "Drop tower / dark ride hybrid", system: "Elevator dark ride system with integrated Scoop Ride technology",
   kind: "thrill", opened: "Late 2024", ee: false, outdoor: false, family: false, flagship: true, nightDrop: true, windNote: "The hotel’s open-window drop is sealed with sliding storm glass during lightning, but the ride stops in very high winds to protect the glass.",
   w5: 80, w8: 120, min: 40, max: 150, height: "48 in", duration: "10 min", thr: 4, fam: 4,
@@ -234,7 +234,7 @@ rides: [
     { name: "Elevator Sync Check", est: 15, w: 1, text: "The Scoop Ride vehicles and the elevator have to stay perfectly in sync. A short check is underway." }
   ] } },
 
-{ id: "vault-recovery", pop: { appeal: 13.52 }, rph: [1850, 1650], name: "Operation Vault Recovery", font: "Black Ops One", park: "lands", area: "fire", land: "Ashfall City",
+{ id: "vault-recovery", pop: { appeal: 157.78 }, rph: [1850, 1650], name: "Operation Vault Recovery", font: "Black Ops One", park: "lands", area: "fire", land: "Ashfall City",
   type: "Interactive dark ride", system: "Robotic-arm dark ride system with onboard interactive blasters",
   kind: "thrill", opened: "Late 2024", ee: false, outdoor: false, family: true,
   w5: 55, w8: 90, min: 25, max: 120, height: "42 in", duration: "6 min", thr: 3, fam: 4.5,
@@ -248,7 +248,7 @@ rides: [
     { name: "Robotic Arm Alignment", est: 30, w: 1, text: "One of the robotic arms needs to be realigned before vehicles are dispatched." }
   ] } },
 
-{ id: "project-phoenix", pop: { appeal: 6.99 }, rph: [1800, 1450], name: "The Adventures of Project Phoenix", font: "Righteous", park: "lands", area: "fire", land: "Ashfall City",
+{ id: "project-phoenix", pop: { appeal: 93.91 }, rph: [1800, 1450], name: "The Adventures of Project Phoenix", font: "Righteous", park: "lands", area: "fire", land: "Ashfall City",
   type: "Family motion simulator theater attraction", system: "Elevated motion theater simulator system",
   kind: "family", opened: "Late 2024", ee: false, outdoor: false, family: true,
   w5: 20, w8: 35, min: 5, max: 50, height: "40 in", duration: "8 min", thr: 2, fam: 5,
@@ -262,7 +262,7 @@ rides: [
     { name: "Theater System Check", est: 15, w: 1, text: "The motion theater is being checked." }
   ] } },
 
-{ id: "spin-test-x", pop: { appeal: 6.67 }, rph: [1300, 1050], name: "Spin Test X", font: "Audiowide", park: "lands", area: "fire", land: "Ignition Labs",
+{ id: "spin-test-x", pop: { appeal: 93.35 }, rph: [1300, 1050], name: "Spin Test X", font: "Audiowide", park: "lands", area: "fire", land: "Ignition Labs",
   type: "Launched spinning roller coaster", system: "Free-spinning launch coaster system",
   kind: "thrill", opened: "Late 2024", ee: false, outdoor: true, family: false,
   wind: 30, rainMax: 1, minTemp: 40, w5: 45, w8: 60, min: 20, max: 90, height: "48 in", duration: "2.5 min", thr: 4, fam: 3.5,
@@ -277,7 +277,7 @@ rides: [
   ] } },
 
 /* ───────────── ELEMENTAL BETA ───────────── */
-{ id: "chronicle-of-elements", pop: { appeal: 0.71 }, rph: [2400, 2000], name: "Chronicle of Elements", font: "Marcellus SC", park: "beta", area: "campus", land: "Archives Sphere",
+{ id: "chronicle-of-elements", pop: { appeal: 2.56 }, rph: [2400, 2000], name: "Chronicle of Elements", font: "Marcellus SC", park: "beta", area: "campus", land: "Archives Sphere",
   type: "Rotating dark ride", system: "Motion-base rotating dark ride system",
   kind: "family", opened: "Early 2012", ee: false, outdoor: false, family: true,
   w5: 15, w8: 25, min: 5, max: 40, height: "Any height", duration: "9 min", thr: 1, fam: 4,
@@ -292,7 +292,7 @@ rides: [
     { name: "Aging Effects Reset", est: 25, w: 1, text: "Several older effects need a manual reset." }
   ] } },
 
-{ id: "thunder-mesa", pop: { appeal: 0.42 }, rph: [1500, 1250], name: "Thunder Mesa Rally", font: "Holtwood One SC", park: "beta", area: "radiator", land: "Radiator Valley",
+{ id: "thunder-mesa", pop: { appeal: 1.55 }, rph: [1500, 1250], name: "Thunder Mesa Rally", font: "Holtwood One SC", park: "beta", area: "radiator", land: "Radiator Valley",
   type: "Multi-direction launch coaster", system: "Steel terrain coaster system",
   kind: "thrill", opened: "Early 2012", ee: false, outdoor: true, family: false,
   wind: 42, minTemp: 40, w5: 40, w8: 65, min: 15, max: 90, height: "44 in", duration: "3 min", thr: 4, fam: 3,
@@ -305,7 +305,7 @@ rides: [
     { name: "Launch Reset", est: 20, w: 1, text: "The launch system is being reset." }
   ] } },
 
-{ id: "radiator-racers", pop: { appeal: 0.47 }, rph: [1550, 1200], name: "Radiator Racers", font: "Racing Sans One", park: "beta", area: "radiator", land: "Radiator Valley",
+{ id: "radiator-racers", pop: { appeal: 1.72 }, rph: [1550, 1200], name: "Radiator Racers", font: "Racing Sans One", park: "beta", area: "radiator", land: "Radiator Valley",
   type: "High-speed scenic racing dark ride", system: "Slot-guided racing ride system",
   kind: "thrill", opened: "Late 2015", ee: false, outdoor: true, family: true, flagship: true,
   wind: 32, rainMax: 1, rainClear: 30, w5: 60, w8: 95, min: 25, max: 130, height: "40 in", duration: "5 min", thr: 3.5, fam: 4.5,
@@ -320,7 +320,7 @@ rides: [
     { name: "Race Sync Fault", est: 20, w: 1, text: "The two racing cars have to launch in perfect sync. A timing fault is being cleared." }
   ] } },
 
-{ id: "elphaba-glinda-flight", pop: { appeal: 0.27 }, rph: [1300, 1100], name: "Elphaba & Glinda’s Flight", font: "Berkshire Swash", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
+{ id: "elphaba-glinda-flight", pop: { appeal: 0.98 }, rph: [1300, 1100], name: "Elphaba & Glinda’s Flight", font: "Berkshire Swash", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
   type: "KUKA robotic-arm dark ride", system: "Advanced multi-axis robotic ride system",
   kind: "family", opened: "May 18, 2025", ee: false, outdoor: false, family: true,
   w5: 35, w8: 58, min: 15, max: 80, height: "40 in", duration: "5 min", thr: 2.5, fam: 5,
@@ -332,7 +332,7 @@ rides: [
     { name: "Robotic Arm Check", est: 20, w: 1, text: "A robotic arm is being checked." }
   ] } },
 
-{ id: "defying-gravity", pop: { appeal: 0.64 }, rph: [1300, 1000], name: "Defying Gravity: Spellbound", font: "Federant", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
+{ id: "defying-gravity", pop: { appeal: 2.27 }, rph: [1300, 1000], name: "Defying Gravity: Spellbound", font: "Federant", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
   type: "Launch coaster / dark ride hybrid", system: "Multi-launch rotating coaster system",
   kind: "thrill", opened: "May 18, 2025", ee: false, outdoor: true, family: false, flagship: true,
   wind: 27, rainMax: 1, minTemp: 45, w5: 75, w8: 120, min: 35, max: 160, height: "48 in", duration: "4 min", thr: 4.5, fam: 3,
@@ -345,7 +345,7 @@ rides: [
     { name: "Vehicle Lock Check", est: 25, w: 1, text: "The rotating vehicles must lock in place before each launch. A lock sensor is being checked." }
   ] } },
 
-{ id: "emerald-railway", pop: { appeal: 0.65 }, rph: [3000, 2400], name: "Emerald City Railway", font: "Poiret One", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
+{ id: "emerald-railway", pop: { appeal: 2.88 }, rph: [3000, 2400], name: "Emerald City Railway", font: "Poiret One", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
   type: "Family sightseeing attraction", system: "Guided rail transportation system",
   kind: "family", opened: "May 18, 2025", ee: false, outdoor: true, family: true,
   wind: 45, w5: 10, w8: 19, min: 5, max: 30, height: "Any height", duration: "12 min", thr: 1, fam: 5,
@@ -358,7 +358,7 @@ rides: [
     { name: "Track Check", est: 15, w: 1, text: "A routine track check." }
   ] } },
 
-{ id: "bubble-flight", pop: { appeal: 0.11 }, rph: [700, 550], name: "Glinda’s Bubble Flight", font: "Pacifico", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
+{ id: "bubble-flight", pop: { appeal: 0.36 }, rph: [700, 550], name: "Glinda’s Bubble Flight", font: "Pacifico", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
   type: "Family aerial carousel", system: "Elevated rotating ride system",
   kind: "family", opened: "May 18, 2025", ee: false, outdoor: true, family: true,
   wind: 25, rainMax: 1, w5: 15, w8: 30, min: 5, max: 40, height: "Any height", duration: "2 min", thr: 1, fam: 5,
@@ -371,7 +371,7 @@ rides: [
     { name: "Routine Inspection", est: 15, w: 1, text: "A quick inspection." }
   ] } },
 
-{ id: "puppet-parade", pop: { appeal: 0.40 }, rph: [1900, 1650], name: "Puppet Parade River Run", font: "Luckiest Guy", park: "beta", area: "puppets", land: "Puppet’s Paradise",
+{ id: "puppet-parade", pop: { appeal: 1.46 }, rph: [1900, 1650], name: "Puppet Parade River Run", font: "Luckiest Guy", park: "beta", area: "puppets", land: "Puppet’s Paradise",
   type: "Indoor/outdoor musical flume ride", system: "Advanced audio-animatronic log flume system",
   kind: "family", opened: "Mid 2020", ee: false, outdoor: true, water: true, family: true, seasonal: "water",
   wind: 40, minTemp: 50, w5: 45, w8: 85, min: 5, max: 100, height: "42 in", duration: "8 min", thr: 3, fam: 5,
@@ -385,7 +385,7 @@ rides: [
     { name: "Flume Pump Check", est: 25, w: 1, text: "A flume pump is being checked." }
   ] } },
 
-{ id: "skykite-flyers", pop: { appeal: 0.34 }, rph: [1600, 1400], name: "SkyKite Flyers", font: "Fredoka:700", park: "beta", area: "puppets", land: "Puppet’s Paradise",
+{ id: "skykite-flyers", pop: { appeal: 1.33 }, rph: [1600, 1400], name: "SkyKite Flyers", font: "Fredoka:700", park: "beta", area: "puppets", land: "Puppet’s Paradise",
   type: "Suspended family dark ride", system: "Overhead suspended rail ride system",
   kind: "family", opened: "Mid 2020", ee: false, outdoor: false, family: true,
   w5: 25, w8: 40, min: 10, max: 55, height: "36 in", duration: "3 min", thr: 2, fam: 5,
@@ -398,7 +398,7 @@ rides: [
     { name: "Rail Check", est: 15, w: 1, text: "A quick rail check." }
   ] } },
 
-{ id: "blueprints", pop: { appeal: 0.52 }, rph: [2400, 2100], name: "Blueprints: The Elemental Campus Experience", font: "Architects Daughter", park: "beta", area: "campus", land: "Elemental Campus",
+{ id: "blueprints", pop: { appeal: 1.74 }, rph: [2400, 2100], name: "Blueprints: The Elemental Campus Experience", font: "Architects Daughter", park: "beta", area: "campus", land: "Elemental Campus",
   type: "Elevated studio tour / behind-the-scenes attraction", system: "Guided electric tour vehicles with synchronized show-scene control systems",
   kind: "family", opened: "Early 2012", reopened: "Late 2024", ee: false, outdoor: true, family: true,
   wind: 45, w5: 10, w8: 20, min: 5, max: 30, height: "Any height", duration: "25 min", thr: 1, fam: 4.5,
@@ -415,7 +415,7 @@ rides: [
     { name: "Vehicle Sync Check", est: 15, w: 1, text: "The tour vehicles are being resynced with the show scenes." }
   ] } },
 
-{ id: "tron-lightcycle", pop: { appeal: 0.64 }, rph: [1600, 1300], name: "TRON: Light Cycle Run", font: "Tektur:700", park: "beta", area: "grid", land: "Tron’s Grid District",
+{ id: "tron-lightcycle", pop: { appeal: 2.35 }, rph: [1600, 1300], name: "TRON: Light Cycle Run", font: "Tektur:700", park: "beta", area: "grid", land: "Tron’s Grid District",
   type: "High-speed launched roller coaster", system: "Dual-launch steel coaster system",
   kind: "thrill", opened: "Early 2019", ee: false, outdoor: true, family: false, flagship: true,
   wind: 35, rainMax: 2, minTemp: 45, w5: 55, w8: 90, min: 25, max: 120, height: "48 in", duration: "2 min", thr: 4.5, fam: 2.5,
@@ -428,7 +428,7 @@ rides: [
     { name: "Launch System Check", est: 20, w: 1, text: "One of the launches reported a fault." }
   ] } },
 
-{ id: "tron-server-breach", pop: { appeal: 0.51 }, rph: [1800, 1550], name: "TRON: Server Breach", font: "Share Tech Mono", park: "beta", area: "grid", land: "Tron’s Grid District",
+{ id: "tron-server-breach", pop: { appeal: 1.89 }, rph: [1800, 1550], name: "TRON: Server Breach", font: "Share Tech Mono", park: "beta", area: "grid", land: "Tron’s Grid District",
   type: "Interactive trackless dark ride", system: "Trackless interactive shooting ride system",
   kind: "thrill", opened: "Early 2019", ee: false, outdoor: false, family: true,
   w5: 35, w8: 55, min: 15, max: 75, height: "40 in", duration: "5 min", thr: 2.5, fam: 4,
