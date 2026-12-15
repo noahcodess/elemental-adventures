@@ -30,7 +30,7 @@ const JAX=RES.id==="jacksonville",SOCAL=RES.weather==="socal";
 const TUNING={
   // Guests. Annual attendance is about avg × 365. For scale, in 2024 Magic Kingdom drew 17.8M
   // (~49k a day) and Universal Studios Florida 9.5M (~26k a day), per TEA/AECOM.
-  parks:{ lands:{avg:44500,cap:85000}, beta:{avg:33000,cap:45000}, universe:{avg:24000,cap:44000} },
+  parks:{ lands:{avg:44500,cap:85000}, beta:{avg:34500,cap:45000}, universe:{avg:24000,cap:44000} },
   attendanceByScore:[[1,.5],[3,.72],[5,.95],[7,1.25],[8,1.45],[9,1.7],[10,2.0]],
   // Jacksonville's population model: lines grow faster than linearly with people, so the top end is flatter
   attendancePop:[[1,.55],[3,.76],[5,.95],[7,1.13],[8,1.25],[9,1.38],[10,1.52]],
@@ -750,6 +750,17 @@ function venueOpen(r,h,c){const cl=c?venueClose(r,c):(Array.isArray(r.close)?r.c
 // and each kind of place has its own time of day (bars late, coffee early, steakhouses at dinner)
 function harborW(r,h){return Math.pow(r.draw||r.seats,.75)*interp(HCURVE[r.curve||"dine"],h<3?h+24:h)*Math.pow(HPOP[r.id]||r.hot||1,1.6)*(r.lux?.5:1)}
 const hwCache={};
+/* Elemental Lands dining: the people the crowd model has eating in the park spread across its restaurants by size,
+   fame (the four originals are the E-tickets of food) and time of day; snack stands also catch people wandering.
+   Ice cream sells on hot days, hot chocolate on cold ones. */
+const SNACK=[[8.5,.25],[10,.4],[11.5,.5],[13,.65],[14.5,.85],[16,1],[17.5,.85],[19,.7],[20.5,.6],[22,.35]];
+function landsW(r,h,c,w){const cv=r.id==="maple-ridge"||r.curve==="brunch"?BRUNCH:r.curve==="snack"?SNACK:MEAL,hol=usHoliday(c.y,c.m,c.d),t=w?w.temp:75;
+  return Math.pow(r.seats,.75)*interp(cv,h)*Math.pow(r.hot||1,2.2)*(r.holPull&&hol?r.holPull[hol]:1)*(r.cold?(t>=88?1.5:t>=80?1.2:t<60?.45:t<70?.75:1):1)*(r.warm?(t<55?1.6:t<65?1.25:t>=85?.7:1):1)}
+const lwCache={};
+function landsWeights(c){const k=c.key;if(lwCache[k])return lwCache[k];const di=dayIndex(c),park=RES.parks.find(p=>p.id==="lands"),hours=hoursFor(park,c.y,c.m,c.d),vs=D.dining.filter(r=>r.park==="lands");
+  const all=new Array(96).fill(0),snk=new Array(96).fill(0),brk=new Array(96).fill(0);
+  for(let s=28;s<96;s++){const h=s/4,w=wxDay(di)[s];for(const r of vs){if(h<r.open||h>=closeOf(r,c,hours))continue;const x=landsW(r,h,c,w);all[s]+=x;if(r.kind==="snack")snk[s]+=x;if(r.id==="maple-ridge"||r.curve==="brunch")brk[s]+=x}}
+  return lwCache[k]={all,snk,brk}}
 function harborWeights(c){const k=c.key;if(hwCache[k])return hwCache[k];const sum=new Array(96).fill(0),vs=D.dining.filter(r=>r.park==="harbor");
   for(let s=44;s<96;s++){const h=s/4;for(const r of vs)if(venueOpen(r,h,c))sum[s]+=harborW(r,h)}return hwCache[k]={sum}}
 // Busy meter for restaurants: full with a short wait is Busy; Packed is about 15+ minutes at a small place, 20+ at most
@@ -764,7 +775,7 @@ function closeOf(r,c,hours){return r.ownHours?venueClose(r,c):r.close==null?hour
 function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cached
   const ck=r.id+"|"+c.key;if(dineCache[ck])return dineCache[ck];
   const harbor=r.park==="harbor",park=harbor?null:RES.parks.find(p=>p.id===r.park),hours=harbor?{close:24}:hoursFor(park,c.y,c.m,c.d),di=dayIndex(c),hol=usHoliday(c.y,c.m,c.d);
-  const HP=harbor&&POP_ON?popDay(di):null,HW=HP?harborWeights(c):null;
+  const HP=harbor&&POP_ON?popDay(di):null,HW=HP?harborWeights(c):null,LP=!harbor&&POP_ON&&r.park==="lands"?popDay(di):null,LW=LP?landsWeights(c):null;
   const perSlot=r.seats/(r.turn/15),curve=r.id==="maple-ridge"||r.curve==="brunch"?BRUNCH:MEAL;  // guests seated per 15 minutes
   const ref=harbor?9000:TUNING.parks[park.id].avg*(SOCAL?.95:.95*31000/(JAX&&park.id==='beta'?15000:33000));   // keeps restaurant waits where they were when attendance was retuned                                           // guests around at lunch on an average day
   let pull=r.util*(r.holPull&&hol?r.holPull[hol]:1);
@@ -777,11 +788,13 @@ function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cache
     const g=harbor?harborGuests(c,h):r.ownHours?Math.max(guests(park,c,h).now,ref*.3):guests(park,c,h).now,w=wxDay(di)[s];
     const hPop=harbor&&HP&&h>=11&&h<24?Math.pow(Math.max(.2,HP.series.harbor[s]/Math.max(300,harborGuests(c,h))),.85)*1.3:1;   // more people at the Harbor, longer waits
     let arr=HW&&h>=11&&s<96&&HW.sum[s]>0?HP.series.hEat[s]*harborW(r,h)/HW.sum[s]*15/r.turn*(1+.08*smoothNoise(r.id,di*96+s)):harbor?perSlot*pull*harborNight(c)*interp(HCURVE[r.curve||"dine"],h<3?h+24:h)*hPop*(w&&w.rain>=1?1.1:1)*(1+.1*smoothNoise(r.id,di*96+s)):perSlot*pull*Math.pow(g/ref,.75)*interp(curve,h)*(w&&w.rain>=1?1.12:1)*(1+.1*smoothNoise(r.id,di*96+s));
+    if(LW&&LW.all[s]>0){const lw=landsW(r,h,c,w),brkf=(r.id==="maple-ridge"||r.curve==="brunch")&&LW.brk[s]>0&&h<11?LP.series.lands[s]*.05*Math.min(1,(11-h)/1.5)*lw/LW.brk[s]:0;   // breakfast and coffee before lunch
+      arr=(LP.series.eatL[s]*lw/LW.all[s]+brkf+(r.kind==="snack"&&LW.snk[s]>0?LP.series.walkL[s]*.15*lw/LW.snk[s]:0))*15/r.turn*(1+.08*smoothNoise(r.id,di*96+s))}   // people the crowd model has eating right now
     const wait0=q/perSlot*15;arr*=Math.max(.3,1-Math.max(0,wait0-patience*.5)/patience); // long lines turn people away
     q=Math.max(0,q+arr-perSlot);
     const rho=Math.min(1,(arr+Math.min(q,perSlot))/perSlot);hist.push(rho);if(hist.length>span)hist.shift();
     occ[s]=Math.round(r.seats*Math.min(1,hist.reduce((a,b)=>a+b,0)/span)*(q>0?1:.94));   // people seated right now
-    const lo=SOCAL?.5:.32,seat=harbor||r.bigHall?(rho<.8?0:10*Math.min(1,(rho-.8)/.2)):rho<lo?0:4+8*Math.min(1,(rho-lo)/(1-lo));  // a huge hall almost always has an open table                       // hunting for an open table
+    const lo=SOCAL?.5:LW?.72:.32,seat=r.service==="counter"?0:harbor||r.bigHall?(rho<.8?0:10*Math.min(1,(rho-.8)/.2)):rho<lo?0:4+8*Math.min(1,(rho-lo)/(1-lo));  // a huge hall almost always has an open table                       // hunting for an open table
     out.push(harbor&&r.service==="host"&&(!r.lux||hol)&&rho>=.98&&q>perSlot*.5?-1:Math.min(cap,seat+q/perSlot*15))}  // -1: booked solid
   out.occ=occ;return dineCache[ck]=out;
 }
@@ -964,7 +977,7 @@ function popDay(di){
       // a lot of people make a full day of it: about half of families with kids are still there at night
       if(!local&&R()<pr.night*(tk==="beta"?.5:1))a.leave=Math.max(a.leave,ph.close-.25-R()*R()*2.5);   // BETA has no closing show to stay for
       if(rainyDay>12&&R()<.25)a.leave-=1.5;if(coldDay&&R()<.2)a.leave-=1;
-      a.lunch=pr.lunch[0]-.5+R()*(pr.lunch[1]-pr.lunch[0]+1.25);a.dinner=pr.dinner[0]+R()*(pr.dinner[1]-pr.dinner[0]);
+      a.lunch=pr.lunch[0]-1+R()*(pr.lunch[1]-pr.lunch[0]+1.25);a.dinner=pr.dinner[0]+R()*(pr.dinner[1]-pr.dinner[0]);
       if(a.hotel!=null&&R()<pr.brk*(wx[56]&&wx[56].temp>=88?1.3:1)){a.brk=13+R()*2;a.brkLen=1.75+R()*1.25}
       a.fw=fw&&tk==="lands"&&R()<pr.fw*(a.leave>=ph.close-1.5?1:a.leave>=ph.close-3.5?.75:.4);   // the closing show keeps a lot of people later than they planned
       if(a.fw){a.leave=Math.max(a.leave,ph.close);const z=pick(FW_ZONES,x=>x.draw);a.fwZ=FW_ZONES.indexOf(z);a.fwEarly=z.early[0]+R()*(z.early[1]-z.early[0])}
@@ -990,7 +1003,7 @@ function popDay(di){
     for(let i=0;i<range;i++){const a=mk("reserve");a.hotel=R()<.3?Math.floor(R()*hotels.length):null;const u=R();a.arr=u<.25?10+R()*6:u<.85?16.5+R()*4.5:21+R()*1.8;a.stay=1.75+R()*1.5;A.push(a)}}
   // ride lines
   const Q=rides.map(()=>[]),carry=new Float64Array(NR),wait=rides.map(()=>new Array(96).fill(null)),served=new Float64Array(NR),down=new Int16Array(NR),upFor=new Int16Array(NR);
-  const where={},WK=["lands","beta","harbor","hotel","pool","transit","offsite","queue","ride","show","eat","walk","fireworks","launch","reserve","hEat","hShop","ropedrop","chill"];
+  const where={},WK=["lands","beta","harbor","hotel","pool","transit","offsite","queue","ride","show","eat","walk","fireworks","launch","reserve","hEat","hShop","ropedrop","chill","eatL","walkL"];
   const series={};WK.forEach(k=>series[k]=new Array(96).fill(0));const parkIn={lands:new Array(96).fill(0),beta:new Array(96).fill(0)};
   const posted=new Float64Array(NR),zoneS=[0,1,2].map(()=>new Array(96).fill(0));
   const areaOf=r=>r.area,profRide=PROFILES.map(pr=>rides.map(r=>Math.pow((pr.thr*(r.thr||2)+pr.fam*(r.fam||3))/5,1.6)));
@@ -1104,7 +1117,7 @@ function popDay(di){
       const i=ids[k],r=rides[i],walk=a.area===r.area?.04:.12+R()*.08;a.area=r.area;a.act="queue";a.rd=0;a.joinAt=t+walk;Q[i].push(a);a.until=t+walk}
     // 3) count where everyone is on the tick
     if(tick&&Math.round(t*4)===s){for(let z=0;z<3;z++)zoneS[z][s]=0;for(const a of A){if(a.act==="fireworks"&&a.loc==="lands"&&a.fwZ!=null)zoneS[a.fwZ][s]+=W;if(a.loc==="away"&&a.hotel!=null&&a.tk!=="harbor"){series.hotel[s]+=W;continue}if(a.loc==="away"||a.loc==="gone")continue;const k=a.loc==="lands"||a.loc==="beta"?a.loc:a.loc;
-        if(k==="lands"||k==="beta"){series[k][s]+=W;parkIn[k][s]+=W;const ak=a.act==="queue"?"queue":a.act==="ride"?"ride":a.act==="show"?"show":a.act==="eat"?"eat":a.act==="fireworks"?"fireworks":a.act==="ropedrop"?"ropedrop":a.act==="chill"?"chill":"walk";series[ak][s]+=W}
+        if(k==="lands"||k==="beta"){series[k][s]+=W;parkIn[k][s]+=W;const ak=a.act==="queue"?"queue":a.act==="ride"?"ride":a.act==="show"?"show":a.act==="eat"?"eat":a.act==="fireworks"?"fireworks":a.act==="ropedrop"?"ropedrop":a.act==="chill"?"chill":"walk";series[ak][s]+=W;if(k==="lands"){if(ak==="eat")series.eatL[s]+=W;else if(ak==="walk")series.walkL[s]+=W}}
         else if(k==="hotel"){series.hotel[s]+=W;if(a.act==="pool")series.pool[s]+=W}
         else if(k==="harbor"){series.harbor[s]+=W;if(a.act==="launch")series.launch[s]+=W;else if(a.act==="eat")series.hEat[s]+=W;else if(a.act==="shop")series.hShop[s]+=W}
         else if(k==="reserve")series.reserve[s]+=W

@@ -42,7 +42,7 @@ resorts: {
 
 rides: [
 /* ───────────── ELEMENT EARTH ───────────── */
-{ id: "cave-dweller", pop: { appeal: 224.09 }, rph: [1750, 1350], name: "Cave Dweller", font: "Michroma", park: "lands", area: "earth", land: "Tundra Forest",
+{ id: "cave-dweller", pop: { appeal: 247.46 }, rph: [1750, 1350], name: "Cave Dweller", font: "Michroma", park: "lands", area: "earth", land: "Tundra Forest",
   type: "Launched steel roller coaster", system: "Bolliger & Mabillard launched coaster system",
   kind: "thrill", opened: "Late 2006", img: "images/cave-dweller.jpg", ee: true, outdoor: true, family: false, flagship: true,
   wind: 25, rainMax: 1, minTemp: 40, w5: 35, w8: 55, min: 10, max: 90, eeWd: 20, eeWe: 30, height: "48 in", duration: "3 min", thr: 5, fam: 2,
@@ -56,7 +56,7 @@ rides: [
     { name: "Launch Cooling Period", est: 15, w: 2, months: [4,5,6,7,8], text: "The launch motors reached their temperature limit in the summer heat. The system needs about 15 minutes to cool before launches resume." }
   ] } },
 
-{ id: "mountain-ranger-rescue", pop: { appeal: 152.31 }, rph: [1400, 1000], name: "Mountain Ranger Rescue", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
+{ id: "mountain-ranger-rescue", pop: { appeal: 160.39 }, rph: [1400, 1000], name: "Mountain Ranger Rescue", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
   type: "Family trackless expedition ride", system: "Trackless magnetic-guided ride system",
   kind: "family", opened: "Early 2023", img: "images/mountain-ranger-rescue.jpg", ee: true, outdoor: true, family: true,
   wind: 50, puddle: 30, w5: 47, w8: 73, min: 25, max: 100, summerMin: 30, eeWd: 30, eeWe: 47, height: "Any height", duration: "6 min", thr: 2, fam: 5,
@@ -70,7 +70,7 @@ rides: [
     { name: "Thermal Protection Hold", est: 25, w: 3, months: [2,3,4,5,6,7,8,9], text: "With every vehicle running at once, the drive units build up heat. Thermal sensors triggered a cool-down to protect the system long term." }
   ] } },
 
-{ id: "hagrids", pop: { appeal: 344.93 }, eticket: true, rph: [1900, 1700], name: "Hagrid’s Motorcycle Run", font: "Uncial Antiqua", park: "lands", area: "earth", land: "Europe · Eldermore",
+{ id: "hagrids", pop: { appeal: 383.51 }, eticket: true, rph: [1900, 1700], name: "Hagrid’s Motorcycle Run", font: "Uncial Antiqua", park: "lands", area: "earth", land: "Europe · Eldermore",
   type: "Story coaster", system: "Multi-launch coaster system",
   kind: "thrill", opened: "Early 2021", ee: true, outdoor: true, family: false, flagship: true,
   wind: 35, minTemp: 40, w5: 70, w8: 112, top: 136, min: 35, max: 165, summerMin: 50, eeWd: 55, eeWe: 70, height: "48 in", duration: "4.5 min", thr: 3.5, fam: 4.5,
@@ -84,7 +84,7 @@ rides: [
     { name: "Switch Track Alignment", est: 30, w: 5, text: "With multiple launches, switch tracks and a drop track, every section has to confirm it is locked before a train can move. One switch reported out of position and is being reset." }
   ] } },
 
-{ id: "flyin-europe", pop: { appeal: 211.15 }, eticket: true, rph: [1600, 1150], rphRamp: { to: 1500, from: "2026-12-09", until: "2027-11-15" }, img: "images/flyin-europe.jpg", imgTitle: true, name: "Flyin’ Through Europe", font: "Cinzel:700", minTemp: 0, park: "lands", area: "earth", land: "Europe · Downtown",
+{ id: "flyin-europe", pop: { appeal: 234.18 }, eticket: true, rph: [1600, 1150], rphRamp: { to: 1500, from: "2026-12-09", until: "2027-11-15" }, img: "images/flyin-europe.jpg", imgTitle: true, name: "Flyin’ Through Europe", font: "Cinzel:700", minTemp: 0, park: "lands", area: "earth", land: "Europe · Downtown",
   type: "Flying theater", system: "Motorbike-style flight seats in front of a giant dome screen (the Flight of Passage system)",
   kind: "thrill", opened: "December 9, 2026", openDate: "2026-12-09", ee: true, outdoor: false, family: true, flagship: true, isNew: true,
   w5: 55, w8: 90, min: 30, max: 150, eeWd: 35, eeWe: 50, height: "44 in", duration: "About 5.5 min", thr: 4, fam: 4.5,
@@ -100,7 +100,7 @@ rides: [
     { name: "Restraint Check", est: 15, w: 2, text: "A rider restraint didn't confirm it was locked, so that theater is paused while the team checks it." }
   ] } },
 
-{ id: "presidential-protection", pop: { appeal: 231.00 }, eticket: true, rph: [2400, 2050], name: "Presidential Protection", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
+{ id: "presidential-protection", pop: { appeal: 253.93 }, eticket: true, rph: [2400, 2050], name: "Presidential Protection", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
   type: "Indoor launched dark ride coaster", system: "Linear induction launch dark ride coaster system",
   kind: "thrill", opened: "Mid 2017", img: "images/presidential-protection.jpg", ee: false, outdoor: false, family: false,
   w5: 27, w8: 42, min: 10, max: 58, height: "48 in", duration: "4 min", thr: 3, fam: 4.5,
@@ -113,7 +113,7 @@ rides: [
     { name: "Vehicle Safety Inspection", est: 20, w: 4, text: "An onboard sensor raised a minor flag. Elemental pulls vehicles for inspection at the slightest reading, even when the ride could technically keep running." }
   ] } },
 
-{ id: "rainbow-run", pop: { appeal: 128.85 }, familyMust: true, kids: true, rph: [1200, 1000], name: "Rainbow Run", font: "Chewy", park: "lands", area: "earth", land: "Wonder Gardens",
+{ id: "rainbow-run", pop: { appeal: 136.25 }, familyMust: true, kids: true, rph: [1200, 1000], name: "Rainbow Run", font: "Chewy", park: "lands", area: "earth", land: "Wonder Gardens",
   type: "Family launch coaster", system: "Outdoor family launch coaster",
   kind: "family", opened: "Early 2021", img: "images/rainbow-run.jpg", ee: true, outdoor: true, family: true,
   wind: 35, rainMax: 2, minTemp: 40, w5: 44, w8: 68, min: 15, max: 80, summerMin: 20, eeWd: 30, eeWe: 52, height: "40 in", duration: "2.5 min", thr: 3, fam: 5,
@@ -124,7 +124,7 @@ rides: [
     { name: "Restraint Computer Reset", est: 30, w: 1, text: "The restraint verification system flagged an error and stopped the ride. Maintenance has to fully reset the computer before guests can board again." }
   ] } },
 
-{ id: "skyspinner", pop: { appeal: 50.09 }, kids: true, nightScenic: true, rph: [1000, 575], img: "images/skyspinner-carousel.jpg", name: "Skyspinner Carousel", font: "Sansita Swashed:700", park: "lands", area: "earth", land: "Wonder Gardens",
+{ id: "skyspinner", pop: { appeal: 52.14 }, kids: true, nightScenic: true, rph: [1000, 575], img: "images/skyspinner-carousel.jpg", name: "Skyspinner Carousel", font: "Sansita Swashed:700", park: "lands", area: "earth", land: "Wonder Gardens",
   type: "Carousel", system: "Large-scale family carousel",
   kind: "family", opened: "Mid 2026", ee: true, outdoor: true, family: true,
   wind: 22, w5: 10, w8: 18, min: 5, max: 45, eeWd: 5, eeWe: 10, height: "Any height", duration: "3 min", thr: 1, fam: 5,
@@ -152,7 +152,7 @@ rides: [
     { name: "Underwater Mechanism Check", est: 30, w: 1, text: "Part of the boat guidance system sits underwater, so even small checks take a while." }
   ] } },
 
-{ id: "copper-climb", pop: { appeal: 202.65 }, eticket: true, rph: [1300, 1050], name: "Copper Climb", font: "Big Shoulders Stencil Display:800", park: "lands", area: "water", land: "Copper Harbor",
+{ id: "copper-climb", pop: { appeal: 221.67 }, eticket: true, rph: [1300, 1050], name: "Copper Climb", font: "Big Shoulders Stencil Display:800", park: "lands", area: "water", land: "Copper Harbor",
   type: "Multi-launch steel roller coaster", system: "Intamin multi-launch coaster system",
   kind: "thrill", opened: "Early 2024", ee: true, outdoor: true, family: false, flagship: true,
   wind: 28, rainMax: 1, minTemp: 45, w5: 60, w8: 90, min: 30, max: 140, summerMin: 35, eeWd: 40, eeWe: 60, height: "52 in", duration: "3.5 min", thr: 5, fam: 2,
@@ -165,7 +165,7 @@ rides: [
     { name: "Launch System Check", est: 22, w: 1, text: "One of the high-speed launches reported a fault and is being checked before trains run again." }
   ] } },
 
-{ id: "age-of-industry", pop: { appeal: 165.24 }, rph: [2000, 1850], name: "Age of Industry: A Ride Through Time", font: "Limelight", park: "lands", area: "water", land: "Copper Harbor",
+{ id: "age-of-industry", pop: { appeal: 176.99 }, rph: [2000, 1850], name: "Age of Industry: A Ride Through Time", font: "Limelight", park: "lands", area: "water", land: "Copper Harbor",
   type: "Immersive motion-based dark ride", system: "Motion-base dark ride vehicle system",
   kind: "family", opened: "Early 2024", ee: false, outdoor: false, family: true,
   w5: 15, w8: 32, min: 5, max: 50, height: "Any height", duration: "7 min", thr: 2, fam: 5,
@@ -178,7 +178,7 @@ rides: [
     { name: "Motion Base Calibration", est: 20, w: 1, text: "The vehicle motion bases are being recalibrated." }
   ] } },
 
-{ id: "hydro-protocol", pop: { appeal: 374.25 }, eticket: true, rph: [2250, 2050], name: "Hydro Protocol: Mission Recovery", font: "Orbitron:700", park: "lands", area: "water", land: "Abyssal Point",
+{ id: "hydro-protocol", pop: { appeal: 412.24 }, eticket: true, rph: [2250, 2050], name: "Hydro Protocol: Mission Recovery", font: "Orbitron:700", park: "lands", area: "water", land: "Abyssal Point",
   type: "Indoor rotating dark ride coaster", system: "Omnicoaster rotating ride system",
   kind: "thrill", opened: "Early 2024", ee: true, outdoor: false, family: false, flagship: true,
   w5: 75, w8: 100, min: 40, max: 130, eeWd: 60, eeWe: 85, height: "48 in", duration: "5 min", thr: 4, fam: 4,
@@ -192,7 +192,7 @@ rides: [
     { name: "Rotating Vehicle Fault", est: 35, w: 1, text: "A vehicle's rotation system reported a fault. When this ride goes down it usually takes a while." }
   ] } },
 
-{ id: "desert-runoff", pop: { appeal: 136.28 }, rph: [1700, 1500], img: "images/desert-runoff.jpg", name: "Desert Runoff", font: "Smokum", park: "lands", area: "water", land: "Tempest Ridge",
+{ id: "desert-runoff", pop: { appeal: 152.07 }, rph: [1700, 1500], img: "images/desert-runoff.jpg", name: "Desert Runoff", font: "Smokum", park: "lands", area: "water", land: "Tempest Ridge",
   type: "Mine train coaster", system: "Powered mine-train coaster system",
   kind: "family", opened: "Early 2024", ee: false, outdoor: true, family: true,
   wind: 42, minTemp: 40, w5: 25, w8: 38, min: 10, max: 60, height: "40 in", duration: "4 min", thr: 3, fam: 5,
@@ -206,7 +206,7 @@ rides: [
     { name: "Track Inspection", est: 15, w: 1, text: "A quick track walk is underway." }
   ] } },
 
-{ id: "tempest-rapids", pop: { appeal: 177.23 }, rph: [2000, 1850], name: "Tempest River Rapids", font: "Bungee", park: "lands", area: "water", land: "Tempest Ridge",
+{ id: "tempest-rapids", pop: { appeal: 186.66 }, rph: [2000, 1850], name: "Tempest River Rapids", font: "Bungee", park: "lands", area: "water", land: "Tempest Ridge",
   type: "River rapids attraction", system: "River rapids ride system",
   kind: "family", opened: "Early 2024", img: "images/tempest-rapids.jpg", ee: true, outdoor: true, water: true, wet: true, family: false, seasonal: "water",
   wind: 40, minTemp: 50, ltHold: 45, ltLead: 15, w5: 33, w8: 50, min: 5, max: 70, eeWd: 10, eeWe: 15, eeSummer: 10, height: "42 in", duration: "6 min", thr: 3.5, fam: 4,
@@ -219,7 +219,7 @@ rides: [
   ] } },
 
 /* ───────────── ELEMENT FIRE ───────────── */
-{ id: "ember-grand", pop: { appeal: 312.14 }, eticket: true, rph: [1700, 1450], name: "Ember Grand Hotel: Fall of the Forgotten", font: "Cinzel Decorative:700", park: "lands", area: "fire", land: "Ashfall City",
+{ id: "ember-grand", pop: { appeal: 347.96 }, eticket: true, rph: [1700, 1450], name: "Ember Grand Hotel: Fall of the Forgotten", font: "Cinzel Decorative:700", park: "lands", area: "fire", land: "Ashfall City",
   type: "Drop tower / dark ride hybrid", system: "Elevator dark ride system with integrated Scoop Ride technology",
   kind: "thrill", opened: "Late 2024", ee: false, outdoor: false, family: false, flagship: true, nightDrop: true, windNote: "The hotel’s open-window drop is sealed with sliding storm glass during lightning, but the ride stops in very high winds to protect the glass.",
   w5: 80, w8: 120, min: 40, max: 150, height: "48 in", duration: "10 min", thr: 4, fam: 4,
@@ -234,7 +234,7 @@ rides: [
     { name: "Elevator Sync Check", est: 15, w: 1, text: "The Scoop Ride vehicles and the elevator have to stay perfectly in sync. A short check is underway." }
   ] } },
 
-{ id: "vault-recovery", pop: { appeal: 227.94 }, rph: [1850, 1650], name: "Operation Vault Recovery", font: "Black Ops One", park: "lands", area: "fire", land: "Ashfall City",
+{ id: "vault-recovery", pop: { appeal: 257.39 }, rph: [1850, 1650], name: "Operation Vault Recovery", font: "Black Ops One", park: "lands", area: "fire", land: "Ashfall City",
   type: "Interactive dark ride", system: "Robotic-arm dark ride system with onboard interactive blasters",
   kind: "thrill", opened: "Late 2024", ee: false, outdoor: false, family: true,
   w5: 55, w8: 90, min: 25, max: 120, height: "42 in", duration: "6 min", thr: 3, fam: 4.5,
@@ -277,7 +277,7 @@ rides: [
   ] } },
 
 /* ───────────── ELEMENTAL BETA ───────────── */
-{ id: "chronicle-of-elements", pop: { appeal: 4.29 }, rph: [1800, 1500], name: "Chronicle of Elements", font: "Marcellus SC", park: "beta", area: "campus", land: "Archives Sphere",
+{ id: "chronicle-of-elements", pop: { appeal: 4.51 }, rph: [1800, 1500], name: "Chronicle of Elements", font: "Marcellus SC", park: "beta", area: "campus", land: "Archives Sphere",
   type: "Rotating dark ride", system: "Motion-base rotating dark ride system",
   kind: "family", opened: "Early 2012", ee: false, outdoor: false, family: true,
   w5: 15, w8: 25, min: 5, max: 40, height: "Any height", duration: "9 min", thr: 1, fam: 4,
@@ -292,7 +292,7 @@ rides: [
     { name: "Aging Effects Reset", est: 25, w: 1, text: "Several older effects need a manual reset." }
   ] } },
 
-{ id: "thunder-mesa", pop: { appeal: 10.52 }, rph: [2050, 1800], name: "Thunder Mesa Rally", font: "Holtwood One SC", park: "beta", area: "radiator", land: "Radiator Valley",
+{ id: "thunder-mesa", pop: { appeal: 11.48 }, rph: [2050, 1800], name: "Thunder Mesa Rally", font: "Holtwood One SC", park: "beta", area: "radiator", land: "Radiator Valley",
   type: "Family thrill mountain coaster", system: "Steel mountain coaster with a reversing track switch",
   kind: "thrill", opened: "Early 2012", ee: false, outdoor: true, family: true,
   wind: 42, minTemp: 40, w5: 35, w8: 60, min: 10, max: 90, height: "44 in", duration: "3 min", thr: 3.5, fam: 3.5,
@@ -305,7 +305,7 @@ rides: [
     { name: "Launch Reset", est: 20, w: 1, text: "The launch system is being reset." }
   ] } },
 
-{ id: "radiator-racers", pop: { appeal: 10.31 }, rph: [1500, 1200], name: "Radiator Racers", font: "Racing Sans One", park: "beta", area: "radiator", land: "Radiator Valley",
+{ id: "radiator-racers", pop: { appeal: 11.22 }, rph: [1500, 1200], name: "Radiator Racers", font: "Racing Sans One", park: "beta", area: "radiator", land: "Radiator Valley",
   type: "High-speed scenic racing dark ride", system: "Slot-guided racing ride system",
   kind: "thrill", opened: "Late 2015", ee: false, outdoor: true, family: true, flagship: true,
   wind: 32, rainMax: 1, rainClear: 30, w5: 60, w8: 95, min: 25, max: 130, height: "40 in", duration: "4.5 min", thr: 3.5, fam: 4.5,
@@ -321,7 +321,7 @@ rides: [
     { name: "Race Sync Fault", est: 20, w: 1, text: "The two racing cars have to launch in perfect sync. A timing fault is being cleared." }
   ] } },
 
-{ id: "elphaba-glinda-flight", pop: { appeal: 8.41 }, rph: [1700, 1500], name: "Elphaba & Glinda’s Flight", font: "Berkshire Swash", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
+{ id: "elphaba-glinda-flight", pop: { appeal: 9.45 }, rph: [1700, 1500], name: "Elphaba & Glinda’s Flight", font: "Berkshire Swash", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
   type: "Track-based robotic-arm dark ride", system: "Banking-track robotic arm system",
   kind: "family", opened: "May 18, 2025", ee: false, outdoor: false, family: true,
   w5: 45, w8: 70, min: 15, max: 100, height: "40 in", duration: "4 min", thr: 2.5, fam: 5,
@@ -335,7 +335,7 @@ rides: [
     { name: "Robotic Arm Check", est: 20, w: 1, text: "A robotic arm is being checked." }
   ] } },
 
-{ id: "defying-gravity", pop: { appeal: 11.01 }, rph: [1300, 1050], name: "Defying Gravity: Spellbound", font: "Federant", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
+{ id: "defying-gravity", pop: { appeal: 12.21 }, rph: [1300, 1050], name: "Defying Gravity: Spellbound", font: "Federant", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
   type: "Launch coaster / dark ride hybrid", system: "Multi-launch rotating coaster system",
   kind: "thrill", opened: "May 18, 2025", ee: false, outdoor: true, family: false, flagship: true,
   wind: 27, rainMax: 1, minTemp: 45, w5: 75, w8: 120, min: 35, max: 160, height: "48 in", duration: "4 min", thr: 4.5, fam: 3,
@@ -353,7 +353,7 @@ rides: [
     { name: "Vehicle Lock Check", est: 25, w: 1, text: "The rotating vehicles must lock in place before each launch. A lock sensor is being checked." }
   ] } },
 
-{ id: "emerald-railway", pop: { appeal: 14.68 }, rph: [4000, 3500], name: "Emerald City Railway", font: "Poiret One", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
+{ id: "emerald-railway", pop: { appeal: 15.94 }, rph: [4000, 3500], name: "Emerald City Railway", font: "Poiret One", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
   type: "Scenic railway", system: "Dual-station guided train system",
   kind: "family", opened: "May 18, 2025", ee: false, outdoor: true, family: true,
   wind: 45, w5: 10, w8: 20, min: 5, max: 30, height: "Any height", duration: "9 min", thr: 1, fam: 5,
@@ -366,7 +366,7 @@ rides: [
     { name: "Track Check", est: 15, w: 1, text: "A routine track check." }
   ] } },
 
-{ id: "bubble-flight", pop: { appeal: 3.64 }, rph: [1300, 1100], name: "Glinda’s Bubble Flight", font: "Pacifico", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
+{ id: "bubble-flight", pop: { appeal: 3.90 }, rph: [1300, 1100], name: "Glinda’s Bubble Flight", font: "Pacifico", park: "beta", area: "emerald", land: "Wicked’s Emerald City",
   type: "Elevated family spinner", system: "Elevated rotating ride system",
   kind: "family", opened: "May 18, 2025", ee: false, outdoor: true, family: true,
   wind: 25, rainMax: 1, w5: 15, w8: 30, min: 5, max: 40, height: "Any height", duration: "1.5 min", thr: 1, fam: 5,
@@ -379,7 +379,7 @@ rides: [
     { name: "Routine Inspection", est: 15, w: 1, text: "A quick inspection." }
   ] } },
 
-{ id: "puppet-parade", pop: { appeal: 7.38 }, rph: [2100, 1800], name: "Puppet Parade River Run", font: "Luckiest Guy", park: "beta", area: "puppets", land: "Puppet’s Paradise",
+{ id: "puppet-parade", pop: { appeal: 8.39 }, rph: [2100, 1800], name: "Puppet Parade River Run", font: "Luckiest Guy", park: "beta", area: "puppets", land: "Puppet’s Paradise",
   type: "Indoor/outdoor musical flume ride", system: "Advanced audio-animatronic log flume system",
   kind: "family", opened: "Mid 2020", ee: false, outdoor: true, water: true, family: true, seasonal: "water",
   wind: 40, minTemp: 50, w5: 40, w8: 75, min: 5, max: 100, height: "40 in", duration: "11 min", thr: 3, fam: 5,
@@ -393,7 +393,7 @@ rides: [
     { name: "Flume Pump Check", est: 25, w: 1, text: "A flume pump is being checked." }
   ] } },
 
-{ id: "skykite-flyers", pop: { appeal: 5.32 }, rph: [1300, 1150], name: "SkyKite Flyers", font: "Fredoka:700", park: "beta", area: "puppets", land: "Puppet’s Paradise",
+{ id: "skykite-flyers", pop: { appeal: 5.91 }, rph: [1300, 1150], name: "SkyKite Flyers", font: "Fredoka:700", park: "beta", area: "puppets", land: "Puppet’s Paradise",
   type: "Suspended family dark ride", system: "Overhead suspended rail with lifting kite vehicles",
   kind: "family", opened: "Mid 2020", ee: false, outdoor: false, family: true,
   w5: 25, w8: 40, min: 10, max: 55, height: "36 in", duration: "3 min", thr: 2, fam: 5,
@@ -406,7 +406,7 @@ rides: [
     { name: "Rail Check", est: 15, w: 1, text: "A quick rail check." }
   ] } },
 
-{ id: "blueprints", pop: { appeal: 16.47 }, rph: [3600, 3200], name: "Blueprints: The Elemental Campus Experience", font: "Architects Daughter", park: "beta", area: "campus", land: "Elemental Campus",
+{ id: "blueprints", pop: { appeal: 18.14 }, rph: [3600, 3200], name: "Blueprints: The Elemental Campus Experience", font: "Architects Daughter", park: "beta", area: "campus", land: "Elemental Campus",
   type: "Studio tour", system: "Tour trams with a central routing and show-timing computer",
   kind: "family", opened: "Early 2012", reopened: "Late 2024", ee: false, outdoor: true, family: true,
   wind: 45, w5: 20, w8: 35, min: 5, max: 50, height: "Any height", duration: "45 min", thr: 1, fam: 4.5,
@@ -426,7 +426,7 @@ rides: [
     { name: "Vehicle Sync Check", est: 15, w: 1, text: "The tour vehicles are being resynced with the show scenes." }
   ] } },
 
-{ id: "tron-lightcycle", pop: { appeal: 14.70 }, rph: [1680, 1500], name: "TRON: Light Cycle Run", font: "Tektur:700", park: "beta", area: "grid", land: "Tron’s Grid District",
+{ id: "tron-lightcycle", pop: { appeal: 16.11 }, rph: [1680, 1500], name: "TRON: Light Cycle Run", font: "Tektur:700", park: "beta", area: "grid", land: "Tron’s Grid District",
   type: "High-speed launched roller coaster", system: "Dual-launch steel coaster system",
   kind: "thrill", opened: "Early 2019", ee: false, outdoor: true, family: false, flagship: true,
   wind: 35, rainMax: 2, minTemp: 45, w5: 55, w8: 90, min: 25, max: 120, height: "48 in", duration: "2 min", thr: 4.5, fam: 2.5,
@@ -439,14 +439,14 @@ rides: [
     { name: "Launch System Check", est: 20, w: 1, text: "One of the launches reported a fault." }
   ] } },
 
-{ id: "tron-server-breach", pop: { appeal: 8.15 }, rph: [850, 750], name: "TRON: Server Breach", font: "Share Tech Mono", park: "beta", area: "grid", land: "Tron’s Grid District",
+{ id: "tron-server-breach", pop: { appeal: 19.92 }, rph: [1800, 1600], name: "TRON: Server Breach", font: "Share Tech Mono", park: "beta", area: "grid", land: "Tron’s Grid District",
   type: "Interactive trackless dark ride", system: "Trackless interactive shooting ride system",
   kind: "thrill", opened: "Early 2019", ee: false, outdoor: false, family: true,
   w5: 60, w8: 95, min: 25, max: 150, height: "40 in", duration: "About 18 min with pre-show", thr: 2.5, fam: 4,
   desc: [
     "TRON: Server Breach is an interactive dark ride attraction located within Grid District. The experience combines competitive gameplay elements, projection environments, practical sets, and trackless ride technology as guests race through a corrupted digital tournament controlled by rogue AI systems.",
-    "Guests board real, futuristic four-passenger Light-Runners (seating two in the front and two in the back to prevent target screen confusion). Dispatched in groups of four, so 16 riders at a time, these allied vehicles work together as a team, continuously swerving in and out of each other's paths. As they navigate practical sets of glitched servers in real life, riders use their onboard targeting devices to shoot corrupted code, battle rogue AI programs, and fire upon physical animatronic enemies to restore the network.",
-    "The full experience runs about 18 minutes, from the briefing where a rogue program takes over the tournament, through the boarding scene, to the battle itself. With only 16 riders per dispatch, the ride carries around 750 guests an hour, which is why its line gets so long.",
+    "Guests board real, futuristic four-passenger Light-Runners (seating two in the front and two in the back to prevent target screen confusion). Dispatched in groups of four, these allied vehicles work together as a team, continuously swerving in and out of each other's paths. As they navigate practical sets of glitched servers in real life, riders use their onboard targeting devices to shoot corrupted code, battle rogue AI programs, and fire upon physical animatronic enemies to restore the network.",
+    "The full experience runs about 18 minutes, from the briefing where a rogue program takes over the tournament, through the boarding scene, to the battle itself. Teams of four vehicles leave every few seconds, slightly faster than most trackless rides of its size, so it carries about 1,600 guests an hour.",
     "The attraction was originally developed as an experimental test platform for future large-scale trackless ride systems being researched by Elemental Adventures in the late 2010s. Due to this, the attraction places a heavy emphasis on ride technology, synchronized motion programming between the four intertwined vehicles, and real-time gameplay interactions rather than large-scale storytelling.",
     "The attraction is also highly regarded for its ingenious dispatch sequence, where a solid projection screen utilizes pitch-black lighting misdirection and a high-speed lift to seemingly vanish into thin air, instantly thrusting riders into the massive physical sets. This flawless illusion perfectly sets the attraction's unpredictable, high-tech tone and remains a fan-favorite moment, with one reviewer noting, “I never even saw the wall move—one second we were staring at a screen, and the next, we were literally inside the Grid.”",
     "At opening, the trackless movement was exceptionally smooth, but the system fatigued very quickly. Within two years, the fluid motions devolved into noticeably robotic and rigid movements. While Elemental Adventures actively tried to fix this, and successfully eliminated the issue on future trackless rides developed with this technology, they have stated there is not much that can be done for this attraction unless the entire magnetic system is completely redone. As a result, the robotic movement remains a permanent problem, though not as bad as it could be. The ride is still highly regarded for its highly entertaining, chaotic, multi-vehicle gameplay."
@@ -608,7 +608,7 @@ lands: [
    "host" for the fancy places where an attendant seats you. seats + turn (minutes per table) drive the line.
    open/close in hours; close: null = park close. */
 dining: [
-  { id: "casa-del-sol", img: "images/casa-del-sol.jpg", theme: { bg: "#fff3e3", ink: "#3b1d0e", accent: "#c2410c" }, seats: 420, turn: 40, util: .92, service: "qr", name: "Casa del Sol", font: "Sancreek", park: "lands", area: "earth", land: "America · Fiesta Plaza",
+  { id: "casa-del-sol", hot: 1.65, img: "images/casa-del-sol.jpg", theme: { bg: "#fff3e3", ink: "#3b1d0e", accent: "#c2410c" }, seats: 420, turn: 40, util: .92, service: "qr", name: "Casa del Sol", font: "Sancreek", park: "lands", area: "earth", land: "America · Fiesta Plaza",
     kind: "quick", cuisine: "Latin American", price: "$$", opened: "Mid 2017", open: 11, close: null, scene: "radiator",
     desc: [
       "The flagship taco restaurant of Fiesta Plaza, celebrating food from every Spanish-speaking country: Mexican al pastor and birria tacos, Argentine and Colombian empanadas, Venezuelan arepas, Cuban sandwiches, Peruvian lomo saltado and Spanish paella.",
@@ -621,7 +621,7 @@ dining: [
       { group: "Sides & Sweets", items: [["Chips & Salsa Trio", "", 6.99], ["Elote", "Grilled street corn, cotija, chili", 6.49], ["Churros", "Cinnamon sugar, chocolate sauce", 7.49], ["Tres Leches Cake", "", 6.99]] },
       { group: "Drinks", items: [["Horchata", "", 5.49], ["Agua Fresca", "Watermelon or hibiscus", 4.99], ["Mexican Coca-Cola", "", 4.79]] }
     ] },
-  { id: "maple-ridge", img: "images/maple-ridge.jpg", theme: { bg: "#fbf5ec", ink: "#3a2414", accent: "#b91c1c" }, seats: 280, turn: 50, util: 1.0, service: "qr", name: "Maple Ridge Pancake House", font: "Yellowtail", park: "lands", area: "earth", land: "America · Great North",
+  { id: "maple-ridge", hot: 1.75, img: "images/maple-ridge.jpg", theme: { bg: "#fbf5ec", ink: "#3a2414", accent: "#b91c1c" }, seats: 280, turn: 50, util: 1.0, service: "qr", name: "Maple Ridge Pancake House", font: "Yellowtail", park: "lands", area: "earth", land: "America · Great North",
     kind: "table", cuisine: "Canadian breakfast", price: "$$", opened: "Mid 2017", open: 8, close: 20, scene: "earth",
     desc: [
       "A cozy log lodge in Great North serving breakfast all day, from early entry until 8 PM. The flagship Maple Ridge Stack, three tall, fluffy buttermilk pancakes with whipped maple butter and real Canadian maple syrup, is known as some of the best pancakes on earth.",
@@ -633,7 +633,7 @@ dining: [
       { group: "All-Day Canadian Classics", items: [["Montreal Smoked Meat Sandwich", "Hand-sliced smoked brisket piled on rye, yellow mustard, fries and a pickle", 17.49, "sig"], ["Peameal Bacon Sandwich", "Toronto-style cornmeal-crusted back bacon on a kaiser roll", 14.49], ["Classic Poutine", "Fries, squeaky cheese curds, rich gravy", 11.99], ["Tourtière", "Québec meat pie, a slice with fruit ketchup and a side salad", 15.99], ["Habitant Pea Soup", "Québec yellow split pea soup with a buttered roll", 8.99]] },
       { group: "Treats & Drinks", items: [["Nanaimo Bar", "Coconut crumb base, custard, chocolate", 5.99], ["Butter Tarts", "Two, classic Canadian", 6.99], ["Hot Chocolate", "", 5.49], ["Fresh Brewed Coffee", "", 3.99], ["Orange Juice", "", 4.79]] }
     ] },
-  { id: "the-capitol", img: "images/the-capitol.jpg", theme: { bg: "#f4f6fb", ink: "#0f1d3d", accent: "#b91c1c" }, seats: 1100, turn: 55, util: .55, bigHall: true, holPull: { us: 1.75, july4: 2.2 }, holCap: { us: 60, july4: 70 }, service: "qr", name: "The Capitol", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
+  { id: "the-capitol", hot: 1.4, img: "images/the-capitol.jpg", theme: { bg: "#f4f6fb", ink: "#0f1d3d", accent: "#b91c1c" }, seats: 1100, turn: 55, util: .55, bigHall: true, holPull: { us: 1.75, july4: 2.2 }, holCap: { us: 60, july4: 70 }, service: "qr", name: "The Capitol", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
     kind: "table", cuisine: "American barbecue", price: "$$$", opened: "Mid 2017", open: 11.5, close: null, scene: "earth",
     desc: [
       "A grand barbecue hall inside the Capitol building in Liberty Square, with brick walls, white columns, chandeliers, long wooden tables and an open smokehouse kitchen.",
@@ -646,7 +646,7 @@ dining: [
       { group: "Sides & Desserts", items: [["Mac & Cheese, Baked Beans, Collard Greens or Coleslaw", "Each", 7], ["Pecan Pie", "Bourbon caramel", 11], ["Banana Pudding", "", 10]] },
       { group: "Drinks", items: [["Sweet Tea", "", 4.79], ["Fresh Lemonade", "", 5.49]] }
     ] },
-  { id: "timberline", img: "images/timberline-grill.jpg", seats: 380, turn: 35, util: .95, service: "qr", theme: { bg: "#1f1a17", ink: "#f5efe8", accent: "#f97316" }, name: "Timberline Grill", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
+  { id: "timberline", hot: 1.6, img: "images/timberline-grill.jpg", seats: 380, turn: 35, util: .95, service: "qr", theme: { bg: "#1f1a17", ink: "#f5efe8", accent: "#f97316" }, name: "Timberline Grill", font: "Saira Stencil One", park: "lands", area: "earth", land: "Tundra Forest",
     kind: "quick", cuisine: "Asian open-flame grill", price: "$$", opened: "Late 2006", open: 11, close: null, scene: "earth",
     desc: [
       "A timber-framed mountain lodge in Tundra Forest built around a huge open-flame grill, cooking Asian-style: Japanese robata skewers, Korean barbecue, teriyaki, ramen, bao and rice bowls, all fired over the same wood flames.",
@@ -660,6 +660,32 @@ dining: [
       { group: "Kids", items: [["Kids' Chicken Teriyaki", "Rice, fruit, drink", 9.49], ["Kids' Noodles", "Buttered noodles, fruit, drink", 8.49]] },
       { group: "Sweets & Drinks", items: [["Mochi Ice Cream", "Three: mango, strawberry, green tea", 6.99], ["Grilled Pineapple", "Coconut ice cream, toasted coconut", 6.99], ["Thai Iced Tea", "", 5.49], ["Yuzu Lemonade", "", 5.49], ["Fountain Drink", "", 4.29]] }
     ] },
+  {"id": "liberty-lunch-counter", "col": "#1e3a8a", "theme": {"bg": "#f5f7fb", "ink": "#13203f", "accent": "#b91c1c"}, "seats": 520, "turn": 30, "util": 1, "hot": 1.05, "service": "qr", "name": "Liberty Lunch Counter", "font": "Abril Fatface", "park": "lands", "area": "earth", "land": "America · Liberty Square", "kind": "quick", "cuisine": "American diner", "price": "$$", "opened": "Mid 2017", "open": 10.5, "close": null, "scene": "earth", "desc": ["A big 1950s lunch counter tucked behind the White House lawn, with chrome stools, red vinyl booths, a jukebox and a long patio facing the fountains. It's the easy, crowd-pleasing stop in Liberty Square: smash burgers, Chicago and New York dogs, patty melts, crinkle fries and thick hand-spun shakes.", "With more than 600 seats it soaks up a lot of the America lunch rush, and the patio fills up early on fireworks nights for a view of the White House."], "menu": [{"group": "Burgers & Dogs", "items": [["The Liberty Smash", "Double smash patty, American cheese, griddled onions, pickles, sauce", 14.49, "sig"], ["Bacon Cheddar Burger", "", 15.49], ["Patty Melt", "Rye, Swiss, caramelized onions", 14.99], ["Chicago Dog", "Poppy seed bun, relish, sport peppers, tomato, pickle", 10.99], ["New York Dog", "Sauerkraut, spicy brown mustard", 10.49]]}, {"group": "Plates", "items": [["Crispy Chicken Tenders", "Fries, honey mustard", 13.49], ["Grilled Chicken Club", "Bacon, lettuce, tomato, sourdough", 14.49], ["Garden Burger", "Plant-based patty, avocado", 13.99]]}, {"group": "Sides & Shakes", "items": [["Crinkle Fries", "", 5.49], ["Onion Rings", "", 6.49], ["Hand-Spun Shake", "Vanilla, chocolate, strawberry or cookies & cream", 8.49, "sig"], ["Root Beer Float", "", 6.99]]}, {"group": "Kids", "items": [["Kids' Cheeseburger", "Fries or apple slices, drink", 9.49], ["Kids' Mini Dog", "Fries or apple slices, drink", 8.49]]}]},
+  {"id": "founders-lemonade", "col": "#ca8a04", "theme": {"bg": "#fffbeb", "ink": "#3b2f05", "accent": "#ca8a04"}, "seats": 60, "turn": 8, "util": 1, "hot": 0.95, "service": "counter", "name": "Founders’ Frozen Lemonade", "font": "Playfair Display SC:700", "park": "lands", "area": "earth", "land": "America · Liberty Square", "kind": "snack", "cuisine": "Frozen lemonade & pretzels", "price": "$", "opened": "Mid 2017", "open": 9, "close": null, "scene": "earth", "desc": ["A striped cart by the White House fountains selling the park's most-photographed drink, a tall frozen lemonade in a souvenir Liberty Square cup, plus warm salted pretzels and a slice of apple pie on hot days and cold."], "menu": [{"group": "Menu", "items": [["Frozen Lemonade", "Classic or strawberry swirl", 6.49, "sig"], ["Souvenir Cup Refill", "With the Liberty Square cup", 4.49], ["Warm Pretzel", "Salted, with cheese or mustard", 7.49], ["Apple Pie Slice", "", 5.99], ["Bottled Water", "", 3.79]]}], "cold": true, "curve": "snack"},
+  {"id": "sugar-shack", "col": "#b45309", "theme": {"bg": "#fff7ed", "ink": "#3a1d0a", "accent": "#b45309"}, "seats": 90, "turn": 10, "util": 1, "hot": 1.15, "service": "counter", "name": "Northern Lights Sugar Shack", "font": "Yellowtail", "park": "lands", "area": "earth", "land": "America · Great North", "kind": "snack", "cuisine": "Maple treats", "price": "$", "opened": "Mid 2017", "open": 9, "close": null, "scene": "earth", "desc": ["A little log cabin next to the Great North Arena where hot maple syrup gets poured on fresh snow and rolled onto a stick as maple taffy, the way it's done at Québec sugar shacks every spring. It's also the place for warm stretched-dough tails with cinnamon sugar, maple soft serve and the best hot chocolate in the park.", "The line jumps right after every Icebound show lets out."], "menu": [{"group": "Menu", "items": [["Maple Taffy on Snow", "Hot syrup rolled on fresh snow", 5.99, "sig"], ["Cinnamon Sugar Tail", "Fried stretched pastry, cinnamon sugar", 7.99], ["Chocolate Hazelnut Tail", "", 8.99], ["Maple Soft Serve", "Cone or cup", 6.49], ["Hot Chocolate", "Whipped cream, maple drizzle", 5.49], ["Maple Latte", "", 6.49]]}], "warm": true, "curve": "snack"},
+  {"id": "faceoff-fries", "col": "#b91c1c", "theme": {"bg": "#fef2f2", "ink": "#3b0a0a", "accent": "#b91c1c"}, "seats": 120, "turn": 10, "util": 1, "hot": 0.9, "service": "counter", "name": "Faceoff Fries", "font": "Bungee", "park": "lands", "area": "earth", "land": "America · Great North", "kind": "snack", "cuisine": "Poutine & hot dogs", "price": "$", "opened": "Mid 2017", "open": 10.5, "close": null, "scene": "earth", "desc": ["The hockey-rink concession stand that sits outside the Great North Arena: poutine with squeaky curds, loaded fries, foot-long dogs and soft pretzels, served in paper boats you can carry into the show."], "menu": [{"group": "Menu", "items": [["Classic Poutine", "Fries, cheese curds, gravy", 10.99, "sig"], ["Smoked Meat Poutine", "Montreal smoked brisket on top", 13.99], ["Foot-Long Hot Dog", "", 9.99], ["Loaded Fries", "Cheese sauce, bacon, scallions", 9.49], ["Soft Pretzel", "", 6.99], ["Fountain Drink", "", 4.29]]}]},
+  {"id": "brasa", "col": "#c2410c", "theme": {"bg": "#fff7ed", "ink": "#3b1606", "accent": "#ea580c"}, "seats": 380, "turn": 35, "util": 1, "hot": 1.0, "service": "qr", "name": "Brasa Pollería", "font": "Kaushan Script", "park": "lands", "area": "earth", "land": "America · Fiesta Plaza", "kind": "quick", "cuisine": "Peruvian rotisserie chicken", "price": "$$", "opened": "Mid 2017", "open": 11, "close": null, "scene": "radiator", "desc": ["A tiled Peruvian chicken house across Fiesta Plaza from Casa del Sol, with whole chickens turning over charcoal behind the counter. Plates come with yuca fries, rice and beans, and the green ají sauce people buy bottles of on the way out."], "menu": [{"group": "Pollo a la Brasa", "items": [["Quarter Chicken", "Two sides, green ají", 14.99], ["Half Chicken", "Two sides, green ají", 19.49, "sig"], ["Family Feast", "Whole chicken, four sides, for 3 to 4", 46.99]]}, {"group": "Plates & Sandwiches", "items": [["Lomo Saltado", "Stir-fried beef, fries, rice", 17.49], ["Chicken Chicharrón", "Crispy chicken, salsa criolla", 14.49], ["Pan con Chicharrón", "Pork, sweet potato, salsa criolla on a roll", 13.49]]}, {"group": "Sides & Drinks", "items": [["Yuca Fries", "", 5.99], ["Maduros", "Sweet plantains", 5.49], ["Chicha Morada", "Purple corn punch", 4.99], ["Inca-style Golden Soda", "", 4.49]]}]},
+  {"id": "paleteria", "col": "#db2777", "theme": {"bg": "#fdf2f8", "ink": "#3d0a24", "accent": "#db2777"}, "seats": 70, "turn": 8, "util": 1, "hot": 1.05, "service": "counter", "name": "La Paletería", "font": "Pacifico", "park": "lands", "area": "earth", "land": "America · Fiesta Plaza", "kind": "snack", "cuisine": "Paletas & aguas frescas", "price": "$", "opened": "Mid 2017", "open": 10, "close": null, "scene": "radiator", "desc": ["A pink-and-turquoise ice pop stand right on the plaza's dance floor, making paletas from fresh fruit every morning: mango with chile, strawberries and cream, lime, tamarind and Mexican chocolate. On a hot afternoon the mangonadas sell out."], "menu": [{"group": "Menu", "items": [["Paleta", "Fruit or cream, ask what's fresh today", 4.99], ["Mango Chile Paleta", "", 5.29, "sig"], ["Mangonada", "Mango sorbet, chamoy, Tajín, tamarind straw", 7.99, "sig"], ["Agua Fresca", "Horchata, jamaica or watermelon", 4.99], ["Elote en Vaso", "Street corn in a cup", 5.99]]}], "cold": true, "curve": "snack"},
+  {"id": "dulceria-estrella", "col": "#7c3aed", "theme": {"bg": "#f5f3ff", "ink": "#1e0a3d", "accent": "#7c3aed"}, "seats": 80, "turn": 10, "util": 1, "hot": 1.0, "service": "counter", "name": "Dulcería Estrella", "font": "Sancreek", "park": "lands", "area": "earth", "land": "America · Fiesta Plaza", "kind": "snack", "cuisine": "Latin bakery & sweets", "price": "$", "opened": "Mid 2017", "open": 9, "close": null, "scene": "radiator", "desc": ["A tiny panadería and candy shop with glass cases of pan dulce from across Latin America: conchas, Cuban pastelitos, Colombian buñuelos and fresh churros filled with cajeta, plus café de olla and Cuban coffee for the walk."], "menu": [{"group": "Menu", "items": [["Filled Churro", "Cajeta, chocolate or guava", 6.49, "sig"], ["Concha", "Vanilla or chocolate", 3.99], ["Guava & Cheese Pastelito", "", 4.29], ["Buñuelos", "Three", 5.49], ["Café de Olla", "Cinnamon, piloncillo", 4.79], ["Cafecito", "Cuban espresso", 3.49]]}], "curve": "snack"},
+  {"id": "ranger-outpost", "col": "#166534", "theme": {"bg": "#f0fdf4", "ink": "#0d2b17", "accent": "#15803d"}, "seats": 90, "turn": 10, "util": 1, "hot": 0.95, "service": "counter", "name": "Ranger Outpost Provisions", "font": "Saira Stencil One", "park": "lands", "area": "earth", "land": "Tundra Forest", "kind": "snack", "cuisine": "Trail snacks", "price": "$", "opened": "Late 2006", "open": 9, "close": null, "scene": "earth", "desc": ["A ranger supply hut on the wooden walkway between Cave Dweller and Mountain Ranger Rescue, open since the park's first year. Smoked turkey legs, campfire s'mores, trail mix and hot cocoa, eaten at picnic tables by the waterfall."], "menu": [{"group": "Menu", "items": [["Smoked Turkey Leg", "", 14.49, "sig"], ["Campfire S'mores", "Torched to order", 6.99], ["Trail Mix", "House blend", 5.49], ["Beef Jerky", "Teriyaki or peppered", 7.99], ["Hot Cocoa", "", 4.99], ["Huckleberry Lemonade", "", 5.49]]}], "curve": "snack"},
+  {"id": "la-tour", "col": "#1e293b", "theme": {"bg": "#f8f5ef", "ink": "#1b1712", "accent": "#a16207"}, "seats": 260, "turn": 80, "util": 1, "hot": 1.35, "service": "host", "name": "La Tour Brasserie", "font": "Playfair Display SC:700", "park": "lands", "area": "earth", "land": "Europe · Paris", "kind": "table", "cuisine": "French brasserie", "price": "$$$", "opened": "2021", "open": 11.5, "close": null, "scene": "earth", "desc": ["The upscale restaurant halfway up the Eiffel Tower in 1940s Paris, all brass, mirrors and white tablecloths, with windows looking down on the Paris streets on one side and the lanterns of Eldermore on the other. A host seats you, and it's the one place in Elemental Lands people book ahead for.", "Expect French brasserie classics done properly: steak frites, coq au vin, duck confit, onion soup gratinée and a famous chocolate soufflé. Dinner tables by the window go first, especially on fireworks nights."], "menu": [{"group": "Entrées", "items": [["French Onion Soup", "Gruyère crust", 12], ["Escargots", "Garlic parsley butter", 16], ["Salade Niçoise", "Seared tuna, egg, olives", 19]]}, {"group": "Plats", "items": [["Steak Frites", "Hanger steak, peppercorn sauce, frites", 38, "sig"], ["Coq au Vin", "Braised chicken, mushrooms, pearl onions", 33], ["Duck Confit", "Lentils, cherry jus", 36], ["Moules Frites", "Mussels in white wine and garlic", 29], ["Croque Madame", "Lunch only", 19]]}, {"group": "Desserts", "items": [["Chocolate Soufflé", "Allow 20 minutes", 15, "sig"], ["Crème Brûlée", "", 11], ["Tarte Tatin", "Crème fraîche", 12]]}]},
+  {"id": "cafe-montmartre", "col": "#9f1239", "theme": {"bg": "#fff1f2", "ink": "#2b0a12", "accent": "#be123c"}, "seats": 340, "turn": 30, "util": 1, "hot": 1.1, "service": "qr", "name": "Café Montmartre", "font": "Great Vibes", "park": "lands", "area": "earth", "land": "Europe · Paris", "kind": "quick", "cuisine": "Parisian café", "price": "$$", "opened": "2021", "open": 8, "close": null, "scene": "earth", "desc": ["A sidewalk café on the main street of Paris with striped awnings, accordion music and pastry cases running the length of the room. Mornings are croissants, pain au chocolat and café crème before rope drop; later it's crêpes, quiche, baguette sandwiches and macarons."], "menu": [{"group": "Pastries", "items": [["Butter Croissant", "", 4.49], ["Pain au Chocolat", "", 4.99, "sig"], ["Almond Croissant", "", 5.49], ["Macarons", "Box of six", 13.99]]}, {"group": "Crêpes & Sandwiches", "items": [["Nutella & Banana Crêpe", "", 10.99, "sig"], ["Ham & Gruyère Galette", "Buckwheat crêpe, egg", 13.49], ["Jambon-Beurre", "Ham and butter on a baguette", 11.49], ["Quiche Lorraine", "With a side salad", 12.49]]}, {"group": "Coffee", "items": [["Café Crème", "", 5.29], ["Chocolat Chaud", "Thick Parisian hot chocolate", 5.99], ["Citron Pressé", "", 4.99]]}], "curve": "brunch"},
+  {"id": "lantern-cauldron", "col": "#3730a3", "theme": {"bg": "#1c1a2e", "ink": "#f1ecff", "accent": "#f59e0b"}, "seats": 480, "turn": 35, "util": 1, "hot": 1.3, "service": "qr", "name": "The Lantern & Cauldron", "font": "MedievalSharp", "park": "lands", "area": "earth", "land": "Europe · Eldermore", "kind": "quick", "cuisine": "Eldermore tavern", "price": "$$", "opened": "2021", "open": 10.5, "close": null, "scene": "earth", "desc": ["A crooked stone tavern on Eldermore's main lane, lit by hundreds of hanging lanterns, with a bubbling cauldron in the fireplace and dragon-wing chandeliers overhead. Wizards' fare, hearty and huge: shepherd's pie, roast chicken and ribs, fish and chips, and stew in a bread bowl.", "Its frothy Goldenbrew, a sweet cream-soda drink found only in Eldermore, is one of the most-bought drinks in the park. It's one of the newer dining spots guests talk about the most."], "menu": [{"group": "Tavern Plates", "items": [["Shepherd's Pie", "", 16.49], ["Cauldron Stew Bread Bowl", "Beef and root vegetable stew", 15.99, "sig"], ["Fish & Chips", "Mushy peas, tartar", 17.49], ["Great Feast for Two", "Roast chicken, ribs, potatoes, corn, salad", 44.99]]}, {"group": "Drinks", "items": [["Goldenbrew", "Frothy sweet cream soda, cold or frozen", 8.49, "sig"], ["Goldenbrew in a Souvenir Mug", "", 16.99], ["Sparkling Cider", "", 5.49]]}, {"group": "Sweets", "items": [["Sticky Toffee Pudding", "", 8.49], ["Treacle Tart", "", 7.99]]}]},
+  {"id": "sweetroot", "col": "#be185d", "theme": {"bg": "#fdf2f8", "ink": "#330a1f", "accent": "#be185d"}, "seats": 90, "turn": 10, "util": 1, "hot": 1.1, "service": "counter", "name": "Sweetroot Confectionery", "font": "Uncial Antiqua", "park": "lands", "area": "earth", "land": "Europe · Eldermore", "kind": "snack", "cuisine": "Magical sweets", "price": "$", "opened": "2021", "open": 9, "close": null, "scene": "earth", "desc": ["A candy shop wedged under Eldermore's clock tower, with jars climbing to the ceiling and sweets that hop, fizz and change color. Fudge is made in the window, and the spellbound cotton candy is spun into the shape of a dragon."], "menu": [{"group": "Menu", "items": [["Dragon Cotton Candy", "", 8.99, "sig"], ["Fresh Fudge", "Quarter pound", 7.99], ["Fizzing Fruit Drops", "", 5.99], ["Chocolate Dragon Egg", "Cracks open to a surprise inside", 9.99], ["Honey Cake", "", 5.49]]}], "curve": "snack"},
+  {"id": "teacup-garden", "col": "#16a34a", "theme": {"bg": "#f0fdf4", "ink": "#0f2e19", "accent": "#db2777"}, "seats": 460, "turn": 30, "util": 1, "hot": 1.0, "service": "qr", "name": "The Teacup Garden Café", "font": "Fredoka:700", "park": "lands", "area": "earth", "land": "Wonder Gardens", "kind": "quick", "cuisine": "Family favorites", "price": "$$", "opened": "2021", "open": 10.5, "close": null, "scene": "earth", "desc": ["A greenhouse café in the middle of Wonder Gardens where tables sit inside giant flower pots and teacups, built for families with little ones. Mac and cheese, chicken tenders, flower-shaped sandwiches and fruit cups, with stroller parking right outside."], "menu": [{"group": "Plates", "items": [["Garden Mac & Cheese", "Topped with crispy breadcrumbs", 11.99, "sig"], ["Chicken Tenders", "Fries or fruit", 13.49], ["Turkey & Brie Flower Sandwich", "", 12.99], ["Margherita Flatbread", "", 12.49], ["Harvest Salad", "Chicken, berries, candied pecans", 13.99]]}, {"group": "Kids", "items": [["Kids' Flower PB&J", "Fruit, drink", 8.49], ["Kids' Mac", "Fruit, drink", 8.49]]}, {"group": "Sweets", "items": [["Teacup Cupcake", "", 5.99], ["Rainbow Cake Pop", "", 4.99]]}]},
+  {"id": "petal-pops", "col": "#ec4899", "theme": {"bg": "#fdf2f8", "ink": "#3b0a24", "accent": "#ec4899"}, "seats": 80, "turn": 8, "util": 1, "hot": 1.05, "service": "counter", "name": "Petal Pops", "font": "Chewy", "park": "lands", "area": "earth", "land": "Wonder Gardens", "kind": "snack", "cuisine": "Ice cream", "price": "$", "opened": "2021", "open": 9.5, "close": null, "scene": "earth", "desc": ["A bright ice cream stand shaped like a giant tulip, scooping soft serve into flower cones and freezing popsicles shaped like daisies and butterflies. On summer afternoons it has one of the longest snack lines in Element Earth."], "menu": [{"group": "Menu", "items": [["Flower Cone Soft Serve", "Vanilla, strawberry or swirl", 5.99, "sig"], ["Butterfly Pop", "Strawberry lemonade", 4.99], ["Rainbow Sundae", "", 8.49], ["Strawberry Lemonade Float", "", 6.99]]}], "cold": true, "curve": "snack"},
+  {"id": "switchback-snacks", "col": "#92400e", "theme": {"bg": "#fffbeb", "ink": "#2b1606", "accent": "#b45309"}, "seats": 60, "turn": 8, "util": 1, "hot": 0.8, "service": "counter", "name": "Switchback Snacks", "font": "Rye", "park": "lands", "area": "earth", "land": "Rocky Road", "kind": "snack", "cuisine": "Canyon snacks", "price": "$", "opened": "2024", "open": 10, "close": null, "scene": "radiator", "desc": ["A small stand built into the rock where two canyon bridges meet, with slushies, jerky and pretzel bites for the walk through Rocky Road. A good quiet spot when the rest of Earth is packed."], "menu": [{"group": "Menu", "items": [["Canyon Slushie", "Cherry, blue raspberry or mango", 5.99], ["Pretzel Bites", "Cheese dip", 7.49], ["Beef Jerky", "", 7.99], ["Cold Brew", "", 5.49]]}], "cold": true, "curve": "snack"},
+  {"id": "drowned-anchor", "col": "#0f172a", "theme": {"bg": "#0b1220", "ink": "#f1e7d0", "accent": "#d97706"}, "seats": 560, "turn": 35, "util": 1, "hot": 1.15, "service": "qr", "name": "The Drowned Anchor", "font": "Pirata One", "park": "lands", "area": "water", "land": "Blackwater Bay", "kind": "quick", "cuisine": "Pirate tavern & seafood", "price": "$$", "opened": "Early 2024", "open": 10.5, "close": null, "scene": "water", "desc": ["A pirate tavern built inside a beached galleon on the Blackwater lagoon, with rope bridges between decks and a long open-air deck over the water. Grilled fish tacos, coconut shrimp, jerk chicken and huge rum-glazed rib plates.", "The deck is the best seat in Element Water at sunset, so it fills up around the same time as the Blackwater Expedition rush."], "menu": [{"group": "From the Galley", "items": [["Coconut Shrimp", "Mango dipping sauce", 15.99], ["Grilled Fish Tacos", "Two, pineapple salsa", 15.49], ["Jerk Chicken Plate", "Rice and peas, plantains", 17.49, "sig"], ["Rum-Glazed Ribs", "Half rack, fries, slaw", 22.99], ["Captain's Catch", "Fried cod and shrimp, fries", 19.49]]}, {"group": "Drinks", "items": [["Pirate's Punch", "Tropical fruit punch", 5.99], ["Coconut Water", "Served in the coconut", 7.99]]}]},
+  {"id": "pineapple-plank", "col": "#ca8a04", "theme": {"bg": "#fefce8", "ink": "#2b2205", "accent": "#ca8a04"}, "seats": 90, "turn": 8, "util": 1, "hot": 1.1, "service": "counter", "name": "The Pineapple Plank", "font": "Pirata One", "park": "lands", "area": "water", "land": "Blackwater Bay", "kind": "snack", "cuisine": "Tropical treats", "price": "$", "opened": "Early 2024", "open": 9, "close": null, "scene": "water", "desc": ["A shack at the end of the Blackwater dock serving pineapple soft serve, coconut shaved ice and fresh-cut fruit in pineapple boats, with a plank you can stand on for photos over the lagoon."], "menu": [{"group": "Menu", "items": [["Pineapple Soft Serve", "Cup or cone", 6.49, "sig"], ["Pineapple Float", "Pineapple juice and soft serve", 7.49], ["Coconut Shaved Ice", "", 5.99], ["Fruit Boat", "Fresh-cut fruit in half a pineapple", 9.49]]}], "cold": true, "curve": "snack"},
+  {"id": "boiler-room", "col": "#9a3412", "theme": {"bg": "#1c1410", "ink": "#f7e7d4", "accent": "#ea580c"}, "seats": 800, "turn": 30, "util": 1, "hot": 1.0, "service": "qr", "name": "The Boiler Room", "font": "Limelight", "park": "lands", "area": "water", "land": "Copper Harbor", "kind": "quick", "cuisine": "Factory food hall", "price": "$$", "opened": "Early 2024", "open": 10.5, "close": null, "scene": "water", "desc": ["Copper Harbor's huge food hall, set inside a working boiler factory with spinning gears overhead and steam venting from the pipes. Four stations serve burgers, stone-fired pizza, pressed sandwiches and loaded mac, which makes it the highest-capacity restaurant in Element Water and the easy pick for big groups."], "menu": [{"group": "Burgers", "items": [["Steam Press Burger", "Double patty, smoked cheddar, onion jam", 15.49, "sig"], ["Crispy Chicken Sandwich", "Hot honey, pickles", 14.49]]}, {"group": "Pizza", "items": [["Pepperoni Pizza", "Personal", 13.99], ["Furnace Pie", "Spicy sausage, peppers, hot honey", 15.49]]}, {"group": "Sandwiches & Mac", "items": [["Pressed Cubano", "", 14.49], ["Lobster Mac", "", 19.99], ["Brisket Mac", "", 17.49]]}, {"group": "Sides", "items": [["Garlic Parmesan Fries", "", 6.49], ["Caesar Salad", "", 9.99]]}]},
+  {"id": "gearworks-donuts", "col": "#78350f", "theme": {"bg": "#fff7ed", "ink": "#2b1206", "accent": "#c2410c"}, "seats": 70, "turn": 8, "util": 1, "hot": 1.0, "service": "counter", "name": "Gearworks Donuts", "font": "Audiowide", "park": "lands", "area": "water", "land": "Copper Harbor", "kind": "snack", "cuisine": "Mini donuts & coffee", "price": "$", "opened": "Early 2024", "open": 8.5, "close": null, "scene": "water", "desc": ["A donut machine the size of a small car runs in the window of this stand, dropping hot mini donuts onto a conveyor belt that loops past the line. Sugar, cinnamon or dunked in chocolate, plus cold brew strong enough for a full day."], "menu": [{"group": "Menu", "items": [["Hot Mini Donuts", "Dozen, cinnamon sugar", 8.99, "sig"], ["Chocolate Dunked Dozen", "", 9.99], ["Cold Brew", "", 5.49], ["Copper Latte", "Brown sugar and cinnamon", 6.49]]}], "curve": "brunch"},
+  {"id": "chuckwagon", "col": "#9a3412", "theme": {"bg": "#fff7ed", "ink": "#2a1405", "accent": "#c2410c"}, "seats": 340, "turn": 30, "util": 1, "hot": 0.9, "service": "qr", "name": "Dust Devil Chuckwagon", "font": "Smokum", "park": "lands", "area": "water", "land": "Tempest Ridge", "kind": "quick", "cuisine": "Frontier barbecue & chili", "price": "$$", "opened": "Early 2024", "open": 11, "close": null, "scene": "radiator", "desc": ["A frontier cookhouse at the mouth of Tempest Ridge canyon, made from an old mining company mess hall. Brisket chili in cornbread bowls, smoked sausage, pulled-pork baked potatoes and skillet cobbler, eaten at long wooden tables under the storm-damaged roof."], "menu": [{"group": "Plates", "items": [["Chili Cornbread Bowl", "Brisket chili, cheddar, onions", 14.49, "sig"], ["Smoked Sausage Plate", "Beans, slaw", 15.49], ["Pulled Pork Potato", "", 13.49], ["Frito Pie", "", 9.99]]}, {"group": "Sweets & Drinks", "items": [["Skillet Peach Cobbler", "Vanilla ice cream", 7.99], ["Prickly Pear Lemonade", "", 5.49]]}]},
+  {"id": "prospector-ice", "col": "#0ea5e9", "theme": {"bg": "#f0f9ff", "ink": "#082f49", "accent": "#0284c7"}, "seats": 60, "turn": 8, "util": 1, "hot": 0.9, "service": "counter", "name": "Prospector’s Ice Co.", "font": "Rye", "park": "lands", "area": "water", "land": "Tempest Ridge", "kind": "snack", "cuisine": "Shaved ice", "price": "$", "opened": "Early 2024", "open": 10, "close": null, "scene": "radiator", "desc": ["An old mine's ice house cut into the canyon wall, shaving ice off huge blocks and topping it with desert flavors. The spot every family heads for after Tempest River Rapids on a hot day."], "menu": [{"group": "Menu", "items": [["Shaved Ice", "Prickly pear, mango, cherry or blue raspberry", 5.99, "sig"], ["Snow Cream", "Shaved ice with sweet cream", 6.99], ["Frozen Lemonade", "", 6.49]]}], "cold": true, "curve": "snack"},
+  {"id": "station-nine", "col": "#0e7490", "theme": {"bg": "#06141a", "ink": "#e0f7fa", "accent": "#22d3ee"}, "seats": 460, "turn": 28, "util": 1, "hot": 0.95, "service": "qr", "name": "Station Nine Galley", "font": "Orbitron:700", "park": "lands", "area": "water", "land": "Abyssal Point", "kind": "quick", "cuisine": "Ocean-station bowls & dumplings", "price": "$$", "opened": "Early 2024", "open": 10.5, "close": null, "scene": "grid", "desc": ["The crew galley of Abyssal Station, where tables look out through porthole walls at glowing animated water. Poke and grain bowls, dumplings and noodle bowls built for people coming off Hydro Protocol, plus drinks that glow under the station lights."], "menu": [{"group": "Bowls", "items": [["Ahi Poke Bowl", "Rice, edamame, seaweed, spicy mayo", 17.99, "sig"], ["Teriyaki Salmon Bowl", "", 17.49], ["Crispy Tofu Bowl", "", 14.49]]}, {"group": "Dumplings & Noodles", "items": [["Pork Dumplings", "Eight, chili crisp", 10.99], ["Shrimp Bao", "Two", 11.49], ["Sesame Noodles", "Chicken or tofu", 13.99]]}, {"group": "Drinks", "items": [["Bioluminescent Lemonade", "Glows under blacklight", 6.99, "sig"], ["Yuzu Sparkler", "", 5.49]]}]},
+  {"id": "nebula-floats", "col": "#6d28d9", "theme": {"bg": "#0f0a1f", "ink": "#ede9fe", "accent": "#a855f7"}, "seats": 70, "turn": 8, "util": 1, "hot": 1.0, "service": "counter", "name": "Nebula Floats", "font": "Audiowide", "park": "lands", "area": "water", "land": "Abyssal Point", "kind": "snack", "cuisine": "Space treats", "price": "$", "opened": "Early 2024", "open": 10, "close": null, "scene": "grid", "desc": ["A research pod selling the things astronauts would buy if they could: liquid-nitrogen ice cream frozen to order in clouds of fog, freeze-dried candy and color-changing floats."], "menu": [{"group": "Menu", "items": [["Nitro Ice Cream", "Frozen to order", 8.49, "sig"], ["Galaxy Float", "Color-changing soda and soft serve", 7.49], ["Freeze-Dried Candy", "", 6.99], ["Astronaut Sandwich", "Freeze-dried ice cream sandwich", 5.49]]}], "cold": true, "curve": "snack"},
+  {"id": "forno-ashfall", "col": "#7f1d1d", "theme": {"bg": "#1c0f0c", "ink": "#f8e8dc", "accent": "#f97316"}, "seats": 520, "turn": 35, "util": 1, "hot": 1.2, "service": "qr", "name": "Forno Ashfall", "font": "Cinzel:700", "park": "lands", "area": "fire", "land": "Ashfall City", "kind": "quick", "cuisine": "Wood-fired pizza & pasta", "price": "$$", "opened": "Late 2024", "open": 11, "close": null, "scene": "fire", "desc": ["The restoration crews' favorite canteen, set inside an old Ashfall bakery whose giant brick ovens survived the fire. Blistered wood-fired pizzas come out in 90 seconds, along with fresh pasta, meatballs and focaccia, and the ovens' glow is the warmest light in the city at night.", "It's become one of the most talked-about places to eat in the newer parts of the park."], "menu": [{"group": "Wood-Fired Pizza", "items": [["Margherita", "", 15.99], ["Ashfall Diavola", "Spicy salami, chili honey, charred peppers", 17.99, "sig"], ["Mushroom & Truffle", "", 18.49], ["Burnt Ends Pizza", "Smoked brisket, red onion", 18.99]]}, {"group": "Pasta", "items": [["Rigatoni alla Vodka", "", 16.49], ["Spaghetti & Meatballs", "", 17.49], ["Cacio e Pepe", "", 15.49]]}, {"group": "Sweets & Drinks", "items": [["Charred Cannoli", "Two", 8.49], ["Blood Orange Soda", "", 4.99]]}]},
+  {"id": "hearthstone", "col": "#b45309", "theme": {"bg": "#fffbeb", "ink": "#2b1606", "accent": "#b45309"}, "seats": 90, "turn": 10, "util": 1, "hot": 1.0, "service": "counter", "name": "Hearthstone Bakehouse", "font": "Cinzel:700", "park": "lands", "area": "fire", "land": "Ashfall City", "kind": "snack", "cuisine": "Bakery", "price": "$", "opened": "Late 2024", "open": 8.5, "close": null, "scene": "fire", "desc": ["A corner bakery in the restored part of Ashfall City, baking through the night in the same ovens the old city used. Ember rolls dusted with red sugar, cinnamon knots, savory hand pies and coffee, the go-to breakfast before Ember Grand."], "menu": [{"group": "Menu", "items": [["Ember Roll", "Cinnamon roll with cinnamon-chili sugar", 6.49, "sig"], ["Cinnamon Knots", "Three", 5.99], ["Sausage Hand Pie", "", 7.49], ["Spinach & Feta Hand Pie", "", 6.99], ["Smoked Hot Chocolate", "", 5.49], ["Espresso", "", 3.79]]}], "curve": "brunch"},
+  {"id": "test-kitchen-7", "col": "#15803d", "theme": {"bg": "#0b1a10", "ink": "#dcfce7", "accent": "#22c55e"}, "seats": 90, "turn": 10, "util": 1, "hot": 0.95, "service": "counter", "name": "Test Kitchen 7", "font": "Black Ops One", "park": "lands", "area": "fire", "land": "Ignition Labs", "kind": "snack", "cuisine": "Experimental snacks", "price": "$", "opened": "Late 2024", "open": 10.5, "close": null, "scene": "fire", "desc": ["A lab kitchen at the edge of Ignition Labs where the snacks come with warning labels: smoking dragon's-breath cereal puffs, the Volcano Wing challenge with a signed waiver, and lab-beaker drinks that bubble on their own."], "menu": [{"group": "Menu", "items": [["Volcano Wings", "Six. The hottest wings at the resort", 12.99, "sig"], ["Smoking Cereal Puffs", "Frozen in liquid nitrogen", 7.49], ["Beaker Fizz", "Self-bubbling fruit soda", 6.99], ["Lab Fries", "Seasoned fries, three dipping sauces", 7.99]]}]},
   /* ── Elemental Harbor (park: "harbor") ── the resort's CityWalk, ship themed */
   { id: "captains-table", hot: 1.3, lux: true, curve: "fine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Clipper", name: "The Captain’s Table", font: "Cinzel:700", col: "#0b2545",
     theme: { bg: "#0b2545", ink: "#f3ead8", accent: "#c9a227" }, service: "host", kind: "table", cuisine: "Steak & seafood", price: "$$$$", opened: "2025", open: 17, close: [23, 23], seats: 420, turn: 95, util: .95,

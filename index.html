@@ -819,10 +819,10 @@ section .sh button{color:var(--sc2,var(--brand))}
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></section>
 
-<script src="data.js?v=619da07f13"></script>
-<script src="engine.js?v=619da07f13"></script>
-<script src="config.js?v=619da07f13"></script>
-<script src="live.js?v=619da07f13"></script>
+<script src="data.js?v=c1e70ff2ef"></script>
+<script src="engine.js?v=c1e70ff2ef"></script>
+<script src="config.js?v=c1e70ff2ef"></script>
+<script src="live.js?v=c1e70ff2ef"></script>
 <script>
 {
 "use strict";
@@ -1080,7 +1080,7 @@ function hubView(c){
   const occ=D.hotels.map(h=>Core.hotelOccupancy(h,c)).filter(Boolean),avg=Math.round(occ.reduce((a,o)=>a+o.pct,0)/occ.length);
   const sh=(t,to)=>'<div class="sh"><h3>'+t+'</h3>'+(to?'<button data-to="'+to+'">See all'+I.next+'</button>':'')+'</div>';
   const shows=D.shows.map(x=>({x,n:showNext(x,c)}));
-  const dine=D.dining.filter(r=>r.park!=="harbor").map(r=>({r,d:Core.diningStatus(r,c)})),hcount=D.dining.filter(r=>r.park==="harbor").length;
+  const dine=D.dining.filter(r=>r.park!=="harbor"&&r.kind!=="snack").map(r=>({r,d:Core.diningStatus(r,c)})).sort((x,y)=>(y.d.st==="open")-(x.d.st==="open")||(y.r.hot||1)-(x.r.hot||1)).slice(0,10),hcount=D.dining.filter(r=>r.park==="harbor").length;
   const ents=D.districts.filter(d=>!d.seasonal||hhnSeason(c));
   return '<div class="stag"><div class="hello"><h2>'+greet+'</h2><div class="sub">'+(late?"The parks are closed for the night. Here's what's still going on at Elemental Jacksonville.":"There's a lot for you to do today at Elemental Jacksonville.")+'</div>'+
     '<div class="hchips"><button class="chip press" data-act="wx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+cr.color+'"></span>'+cr.label+'</span>'+alertChip(Core,c,"wx")+'</div>'+hoursCard(RES.parks.map(p=>parkHoursRow(p,hoursFor(p,c.y,c.m,c.d),parkStatus(p,c))))+'</div>'+(parksClosedNow(c)?closedSec(c):picksSec(goodPicks(Core,D.rides,c),"data-ride",thumb))+
@@ -1115,10 +1115,18 @@ function areaView(c,scr){
   D.comingSoon.filter(z=>z.park===scr.park&&z.area===scr.area).forEach(z=>out+='<div class="soon"><b>'+esc(z.name)+'</b> · opening '+esc(z.when)+'<br>'+esc(z.text)+'</div>');
   return out;
 }
-function diningView(c){
-  return '<p class="dnote">Grab any open table, scan the QR code and your food comes to you. When a restaurant is full you wait outside until a table opens. The fancier places seat you with a host.</p>'+
-    '<div class="dsec"><h3>Elemental Lands</h3></div>'+D.dining.filter(r=>r.park!=="harbor").map(r=>dineRow(r,c)).join("")+
-    '<div class="dsec"><h3>Elemental Harbor</h3><button data-to-harbor="1">Explore'+I.next+'</button></div>'+D.dining.filter(r=>r.park==="harbor").map(r=>dineRow(r,c)).join("")+'<div class="soon">More restaurants are on the way.</div>';
+function diningView(c){const tag=S.dtag||"all",tags=[["all","All"],["table","Sit-down"],["quick","Quick service"],["snack","Snacks & treats"],["open","Open now"]];
+  const ok=r=>tag==="all"||(tag==="open"?Core.diningStatus(r,c).st==="open":tag==="snack"?r.kind==="snack":r.kind===tag);
+  const sub=r=>{const p=r.land.split("·");return p[p.length-1].trim()};
+  const row=r=>{const d=Core.diningStatus(r,c);return '<button class="ride press" data-dine="'+r.id+'">'+thumb(r)+'<span><div class="nm">'+esc(r.name)+'</div><div class="ld">'+esc(sub(r))+' · '+esc(r.cuisine)+' · '+r.price+'</div></span>'+dineBadge(d)+'</button>'};
+  let out='<p class="dnote">Grab any open table, scan the QR code and your food comes to you. Snack stands and carts take your order at the window, and the fancier places seat you with a host.</p>'+
+    '<div class="wbar"><div class="wtags">'+tags.map(([k,l])=>'<button class="wtag'+(tag===k?" on":"")+'" data-dtag="'+k+'">'+l+'</button>').join("")+'</div></div>',any=false;
+  const lp=RES.parks.find(p=>p.id==="lands");
+  lp.areas.forEach(a=>{const rs=D.dining.filter(r=>r.park==="lands"&&r.area===a.id&&ok(r));if(!rs.length)return;any=true;
+    out+='<div class="group"><div class="gh"><span class="dot" style="background:'+cvar(a.color)+'"></span>'+esc(a.name)+' · Elemental Lands</div>'+rs.map(row).join("")+'</div>'});
+  const hs=D.dining.filter(r=>r.park==="harbor"&&(tag==="snack"?r.kind==="quick"&&/sweet|coffee|ice cream|pretzel|cookie|tea|cinnamon/i.test(r.cuisine):ok(r)));
+  if(hs.length){any=true;out+='<div class="dsec"><h3>Elemental Harbor</h3><button data-to-harbor="1">Explore'+I.next+'</button></div>'+hs.map(r=>dineRow(r,c)).join("")}
+  return out+(any?'':'<div class="empty">Nothing matches right now.</div>')+'<div class="soon">Elemental BETA restaurants are on the way.</div>';
 }
 function sheetDine(r,c){
   const d=Core.diningStatus(r,c),a=areaOf(r);
@@ -1128,7 +1136,7 @@ function sheetDine(r,c){
     (r.seats&&d.st!=="closed"&&Core.dineLevel?'<div class="busyrow"><span>Right now</span>'+busyMeter(Core.dineLevel(r,c),1)+'</div>':'')+
     '<div class="desc">'+r.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+
     menuCard(r,money)+
-    '<div class="tiles" style="margin-top:16px">'+tile("Service",svcText(r))+tile("Price",r.price)+tile("Hours",fmtShort(r.open)+" to "+fmtShort(d.close))+tile("Cuisine",esc(r.cuisine))+(r.seats?tile("Seats",r.seats.toLocaleString()):"")+tile("Opened","Since "+esc(r.opened),r.seats?0:1)+'</div></div>';
+    '<div class="tiles" style="margin-top:16px">'+tile("Service",svcText(r))+tile("Price",r.price)+tile("Hours",fmtShort(r.open)+" to "+fmtShort(d.close))+tile("Cuisine",esc(r.cuisine))+(r.seats&&r.kind!=="snack"?tile("Seats",r.seats.toLocaleString()):"")+tile("Opened","Since "+esc(r.opened),r.seats&&r.kind!=="snack"?0:1)+'</div></div>';
 }
 function menuCard(r,money){
   const t=r.theme||{bg:"#f7f4ee",ink:"#1d2433",accent:cvar(areaOf(r).color)},f=fontCss(r.font);
@@ -1265,7 +1273,7 @@ function laWhere(r){const w=D.la.worlds.find(x=>x.id===r.where);if(w)return {nam
 const LA_GROUPS=[["galaxys-edge"],["hawkins"],["minecraft"],["eldermore"],["celestial"],["celestia","blackspire"],["stellar"]];
 function laGroupName(g){return g[0]==="celestia"?"Hotel restaurants":g[0]==="stellar"?"Stellar Landing":D.la.worlds.find(w=>w.id===g[0]).name}
 function laGroupCol(g){return g[0]==="celestia"?"#b08d57":g[0]==="stellar"?"#d0661d":D.la.worlds.find(w=>w.id===g[0]).col}
-function svcText(r){return r.service==="host"?"Seated by a host":r.service==="counter"?"Order at the counter":"Find a table · scan to order"}
+function svcText(r){return r.kind==="snack"?"Order at the window":r.service==="host"?"Seated by a host":r.service==="counter"?"Order at the counter":"Find a table · scan to order"}
 function laDineThumb(r){const t=r.theme||{};return '<span class="thumb" style="background:linear-gradient(135deg,'+(t.accent||"#555")+','+(t.bg&&t.bg[1]<"8"?t.bg:t.ink||"#222")+');color:#fff;'+fontCss(r.font)+'">'+esc(initials(r.name)||r.name.slice(0,2))+'</span>'}
 function laDineRow(r,lc){const d=LAC.diningStatus(r,lc);return '<button class="ride press" data-ladine="'+r.id+'">'+laDineThumb(r)+'<span><div class="nm">'+esc(r.name)+'</div><div class="ld">'+esc(r.cuisine)+' · '+r.price+(r.service==="host"?' · Host seated':r.service==="counter"?' · Counter':'')+'</div></span>'+dineBadge(d)+'</button>'}
 function laDineCard(r,lc){const d=LAC.diningStatus(r,lc),wh=laWhere(r);return '<button class="hc press" data-ladine="'+r.id+'"><span class="hca">'+laScene(wh.scene)+'<span class="tag">'+dineTag(d)+'</span><span class="ttl" style="'+fontCss(r.font)+'">'+esc(r.name)+'</span></span><span class="hcb"><b>'+esc(r.cuisine)+' · '+r.price+'</b><span>'+esc(wh.name)+'</span></span></button>'}
@@ -1860,7 +1868,7 @@ function tick(only){
 
 /* ── Events ── */
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-live],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-latag],[data-lash],[data-ladine],[data-lashop],[data-ladtag],[data-oline],[data-to-harbor],[data-htab],[data-hf],[data-shop]");if(!t)return;
+  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-live],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-latag],[data-lash],[data-ladine],[data-lashop],[data-ladtag],[data-dtag],[data-oline],[data-to-harbor],[data-htab],[data-hf],[data-shop]");if(!t)return;
   const d=t.dataset;
   if(d.back){if(S.sheet)closeSheet();back();return}
   if(d.to==="laweather"){openSheet("la-wx");return}
@@ -1891,6 +1899,7 @@ document.addEventListener("click",e=>{
   if(d.ladine){openSheet("la-dine",d.ladine);return}
   if(d.lashop){openSheet("la-shop",d.lashop);return}
   if(d.ladtag){S.ladtag=d.ladtag;render();return}
+  if(d.dtag){S.dtag=d.dtag;render();return}
   if(d.oline){S.orbitLine=d.oline;render();return}
   if(d.lar){openSheet("la-ride",d.lar);return}
   if(d.lah){openSheet("la-hotel",d.lah);return}
