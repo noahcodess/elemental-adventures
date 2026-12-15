@@ -736,10 +736,20 @@ function barLateNight(n){if(harborLateNight(n))return true;const m=n.m,d=n.d,dow
 // Shop busyness: 0 not busy, 1 a little busy, 2 busy, 3 packed
 const SHOP_PULL={Luxury:.45,Elemental:1.2,Gifts:1,"Tech & Toys":1.1,Fashion:.8,"Beauty & Sweets":1.05};
 function harborNow(c){const P=POP_ON&&c.h>=6?popDay(dayIndex(c)):null;return P?P.series.harbor[slotOf(Math.floor(c.h*4)/4)]:harborGuests(c)}
-function shopLoad(sh,c){const P=POP_ON&&c.h>=6?popDay(dayIndex(c)):null,s=slotOf(Math.floor(c.h*4)/4),cap=sh.cap||100,nz=.85+.3*smoothNoise("shop|"+sh.id,dayIndex(c)*96+slotOf(c.h));
+/* Park gift shops: people wandering the park browse them, and the big stores at the gates get the rush
+   of people leaving at closing. Spread by size; the main park stores pull harder. */
+function parkShopLoad(sh,c){const P=POP_ON?popDay(dayIndex(c)):null,cap=sh.cap||100,park=RES.parks.find(p=>p.id===sh.park),hrs=hoursFor(park,c.y,c.m,c.d),s=slotOf(Math.floor(c.h*4)/4),nz=.85+.3*smoothNoise("pshop|"+sh.id,dayIndex(c)*96+slotOf(c.h));
+  const pull=x=>x.sig?1.6:1,list=D.parkShops.filter(x=>x.park===sh.park),sum=list.reduce((a,x)=>a+(x.cap||100)*pull(x),0);
+  let n;if(P){const walk=(sh.park==="lands"?P.series.walkL:P.series.walkB)[s]||0,inP=P.parkIn[sh.park],cs=slotOf(hrs.close);
+    const exitN=sh.exit&&c.h>=hrs.close-.25&&c.h<hrs.close+.5?(inP[Math.min(95,cs-1)]||0)*.03*Math.max(.2,1-(c.h-hrs.close)/.6):0;
+    const browse=walk*.4+(inP[s]||0)*interp([[9,.004],[11,.007],[14,.009],[17,.012],[19,.014],[22,.014]],c.h);   // more people shop later in the day
+    n=Math.min(cap,(browse*cap*pull(sh)/sum+(sh.exit?exitN*cap/list.filter(x=>x.exit).reduce((a,x)=>a+x.cap,0):0))*nz)}
+  else{const g=guests(park,c,c.h).now;n=Math.min(cap,g*.012*cap*pull(sh)/sum*nz)}
+  const r=n/cap;return {l:r<.15?0:r<.3?1:r<.5?2:3,n:Math.round(n),cap}}
+function shopLoad(sh,c){if(sh.park)return parkShopLoad(sh,c);const P=POP_ON&&c.h>=6?popDay(dayIndex(c)):null,s=slotOf(Math.floor(c.h*4)/4),cap=sh.cap||100,nz=.85+.3*smoothNoise("shop|"+sh.id,dayIndex(c)*96+slotOf(c.h));
   const pull=x=>(x.sig?1.45:1)*(SHOP_PULL[x.cat]||1);
   if(!P){const x=harborNow(c)/HARBOR_CAP*pull(sh)*nz/.62;return {l:x<.28?0:x<.55?1:x<.85?2:3,n:Math.round(Math.min(cap,cap*Math.min(1,x)*.92)),cap}}
-  const sum=D.shops.reduce((a,x)=>a+(x.cap||100)*pull(x),0),n=Math.min(cap,P.series.hShop[s]*cap*pull(sh)/sum*nz),r=n/cap;   // people shopping, spread by size and pull
+  const sum=D.shops.filter(x=>!x.park).reduce((a,x)=>a+(x.cap||100)*pull(x),0),n=Math.min(cap,P.series.hShop[s]*cap*pull(sh)/sum*nz),r=n/cap;   // people shopping, spread by size and pull
   return {l:r<.15?0:r<.3?1:r<.5?2:3,n:Math.round(n),cap}}   // fire-code capacity is far above comfortable: half full is packed
 function shopBusy(sh,c){return shopLoad(sh,c).l}
 function venueOpen(r,h,c){const cl=c?venueClose(r,c):(Array.isArray(r.close)?r.close[0]:r.close==null?24:r.close);return h<3?(cl>24&&h<cl-24):(h>=r.open&&h<Math.min(cl,24.01)||cl>24&&h>=r.open)}
@@ -1003,7 +1013,7 @@ function popDay(di){
     for(let i=0;i<range;i++){const a=mk("reserve");a.hotel=R()<.3?Math.floor(R()*hotels.length):null;const u=R();a.arr=u<.25?10+R()*6:u<.85?16.5+R()*4.5:21+R()*1.8;a.stay=1.75+R()*1.5;A.push(a)}}
   // ride lines
   const Q=rides.map(()=>[]),carry=new Float64Array(NR),wait=rides.map(()=>new Array(96).fill(null)),served=new Float64Array(NR),down=new Int16Array(NR),upFor=new Int16Array(NR);
-  const where={},WK=["lands","beta","harbor","hotel","pool","transit","offsite","queue","ride","show","eat","walk","fireworks","launch","reserve","hEat","hShop","ropedrop","chill","eatL","walkL"];
+  const where={},WK=["lands","beta","harbor","hotel","pool","transit","offsite","queue","ride","show","eat","walk","fireworks","launch","reserve","hEat","hShop","ropedrop","chill","eatL","walkL","walkB"];
   const series={};WK.forEach(k=>series[k]=new Array(96).fill(0));const parkIn={lands:new Array(96).fill(0),beta:new Array(96).fill(0)};
   const posted=new Float64Array(NR),zoneS=[0,1,2].map(()=>new Array(96).fill(0));
   const areaOf=r=>r.area,profRide=PROFILES.map(pr=>rides.map(r=>Math.pow((pr.thr*(r.thr||2)+pr.fam*(r.fam||3))/5,1.6)));
@@ -1117,7 +1127,7 @@ function popDay(di){
       const i=ids[k],r=rides[i],walk=a.area===r.area?.04:.12+R()*.08;a.area=r.area;a.act="queue";a.rd=0;a.joinAt=t+walk;Q[i].push(a);a.until=t+walk}
     // 3) count where everyone is on the tick
     if(tick&&Math.round(t*4)===s){for(let z=0;z<3;z++)zoneS[z][s]=0;for(const a of A){if(a.act==="fireworks"&&a.loc==="lands"&&a.fwZ!=null)zoneS[a.fwZ][s]+=W;if(a.loc==="away"&&a.hotel!=null&&a.tk!=="harbor"){series.hotel[s]+=W;continue}if(a.loc==="away"||a.loc==="gone")continue;const k=a.loc==="lands"||a.loc==="beta"?a.loc:a.loc;
-        if(k==="lands"||k==="beta"){series[k][s]+=W;parkIn[k][s]+=W;const ak=a.act==="queue"?"queue":a.act==="ride"?"ride":a.act==="show"?"show":a.act==="eat"?"eat":a.act==="fireworks"?"fireworks":a.act==="ropedrop"?"ropedrop":a.act==="chill"?"chill":"walk";series[ak][s]+=W;if(k==="lands"){if(ak==="eat")series.eatL[s]+=W;else if(ak==="walk")series.walkL[s]+=W}}
+        if(k==="lands"||k==="beta"){series[k][s]+=W;parkIn[k][s]+=W;const ak=a.act==="queue"?"queue":a.act==="ride"?"ride":a.act==="show"?"show":a.act==="eat"?"eat":a.act==="fireworks"?"fireworks":a.act==="ropedrop"?"ropedrop":a.act==="chill"?"chill":"walk";series[ak][s]+=W;if(k==="lands"){if(ak==="eat")series.eatL[s]+=W;else if(ak==="walk")series.walkL[s]+=W}else if(ak==="walk")series.walkB[s]+=W}
         else if(k==="hotel"){series.hotel[s]+=W;if(a.act==="pool")series.pool[s]+=W}
         else if(k==="harbor"){series.harbor[s]+=W;if(a.act==="launch")series.launch[s]+=W;else if(a.act==="eat")series.hEat[s]+=W;else if(a.act==="shop")series.hShop[s]+=W}
         else if(k==="reserve")series.reserve[s]+=W

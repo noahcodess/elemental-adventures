@@ -776,6 +776,49 @@ section .sh button{color:var(--sc2,var(--brand))}
 .srow.past{opacity:.45}
 @media (min-width:640px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Parks + area screens (v8) */
+.alist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
+.acard2{display:block;text-align:left;border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 1px 2px rgba(10,30,60,.06),0 6px 20px -10px rgba(10,30,60,.25);border:1px solid var(--line)}
+.a2art{display:block;position:relative;height:132px;overflow:hidden}
+.a2art svg,.a2art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.acard2:hover .a2art img,.acard2:hover .a2art svg{transform:scale(1.04)}
+.a2shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.62))}
+.a2art>b{position:absolute;left:14px;bottom:11px;color:#fff;font-size:21px;letter-spacing:-.01em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.a2hi{position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:rgba(10,15,25,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:700}
+.a2hi i,.ahchips i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.a2stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ac)}
+.a2stats>span{display:grid;justify-items:center;gap:0;padding:9px 2px 10px;font-size:11px;color:var(--muted);text-align:center;line-height:1.2}
+.a2stats>span+span{border-left:1px solid var(--line)}
+.a2stats b{font-size:17px;color:var(--ink)}
+.ahero{position:relative;margin:4px calc(-1*max(4.5vw,16px)) 0;height:210px;overflow:hidden;border-radius:0 0 26px 26px}
+@media(min-width:700px){.ahero{margin:8px 0 0;border-radius:24px}}
+.ahart{position:absolute;inset:0}.ahart svg,.ahart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ahshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.72)),linear-gradient(90deg,color-mix(in srgb,var(--ac) 45%,transparent),transparent 70%)}
+.ahtxt{position:absolute;left:max(18px,env(safe-area-inset-left,0px));right:18px;bottom:16px;color:#fff}
+.ahtxt small{font-size:12px;font-weight:700;opacity:.85}
+.ahtxt h2{margin:0 0 8px;font-size:30px;letter-spacing:-.02em;line-height:1.05}
+.ahchips{display:flex;flex-wrap:wrap;gap:6px}
+.ahchips span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12px;font-weight:700}
+.atabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));position:sticky;top:calc(57px + env(safe-area-inset-top,0px));z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px calc(-1*max(4.5vw,16px)) 0;padding:8px max(4.5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.atabs::-webkit-scrollbar{display:none}
+.atab{flex:1 1 0;min-width:0;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:52px;padding:0 4px;white-space:nowrap;font-size:12.5px!important;border-radius:99px;border:1px solid var(--line2);font-size:14px;font-weight:700;color:var(--muted);transition:background-color .2s,color .2s,border-color .2s}
+.atab{border-radius:16px!important}.atab span{font-size:11px;min-width:20px;height:18px;padding:0 6px;border-radius:99px;display:inline-grid;place-items:center;background:var(--bg2);color:var(--muted)}
+.atab.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.atab.on span{background:rgba(255,255,255,.25);color:#fff}
+.lchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:8px calc(-1*max(4.5vw,16px)) 0;padding:2px max(4.5vw,16px) 4px}
+.lchips::-webkit-scrollbar{display:none}
+.lchip{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 4px;border-radius:99px;background:var(--bg2);font-size:13px;font-weight:700;color:var(--ink)}
+.lcart{width:32px;height:32px;border-radius:50%;overflow:hidden;position:relative;display:block}.lcart svg,.lcart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lgrp{margin-top:18px;animation:fadeUp .35s cubic-bezier(.2,.8,.2,1) both}
+.lgh{display:grid;grid-template-columns:10px minmax(0,1fr);gap:10px;align-items:start;padding-bottom:4px}
+.lgh .dot{width:10px;height:10px;border-radius:50%;margin-top:7px}
+.lgh h3{margin:0;font-size:18px;letter-spacing:-.01em}.lgh p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
+.lgrp .shopgrid{margin-top:8px}
+.lgrp .shopgrid>.shop:only-child{grid-column:1/-1}
+.aempty{margin:22px 0;padding:22px;border-radius:18px;background:var(--bg2);color:var(--muted);text-align:center;font-size:14px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lgrp{animation:none}.a2art img,.a2art svg{transition:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1085,21 +1128,39 @@ function hubView(c){
     '</div></div>';
 }
 const NAVSVG=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+NAVI[k][1]+'</svg>';
+function areaStats(park,a,c){const rides=D.rides.filter(r=>r.park===park&&r.area===a),st=rides.map(r=>statusOf(r,c)),open=st.filter(x=>x.st==="open"),
+    dine=D.dining.filter(r=>r.park===park&&r.area===a),shops=(D.parkShops||[]).filter(x=>x.park===park&&x.area===a),shows=D.shows.filter(x=>x.park===park&&x.area===a);
+  return {rides,open:open.length,hi:open.length?Math.max(...open.map(x=>x.wait)):null,dine,shops,shows}}
+function areaPhoto(park,a){const rs=D.rides.filter(r=>r.park===park&&r.area===a&&r.img);return (rs.find(r=>r.flagship)||rs[0]||{}).img||null}
 function parksView(c){
   const park=RES.parks.find(p=>p.id===S.park),[st,col]=parkStatus(park,c),h=hoursFor(park,c.y,c.m,c.d),cr=crowdFor(c.y,c.m,c.d);
   let out=seg()+'<div class="today"><h2>'+st+'</h2><div class="sub"><b style="color:'+cr.color+'">'+cr.label+'</b> · Today '+(h.ee?'early entry '+fmtShort(h.ee)+', ':'')+fmtShort(h.open)+' to '+fmtShort(h.close%24||24).replace("12 AM","midnight")+(h.note==="late"?' (open late)':'')+'</div></div>';
-  out+='<div class="agrid stag">'+park.areas.map(a=>{const rides=D.rides.filter(r=>r.park===park.id&&r.area===a.id),open=rides.map(r=>statusOf(r,c)).filter(s=>s.st==="open"),hi=open.length?Math.max(...open.map(s=>s.wait)):null;
-    return '<button class="acard press" data-area-open="'+a.id+'" style="--ac:'+cvar(a.color)+'"><span class="aart">'+scene(areaScene({area:a.id}))+'</span><span class="abody"><b>'+esc(a.name)+'</b><span>'+rides.length+' rides'+(hi?' · up to '+hi+' min':'')+'</span></span></button>'}).join("")+'</div>';
+  out+='<div class="alist stag">'+park.areas.map(a=>{const x=areaStats(park.id,a.id,c),ph=areaPhoto(park.id,a.id);
+    return '<button class="acard2 press" data-area-open="'+a.id+'" style="--ac:'+cvar(a.color)+'"><span class="a2art">'+(ph?'<img src="'+ph+'" alt="" loading="lazy">':scene(areaScene({area:a.id})))+'<span class="a2shade"></span><b>'+esc(a.name)+'</b>'+(x.hi!=null?'<span class="a2hi"><i style="background:'+waitColor(x.hi)+'"></i>Up to '+x.hi+' min</span>':'')+'</span>'+
+      (()=>{const st=[[x.rides.length,"ride","rides"],[x.dine.length,"place to eat","places to eat"],[x.shops.length,"gift shop","gift shops"],[x.shows.length,"show","shows"]].filter((v,i)=>i===0||v[0]>0);
+      return '<span class="a2stats" style="grid-template-columns:repeat('+st.length+',minmax(0,1fr))">'+st.map(v=>'<span><b class="num">'+v[0]+'</b>'+(v[0]===1?v[1]:v[2])+'</span>').join("")+'</span>'})()+'</button>'}).join("")+'</div>';
   D.comingSoon.filter(z=>z.park===park.id).forEach(z=>out+='<div class="soon"><b>'+esc(z.name)+'</b> · opening '+esc(z.when)+'<br>'+esc(z.text)+'</div>');
   return out;
 }
+function pshopTile(sh,c){const o=shopOpen(sh,c);
+  return '<button class="shop press'+(o.on?'':' closedS')+'" data-shop="'+sh.id+'" style="--sc:'+sh.col+'"><span class="sh-top"><span class="sc">'+esc(sh.cat)+'</span>'+(sh.sig?'<span class="sc">Biggest</span>':'')+'</span>'+SHOPBAG+
+    '<b style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</b><span class="sh-bot"><small>'+(o.on?'Until '+fmtShort(o.cl%24||24).replace("12 AM","midnight"):'Opens '+fmtShort(o.o))+'</small>'+(o.on?busyMeter(Core.shopBusy(sh,c)):'<span class="sh-closed">Closed</span>')+'</span></button>'}
 function areaView(c,scr){
-  const lands=D.lands.filter(l=>l.park===scr.park&&l.area===scr.area),m=(x,l)=>l.match.some(k=>x.land.startsWith(k));
-  let out='';
-  lands.forEach(l=>{const rides=D.rides.filter(r=>r.park===scr.park&&m(r,l)),shows=D.shows.filter(s=>s.park===scr.park&&m(s,l)),dine=D.dining.filter(d=>d.park===scr.park&&m(d,l));
-    out+='<section class="land"><div class="lhead">'+(l.img?'<span class="lart"><img src="'+l.img+'" alt=""></span>':'<span class="lart">'+scene(l.scene)+'</span>')+'<div><h2>'+esc(l.name)+'</h2><p>'+esc(l.desc)+'</p></div></div>'+
-      rides.map(r=>rideRow(r,c)).join("")+shows.map(sh=>showRow(sh,c)).join("")+dine.map(r=>dineRow(r,c)).join("")+
-      (!rides.length&&!shows.length&&!dine.length?'<div class="ld" style="padding:8px 0 14px">No attractions here right now.</div>':'')+'</section>'});
+  const park=RES.parks.find(p=>p.id===scr.park),a=park.areas.find(x=>x.id===scr.area),x=areaStats(scr.park,scr.area,c),ph=areaPhoto(scr.park,scr.area);
+  const lands=D.lands.filter(l=>l.park===scr.park&&l.area===scr.area),m=(y,l)=>l.match.some(k=>y.land.startsWith(k));
+  const tabs=[["rides","Rides",x.rides.length],["dine","Dining",x.dine.length],["shops","Gift shops",x.shops.length],["fun","Entertainment",x.shows.length]],tab=(S.atab&&S.atab[scr.area])||"rides";
+  let out='<div class="ahero" style="--ac:'+cvar(a.color)+'"><span class="ahart">'+(ph?'<img src="'+ph+'" alt="">':scene(areaScene({area:a.id})))+'</span><span class="ahshade"></span><div class="ahtxt"><small>'+esc(park.name)+'</small><h2>'+esc(a.name)+'</h2><span class="ahchips"><span>'+x.open+' of '+x.rides.length+' rides open</span>'+(x.hi!=null?'<span><i style="background:'+waitColor(x.hi)+'"></i>Longest '+x.hi+' min</span>':'')+'<span>'+lands.length+' lands</span></span></div></div>';
+  out+='<div class="atabs" role="tablist" style="--ac:'+cvar(a.color)+'">'+tabs.map(([k,l,n])=>'<button role="tab" class="atab'+(tab===k?' on':'')+'" data-atab="'+k+'">'+l+'<span class="num">'+n+'</span></button>').join("")+'</div>';
+  if(lands.length>1)out+='<div class="lchips">'+lands.map(l=>'<button class="lchip press" data-ljump="'+l.id+'"><span class="lcart">'+(l.img?'<img src="'+l.img+'" alt="">':scene(l.scene))+'</span>'+esc(l.name)+'</button>').join("")+'</div>';
+  let any=false;
+  lands.forEach(l=>{let items='';
+    if(tab==="rides")items=D.rides.filter(r=>r.park===scr.park&&m(r,l)).map(r=>rideRow(r,c)).join("");
+    else if(tab==="dine")items=D.dining.filter(r=>r.park===scr.park&&m(r,l)).map(r=>dineRow(r,c)).join("");
+    else if(tab==="shops"){const ss=(D.parkShops||[]).filter(sh=>sh.park===scr.park&&m(sh,l));items=ss.length?'<div class="shopgrid">'+ss.map(sh=>pshopTile(sh,c)).join("")+'</div>':''}
+    else items=D.shows.filter(sh=>sh.park===scr.park&&m(sh,l)).map(sh=>showRow(sh,c)).join("");
+    if(!items)return;any=true;
+    out+='<section class="lgrp" id="lg-'+l.id+'"><div class="lgh"><span class="dot" style="background:'+cvar(a.color)+'"></span><div><h3>'+esc(l.name)+'</h3><p>'+esc(l.desc)+'</p></div></div>'+items+'</section>'});
+  if(!any)out+='<div class="aempty">'+(tab==="dine"?"No restaurants in "+esc(a.name)+" yet. More are on the way.":tab==="shops"?"No gift shops in "+esc(a.name)+" yet.":tab==="fun"?"No shows in "+esc(a.name)+" right now.":"No rides here right now.")+'</div>';
   D.comingSoon.filter(z=>z.park===scr.park&&z.area===scr.area).forEach(z=>out+='<div class="soon"><b>'+esc(z.name)+'</b> · opening '+esc(z.when)+'<br>'+esc(z.text)+'</div>');
   return out;
 }
@@ -1409,7 +1470,7 @@ function harborScene(){
 const WHEEL='<svg class="wh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4M4.6 4.6l2.8 2.8M16.6 16.6l2.8 2.8M4.6 19.4l2.8-2.8M16.6 7.4l2.8-2.8"/></svg>';
 function harborShowTimes(c){const ss=Core.sunsetOf(hoursFor(RES.parks[0],c.y,c.m,c.d)),hh=Core.harborHours(c),end=hh.close>=26?24:23,t=[];
   for(let x=Math.ceil((ss+.25)*2)/2;x<=end;x+=.5)t.push(x);return t}
-function shopOpen(sh,c){const hh=Core.harborHours(c);let [o,cl]=sh.cat==="Luxury"?hh.luxury:hh.shops;if(sh.close)cl=Math.min(cl,sh.close);return {on:c.h>=o&&c.h<cl,o,cl}}
+function shopOpen(sh,c){if(sh.park){const h=hoursFor(RES.parks.find(p=>p.id===sh.park),c.y,c.m,c.d),o=h.ee||h.open,cl=h.close+(sh.exit?.5:0);return {on:c.h>=o&&c.h<cl,o,cl}}const hh=Core.harborHours(c);let [o,cl]=sh.cat==="Luxury"?hh.luxury:hh.shops;if(sh.close)cl=Math.min(cl,sh.close);return {on:c.h>=o&&c.h<cl,o,cl}}
 /* ── Around the resort: where everyone is right now (Jacksonville population model) ── */
 const fmtK=n=>n>=10000?(Math.round(n/100)/10).toFixed(1).replace(/\.0$/,"")+"k":n>=1000?(Math.round(n/100)/10)+"k":String(Math.round(n/10)*10);
 function popCard(c){const P=Core.popNow?Core.popNow(c):null;if(!P)return "";const a=P.at,tot=a.lands+a.beta+a.harbor+a.hotel+a.transit+a.offsite;if(tot<500)return "";
@@ -1510,8 +1571,8 @@ function harborView(c){
 const SHOPBAG='<svg class="sh-bag" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22h40l-3 34H15z"/><path d="M24 22v-6a8 8 0 0 1 16 0v6"/></svg>';
 function sheetShop(sh,c){const o=shopOpen(sh,c);
   return '<div class="banner"><span class="art" style="display:grid;place-items:center;background:'+sh.col+';color:#fff"><b style="'+fontCss(sh.font)+';font-size:clamp(30px,9vw,46px);font-weight:400;padding:0 24px;text-align:center;line-height:1.05">'+esc(sh.name)+'</b></span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div>'+
-    '<div class="sb gut"><div class="sland"><span class="dot" style="background:#c9a227"></span>Elemental Harbor · '+esc(sh.cat)+'</div><div class="stitle"><h2 style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</h2><div class="wt txt" style="--wc:'+(o.on?"var(--w1)":"var(--faint)")+'"><b>'+(o.on?"Open":"Closed")+'</b><small>'+(o.on?"until "+fmtShort(o.cl%24||24).replace("12 AM","midnight"):"opens "+fmtShort(o.o))+'</small></div></div>'+
-    (o.on?(()=>{const L=Core.shopLoad(sh,c);return '<div class="busyrow"><span>Right now</span>'+busyMeter(L.l,1)+'</div>'})():'')+'<div class="desc"><p>'+esc(sh.desc)+'</p></div><div class="tiles">'+tile("Type",sh.elemental?"Elemental store":"Brand store")+tile("Category",esc(sh.cat))+tile("Hours",fmtShort(o.o)+" to "+fmtShort(o.cl%24||24).replace("12 AM","midnight"))+tile("Where","Elemental Harbor",1)+'</div></div>';
+    '<div class="sb gut"><div class="sland"><span class="dot" style="background:'+(sh.park?cvar(areaOf(sh).color):"#c9a227")+'"></span>'+(sh.park?esc(sh.land)+' · '+esc(RES.parks.find(p=>p.id===sh.park).name):'Elemental Harbor · '+esc(sh.cat))+'</div><div class="stitle"><h2 style="'+fontCss(sh.font)+'">'+esc(sh.name)+'</h2><div class="wt txt" style="--wc:'+(o.on?"var(--w1)":"var(--faint)")+'"><b>'+(o.on?"Open":"Closed")+'</b><small>'+(o.on?"until "+fmtShort(o.cl%24||24).replace("12 AM","midnight"):"opens "+fmtShort(o.o))+'</small></div></div>'+
+    (o.on?(()=>{const L=Core.shopLoad(sh,c);return '<div class="busyrow"><span>Right now</span>'+busyMeter(L.l,1)+'</div>'})():'')+'<div class="desc"><p>'+esc(sh.desc)+'</p></div><div class="tiles">'+tile("Type",sh.park?(sh.sig?"Main park store":"Gift shop"):sh.elemental?"Elemental store":"Brand store")+(sh.park?"":tile("Category",esc(sh.cat)))+tile("Hours",fmtShort(o.o)+" to "+fmtShort(o.cl%24||24).replace("12 AM","midnight"))+tile("Where",sh.park?esc(RES.parks.find(p=>p.id===sh.park).name):"Elemental Harbor",1)+'</div></div>';
 }
 function sheetDist(dd,c){
   if(dd.id==="vallee"&&dd.range)return sheetVallee(dd,c);
@@ -1826,7 +1887,7 @@ function banner(x,kind){
 }
 function fillSheet(){
   if(!S.sheet)return;const c=C(),[t,id]=S.sheet,top=sheet.scrollTop;let h="";
-  if(t==="pop")h=sheetPop(c);else if(t==="lz")h=sheetLZ(c);else if(t==="hlights")h=sheetHL(c);else if(t==="ride")h=sheetRide(D.rides.find(r=>r.id===id),c);else if(t==="show")h=sheetShow(D.shows.find(s=>s.id===id),c);else if(t==="hotel")h=sheetHotel(D.hotels.find(x=>x.id===id));else if(t==="la-soon")h=sheetLA();else if(t==="dine")h=sheetDine(D.dining.find(x=>x.id===id),c);else if(t==="dist")h=sheetDist(D.districts.find(x=>x.id===id),c);else if(t==="shop")h=sheetShop(D.shops.find(x=>x.id===id),c);else if(t==="la-ride")h=sheetLARide(laRide(id));else if(t==="la-wx")h=sheetLAWx();else if(t==="la-show")h=sheetLAShow(laShowList().find(x=>x.id===id));else if(t==="la-hotel")h=sheetLAHotel(D.la.hotels.find(x=>x.id===id));else if(t==="la-dine")h=sheetLADine(laDine(id));else if(t==="la-shop")h=sheetLAShop(D.la.shops.find(x=>x.id===id));else if(t==="wx")h=sheetWx(c);else h=sheetDubai();
+  if(t==="pop")h=sheetPop(c);else if(t==="lz")h=sheetLZ(c);else if(t==="hlights")h=sheetHL(c);else if(t==="ride")h=sheetRide(D.rides.find(r=>r.id===id),c);else if(t==="show")h=sheetShow(D.shows.find(s=>s.id===id),c);else if(t==="hotel")h=sheetHotel(D.hotels.find(x=>x.id===id));else if(t==="la-soon")h=sheetLA();else if(t==="dine")h=sheetDine(D.dining.find(x=>x.id===id),c);else if(t==="dist")h=sheetDist(D.districts.find(x=>x.id===id),c);else if(t==="shop")h=sheetShop(D.shops.concat(D.parkShops||[]).find(x=>x.id===id),c);else if(t==="la-ride")h=sheetLARide(laRide(id));else if(t==="la-wx")h=sheetLAWx();else if(t==="la-show")h=sheetLAShow(laShowList().find(x=>x.id===id));else if(t==="la-hotel")h=sheetLAHotel(D.la.hotels.find(x=>x.id===id));else if(t==="la-dine")h=sheetLADine(laDine(id));else if(t==="la-shop")h=sheetLAShop(D.la.shops.find(x=>x.id===id));else if(t==="wx")h=sheetWx(c);else h=sheetDubai();
   if(h!==sheet._h){const ss=sheet.querySelector(".sscroll"),keep=ss?ss.scrollTop:null;sheet.innerHTML=h;sheet._h=h;syncAnims(sheet);const n2=sheet.querySelector(".sscroll");if(n2){if(keep!=null)n2.scrollTop=keep;else{const r=[...n2.children].find(x=>!x.classList.contains("past"));if(r)n2.scrollTop=r.offsetTop-n2.offsetTop-4}}}sheet.scrollTop=top;tick(true);
 }
 function openSheet(t,id){S.sheet=[t,id];sheet._h=null;fillSheet();sheet.scrollTop=0;requestAnimationFrame(()=>{sheet.classList.add("on");scrim.classList.add("on")});document.body.style.overflow="hidden"}
@@ -1856,7 +1917,7 @@ function tick(only){
 
 /* ── Events ── */
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-live],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-latag],[data-lash],[data-ladine],[data-lashop],[data-ladtag],[data-dtag],[data-oline],[data-to-harbor],[data-htab],[data-hf],[data-shop]");if(!t)return;
+  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-live],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-latag],[data-lash],[data-ladine],[data-lashop],[data-ladtag],[data-dtag],[data-atab],[data-ljump],[data-oline],[data-to-harbor],[data-htab],[data-hf],[data-shop]");if(!t)return;
   const d=t.dataset;
   if(d.back){if(S.sheet)closeSheet();back();return}
   if(d.to==="laweather"){openSheet("la-wx");return}
@@ -1888,6 +1949,8 @@ document.addEventListener("click",e=>{
   if(d.lashop){openSheet("la-shop",d.lashop);return}
   if(d.ladtag){S.ladtag=d.ladtag;render();return}
   if(d.dtag){S.dtag=d.dtag;render();return}
+  if(d.atab){S.atab=S.atab||{};S.atab[top().area||"x"]=d.atab;render();return}
+  if(d.ljump){const el=document.getElementById("lg-"+d.ljump);if(el){const y=el.getBoundingClientRect().top+window.scrollY-110;window.scrollTo({top:y,behavior:"smooth"})}return}
   if(d.oline){S.orbitLine=d.oline;render();return}
   if(d.lar){openSheet("la-ride",d.lar);return}
   if(d.lah){openSheet("la-hotel",d.lah);return}
