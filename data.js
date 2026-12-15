@@ -743,9 +743,9 @@ dining: [
       { group: "Zero-Proof", items: [["Garden Spritz", "Cucumber, elderflower, soda", 9], ["Citrus Tonic", "Grapefruit, rosemary, tonic", 8]] }
     ] },
   { id: "krakens-cove", curve: "dine", park: "harbor", area: "harbor", land: "Elemental Harbor · The Docks", name: "Kraken’s Cove", font: "Pirata One", col: "#0f5e6e",
-    theme: { bg: "#06303a", ink: "#eafcff", accent: "#ff8a3d" }, service: "qr", kind: "table", cuisine: "Family & teen hangout", price: "$$", opened: "2026", open: 11, close: [23, 24], seats: 380, turn: 50, util: .9,
+    theme: { bg: "#06303a", ink: "#eafcff", accent: "#ff8a3d" }, service: "qr", kind: "table", cuisine: "Family & teen hangout", price: "$$", opened: "2025", open: 11, close: [23, 24], seats: 380, turn: 50, util: .9,
     desc: ["An Elemental original built for kids and teens, in the flooded hold of a ship that a giant kraken has wrapped itself around. Tentacles move through the dining room, a storm rolls in every 30 minutes, and every table has a screen for trivia and treasure hunts against the rest of the room.",
-      "Big shareable pizzas, loaded fries, burgers and towering milkshakes, plus a teen lounge in the back with arcade games and booths. Find a seat and scan to order. It replaced The Rum Room in 2026."],
+      "Big shareable pizzas, loaded fries, burgers and towering milkshakes, plus a teen lounge in the back with arcade games and booths. Find a seat and scan to order."],
     menu: [
       { group: "Share Plates", items: [["Kraken Fries", "Loaded with cheese sauce, bacon and ranch, enough for four", 16, "sig"], ["Treasure Chest Nachos", "Chips, queso, chicken, salsa, guac", 17], ["Mozzarella Sticks", "Marinara", 12], ["Boneless Wings", "Buffalo, BBQ or honey garlic", 15]] },
       { group: "Big Eats", items: [["Captain's Cheeseburger", "Double patty, cheddar, pickles, special sauce, fries", 18], ["Shipwreck Pizza", "16-inch, pepperoni, sausage, peppers, onions", 26], ["Cheese Pizza", "16-inch", 22], ["Crispy Chicken Sandwich", "Pickles, honey mustard, fries", 16], ["Mac & Cheese Bowl", "Topped with crushed cheese crackers", 14]] },
@@ -778,8 +778,8 @@ dining: [
       { group: "Dessert & Drinks", items: [["Papaya Cream", "Fresh papaya blended with vanilla ice cream, cassis", 11], ["Tres Leches", "Three-milk sponge cake", 12], ["Caipirinha", "21+", 15]] }
     ] },
   { id: "mcdonalds", curve: "counter", park: "harbor", area: "harbor", land: "Elemental Harbor · Harbor Gate", name: "McDonald’s", font: "Oswald:600", col: "#da291c", brand: true, close: [27, 27],
-    theme: { bg: "#da291c", ink: "#fff8e1", accent: "#ffc72c" }, service: "counter", kind: "quick", cuisine: "Fast food", price: "$", opened: "2026", open: 11, seats: 180, turn: 15, util: 1, maxWait: 20,
-    desc: ["A big two-story McDonald’s by the Harbor Gate with kiosks, a harbor-view upstairs and a walk-up window. It stays open until the Harbor closes, so it’s where the late crowd ends up after midnight. It replaced Saltwater Oyster House in 2026."],
+    theme: { bg: "#da291c", ink: "#fff8e1", accent: "#ffc72c" }, service: "counter", kind: "quick", cuisine: "Fast food", price: "$", opened: "2025", open: 11, seats: 400, draw: 260, turn: 8, util: 1, maxWait: 20,
+    desc: ["A huge two-story McDonald’s by the Harbor Gate with rows of kiosks, two kitchens, a walk-up window, a harbor-view upstairs and a patio. It moves more people an hour than anywhere else at the Harbor. It stays open until the Harbor closes, so it’s where the late crowd ends up after midnight."],
     menu: [
       { group: "Burgers", items: [["Big Mac", "Two patties, special sauce, lettuce, cheese", 7], ["Quarter Pounder with Cheese", "Fresh beef, onions, pickles", 7.5], ["Double Cheeseburger", "", 4]] },
       { group: "Chicken", items: [["10 pc Chicken McNuggets", "With two sauces", 6.5], ["McCrispy", "Crispy chicken sandwich", 6.5]] },

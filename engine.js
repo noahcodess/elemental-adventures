@@ -741,7 +741,7 @@ function venueOpen(r,h,c){const cl=c?venueClose(r,c):(Array.isArray(r.close)?r.c
    and how in-demand each restaurant is; The Captain's Table is the hardest table to get. */
 // How the people eating and drinking at the Harbor spread out: bigger rooms and more popular places get more,
 // and each kind of place has its own time of day (bars late, coffee early, steakhouses at dinner)
-function harborW(r,h){return Math.pow(r.seats,.75)*interp(HCURVE[r.curve||"dine"],h<3?h+24:h)*Math.pow(HPOP[r.id]||r.hot||1,1.6)*(r.lux?.5:1)}
+function harborW(r,h){return Math.pow(r.draw||r.seats,.75)*interp(HCURVE[r.curve||"dine"],h<3?h+24:h)*Math.pow(HPOP[r.id]||r.hot||1,1.6)*(r.lux?.5:1)}
 const hwCache={};
 function harborWeights(c){const k=c.key;if(hwCache[k])return hwCache[k];const sum=new Array(96).fill(0),vs=D.dining.filter(r=>r.park==="harbor");
   for(let s=44;s<96;s++){const h=s/4;for(const r of vs)if(venueOpen(r,h,c))sum[s]+=harborW(r,h)}return hwCache[k]={sum}}
