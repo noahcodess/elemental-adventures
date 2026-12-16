@@ -1657,6 +1657,7 @@ const DOING={
   closing:{t:"watching the closing show",col:"#ef4444"},
   eat:{t:"grabbing a bite",col:"#e08a00"},
   explore:{t:"exploring the parks",col:"var(--earth)"},
+  shop:{t:"shopping in the parks",col:"#db2777"},
   hotel:{t:"chilling at the hotel",col:"#5b8def"},
   pool:{t:"at the hotel pool",col:"#0ea5c6"},
   sleep:{t:"back at the hotel",col:"#5b8def"},
@@ -1665,9 +1666,9 @@ const DOING={
   ropedrop:{t:"waiting for rope drop",col:"#f97316"},
   chill:{t:"cooling off in a chill zone",col:"#06b6d4"},
   transit:{t:"on their way",col:"var(--faint)"},
-  offsite:{t:"out in DeLand",col:"#9aa3ad"}};
+  offsite:{t:"out in DeLand or Orlando",col:"#9aa3ad"}};
 function doingAt(day,s){const S=day.series,g=k=>(S[k]&&S[k][s])||0;
-  const v={rides:g("queue")+g("ride"),show:g("show"),closing:g("fireworks"),eat:g("eat"),explore:g("walk"),ropedrop:g("ropedrop"),chill:g("chill"),harbor:g("harbor"),reserve:g("reserve"),transit:g("transit"),offsite:g("offsite")};
+  const v={rides:g("queue")+g("ride"),show:g("show"),closing:g("fireworks"),eat:g("eat"),explore:g("walk"),shop:g("pshop"),ropedrop:g("ropedrop"),chill:g("chill"),harbor:g("harbor"),reserve:g("reserve"),transit:g("transit"),offsite:g("offsite")};
   const ht=g("hotel"),pl=g("pool");if(s/4>=21.5||s/4<8)v.sleep=ht;else if(pl>ht*.5){v.pool=pl;v.hotel=ht-pl}else v.hotel=ht;
   let best="hotel",bv=-1,nx=null,nv=-1;for(const k in v)if(v[k]>bv){nx=best;nv=bv;bv=v[k];best=k}else if(v[k]>nv){nv=v[k];nx=k}
   const tot=g("lands")+g("beta")+g("harbor")+g("reserve")+g("hotel")+g("transit")+g("offsite");return {k:best,n:bv,tot,v,nx,nv}}
@@ -1693,7 +1694,7 @@ function doingArt(k){const o='<svg viewBox="0 0 64 64" class="dart" fill="none" 
   return o+g+'</svg>'}
 function walkers(n){let h="";for(let i=0;i<7;i++)h+='<i'+(i>=n?' hidden':'')+' style="animation-delay:-'+(i*13/7+((i*37)%7)*.4).toFixed(1)+'s;animation-duration:'+(11+(i*5)%6)+'s"><svg viewBox="0 0 14 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="3.2" r="2.2"/><path d="M7 5.5v7"/><path class="armA" d="M7 7.5v5"/><path class="armB" d="M7 7.5v5"/><path class="legA" d="M7 12.5v8.5"/><path class="legB" d="M7 12.5v8.5"/></svg></i>';return h}
 function slotLabel(s){const h=s/4;return h>=24?fmtShort(h-24).replace("12 AM","midnight"):fmtShort(h)}
-const PLACES=[["Lands","lands","var(--earth)"],["BETA","beta","var(--brand)"],["Harbor","harbor","#c9a227"],["Vallée Reserve","reserve","#7a6a3a"],["Hotels","hotel","#5b8def"],["Travel","transit","#b8c0c8"],["DeLand","offsite","#9aa3ad"]];
+const PLACES=[["Lands","lands","var(--earth)"],["BETA","beta","var(--brand)"],["Harbor","harbor","#c9a227"],["Vallée Reserve","reserve","#7a6a3a"],["Hotels","hotel","#5b8def"],["Travel","transit","#b8c0c8"],["DeLand & Orlando","offsite","#9aa3ad"]];
 // today the chart stops at right now: what happens later depends on the weather and everything else, so it isn't drawn yet
 function crowdChart(day,s,cut){const S=day.series,s0=28,s1=96,e=cut!=null?Math.max(s0+1,Math.min(s1,cut+1)):s1;
   let mx=1;for(let k=s0;k<e;k++){let v=0;PLACES.forEach(([,n])=>v+=(S[n]?S[n][k]:0));mx=Math.max(mx,v)}
