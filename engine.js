@@ -176,6 +176,30 @@ function betaLateNights(y){if(betaLateCache[y])return betaLateCache[y];const R=r
   days.sort((a,b)=>b.s-a.s);const pool=days.slice(0,22),n=6+Math.floor(R()*4),pick=new Set();
   while(pick.size<n&&pool.length)pick.add(pool.splice(Math.floor(R()*pool.length),1)[0].k);
   return betaLateCache[y]=pick}
+/* Weather closures, from real data only (no invented storms):
+   • Announced closures in data.js (closures: [{date, closed | closeAt | openAt, why}]) for anything Elemental has
+     announced, like a hurricane schedule posted a day or two ahead.
+   • Today, from the live feed: a National Weather Service hurricane warning plus the live wind forecast. Like
+     Orlando's parks, the resort closes about 3 hours before tropical-storm-force gusts (45+ mph) arrive (never
+     before noon), stays closed if they arrive before noon, and opens late (about 3 hours after the worst passes)
+     if the storm went through overnight. Resort hotels stay open and guests shelter in place.
+   • Today, from the live feed: a flash flood warning with 2.5+ hours of downpour floods the walkways about an hour
+     in; Elemental's newer drainage clears them about 2 hours after the heavy rain stops. */
+const clCache={};
+function closureFor(y,m,d){if(!JAX)return null;const key=y*10000+m*100+d,di=dayIndex({y,m,d}),live=liveActive(di),ck=key+"|"+(live?LIVE.version:"s");if(ck in clCache)return clCache[ck];let out=null;
+  const ann=(D.closures||[]).find(x=>Number(String(x.date).replace(/-/g,""))===key);
+  if(ann)out=Object.assign({all:ann.parksOnly?false:true,kind:ann.kind||"announced",why:ann.why||"Closed"},ann);
+  else if(live&&LIVE_ALERTS.list){const al=alertsFor(di),W=wxDay(di);
+    if(al.some(x=>/hurricane warning/i.test(x.event))){let first=-1,last=-1;for(let s=0;s<96;s++)if(W[s]&&W[s].gust>=45){if(first<0)first=s;last=s}
+      if(first>=0){const a=first/4,b=(last+1)/4;
+        if(b<=10)out={openAt:Math.max(9,Math.ceil(b+3)),all:true,kind:"hurricane",why:"Opening late after the hurricane"};
+        else if(a<12)out={closed:true,all:true,kind:"hurricane",why:"Closed for the hurricane"};
+        else out={closeAt:Math.max(12,Math.floor(a-3)),all:true,kind:"hurricane",why:"Closing early for the hurricane"}}}
+    if(!out&&al.some(x=>/flash flood warning/i.test(x.event))){let run=0,st=0,best=null;for(let s=0;s<96;s++){if(W[s]&&W[s].rain>=3){if(!run)st=s;run++;if(run>=10&&(!best||run>best.n))best={s0:st,s1:s+1,n:run}}else run=0}
+      if(best)out={flood:true,floodAt:Math.ceil((best.s0/4+1)*4)/4,drained:Math.ceil((best.s1/4+2)*4)/4,kind:"flood",why:"Flooding"}}}
+  return clCache[ck]=out}
+// Everything at the resort outside the parks (Harbor, Celestial Park, Vallée Reserve, the Launch Zone) shut at hour h?
+function resortShutAt(c,h){const cl=closureFor(c.y,c.m,c.d);if(!cl||!cl.all)return false;if(cl.closed)return !(cl.harborFrom&&h>=cl.harborFrom);if(cl.closeAt!=null)return h>=cl.closeAt;if(cl.openAt!=null)return h<cl.openAt;return false}
 function hoursFor(park,y,m,d){
   const dow=dowOf(y,m,d),c=crowdFor(y,m,d).score;
   let close=(dow===5||dow===6||dow===0)?22:21,note=null;
@@ -183,7 +207,17 @@ function hoursFor(park,y,m,d){
   else if(JAX){if(m===12&&d===31)close=24}
   else{if(c>=9.5)close+=1;if(m===12&&d===31)close=24}
   const doy=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),dst=keyOf({y,m,d})>=y*10000+300+nthDow(y,3,0,2)&&keyOf({y,m,d})<y*10000+1100+nthDow(y,11,0,1);
-  return {ee:park.earlyEntry?8:null,open:9,close,note,horror:JAX&&park.id==="lands"&&horrorNight(y,m,d),doy,dst};
+  const H={ee:park.earlyEntry?8:null,open:9,close,note,horror:JAX&&park.id==="lands"&&horrorNight(y,m,d),doy,dst},cl=JAX?closureFor(y,m,d):null;
+  if(cl){H.why=cl.why;H.closure=cl.kind;
+    if(cl.closed){H.closed=true;H.ee=null;H.open=9;H.close=9}
+    else if(cl.closeAt!=null){if(cl.closeAt<H.close){H.close=Math.max(H.open,cl.closeAt);H.early=true}}
+    else if(cl.openAt!=null){H.open=Math.max(H.open,cl.openAt);H.ee=null;H.late=true}
+    else if(cl.flood&&cl.floodAt<H.close&&cl.drained>(H.ee||H.open)){
+      if(cl.floodAt<=(H.ee||H.open)){H.open=Math.max(H.open,cl.drained);H.ee=null;H.late=true;H.why="Opening late after flooding"}       // flooded overnight or in the morning
+      else if(cl.drained>=H.close-1.25){H.close=cl.floodAt;H.early=true;H.why="Closed early for flooding"}                             // too late in the day to reopen
+      else{H.gap=[cl.floodAt,cl.drained];H.why="Closed for flooding until about "+fmtShort(cl.drained)}}                               // closed until it drains, then reopens
+    if(!H.closed&&!H.early&&!H.late&&!H.gap){delete H.why;delete H.closure}}
+  return H;
 }
 
 /* ── Time of day: families leave at dinner, thrill lines hold later on weekends ── */
@@ -212,7 +246,11 @@ function stormFor(res,y,m,d){if(res.weather!=="florida")return null;const R=rng(
 const NORM={hi:[0,70,73,78,83,88,91,92,92,89,84,77,72],lo:[0,47,49,53,58,65,71,73,73,71,64,55,49]};
 function dayNoise(tag,di){const f=di/4,i=Math.floor(f),t=f-i,e=t*t*(3-2*t),a=rnd(tag+i)*2-1,b=rnd(tag+(i+1))*2-1;return a+(b-a)*e}
 function coldSnap(di,m){ // a few real cold snaps each winter (highs in the 40s and 50s)
-  if(![12,1,2].includes(m))return 0;const lead=[0,1,2].map(k=>rnd("snap|"+(di-k))<.035?1:0);return lead[0]?16:lead[1]?12:lead[2]?6:0}
+  if(![12,1,2].includes(m))return 0;const lead=[0,1,2].map(k=>rnd("snap|"+(di-k))<.04?1:0);return lead[0]?16:lead[1]?12:lead[2]?6:0}
+/* Some fronts bring a hard freeze: clear, calm nights after the front pass drop well below 32°F. DeLand averages a
+   few freezing nights a year (some winters none, a cold one a dozen or more). Extra cooling on the lows only. */
+function hardFreeze(di,m){if(![12,1,2].includes(m))return 0;
+  const hard=k=>rnd("snap|"+(di-k))<.04&&rnd("hard|"+(di-k))<.5;return hard(1)?11:hard(2)?6:0}
 const simCache={};
 /* Downtown Los Angeles: mild all year, almost no summer rain, a handful of winter storms,
    "June gloom" mornings of low cloud and mist, and Santa Ana wind days in fall and winter that
@@ -236,7 +274,7 @@ function simDayLA(di){
 function simDay(di){
   if(simCache[di])return simCache[di];
   if(SOCAL)return simCache[di]=simDayLA(di);
-  const o=fromIndex(di),m=o.m,R=rng("wx|"+di),anom=dayNoise("wxa|",di)*5,snap=coldSnap(di,m),hi=NORM.hi[m]+anom-snap,lo=NORM.lo[m]+anom*.8-snap,ev=[];
+  const o=fromIndex(di),m=o.m,R=rng("wx|"+di),anom=dayNoise("wxa|",di)*5,snap=coldSnap(di,m),hi=NORM.hi[m]+anom-snap,lo=NORM.lo[m]+anom*.8-snap-hardFreeze(di,m),ev=[];
   const storm=stormFor(RES,o.y,o.m,o.d);
   if(storm){ev.push({a:storm.start-.33,b:storm.start,rain:1});ev.push({a:storm.start,b:storm.end,rain:3,lt:true,gust:28+R()*18,cool:9});ev.push({a:storm.end,b:storm.end+.5,rain:1,cool:9})}
   if(!storm&&R()<[0,.12,.12,.1,.06,0,0,0,0,0,.05,.1,.12][m]){const t=7+R()*11,d=1+R()*1.5,lt=R()<.25?t+.2:null;
@@ -402,7 +440,8 @@ function guests(park,c,h){
 const LIVE_ALERTS={list:null};
 function feedAlerts(rows){LIVE_ALERTS.list=(rows||[]).map(r=>({event:r.event,severity:r.severity,headline:r.headline,desc:r.description,instr:r.instruction,area:r.area,onset:r.onset?Date.parse(r.onset):null,ends:r.ends?Date.parse(r.ends):null,live:1}));LIVE.version++}
 const ALERT_RULES=[
-  [/tornado warning|hurricane warning|extreme wind warning/i,"all","Everything is closed while guests shelter indoors"],
+  [/tornado warning|extreme wind warning/i,"all","Everything is closed while guests shelter indoors"],
+  [/hurricane warning/i,"hurricane","The resort closes early and the hotels shelter in place"],
   [/severe thunderstorm warning|high wind warning|tropical storm warning/i,"outdoor","Outdoor rides are closed until it expires"],
   [/flash flood warning|flood warning/i,"water","Water rides are closed until it expires"],
   [/wind advisory/i,"windy","The most wind-sensitive rides are closed"],
@@ -415,7 +454,7 @@ function alertsFor(di){
       const a=!A||A.di<di?0:A.di>di?99:A.h,b=!B||B.di>di?24:B.di<di?-1:B.h;return Object.assign({a,b,eff:alertRule(x.event)[1],note:alertRule(x.event)[2]},x)}).filter(x=>x.b>x.a&&x.a<24);
     alertCache[di]={k:ck,a:out};return out}
   if(liveActive(di))return [];   // live weather without the NWS alert feed: never invent official warnings
-  if(alertCache[di]&&alertCache[di].k==="S")return alertCache[di].a;
+  const sk="S"+(LIVE_ALERTS.list?LIVE.version:"");if(alertCache[di]&&alertCache[di].k===sk)return alertCache[di].a;
   const d=simDay(di),R=rng("alerts|"+di),out=[],add=(event,a,b,headline,desc)=>{const r=alertRule(event);out.push({event,a,b,headline,desc,eff:r[1],note:r[2],sim:1})};
   const svr=d.map((w,i)=>w.lt&&w.gust>=40?i:-1).filter(i=>i>=0);
   if(svr.length){const a=svr[0]/4-.25,b=(svr[svr.length-1]+1)/4+.5;add("Severe Thunderstorm Warning",a,b,"Severe thunderstorm warning until "+fmtShort(b),"A severe thunderstorm capable of 60 mph wind gusts and frequent lightning is moving over the area.");
@@ -428,7 +467,10 @@ function alertsFor(di){
   const hot=d.filter(w=>w.temp>=93).length;if(hot)add("Heat Advisory",11,19,"Heat advisory until 7 PM","Heat index values up to 108. Drink plenty of water and take breaks in the air conditioning.");
   if(Math.min(...d.slice(20,36).map(w=>w.temp))<=34)add("Cold Weather Advisory",0,10,"Cold weather advisory until 10 AM","Temperatures near freezing this morning.");
   if(d.slice(24,40).filter(w=>w.fog).length>=10)add("Dense Fog Advisory",5,10,"Dense fog advisory until 10 AM","Visibility a quarter mile or less in dense fog.");
-  alertCache[di]={k:"S",a:out};return out}
+  // real watches and warnings already issued for this future date (hurricanes, tropical storms and floods only ever come from these)
+  if(LIVE_ALERTS.list)for(const x of LIVE_ALERTS.list){const A=x.onset?tzParts(x.onset):null,B=x.ends?tzParts(x.ends):null;if(A&&A.di>di)continue;if(B&&B.di<di)continue;
+    out.push(Object.assign({a:!A||A.di<di?0:A.h,b:!B||B.di>di?24:B.h,eff:alertRule(x.event)[1],note:alertRule(x.event)[2]},x))}
+  alertCache[di]={k:sk,a:out};return out}
 function alertsAt(di,h){return alertsFor(di).filter(x=>h>=x.a&&h<x.b)}
 function alertBlock(r,di,h){for(const x of alertsAt(di,h)){
     if(x.eff==="all")return x.event;
@@ -441,10 +483,17 @@ function alertBlock(r,di,h){for(const x of alertsAt(di,h)){
    the clock starts at the exact time of the last strike. Every other limit has its own hold too: wind has to
    stay under the limit for 15 minutes, rides that close for rain need 15 minutes of test runs once it eases
    (30 for Radiator Racers), and Mountain Ranger Rescue's magnets need 45 dry minutes. */
+/* Freeze rule (Skyspinner Carousel): once it has been below 32°F for 6 hours in a row (open or not), its gears can
+   freeze, so it stays closed until it has been above 32°F for 2 hours in a row. */
+const frzCache={};
+function frozenSlots(di){const ck=di+"|"+(liveActive(di)?LIVE.version:"s");if(frzCache[ck])return frzCache[ck];let below=0,above=0,frozen=false;const out=new Array(96).fill(false);
+  for(let k=di-3;k<=di;k++){const d=wxDay(k);for(let s=0;s<96;s++){const T=d[s].temp;if(T<32){below++;above=0;if(below>=24)frozen=true}else{below=0;if(T>32){above++;if(frozen&&above>=8)frozen=false}else above=0}if(k===di)out[s]=frozen}}
+  return frzCache[ck]=out}
 const LIVE_STRIKE={};
 function noteStrike(ms){const t=tzParts(ms),k=t.di;if(!(LIVE_STRIKE[k]>=t.h))LIVE_STRIKE[k]=t.h}
 function wxBlock(r,di,s,h){const d=wxDay(di),w=d[s];if(!w)return null;const hh=h==null?(s+.5)/4:h;
   const al=alertBlock(r,di,hh);if(al)return al;
+  if(r.freeze&&frozenSlots(di)[s])return "Freezing temperatures";
   if(r.outdoor){const hold=(r.ltHold||30)/60,he=h==null?(s+1)/4:h;
     for(let k=s;k>=0&&k>=s-Math.ceil(hold*4)-1;k--)if(d[k].lt&&(k+1)/4+hold>he-1e-6&&!(d[k].live&&LIVE_STRIKE[di]!=null))return "Lightning in the area";
     if(LIVE_STRIKE[di]!=null&&liveActive(di)&&he>=LIVE_STRIKE[di]&&he<LIVE_STRIKE[di]+hold)return "Lightning in the area";
@@ -570,12 +619,14 @@ function rawShowDay(sh,c){
   const ck=sh.id+"|"+c.key;if(showCache[ck])return showCache[ck];
   const park=RES.parks.find(p=>p.id===sh.park),hours=hoursFor(park,c.y,c.m,c.d),cr=crowdFor(c.y,c.m,c.d),R=rng("show|"+ck);
   if(R()<sh.darkP)return showCache[ck]={dark:sh.dark,perf:[]};
+  if(hours.closed)return showCache[ck]={dark:hours.why||"Closed today",perf:[]};
   if(sh.stages)return showCache[ck]=stagedDay(sh,c,hours,R);
   // The nightly spectacular starts the second the park closes (it's always dark by then in Jacksonville), in all
   // three viewing zones at once. The only show allowed past the hour-before-close rule. Canceled for lightning,
   // heavy rain or strong wind, called 30 minutes ahead.
   if(sh.nightly){const di=dayIndex(c),t=hours.close,w=wxDay(di)[Math.min(95,slotOf(t))];
-    const p={t,delay:0,reason:null,reveal:null};if(w&&(w.lt||w.rain>=3||w.gust>=28)){p.cancel=true;p.reveal=t-.5;p.cancelWhy=w.lt?"Lightning in the area":w.rain>=3?"Heavy rain":"Strong winds"}
+    const p={t,delay:0,reason:null,reveal:null};if(hours.early){p.cancel=true;p.reveal=Math.max(0,t-3);p.cancelWhy=hours.why}   // the park closes early: no closing show tonight
+    else if(w&&(w.lt||w.rain>=3||w.gust>=28)){p.cancel=true;p.reveal=t-.5;p.cancelWhy=w.lt?"Lightning in the area":w.rain>=3?"Heavy rain":"Strong winds"}
     return showCache[ck]={dark:null,perf:[p]}}
   const tier=cr.score<4?0:cr.score<7.5?1:cr.score<9?2:3;let n=sh.counts[tier];
   if(cr.score>=9.6&&cr.hol&&R()<.3)n=sh.counts[4];
@@ -608,8 +659,10 @@ function showDay(sh,c){
   if(!parkShowCache[pk]){const out={},taken=[],park=RES.parks.find(p=>p.id===sh.park),hours=hoursFor(park,c.y,c.m,c.d);
     D.shows.filter(x=>x.park===sh.park).forEach(x=>{
       const raw=rawShowDay(x,c),d={dark:raw.dark,perf:raw.perf.map(p=>Object.assign({},p)),down:raw.down||null,mode:raw.mode,bStart:raw.bStart,bPlan:raw.bPlan,cover:raw.cover};
-      if(!x.stages&&!x.nightly)d.perf.forEach(p=>{const ok=t=>t>=x.first&&t+x.length/60<=hours.close-1&&!taken.some(u=>Math.abs(u-t)<.25);
+      if(!x.stages&&!x.nightly&&hours.late)d.perf=d.perf.filter(p=>p.t>=hours.open+.25);   // opening late: no shows before the gates open
+      if(!x.stages&&!x.nightly)d.perf.forEach(p=>{const ok=t=>t>=x.first&&t>=(hours.late?hours.open+.25:0)&&t+x.length/60<=hours.close-1&&!taken.some(u=>Math.abs(u-t)<.25);
         if(!ok(p.t)){for(const dlt of [.25,-.25,.5,-.5,.75]){if(ok(p.t+dlt)){p.t+=dlt;break}}}taken.push(p.t)});
+      if(hours.gap)d.perf.forEach(p=>{if(p.t+x.length/60>hours.gap[0]&&p.t<hours.gap[1]){p.cancel=true;p.reveal=hours.gap[0]-.25;p.cancelWhy=hours.why}});   // closed for flooding
       out[x.id]=d});
     parkShowCache[pk]=out}
   const base=parkShowCache[pk][sh.id],h=c.h==null?0:c.h,known=p=>p.reveal==null||h>=p.reveal;
@@ -719,9 +772,11 @@ function harborLateNight(n){const dow=dowOf(n.y,n.m,n.d);if((n.m===12&&n.d===31)
   if(dow===6&&n.m===5&&n.d>=23&&n.d<=29)return true;             // Saturday of Memorial Day weekend
   if(dow===6&&((n.m===8&&n.d>=30)||(n.m===9&&n.d<=5)))return true; // Saturday of Labor Day weekend
   return false}
-function harborCloseOf(c){const n=nightOf(c);if(harborLateNight(n))return 27;const hn=harborNight({y:n.y,m:n.m,d:n.d,h:20});
+function harborOpenOf(c){const n=nightOf(c),cl=closureFor(n.y,n.m,n.d);if(cl&&cl.all){if(cl.closed)return cl.harborFrom||11;if(cl.openAt!=null)return Math.max(11,cl.openAt)}return 11}
+function harborCloseOf(c){const n=nightOf(c),cl=closureFor(n.y,n.m,n.d);if(cl&&cl.all){if(cl.closed&&!cl.harborFrom)return 11;if(cl.closeAt!=null)return cl.closeAt}if(harborLateNight(n))return 27;const hn=harborNight({y:n.y,m:n.m,d:n.d,h:20});
   return hn>=1.06||rnd("hclose|"+keyOf(n))<.28?26:25}
-function harborHours(c){const n=nightOf(c),dow=dowOf(n.y,n.m,n.d),late=dow===5||dow===6;return {open:11,close:harborCloseOf(c),shops:[11,late?24:23],luxury:[11,22]}}
+function harborHours(c){const n=nightOf(c),dow=dowOf(n.y,n.m,n.d),late=dow===5||dow===6,op=harborOpenOf(c),cl=harborCloseOf(c);
+  return {open:op,close:cl,shops:[op,Math.min(cl,late?24:23)],luxury:[op,Math.min(cl,22)]}}
 function venueClose(r,c){const n=nightOf(c),dow=dowOf(n.y,n.m,n.d),own=Array.isArray(r.close)?r.close[dow===5||dow===6?1:0]:(r.close==null?24:r.close);
   if(r.park!=="harbor")return own;const hc=harborCloseOf(c);
   if(r.curve==="club")return hc;                                       // Mainsail runs right up to closing
@@ -756,7 +811,8 @@ function shopLoad(sh,c){if(sh.park)return parkShopLoad(sh,c);const PA=popAt(c),P
   const sum=D.shops.filter(x=>!x.park).reduce((a,x)=>a+(x.cap||100)*pull(x),0),n=Math.min(cap,P.series.hShop[s]*cap*pull(sh)/sum*nz),r=n/cap;   // people shopping, spread by size and pull
   return {l:r<.15?0:r<.3?1:r<.5?2:3,n:Math.round(n),cap}}   // fire-code capacity is far above comfortable: half full is packed
 function shopBusy(sh,c){return shopLoad(sh,c).l}
-function venueOpen(r,h,c){const cl=c?venueClose(r,c):(Array.isArray(r.close)?r.close[0]:r.close==null?24:r.close);return h<3?(cl>24&&h<cl-24):(h>=r.open&&h<Math.min(cl,24.01)||cl>24&&h>=r.open)}
+function venueOpen(r,h,c){const cl=c?venueClose(r,c):(Array.isArray(r.close)?r.close[0]:r.close==null?24:r.close);
+  if(c&&r.park==="harbor"&&h>=3&&h<harborOpenOf(c))return false;return h<3?(cl>24&&h<cl-24):(h>=r.open&&h<Math.min(cl,24.01)||cl>24&&h>=r.open)}
 /* Reservations-only nights: on the most popular nights the seated restaurants stop taking walk-ups from
    5 PM. It comes from how hungry the Harbor will be after the parks (crowd level, weekends, holidays)
    and how in-demand each restaurant is; The Captain's Table is the hardest table to get. */
@@ -773,7 +829,9 @@ function landsW(r,h,c,w){const cv=r.id==="maple-ridge"||r.curve==="brunch"?BRUNC
 const lwCache={};
 /* Celestial Park opens 30 minutes before sunrise and closes in the evening: 7 AM to 8 PM in winter (standard time),
    6 AM to 9 PM in daylight saving time. Free to walk in; holds about 7,000 people. */
-function celestialHours(c){const h=hoursFor(RES.parks[0],c.y,c.m,c.d);return h.dst?{open:6,close:21,dst:true}:{open:7,close:20,dst:false}}
+function celestialHours(c){const h=hoursFor(RES.parks[0],c.y,c.m,c.d),H=h.dst?{open:6,close:21,dst:true}:{open:7,close:20,dst:false},cl=closureFor(c.y,c.m,c.d);
+  if(cl&&cl.all){H.why=cl.why;if(cl.closed)H.close=H.open;else if(cl.closeAt!=null)H.close=Math.max(H.open,Math.min(H.close,cl.closeAt));else if(cl.openAt!=null)H.open=Math.max(H.open,cl.openAt)}
+  return H}
 const CEL_CAP=(D.celestialPark&&D.celestialPark.cap)||12000;
 // The quietest days of the year (about a dozen): a slow weekday with the resort at its emptiest
 function celQuiet(c){const cr=crowdFor(c.y,c.m,c.d),dw=dowOf(c.y,c.m,c.d);return dw>=1&&dw<=4&&!cr.hol&&cr.score<=3.05&&rnd("celq|"+keyOf(c))<.19}
@@ -888,6 +946,7 @@ function diningStatus(r,c){
     return !wait?{st:"open",wait:0,label:ctr?"No line":"Walk in",open:o,close:cl}:{st:"open",wait,label:ctr?"min line":"min wait",open:o,close:cl}}
   const park=RES.parks.find(p=>p.id===r.park),hours=hoursFor(park,c.y,c.m,c.d),close=closeOf(r,c,hours),h=c.h,ctr=r.service==="counter";
   if((refurbOf(r,c)||{}).now)return {st:"closed",label:"Closed for renovation",close,refurb:1};
+  if(hours.closed||(hours.gap&&h>=hours.gap[0]&&h<hours.gap[1]))return {st:"closed",label:hours.closed?"Closed today":"Park closed",close,note:hours.why};
   if(h<r.open)return {st:"closed",label:"Opens "+fmtShort(r.open),close};
   if(h>=close)return {st:"closed",label:r.close?"Closed for today":"Closed",close};
   if(r.service==="host"&&r.resv&&h>=17&&resvOnly(r,c))return {st:"resv",label:"Reservations only",close};
@@ -918,7 +977,9 @@ function opStatus(r,c){
   if(notOpenYet(r,di))return {st:"closed",label:"Coming soon",note:"Opens "+MON[Number(r.openDate.split("-")[1])-1]+" "+Number(r.openDate.split("-")[2])};
   const mt=maintFor(r,di);
   if(mt)return {st:"maint",label:"Maintenance",note:"Back "+dayName(mt.back).split(",")[0],back:mt.back};
-  if(h>=hours.close)return {st:"closed",label:"Closed",note:"Opens tomorrow"};
+  if(hours.closed)return {st:"closed",label:"Closed",note:hours.why};
+  if(hours.gap&&h>=hours.gap[0]&&h<hours.gap[1])return {st:"closed",label:"Park closed",note:hours.why};
+  if(h>=hours.close)return {st:"closed",label:"Closed",note:hours.early?hours.why:"Opens tomorrow"};
   if(h<opensAt)return {st:"closed",label:"Closed",note:"Opens "+fmtShort(opensAt)};
   if(r.area==="fire"&&hours.horror&&h>=17)return {st:"closed",label:"Closed",note:"Horror Nights tonight"};
   const sv=severeFor(park,di);
@@ -988,6 +1049,19 @@ const FW_ZONES=[{id:"earth",draw:.56,early:[.4,.85]},{id:"water",draw:.30,early:
 const HOTEL_TRIP={celestial:.15,azure:.3,lunar:.3,mariner:.25,ironworks:.35,stonegate:.25,espn:.4,gearline:.15};  // hours to reach a park
 const popCache={};let popOrder=[];
 function rideAppeal(r){return (r.pop&&r.pop.appeal)||1}
+/* Rides with several identical theaters (Flyin' Through Europe has three): a theater can pause for a reset while the
+   others keep running, which costs capacity but not the ride. On about a dozen of the emptiest days a year the crew
+   runs one theater fewer (to save power on the very emptiest, and staff on the rest). */
+const thCache={};
+function theaterPlan(r,di){if(!r.theaters)return null;const ck=r.id+"|"+di;if(thCache[ck])return thCache[ck];
+  const o=fromIndex(di),cr=crowdFor(o.y,o.m,o.d),dw=dowOf(o.y,o.m,o.d),hrs=hoursFor(parkOf(r),o.y,o.m,o.d),T=r.theaters;
+  const two=dw>=1&&dw<=4&&!cr.hol&&cr.score<=3.05&&rnd("th2|"+r.id+"|"+di)<.15,base=two?T.n-1:T.n,R=rng("thtr|"+r.id+"|"+di),outs=[];
+  const mean=T.perDay*(1+.35*(newMult(r,di)-1));let k=0,pp=1;const L=Math.exp(-mean);do{k++;pp*=R()}while(pp>L);k--;   // more often while it's new
+  const op=hrs.ee&&r.ee?hrs.ee:hrs.open,span=Math.max(1,hrs.close-op-.5);
+  for(let i=0;i<k&&!hrs.closed;i++){const a=Math.round((op+R()*span)*4)/4,len=Math.max(1,Math.round((T.est[0]+R()*(T.est[1]-T.est[0]))/15))/4,th=1+Math.floor(R()*base);outs.push({a,b:a+len,th,sc:T.scenarios[Math.floor(R()*T.scenarios.length)]})}
+  return thCache[ck]={n:T.n,base,two,outs}}
+function theatersAt(r,di,h){const p=theaterPlan(r,di);if(!p)return null;const q=Math.floor(h*4+1e-9)/4,down=p.outs.filter(x=>q>=x.a&&q<x.b),ths=new Set(down.map(x=>x.th));
+  return {n:p.n,base:p.base,two:p.two,up:Math.max(0,p.base-ths.size),down}}
 function rphNow(r,di,cr){   // riders per hour it can load today
   if(r.rphBand){const b=r.rphBand,u=rnd("rph|"+r.id+"|"+di);return Math.round(cr.score>=8&&rnd("rphb|"+r.id+"|"+di)<.45?b.min+(b.lo-b.min)*u:b.lo+(b.hi-b.lo)*u)}   // usually in its normal band; on the busiest days it can sag
   const th=r.rph?r.rph[0]:1200;let ops=r.rph?r.rph[1]:1000;
@@ -1009,14 +1083,14 @@ function popDay(di){
   const live=liveActive(di),ck=di+"|"+(live?LIVE.version:"s");
   if(popCache[di]&&popCache[di].ck===ck)return popCache[di];
   const o=fromIndex(di),c0={y:o.y,m:o.m,d:o.d,dow:dowOf(o.y,o.m,o.d),key:keyOf(o),h:0},cr=crowdFor(o.y,o.m,o.d),R=rng("pop|"+di);
-  const wx=wxDay(di),parks=RES.parks,P={};parks.forEach(p=>P[p.id]={p,hours:hoursFor(p,o.y,o.m,o.d),day:guestsDay(p,c0)});
+  const wx=wxDay(di),parks=RES.parks,P={};parks.forEach(p=>{const hours=hoursFor(p,o.y,o.m,o.d);P[p.id]={p,hours,day:hours.closed?0:Math.round(guestsDay(p,c0)*(hours.closure==='hurricane'?(hours.early?.6:.7):1))}});   // a hurricane day keeps a lot of people away; a closed day keeps everyone at the hotels
   // on a packed day people come expecting long lines: they put up with more and give up on rides less
   const EXPECT=Math.max(.9,Math.min(1.35,1+.07*(cr.score-5))),ALTDAY=Math.max(.75,Math.min(1.15,1-.06*(cr.score-5)));
   const CH=D.celestialPark&&JAX?celestialHours(c0):null;   // Celestial Park's hours today
   const rides=D.rides.filter(r=>P[r.park]),NR=rides.length,rideIdx={};rides.forEach((r,i)=>rideIdx[r.id]=i);
   // what each ride is doing, slot by slot (same rules the app shows: hours, early entry, breakdowns, weather)
   const op=rides.map(r=>{const a=new Array(96);for(let s=0;s<96;s++){const st=opStatus(r,Object.assign({},c0,{h:s/4}));a[s]=st.st==="open"?(st.ee?2:1):st.st==="delayed"?-1:st.st==="weather"?-2:0}return a});
-  const rph=rides.map(r=>rphNow(r,di,cr)),dur=rides.map(durOf),appeal=rides.map(rideAppeal);
+  const THR=rides.map(r=>r.theaters?r:null),rph=rides.map(r=>rphNow(r,di,cr)),dur=rides.map(durOf),appeal=rides.map(rideAppeal);
   // When a ride is down for a while, people come back for it: a rush right when it reopens (bigger if it was
   // down most of the morning) and extra interest for the rest of the day.
   const cu=rides.map((r,i)=>{const o=new Float64Array(96).fill(1);let run=0,from=-1;
@@ -1044,7 +1118,7 @@ function popDay(di){
       if(ok){for(let h=st;h<st+len-1e-9;h+=.5)lzOcc[Math.round(h*2)]++;a.lzS=st;a.lzE=st+len;return true}}return false};
   // Vallée Reserve: luxury golf and a Topgolf-style range, mostly locals and the richest resort guests
   const RV=(D.districts||[]).find(d=>d.id==="vallee"),rvCap=RV&&RV.cap?RV.cap/W:0,ssT=P.lands?sunsetOf(P.lands.hours):19;
-  const rvOpen=t=>RV&&((t>=RV.course.open&&t<ssT-.5)||(t>=RV.range.open&&t<RV.range.close));
+  const SHUT=t=>resortShutAt(c0,t),rvOpen=t=>RV&&!SHUT(t)&&((t>=RV.course.open&&t<ssT-.5)||(t>=RV.range.open&&t<RV.range.close));
   let hc=0,rc=0;const turned=new Array(96).fill(0);
   const A=[],pick=(arr,f)=>{let t=0;arr.forEach(x=>t+=f(x));let u=R()*t;for(const x of arr){u-=f(x);if(u<=0)return x}return arr[arr.length-1]};
   const hotelShare=Math.max(.2,Math.min(.7,hotelTotal*HOTEL_TO_PARK/Math.max(1,parkTotal)));
@@ -1078,7 +1152,8 @@ function popDay(di){
   parks.forEach(p=>{const n=Math.round(P[p.id].day/W);for(let i=0;i<n;i++)A.push(mk(p.id))});
   // hotel guests with no park today: pool days, DeLand, the Harbor
   const restN=Math.round(Math.max(0,hotelTotal-hotelShare*parkTotal*.95)/W);
-  for(let i=0;i<restN;i++){const a=mk("none");a.hotel=a.hotel==null?Math.floor(R()*hotels.length):a.hotel;a.arr=8.5+R()*2;a.harbor=R()<.3;if(CH&&R()<(hotels[a.hotel].id==="celestial"?.35:.1)){a.sunset=1;a.celT=ssT-1+R()*.6;a.harbor=a.harbor&&R()<.4}a.off=R()<.3?10.5+R()*4:null;a.leave=a.harbor?17.5+R()*2.5:22;A.push(a)}
+  const RCL=closureFor(o.y,o.m,o.d),stormDay=!!(RCL&&RCL.kind==="hurricane");   // a hurricane day: nobody heads out to DeLand or the Harbor from the hotels
+  for(let i=0;i<restN;i++){const a=mk("none");a.hotel=a.hotel==null?Math.floor(R()*hotels.length):a.hotel;a.arr=8.5+R()*2;a.harbor=R()<.3;if(CH&&R()<(hotels[a.hotel].id==="celestial"?.35:.1)){a.sunset=1;a.celT=ssT-1+R()*.6;a.harbor=a.harbor&&R()<.4}a.off=R()<.3?10.5+R()*4:null;a.leave=a.harbor?17.5+R()*2.5:22;if(stormDay){a.off=null;a.harbor=false;a.sunset=0;a.hDay=1}A.push(a)}
   // locals and visitors who only come for the Harbor
   const harborLocals=Math.round(harborGuests(Object.assign({},c0,{h:21}),21)*.3/W);
   // Fri/Sat the Harbor goes crazy from about 9:30 to 11 PM; other nights it peaks a little earlier
@@ -1116,7 +1191,7 @@ function popDay(di){
     if(t>=16.5&&t<19.75&&R()<DIN[PROFILES[a.pi].id]){a.next="harbor";a.wantEat=1;a.harborTil=t+a.trip+1+R()*.6;return}   // dinner at the Harbor on the way out
     a.next=a.hotel!=null?"hotel":"gone"};
   // the Harbor holds people at the gate when it's full; the ones with money head to Vallée Reserve instead
-  const enterHarbor=(a,t,stay)=>{if(t>=HCL-.25){a.loc="transit";a.until=t+.3;a.next=a.hotel!=null?"hotel":"gone";return}   // closing up: nobody new gets in
+  const enterHarbor=(a,t,stay)=>{if(t>=HCL-.25||t<HOP){a.loc="transit";a.until=t+.3;a.next=a.hotel!=null?"hotel":"gone";return}   // closing up: nobody new gets in
     if((hc+1)*W>HARBOR_CAP){turned[Math.min(95,Math.floor(t*4))]+=W;
       if(a.rich&&rvOpen(t)&&(rc+1)<=rvCap){a.loc="reserve";rc++;a.leaveR=t+1.5+R()*1.5;a.until=t;return}
       a.loc="transit";a.until=t+.3;a.next=a.hotel!=null?"hotel":"gone";return}
@@ -1125,7 +1200,7 @@ function popDay(di){
   const enterCel=(a,t,stay)=>{if(!CH||t<CH.open||t>=CH.close-.25){a.loc="transit";a.until=t+.3;a.next=a.hotel!=null?"hotel":"gone";return}
     a.loc="celestial";const u=R();a.act=t>=16.5&&u<(a.local?.3:.05)?"grill":(t>=17||(t>=11&&t<14))&&u<(a.local?.38:a.sunset?.32:.28)?"eat":"walk";a.until=Math.min(CH.close,t+(a.act==="grill"?2.5+R()*1:stay))};
   const enterReserve=(a,t,stay)=>{if(!rvOpen(t)||(rc+1)>rvCap){a.loc="transit";a.until=t+.3;a.next=a.hotel!=null?"hotel":"gone";return}rc++;a.loc="reserve";a.until=t;a.leaveR=stay};
-  const wxN=wxDay(di+1),HCL=harborCloseOf({y:o.y,m:o.m,d:o.d,h:12});   // tomorrow's weather for after midnight; when the Harbor closes tonight
+  const wxN=wxDay(di+1),HCL=harborCloseOf({y:o.y,m:o.m,d:o.d,h:12}),HOP=harborOpenOf({y:o.y,m:o.m,d:o.d,h:12});   // tomorrow's weather for after midnight; when the Harbor closes tonight
   for(let t=POP_T0;t<POP_T1-1e-9;t+=POP_STEP){
     const S=Math.floor(t*4+1e-9),s=Math.min(95,S),w=S<96?(wx[S]||wx[95]):(wxN[S-96]||wx[95]),raining=w.rain>=1||w.lt,tick=Math.abs(t*4-Math.round(t*4))<1e-6;
     // 1) rides load their lines
@@ -1135,17 +1210,19 @@ function popDay(di){
       if(st===-1){down[i]++;if(down[i]>2)for(let k=q.length-1;k>=0;k--)if(R()<.08){const a=q[k];a.act="";a.until=t;q.splice(k,1)}continue}  // breakdown: the line holds, some give up
       if(s>0&&op[i][s-1]<0&&tick){const pk=rides[i].park;for(const a of A)if(a.want&&a.want[i]&&a.loc===pk&&a.act==="walk"&&R()<.7)a.until=t}   // the app says it's back up: people who wanted it head over now
       const warm=upFor[i]<6?.85:1;upFor[i]++;down[i]=0;
-      carry[i]+=rph[i]*POP_STEP*warm/W;let n=Math.floor(carry[i]);carry[i]-=n;
+      const cf=THR[i]?theatersAt(THR[i],di,t).up/THR[i].theaters.n:1;carry[i]+=rph[i]*cf*POP_STEP*warm/W;let n=Math.floor(carry[i]);carry[i]-=n;
       if(n>q.length){carry[i]=0;n=q.length}
       for(let k=0;k<n;k++){const a=q.shift();a.act="ride";a.until=t+dur[i]+.05+R()*.05;a.rides[i]++;served[i]++;if(a.want)a.want[i]=0}}
     // posted waits on the 15-minute tick
-    if(tick)for(let i=0;i<NR;i++){const st=op[i][s];if(st>0){const v=Q[i].length*W/Math.max(200,rph[i])*60+2;let wv=Math.max(5,Math.round(v/5)*5);const pv=s>0&&op[i][s-1]>0?wait[i][s-1]:null;if(pv!=null&&wv<pv-5)wv=pv-5;posted[i]=Math.max(v,wv);wait[i][s]=wv}}   // a posted wait comes down at most 5 minutes per update: the people already in line still have to get through
+    if(tick)for(let i=0;i<NR;i++){const st=op[i][s];if(st>0){const cfw=THR[i]?(x=>THR[i]&&theaterPlan(THR[i],di).two&&x<=2/3+1e-9?x:1-(1-x)*.35)(theatersAt(THR[i],di,t).up/THR[i].theaters.n):1,v=Q[i].length*W/Math.max(200,rph[i]*cfw)*60+2;let wv=Math.max(5,Math.round(v/5)*5);const pv=s>0&&op[i][s-1]>0?wait[i][s-1]:null;if(pv!=null&&wv<pv-5)wv=pv-5;posted[i]=Math.max(v,wv);wait[i][s]=wv}}   // a posted wait comes down at most 5 minutes per update: the people already in line still have to get through
     // 2) everyone else decides what's next
     for(const a of A){
       if(a.loc==="gone")continue;
+      if((a.loc==="lands"||a.loc==="beta")&&!a.gapOut){const g=P[a.loc].hours.gap;if(g&&t>=g[0]-.02&&t<g[1]&&a.act!=="ride"){a.gapOut=1;a.act="walk";a.until=Math.min(a.until,t+R()*.5)}}   // the park is closing for flooding: everyone is walked out
       if(a.act==="queue"){continue}
       if(a.until>t+1e-9)continue;
       const pr=PROFILES[a.pi];
+      if(a.loc==="away"&&P[a.tk]&&P[a.tk].hours.gap&&t>=a.arr&&t>=P[a.tk].hours.gap[0]&&t<P[a.tk].hours.gap[1]){a.arr=P[a.tk].hours.gap[1]+R()*.5;continue}   // the park is closed for flooding: wait it out
       if(a.loc==="away"){if(t>=a.arr){if(a.tk==="harbor"){if(t>=11)enterHarbor(a,t,t+a.stay);else a.arr=11+R()*.5}else if(a.tk==="reserve")enterReserve(a,t,t+a.stay);else if(a.tk==="celestial"){a.celEnd=t+a.stay;enterCel(a,t,a.stay)}else if(a.tk==="none"){a.loc="hotel";a.until=t}else{a.loc="transit";a.until=t+a.trip;a.next=a.tk}}continue}
       if(a.loc==="transit"){if(a.next==="gone"){a.loc="gone";continue}if(a.next==="hotel"){a.loc="hotel";a.until=t;continue}
         if(a.next==="harbor"){enterHarbor(a,t,Math.max(t+1,a.harborTil||(pr.id==="thrill"||pr.id==="teens"?t+2+R()*3.5:t+1.5+R()*2)));continue}
@@ -1173,13 +1250,17 @@ function popDay(di){
         if(!a.cw&&t>=(LATEN?25:c0.dow===5||c0.dow===6?23:22.5)){a.cw=1;const pid=pr.id;if(!(a.party&&R()<.75||(pid==="teens"||pid==="thrill")&&R()<.45))a.leaveH=Math.min(a.leaveH,t+R()*.45)}
         if(t>=HCL-.02&&!a.hcl){a.hcl=1;a.leaveH=Math.min(a.leaveH,t+.05+R()*.4)}   // closing time: last call is over, security walks everyone out
         if(t>=(a.leaveH||0)&&a.lzS==null){hc--;a.loc="transit";a.until=t+.3;a.next=a.hotel!=null?"hotel":"gone";continue}
-        if(lz&&!a.jumped&&(pr.id==="teens"||pr.id==="family"||pr.id==="thrill"||(pr.id==="couple"&&R()<.3))&&R()<(raining?.3:.12)&&t>=lz.open&&t<lz.close-.75){a.jumped=1;
+        if(lz&&!a.jumped&&!SHUT(t)&&(pr.id==="teens"||pr.id==="family"||pr.id==="thrill"||(pr.id==="couple"&&R()<.3))&&R()<(raining?.3:.12)&&t>=lz.open&&t<lz.close-.75){a.jumped=1;
           if(lzBook(a,t)){a.leaveH=Math.max(a.leaveH,a.lzE+.25+R()*.75);if(t>=a.lzS){a.act="launch";a.until=a.lzE;continue}}}
         {const wet=raining?(w.lt||w.rain>=2?1.6:1.35):1,fe=Math.min(.85,interp(H_EAT,t)*wet),fs=t<23.5?Math.min(.9,interp(H_SHOP,t)*wet):0,u=R();   // rain: fewer people stroll the boardwalk, more sit down to eat or duck into shops
          if(u<fe){a.act="eat";a.until=t+(R()<.3?.3+R()*.3:.7+R()*.8)}else if(u<fe+fs*(1-fe)){a.act="shop";a.until=t+.25+R()*.4}else{a.act="walk";a.until=t+.2+R()*.35}
          a.until=Math.min(a.until,a.lzS!=null&&a.lzS>t?a.lzS:99,HCL+.05+R()*.35)}continue}   // nobody's mid-meal past closing
       // in a park
       const pk=P[a.park],ph=pk.hours,gate=a.ee&&ph.ee?ph.ee:ph.open;
+      if(ph.gap&&t>=ph.gap[0]-.02&&t<ph.gap[1]){const back=ph.gap[1]+R()*.75;
+        if(a.hotel!=null){exitPark(a,t);a.next="hotel";a.harborLater=0;if(R()<.55)a.brkBack=back;continue}
+        if(R()<.35){a.loc="offsite";a.until=back;a.back=a.park;continue}
+        a.leave=t;exitPark(a,t);a.next="gone";continue}
       if(t<gate-.01){a.act="ropedrop";a.rd=1;a.until=Math.min(gate,t+.25);continue}   // waiting at the rope for the gates to open
       // still here at the end of the night? most people stay for the closing show, wherever they are
       if(fw&&a.park==="lands"&&!a.fw&&!a.fwAsked&&t>=fw.start-1.5&&a.leave>=fw.start-.25){a.fwAsked=1;if(R()<.35+pr.fw*.55){a.fw=true;
@@ -1303,7 +1384,7 @@ return {TUNING,RES,C,
   wxDay,simDay,wxNow,condOf,wxBlock,wxReopen,alertsFor,alertsAt,alertBlock,feedAlerts,wxSource,feedLive,feedRows,feedError,LIVE,
   weatherDay,retention,guests,celestialHours,celestialNow,CEL_CAP,celVenueHours,celQuiet,celBusy,daySummary,seasonOf,sunsetOf,harborGuests,harborHours,venueOpen,venueClose,harborNight,harborCloseOf,shopBusy,shopLoad,dinePeople,dineLevel,refurbOf,harborNow,HARBOR_CAP,rooms,newMult,hypeMult,ageDays,
   severeFor,maintFor,delaysFor,downIds,
-  diningStatus,hotelOccupancy,showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,opStatus,parkOf,popDay,popDay24,popAt,popNow,rphNow,POP_ON};
+  diningStatus,hotelOccupancy,theatersAt,closureFor,resortShutAt,frozenSlots,harborOpenOf,showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,opStatus,parkOf,popDay,popDay24,popAt,popNow,rphNow,POP_ON};
 }
 window.EA_CORE=makeCore("jacksonville",D0);
 if(D0.resorts&&D0.resorts.la&&D0.la){

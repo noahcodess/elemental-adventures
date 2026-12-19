@@ -45,7 +45,7 @@ rides: [
 { id: "cave-dweller", pop: { appeal: 750.65 }, worth: [52, 7], rph: [2100, 1750], name: "Cave Dweller", font: "Michroma", park: "lands", area: "earth", land: "Tundra Forest",
   type: "Launched steel roller coaster", system: "Bolliger & Mabillard launched coaster system",
   kind: "thrill", opened: "Late 2006", img: "images/cave-dweller.jpg", ee: true, outdoor: true, family: false, flagship: true,
-  wind: 25, rainMax: 1, minTemp: 40, w5: 35, w8: 55, min: 10, max: 90, eeWd: 20, eeWe: 30, height: "48 in", duration: "3 min", thr: 5, fam: 2,
+  wind: 22, rainMax: 1, minTemp: 45, w5: 35, w8: 55, min: 10, max: 90, eeWd: 20, eeWe: 30, height: "48 in", duration: "3 min", thr: 5, fam: 2,
   desc: [
     "Cave Dweller opened with Elemental Lands in 2006 and remains one of the resort’s most iconic attractions. The science fiction-themed coaster takes guests through a hidden laboratory deep within a forest mountain range, where researchers attempt to retrieve a sample from the mysterious “Cave Dweller” creature.",
     "The coaster features one of the world’s largest drop tracks at approximately 64 feet, nearly double the height of most existing drop track systems. Following the drop sequence, the ride launches into a high-speed layout featuring inversions, rapid turns, and close encounters with the creature throughout the forest.",
@@ -70,7 +70,7 @@ rides: [
     { name: "Thermal Protection Hold", est: 25, w: 3, months: [2,3,4,5,6,7,8,9], text: "With every vehicle running at once, the drive units build up heat. Thermal sensors triggered a cool-down to protect the system long term." }
   ] } },
 
-{ id: "hagrids", pop: { appeal: 809.11 }, worth: [150, 15], eticket: true, rph: [1900, 1700], name: "Hagrid’s Motorcycle Run", font: "Uncial Antiqua", park: "lands", area: "earth", land: "Europe · Eldermore",
+{ id: "hagrids", rphBand: {"min": 1840, "lo": 1840, "hi": 1885}, pop: { appeal: 809.11 }, worth: [150, 15], eticket: true, rph: [1900, 1860], name: "Hagrid’s Motorcycle Run", font: "Uncial Antiqua", park: "lands", area: "earth", land: "Europe · Eldermore",
   type: "Story coaster", system: "Multi-launch coaster system",
   kind: "thrill", opened: "Early 2021", ee: true, outdoor: true, family: false, flagship: true,
   wind: 35, minTemp: 40, w5: 70, w8: 112, top: 136, min: 35, max: 165, summerMin: 50, eeWd: 55, eeWe: 70, height: "48 in", duration: "4.5 min", thr: 3.5, fam: 4.5,
@@ -84,21 +84,16 @@ rides: [
     { name: "Switch Track Alignment", est: 30, w: 5, text: "With multiple launches, switch tracks and a drop track, every section has to confirm it is locked before a train can move. One switch reported out of position and is being reset." }
   ] } },
 
-{ id: "flyin-europe", pop: { appeal: 519.48 }, worth: [130, 14], eticket: true, rph: [1600, 1150], rphRamp: { to: 1500, from: "2026-12-09", until: "2027-11-15" }, img: "images/flyin-europe.jpg", imgTitle: true, name: "Flyin’ Through Europe", font: "Cinzel:700", minTemp: 0, park: "lands", area: "earth", land: "Europe · Downtown",
-  type: "Flying theater", system: "Motorbike-style flight seats in front of a giant dome screen (the Flight of Passage system)",
+{ id: "flyin-europe", theaters: {"n": 3, "perDay": 1.6, "est": [15, 40], "scenarios": [{"name": "Flight seat sync", "text": "Every flight seat has to report ready before the film can start. One row lost sync with the show system and that theater is being reset."}, {"name": "Dome projection check", "text": "One of the dome projectors dropped out of alignment, so that theater is paused until the image lines back up."}, {"name": "Effects check", "text": "The wind, mist and scent effects are being checked after a sensor fault in one theater."}, {"name": "Restraint check", "text": "A rider restraint didn't confirm it was locked, so that theater is paused while the team checks it."}]}, pop: { appeal: 519.48 }, worth: [130, 14], eticket: true, rph: [1800, 1250], rphRamp: {"to": 1700, "from": "2026-12-09", "until": "2027-04-25"}, img: "images/flyin-europe.jpg", imgTitle: true, name: "Flyin’ Through Europe", font: "Cinzel:700", minTemp: 0, park: "lands", area: "earth", land: "Europe · Downtown",
+  type: "Flying theater", system: "Motorbike-style flight seats in front of a giant dome screen, in three identical theaters",
   kind: "thrill", opened: "December 9, 2026", openDate: "2026-12-09", ee: true, outdoor: false, family: true, flagship: true, isNew: true,
   w5: 55, w8: 90, min: 30, max: 150, eeWd: 35, eeWe: 50, height: "44 in", duration: "About 5.5 min", thr: 4, fam: 4.5,
   desc: [
     "Flyin’ Through Europe opened in downtown Europe on December 9, 2026. Guests climb onto motorbike-style flight seats in front of a massive dome screen and soar across the continent, from the Alps and the Norwegian fjords to the canals of Venice and the rooftops of Paris.",
-    "It uses the same ride system and capacity as Avatar Flight of Passage. The flight is about a minute longer, which costs a little capacity, but it means more of Europe on every tour. Riders feel everything: the seats breathe, lean and dive while wind, mist and scents sweep through the dome.",
-    "Like most brand-new rides, it still has frequent technical stops while the crew works out the early bugs, even after months of testing."
+    "Three identical theaters run side by side. The flight is about a minute longer than most rides of its kind, which costs a little capacity, but it means more of Europe on every tour. Riders feel everything: the seats breathe, lean and dive while wind, mist and scents sweep through the dome.",
+    "It's still finding its rhythm: loading is slower than it will be, so it carries well under its 1,800-an-hour limit for now and should get close by spring break 2027. One theater pausing for a reset is the most common hiccup in the resort right now, but the other two keep running, so the line just moves a little slower. The whole ride almost never goes down."
   ],
-  delay: { perWeek: 5, scenarios: [
-    { name: "Flight Seat Sync", est: 20, w: 5, text: "Every flight seat has to report ready before the film can start. One row lost sync with the show system and the whole theater is being reset." },
-    { name: "Dome Projection Check", est: 25, w: 3, text: "One of the dome projectors dropped out of alignment. The film can't run until the image lines back up across the whole screen." },
-    { name: "Effects Check", est: 15, w: 3, text: "The wind, mist and scent effects are being checked after a sensor fault in one theater." },
-    { name: "Restraint Check", est: 15, w: 2, text: "A rider restraint didn't confirm it was locked, so that theater is paused while the team checks it." }
-  ] } },
+  delay: {"perMonth": 0.5, "scenarios": [{"name": "Load System Fault", "est": 30, "w": 3, "text": "The shared load area and queue system that feed all three theaters reported a fault, so every theater is paused until it's cleared."}, {"name": "Power Issue", "est": 40, "w": 1, "text": "A power problem is affecting the whole building. All three theaters are stopped while engineers restore and test it."}]}},
 
 { id: "presidential-protection", pop: { appeal: 689.56 }, worth: [80, 10], eticket: true, rph: [2400, 2050], name: "Presidential Protection", font: "Playfair Display SC:700", park: "lands", area: "earth", land: "America · Liberty Square",
   type: "Indoor launched dark ride coaster", system: "Linear induction launch dark ride coaster system",
@@ -124,10 +119,10 @@ rides: [
     { name: "Restraint Computer Reset", est: 30, w: 1, text: "The restraint verification system flagged an error and stopped the ride. Maintenance has to fully reset the computer before guests can board again." }
   ] } },
 
-{ id: "skyspinner", pop: { appeal: 246.22 }, worth: [32, 6], kids: true, nightScenic: true, rph: [900, 850], rphBand: { min: 750, lo: 800, hi: 900 }, img: "images/skyspinner-carousel.jpg", name: "Skyspinner Carousel", font: "Sansita Swashed:700", park: "lands", area: "earth", land: "Wonder Gardens",
+{ id: "skyspinner", windNote: "Skyspinner is mostly enclosed and runs in almost any wind, but gusts went over the 60 mph limit for its open sides. It reopens once the wind has stayed under 60 mph for 15 minutes.", freeze: {"below": 32, "hours": 6, "thaw": 2}, pop: { appeal: 246.22 }, worth: [32, 6], kids: true, nightScenic: true, rph: [900, 850], rphBand: { min: 750, lo: 800, hi: 900 }, img: "images/skyspinner-carousel.jpg", name: "Skyspinner Carousel", font: "Sansita Swashed:700", park: "lands", area: "earth", land: "Wonder Gardens",
   type: "Carousel", system: "Large-scale family carousel",
-  kind: "family", opened: "Mid 2026", ee: true, outdoor: true, family: true,
-  wind: 22, w5: 10, w8: 18, min: 5, max: 45, eeWd: 5, eeWe: 10, height: "Any height", duration: "3 min", thr: 1, fam: 5,
+  kind: "family", opened: "Mid 2026", ee: true, outdoor: false, family: true,
+  wind: 60, w5: 10, w8: 18, min: 5, max: 45, eeWd: 5, eeWe: 10, height: "Any height", duration: "3 min", thr: 1, fam: 5,
   desc: [
     "Skyspinner Carousel is a large-scale family carousel located at the center of Wonder Gardens. The attraction is surrounded by colorful flower gardens, decorative fountains, oversized landscaping features, and vibrant lighting packages that blend seamlessly with the whimsical atmosphere of the land.",
     "Guests board a variety of brightly colored mythical creatures, including fantasy birds, dragons, sea creatures, and other imaginative animals inspired by the themes of Wonder Gardens. Throughout the ride, animated lighting effects, music, and kinetic garden elements create a constantly moving environment filled with color and energy.",
@@ -139,7 +134,7 @@ rides: [
   ] } },
 
 /* ───────────── ELEMENT WATER ───────────── */
-{ id: "blackwater-expedition", pop: { appeal: 307.20 }, worth: [70, 10], sunsetRush: true, rph: [1900, 1650], img: "images/blackwater-expedition.jpg", name: "Blackwater Expedition", font: "Pirata One", park: "lands", area: "water", land: "Blackwater Bay",
+{ id: "blackwater-expedition", minTemp: 45, pop: { appeal: 307.20 }, worth: [70, 10], sunsetRush: true, rph: [1900, 1650], img: "images/blackwater-expedition.jpg", name: "Blackwater Expedition", font: "Pirata One", park: "lands", area: "water", land: "Blackwater Bay",
   type: "Story-based water dark ride", system: "Guided water boat ride system",
   kind: "family", opened: "Early 2024", ee: false, outdoor: true, water: true, wet: "mild", family: true,
   wind: 40, ltHold: 45, ltLead: 15, w5: 9, w8: 19, min: 5, max: 45, height: "Any height", duration: "8 min", thr: 2, fam: 5,
@@ -155,7 +150,7 @@ rides: [
 { id: "copper-climb", pop: { appeal: 523.81 }, worth: [110, 12], eticket: true, rph: [1300, 1050], name: "Copper Climb", font: "Big Shoulders Stencil Display:800", park: "lands", area: "water", land: "Copper Harbor",
   type: "Multi-launch steel roller coaster", system: "Intamin multi-launch coaster system",
   kind: "thrill", opened: "Early 2024", ee: true, outdoor: true, family: false, flagship: true,
-  wind: 28, rainMax: 1, minTemp: 45, w5: 60, w8: 90, min: 30, max: 140, summerMin: 35, eeWd: 40, eeWe: 60, height: "52 in", duration: "3.5 min", thr: 5, fam: 2,
+  wind: 25, rainMax: 1, minTemp: 45, w5: 60, w8: 90, min: 30, max: 140, summerMin: 35, eeWd: 40, eeWe: 60, height: "52 in", duration: "3.5 min", thr: 5, fam: 2,
   desc: [
     "Copper Climb is a large-scale launch coaster located within the industrial waterfront district of Copper Harbor and is widely considered the flagship attraction of Element Water. The coaster is themed to a massive experimental energy facility built along the harbor shoreline.",
     "The attraction begins inside a towering industrial factory structure before launching riders through tight rock formations, elevated harbor track, near-water maneuvers, and multiple high-speed launch sequences. One of the ride’s signature elements is a large vertical elevator track system that transports riders upward before transitioning directly into a launch segment.",
@@ -379,14 +374,14 @@ rides: [
     { name: "Routine Inspection", est: 15, w: 1, text: "A quick inspection." }
   ] } },
 
-{ id: "puppet-parade", pop: { appeal: 17.53 }, worth: [80, 10], rph: [2100, 1800], name: "Puppet Parade River Run", font: "Luckiest Guy", park: "beta", area: "puppets", land: "Puppet’s Paradise",
+{ id: "puppet-parade", pop: { appeal: 17.53 }, worth: [80, 10], rph: [1600, 1450], name: "Puppet Parade River Run", font: "Luckiest Guy", park: "beta", area: "puppets", land: "Puppet’s Paradise",
   type: "Indoor/outdoor musical flume ride", system: "Advanced audio-animatronic log flume system",
   kind: "family", opened: "Mid 2020", ee: false, outdoor: true, water: true, family: true, seasonal: "water",
-  wind: 40, minTemp: 50, w5: 40, w8: 75, min: 5, max: 100, height: "40 in", duration: "11 min", thr: 3, fam: 5,
+  wind: 40, minTemp: 45, w5: 40, w8: 75, min: 5, max: 100, height: "40 in", duration: "11 min", thr: 3, fam: 5,
   desc: [
     "Puppet Parade River Run is a family water attraction located within Puppets Paradise, one of Elemental BETA’s fictional districts. The attraction follows a group of energetic puppets as they prepare for the annual “Parade of Smiles,” a massive celebration held deep within the hidden valleys of Puppet’s Paradise.",
     "The experience begins with guests entering a lively puppet workshop where the puppets introduce visitors to a newly created shrinking device built to allow humans to experience the world from a puppet’s perspective. Shortly after departure, riders unexpectedly descend a steep 25-foot drop that launches the boats directly into the experimental machine. Guests then emerge “smaller than a puppet,” suddenly surrounded by massive scenery, oversized furniture, giant lanterns, towering puppet homes, and enormous animatronic figures that now appear far larger than life.",
-    "As riders journey deeper into the district, they travel through multiple regions of Puppet’s Paradise, including musical market streets, celebration gardens, and performance halls filled with highly expressive animatronics. Throughout the attraction, the puppets repeatedly warn riders about the dangers of the experimental “grower machine,” explaining that returning guests to normal size has never been fully tested. The finale takes place during the massive Parade of Smiles celebration, where hundreds of lights, moving props, music systems, and animated puppets surround riders before they are launched down a towering 60-foot final drop. During the descent, the machine successfully restores guests to normal size just moments before the boats splash down into the center of Puppets Paradise.",
+    "As riders journey deeper into the district, they travel through multiple regions of Puppet’s Paradise, including musical market streets, celebration gardens, and performance halls filled with highly expressive animatronics. Throughout the attraction, the puppets repeatedly warn riders about the dangers of the experimental “grower machine,” explaining that returning guests to normal size has never been fully tested. The finale takes place during the massive Parade of Smiles celebration, where hundreds of lights, moving props, music systems, and animated puppets surround riders before they are launched down a towering 50-foot final drop. During the descent, the machine successfully restores guests to normal size just moments before the boats splash down into the center of Puppets Paradise.",
     "Despite being considered one of Elemental BETA’s more family-oriented attractions, Puppet Parade River Run remains one of the park’s most popular experiences due to its large-scale practical sets, emotional soundtrack, ambitious animatronics, and unexpectedly elaborate storyline."
   ],
   delay: { perWeek: 2, scenarios: [
@@ -1182,6 +1177,10 @@ districts: [
   { id: "horror", name: "Elemental Horror Nights", font: "Permanent Marker", opened: "Annual", scene: "fire", seasonal: "horror",
     desc: ["An annual after-hours Halloween event held during September and October, with scare zones, specialty food, live entertainment, and no fewer than ten haunted houses each year. It is one of the resort's most popular seasonal offerings and draws visitors from around the world.", "Separate ticket required. Element Fire closes at 5 PM on event nights."] }
 ],
+
+/* Weather closures Elemental has announced (real ones only). Each: {date:"YYYY-MM-DD", closed:true | closeAt:15 | openAt:13,
+   kind:"hurricane", why:"Closing early for the hurricane", parksOnly:false}. Hurricanes, tropical storms and floods are never invented. */
+closures: [],
 
 celestialPark: {"name": "Celestial Park", "opened": "Early 2019", "cap": 12000, "about": "A celestial-themed park, as in a park: about 30 acres of open lawns, fountains everywhere, moonlit gardens and hundreds of palm trees, closer to Central Park than to a theme park. Elemental built it in early 2019 to test the celestial style, and it went over so well that it became the look for Elemental L.A., which started construction soon after. It's one of the only places Elemental bought fully grown trees instead of planting its own, so it felt lush from day one, and the landscaping is kept immaculate. It holds about 12,000 people at once. Entry is $10 a person (it was $25 when it opened and has held at $10 since 2024), and locals love the annual pass. There are almost no big-brand shops: people come to walk, picnic, grill, shoot hoops and watch the fountains. It's quiet on a typical weeknight and packed on holidays, and most people come for sunset. Resort guests come too, especially on an arrival or free day, taking the bus over for sunset and a good dinner.", "where": "Beside Celestia Gardens Resort, across the river from Element Water and Element Fire", "hours": "Opens 30 minutes before sunrise and closes in the evening: 7 AM to 8 PM in winter (standard time), 6 AM to 9 PM the rest of the year", "things": [{"id": "grills", "name": "Starfield Grills", "art": "grill", "text": "Free charcoal and gas grills along the lawns. Bring food from home, or buy it raw (or already cooked) at the Grill Market."}, {"id": "fountain", "name": "The Orrery Fountain", "art": "fountain", "text": "A giant turning star map in water. After dark it moves with the constellations."}, {"id": "lawns", "name": "Moonlight Lawns", "art": "lawn", "text": "Wide open fields for picnics and frisbee, and the best seats for sunset."}, {"id": "courts", "name": "Starlight Courts", "art": "court", "text": "Lit basketball courts with pickup games most evenings. First come, first served."}, {"id": "garden", "name": "The Eclipse Garden", "art": "garden", "text": "A quiet walled garden of palms, night-blooming flowers and stone benches."}], "acres": "About 30 acres"},
 

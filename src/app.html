@@ -866,6 +866,66 @@ section .sh button{color:var(--sc2,var(--brand))}
 .cp-stay{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:10px 14px 10px 10px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-align:left;color:var(--ink)}
 .cp-stay-art{position:relative;width:96px;height:72px;border-radius:14px;overflow:hidden;display:block}.cp-stay-art svg{position:absolute;inset:0;width:100%;height:100%}
 .cp-stay-t{display:grid;gap:2px;min-width:0}.cp-stay-t small{font-size:12px;color:var(--muted);font-weight:600}.cp-stay-t b{font-size:16px}.cp-stay-t span{font-size:13px;color:var(--muted)}
+
+/* Crowd Calendar: day card and Most people are (v14) */
+.dcard{margin-top:14px;padding:16px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 6px 18px -12px rgba(15,23,42,.25);display:grid;gap:12px}
+.dc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dc-top small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.dc-top h3{margin:2px 0 0;font-size:20px;letter-spacing:-.01em;line-height:1.15}
+.dcard .dscore{display:grid;justify-items:end;line-height:1;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--cc) 13%,transparent)}
+.dcard .dscore b{font:800 30px/1 "Sofia Sans Condensed",sans-serif;color:var(--cc)}
+.dcard .dscore small{font-size:12px;font-weight:800;color:var(--cc);margin-top:2px}
+.dtags{display:flex;flex-wrap:wrap;gap:6px}
+.dtag{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--bg2);color:var(--muted)}
+.dtag.t{background:color-mix(in srgb,var(--cc) 16%,transparent);color:var(--ink)}
+.dtag.warn{background:#fef3c7;color:#92400e}
+.dtag.bad{background:#fee2e2;color:#b91c1c}
+.dparks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dpk{display:grid;gap:3px;padding:12px;border-radius:16px;background:var(--bg2)}
+.dpk-n{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.dpk-n i{width:8px;height:8px;border-radius:50%;background:var(--pc)}
+.dpk b{font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.dpk small{font-size:12px;color:var(--muted);line-height:1.3}
+.dpk.warn small{color:#b45309;font-weight:600}
+.dmore{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.3,1)}
+.dmore>div{overflow:hidden;min-height:0}
+.dcard.open .dmore{grid-template-rows:1fr}
+.dstats2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dstats2>div{display:grid;gap:1px;align-content:start;padding:10px 12px;border-radius:14px;background:var(--bg2)}
+.dcard.open .dstats2>div{animation:fade .35s backwards;animation-delay:calc(var(--i)*25ms)}
+.dstats2 small{font-size:11.5px;font-weight:700;color:var(--muted)}
+.dstats2 b{font-size:15px;line-height:1.25}
+.dstats2 span{font-size:12px;color:var(--muted);line-height:1.3}
+.dmorebtn{justify-self:center;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:700;background:var(--bg2);color:var(--ink)}
+.dmorebtn svg{width:14px;height:14px;transform:rotate(90deg);transition:transform .3s}
+.dcard.open .dmorebtn svg{transform:rotate(-90deg)}
+.doing{margin-top:14px;padding:16px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 6px 18px -12px rgba(15,23,42,.25);gap:12px}
+.doing .dhead b.dtxt{font-size:24px}
+.dchart{margin:2px -4px 0}
+.dchart .popchart{height:160px;margin-top:0;border-radius:12px}
+.dsub{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.dsub h4{margin:0;font-size:14px;font-weight:800}
+.dleg{display:grid;gap:2px}
+.dleg .lg{display:grid;grid-template-columns:10px minmax(92px,auto) minmax(0,1fr) 46px 34px;align-items:center;gap:10px;font-size:13.5px;padding:5px 0}
+.dleg .lg i{width:10px;height:10px;border-radius:3px;background:var(--lc)}
+.dleg .lg span{white-space:nowrap;color:var(--ink)}
+.dleg .lg em{height:6px;border-radius:999px;background:var(--bg2);overflow:hidden}
+.dleg .lg em u{display:block;height:100%;border-radius:999px;background:var(--lc);transition:width .25s}
+.dleg .lg b{text-align:right;font-variant-numeric:tabular-nums}
+.dleg .lg small{text-align:right;font-size:12px;color:var(--faint);font-weight:700;font-variant-numeric:tabular-nums}
+.dleg .lg.z{opacity:.45}
+.ibar{display:flex;gap:2px;height:12px;border-radius:999px;overflow:hidden;margin-bottom:4px}
+.ibar i{min-width:3px}
+.ilist{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.ilist span{display:inline-flex;align-items:center;gap:6px}
+.ilist i{width:9px;height:9px;border-radius:3px}
+.ilist b{color:var(--ink)}
+.inote{margin:0;font-size:12px;color:var(--faint)}
+.dchart{position:relative}
+.dchart .golive{position:absolute;top:8px;right:10px;padding:5px 10px;font-size:12.5px;background:var(--card)}
+.tline+.dsub{border-top:0;padding-top:2px}
+.dstats2>div,.dpk{box-shadow:inset 0 0 0 1px var(--line)}
+.dcard .dscore small{white-space:nowrap}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -973,6 +1033,9 @@ const tierCol={Deluxe:"#ffd9a8",Moderate:"#c9e7d2",Value:"#cfe0fb"};
 const app=$("#app");
 function render(){if(S.view==="home")return renderHome();renderResort()}
 function homeStatus(c){const park=RES.parks[0],hl=hoursFor(park,c.y,c.m,c.d);
+  if(hl.closed)return [hl.why||"Closed today","var(--w5)",false];
+  if(hl.gap&&c.h>=hl.gap[0]&&c.h<hl.gap[1])return [hl.why,"var(--w5)",false];
+  if(hl.early&&c.h>=hl.close)return [hl.why,"var(--w5)",false];
   if(c.h<hl.ee)return ["Opens "+fmtShort(hl.ee),"var(--faint)",false];if(c.h<hl.open)return ["Early entry","var(--w3)",true];if(c.h<hl.close)return ["Open until "+fmtShort(hl.close),"var(--w1)",true];return ["Closed for the night","var(--faint)",false]}
 function seasonDecor(se){
   if(!se)return "";
@@ -1123,6 +1186,10 @@ function renderResort(){
   renderHub();syncAnims(app);tweenNumbers();
 }
 function parkStatus(park,c){const h=hoursFor(park,c.y,c.m,c.d);
+  if(h.closed)return [h.why||"Closed today","var(--w5)"];
+  if(h.gap&&c.h>=h.gap[0]&&c.h<h.gap[1])return [h.why,"var(--w5)"];
+  if(h.early&&c.h>=h.close)return [h.why,"var(--w5)"];
+  if(h.early&&c.h<h.close&&c.h>=h.open)return ["Closing early at "+fmtShort(h.close),"var(--w3)"];
   if(c.h<(h.ee||h.open))return ["Opens "+fmtShort(h.ee||h.open),"var(--faint)"];if(c.h<h.open)return ["Early entry","var(--w3)"];if(c.h<h.close)return ["Open until "+fmtShort(h.close),"var(--w1)"];return ["Closed for the night","var(--faint)"]}
 function rideRow(r,c){const s=statusOf(r,c);return '<button class="ride press" data-ride="'+r.id+'">'+thumb(r)+'<span><div class="nm">'+esc(r.name)+(r.isNew&&Core.ageDays(r,dayIndex(c))>=0&&Core.ageDays(r,dayIndex(c))<120?'<i class="newt">New</i>':'')+'</div><div class="ld">'+(S.favs.has(r.id)?'<em>★</em> ':'')+esc(r.land)+(s.st==="open"&&s.ee?' · <em>Early entry</em>':'')+'</div></span>'+badge(s)+'</button>'}
 function dineBadge(d){if(d.st==="open"&&!d.wait)return '<span class="badge txt" style="--wc:var(--w1)"><b>Walk in</b><small>no line</small></span>';
@@ -1575,7 +1642,7 @@ function peopleBar(n,cap,label,unit){const r=cap?Math.min(1,n/cap):0,col=r>=.95?
   return '<div class="pbar2"><div class="pb-top"><span>'+esc(label||"Inside now")+'</span><b>About '+nn+' <small>of '+cap.toLocaleString()+(unit?' '+unit:'')+'</small></b></div><span class="pb-tr"><i style="width:'+(r*100).toFixed(1)+'%;background:'+col+'"></i></span></div>'}
 /* ── Home: when the parks are closed, a small rail of what's still open, in the spot "Good picks" usually takes ── */
 function closedSec(c){
-  const hh=Core.harborHours(c),hOpen=c.h>=hh.open||c.h<hh.close-24,T=[];
+  const hh=Core.harborHours(c),hOpen=(c.h>=hh.open&&c.h<hh.close)||c.h<hh.close-24,T=[];
   const tile=(attr,bg,icon,name,sub,lvl)=>'<button class="cpt press" '+attr+'><span class="cpt-a" style="background:'+bg+'">'+doingArt(icon)+'</span><span class="cpt-b"><b>'+esc(name)+'</b><small>'+esc(sub)+'</small>'+(lvl!=null?busyMeter(lvl):'')+'</span></button>';
   if(hOpen){T.push(tile('data-to-harbor="1"',"#0b2545","harbor","Elemental Harbor","Until "+hClose(c),lvlOf(Core.harborNow(c)/Core.HARBOR_CAP/.85)));
     const dn=D.dining.filter(r=>r.park==="harbor").map(r=>({r,d:Core.diningStatus(r,c),l:Core.dineLevel(r,c)})).filter(x=>x.d.st!=="closed");
@@ -1646,7 +1713,7 @@ function celestialView(c){
   return out}
 function harborView(c){
   const H=D.harbor,hh=Core.harborHours(c),tab=S.hTab||"eat",f=S.hF||"all",times=harborShowTimes(c),HS=H.show;
-  const nowOpen=c.h>=hh.open||c.h<hh.close-24;
+  const nowOpen=(c.h>=hh.open&&c.h<hh.close)||c.h<hh.close-24;
   const nx=times.find(t=>t+HS.length/60>c.h),lvl=nowOpen?lvlOf(Core.harborNow(c)/Core.HARBOR_CAP/.85):null;
   let out='<div class="hb-hero">'+harborScene()+'<div class="hb-mark">'+WHEEL+'<h2>Elemental Harbor</h2><p>Dining, shopping and nightlife on the water</p></div></div>';
   out+='<div class="hb-status"><div><small>'+(nowOpen?'Open now':'Closed')+'</small><b>'+(nowOpen?'Until '+hClose(c):'Opens 11 AM')+'</b></div><div><small>Right now</small>'+(nowOpen?busyMeter(lvl):'<b>Quiet</b>')+'</div><div><small>'+esc(HS.name)+'</small><b>'+(nx!=null?(nx<=c.h?'On now':fmtShort(nx)):'After sunset')+'</b></div></div>';
@@ -1803,12 +1870,13 @@ function crowdChart(day,s,cut){const S=day.series,s0=0,s1=96,e=cut!=null?Math.ma
   const px=x(Math.max(s0,Math.min(s1-1,s))),fx=x(e-1);
   const later=cut!=null&&e<s1?'<rect x="'+fx.toFixed(1)+'" y="0" width="'+(W-fx).toFixed(1)+'" height="'+H+'" fill="url(#lt)"/><line x1="'+fx.toFixed(1)+'" x2="'+fx.toFixed(1)+'" y1="0" y2="'+H+'" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>':"";
   return '<svg viewBox="0 0 '+W+' '+H+'" class="popchart" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="lt" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="none"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--line2)" stroke-width="2"/></pattern></defs>'+paths+later+'<line id="cph" x1="'+px+'" x2="'+px+'" y1="0" y2="'+H+'" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'}
+const INSIDE=[["In line","queue","var(--w3)"],["On a ride","ride","var(--w1)"],["At a show","show","#a855f7"],["Closing show","fireworks","#ef4444"],["Eating","eat","#f59e0b"],["Exploring","walk","#94a3b8"],["Shopping","pshop","#db2777"],["Cooling off","chill","#06b6d4"],["Rope drop","ropedrop","#f97316"]];
 function nowPanel(day,s){const d=doingAt(day,s),D2=DOING[d.k],S=day.series,g=k=>(S[k]&&S[k][s])||0;
-  const inPark=g("lands")+g("beta"),share=d.tot?Math.round(d.n/d.tot*100):0,places=PLACES.map(p=>[p[0],g(p[1]),p[2]]);
-  return {k:d.k,col:D2.col,text:D2.t,line:(d.tot?d.tot.toLocaleString()+' people around the resort ('+share+'%)'+(d.nx&&d.nv>0?'. Next most: '+DOING[d.nx].t+', '+fmtK(d.nv):''):'the resort is asleep'),
-    bar:places.map(p=>p[1]?'<i style="flex:'+p[1]+';background:'+p[2]+'"></i>':'').join(""),
-    legend:places.filter(p=>p[1]>=20||p[0]!=="Vallée Reserve").map(p=>'<span><span class="dot" style="background:'+p[2]+'"></span>'+p[0]+' <b>'+fmtK(p[1])+'</b></span>').join(""),
-    walk:Math.max(1,Math.min(7,Math.round(inPark/Math.max(1,d.tot)*9)))}}
+  const inPark=g("lands")+g("beta"),tot=d.tot||0,share=tot?Math.round(d.n/tot*100):0;
+  const legend=PLACES.map(([name,k,col])=>{const v=g(k),pc=tot?v/tot*100:0;return '<div class="lg'+(v?'':' z')+'" style="--lc:'+col+'"><i></i><span>'+name+'</span><em><u style="width:'+Math.min(100,pc).toFixed(1)+'%"></u></em><b>'+(v?fmtK(v):'0')+'</b><small>'+(v?Math.max(1,Math.round(pc))+'%':'–')+'</small></div>'}).join("");
+  const acts=INSIDE.map(([n,k,col])=>[n,g(k),col]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  const inside=inPark?'<div class="ibar">'+acts.map(x=>'<i style="flex:'+x[1]+';background:'+x[2]+'"></i>').join("")+'</div><div class="ilist">'+acts.map(x=>'<span><i style="background:'+x[2]+'"></i>'+x[0]+' <b>'+Math.round(x[1]/inPark*100)+'%</b></span>').join("")+'</div><p class="inote">'+fmtK(inPark)+' people in the two parks</p>':'<p class="inote">Nobody is in the parks right now.</p>';
+  return {k:d.k,col:D2.col,text:D2.t,line:(tot?tot.toLocaleString()+' people around the resort'+(d.nx&&d.nv>0?' · next most '+DOING[d.nx].t+' ('+fmtK(d.nv)+')':''):'the resort is asleep'),legend,inside,share}}
 // Live: when the slider is within an hour of right now it snaps to now and locks there
 const LIVE_PULL=4;
 function liveSlot(c){return Math.max(0,Math.min(95,Math.floor(c.h*4)))}
@@ -1819,8 +1887,7 @@ function tlHtml(s,live,isToday,ls){const pct=k=>(Math.max(0,Math.min(95,k))/95*1
   return '<div class="tline'+(live?' islive':'')+(isToday?' today':'')+'" style="--p:'+pct(s)+';--lp:'+pct(ls)+'">'+
     '<div class="tl-bar"><span class="tl-past"></span>'+(isToday?'<span class="tl-future"></span>':'')+'<span class="tl-sel"></span>'+(isToday?'<span class="tl-now"><i></i><b>Now</b></span>':'')+'<span class="tl-knob"><b class="tl-time">'+(live?'Live':slotLabel(s))+'</b></span></div>'+
     '<input id="scrub" class="scrub" type="range" min="0" max="95" step="1" value="'+s+'" aria-label="Time of day" aria-valuetext="'+(live?'Live, ':'')+slotLabel(s)+'">'+
-    '<div class="tl-ticks">'+ticks+'</div></div>'+
-    (isToday?'<button class="golive press'+(live?' on':'')+'" data-live="1"><span class="lvdot"></span>'+(live?'Live':'Back to live')+'</button>':'')}
+    '<div class="tl-ticks">'+ticks+'</div></div>'}
 function crowdView(c){
   if(!S.calM)S.calM={y:c.y,m:c.m};
   const {y,m}=S.calM,first=dowOf(y,m,1),days=new Date(Date.UTC(y,m,0)).getUTCDate(),todayKey=c.key,mi=y*12+m-1,atMin=mi<=CAL_MIN,atMax=mi>=calMax(c);
@@ -1830,23 +1897,50 @@ function crowdView(c){
     g+='<button class="cday press'+(k===todayKey?" today":"")+(S.calSel===k?" sel":"")+(k<todayKey?" past":"")+'" style="--cc:'+cr.color+';--i:'+(first+d)+'" data-day="'+k+'"><span>'+d+'</span><span class="sc">'+Math.round(cr.score)+'</span></button>'}
   g+='</div><div class="legend">'+[["var(--w1)","Quiet"],["var(--w2)","Moderate"],["var(--w3)","Busy"],["var(--w4)","Very busy"],["var(--w5)","Packed"]].map(l=>'<span><span class="dot" style="background:'+l[0]+'"></span>'+l[1]+'</span>').join("")+'</div>';
   const sk=S.calSel||todayKey,sy=Math.floor(sk/10000),sm=Math.floor(sk/100)%100,sd=sk%100,cr=crowdFor(sy,sm,sd),di=dayIndex({y:sy,m:sm,d:sd}),P=Core.popDay24?Core.popDay24(di):null;
-  const hrs=RES.parks.map(p=>{const h=hoursFor(p,sy,sm,sd);return '<div class="dhr"><span class="dot" style="background:'+(p.id==="lands"?"var(--earth)":"var(--brand)")+'"></span><b>'+esc(p.name)+'</b><span><b>'+fmtShort(h.open)+' to '+fmtShort(h.close%24||24).replace("12 AM","midnight")+'</b><small>'+(h.ee?'Early entry '+fmtShort(h.ee):h.note==="late"?'Open late tonight':'No early entry')+'</small></span></div>'}).join("");
-  g+='<div class="daycard"><div class="dtop"><h3>'+(sk===todayKey?'Today':DOW[dowOf(sy,sm,sd)])+', '+MON[sm-1]+' '+sd+'</h3><span class="dscore" style="--cc:'+cr.color+'"><b>'+cr.score.toFixed(1)+'</b><small>'+cr.label+'</small></span></div><p class="dwhy">'+esc(cr.reason)+'</p>'+hrs;
-  if(P){const L=P.parkIn.lands,B=P.parkIn.beta;let pk=0,ps=0;for(let s=0;s<96;s++){const v=L[s]+B[s];if(v>pk){pk=v;ps=s}}
+  const dow=dowOf(sy,sm,sd),tags=dayTags(sy,sm,sd,cr,di),isTd=sk===todayKey;
+  const pk=RES.parks.map(p=>{const h=hoursFor(p,sy,sm,sd),col=p.id==="lands"?"var(--earth)":"var(--brand)",cl=h.close>=24?"midnight":fmtShort(h.close);
+    const sub=h.closed?(h.closure==="hurricane"?"Hotels stay open":esc(h.why||"Closed today")):h.gap?esc(h.why):h.early?"Closing early · "+esc((h.why||"weather").replace(/^Closing early (for )?/i,"").replace(/^the /,"")):h.late?esc(h.why||"Opening late"):h.ee?"Early entry "+fmtShort(h.ee):h.note==="late"?"Open late tonight":"No early entry";
+    return '<div class="dpk'+(h.closed||h.early||h.late||h.gap?' warn':'')+'" style="--pc:'+col+'"><span class="dpk-n"><i></i>'+esc(p.name.replace("Elemental ",""))+'</span><b>'+(h.closed?'Closed':fmtShort(h.open)+' – '+cl)+'</b><small>'+sub+'</small></div>'}).join("");
+  const allShut=RES.parks.every(p=>hoursFor(p,sy,sm,sd).closed);
+  g+='<section class="dcard'+(S.calMore?' open':'')+'" style="--cc:'+(allShut?'var(--muted)':cr.color)+'"><div class="dc-top"><div><small>'+(isTd?'Today':sk<todayKey?'Past day':'Forecast')+'</small><h3>'+DOW[dow]+', '+MON[sm-1]+' '+sd+'</h3></div><span class="dscore">'+(allShut?'<b>–</b><small>Closed</small>':'<b>'+cr.score.toFixed(1)+'</b><small>'+cr.label+'</small>')+'</span></div>'+
+    '<div class="dtags">'+tags.map(t=>'<span class="dtag'+(t[1]?' '+t[1]:'')+'">'+esc(t[0])+'</span>').join("")+'</div><div class="dparks">'+pk+'</div>';
+  if(P){const L=P.parkIn.lands,B=P.parkIn.beta;let pk2=0,ps=0;for(let s=0;s<96;s++){const v=L[s]+B[s];if(v>pk2){pk2=v;ps=s}}
     let lw=null;for(const id in P.wait){const w=P.wait[id];for(let s=36;s<92;s++)if(w[s]!=null&&(!lw||w[s]>lw.w))lw={id,w:w[s],s}}const lr=lw&&D.rides.find(r=>r.id===lw.id);
     const fw=P.fw,zs=fw?Math.round(fw.start*4):0,watch=fw?P.zones.reduce((a,z)=>a+(z[zs]||0),0):0;
-    g+='<div class="dstats">'+[["Lands today",fmtK(P.parkDay.lands)+' guests'],["BETA today",fmtK(P.parkDay.beta)+' guests'],["Busiest moment",fmtK(pk)+' in the parks at '+fmtShort(ps/4)],["In the hotels",fmtK(P.hotelPeople)+' guests<small class="dsub">'+P.hotelBooked.toLocaleString()+' of '+P.hotelRooms.toLocaleString()+' rooms booked × '+P.partySize+' people a room</small>'],
-      lr?["Longest line",esc(lr.name)+' · '+lw.w+' min around '+fmtShort(lw.s/4)]:null,["Elements Unite",fw?fmtShort(fw.start)+' · about '+fmtK(watch)+' watching':P.fwCancel?'Canceled tonight':'Not tonight']].filter(Boolean).map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join("")+'</div>'}
-  g+='</div>';
-  if(P){const isToday=sk===todayKey,ls=liveSlot(c),def=isToday?ls:56;
+    const peak=k=>{const a=P.series[k]||[];let v=0,at=0;for(let s=24;s<96;s++)if((a[s]||0)>v){v=a[s];at=s}return {v,at}},hb=peak("harbor"),cp=peak("celestial");
+    const W=Core.wxDay(di),day=W.slice(32,84),hi=Math.max(...day.map(w=>w.temp)),lo=Math.min(...W.slice(16,40).map(w=>w.temp)),rainH=W.slice(36,88).filter(w=>w.rain>=1).length/4;
+    const ss=Core.sunsetOf(hoursFor(RES.parks[0],sy,sm,sd));
+    const st=[["Lands today",fmtK(P.parkDay.lands)+' guests'],["BETA today",fmtK(P.parkDay.beta)+' guests'],["Busiest moment",fmtK(pk2)+' in the parks',pk2?'around '+fmtShort(ps/4):''],
+      ["Longest line",lr?esc(lr.name):'None',lr?lw.w+' min around '+fmtShort(lw.s/4):''],["Elements Unite",fw?fmtShort(fw.start):P.fwCancel?'Canceled':'Not tonight',fw?'about '+fmtK(watch)+' watching':''],
+      ["In the hotels",fmtK(P.hotelPeople)+' guests',P.hotelBooked.toLocaleString()+' of '+P.hotelRooms.toLocaleString()+' rooms booked'],
+      ["Harbor at its busiest",hb.v?fmtK(hb.v)+' people':'Closed',hb.v?'around '+fmtShort(hb.at/4):''],["Celestial Park peak",cp.v?fmtK(cp.v)+' people':'Closed',cp.v?'around '+fmtShort(cp.at/4):''],
+      ["Weather",hi+'° / '+lo+'°',rainH?'About '+(rainH>=1?Math.round(rainH)+' hr':Math.round(rainH*60)+' min')+' of rain':'Dry all day'],["Sunset",fmtShort(Math.round(ss*12)/12),'']];
+    g+='<div class="dmore"><div class="dstats2">'+st.map((x,i)=>'<div style="--i:'+i+'"><small>'+x[0]+'</small><b>'+x[1]+'</b>'+(x[2]?'<span>'+x[2]+'</span>':'')+'</div>').join("")+'</div></div>'+
+      '<button class="dmorebtn press" data-act="calmore"><span>'+(S.calMore?'Show less':'Show more')+'</span>'+I.next+'</button>'}
+  g+='</section>';
+  if(P){const isToday=isTd,ls=liveSlot(c),def=isToday?ls:56;
     if(!S.scrub||S.scrub.k!==sk)S.scrub={k:sk,s:def,user:false};if(isToday&&!S.scrub.user)S.scrub.s=ls;
     const live=isToday&&!S.scrub.user,s=S.scrub.s,n=nowPanel(P,s),mode=live?"live":"scrub";
     g+='<section class="doing'+(live?' live':'')+'" style="--dc:'+n.col+'"><div class="dhead" data-mode="'+mode+'">'+headHtml(n,mode,c)+'</div>'+
-      '<div class="dwalkers">'+walkers(n.walk)+'</div>'+
-      '<div class="pbar dbar">'+n.bar+'</div><div class="pacts dleg">'+n.legend+'</div>'+
-      (isToday?'':'')+crowdChart(P,s,isToday?ls:null)+tlHtml(s,live,isToday,ls)+(isToday&&ls<95?'<p class="tl-lock">Later today isn\'t shown yet. It depends on the weather and everything else, and fills in every 15 minutes.</p>':'')+'</section>'}
+      '<div class="dchart">'+crowdChart(P,s,isToday?ls:null)+(isToday?'<button class="golive press'+(live?' on':'')+'" data-live="1"><span class="lvdot"></span>'+(live?'Live':'Back to live')+'</button>':'')+'</div>'+tlHtml(s,live,isToday,ls)+
+      '<div class="dsub"><h4>Where everyone is</h4><div class="dleg">'+n.legend+'</div></div>'+
+      '<div class="dsub dins-w"><h4>Inside the parks</h4><div class="dins">'+n.inside+'</div></div></section>'}
   return g;
 }
+/* What kind of day it is, as short tags: the season or holiday, the weekend, Horror Nights, and any closure or real weather warning */
+function dayTags(y,m,d,cr,di){const out=[],parts=String(cr.reason||"").split(" · "),first=parts[0]||"",dw=dowOf(y,m,d),hl=hoursFor(RES.parks[0],y,m,d);
+  let type;if(/spring break|easter/i.test(cr.reason))type="Spring break season";else if(/christmas|new year|winter break|holiday season|decorations/i.test(cr.reason))type="Holiday season";
+  else if(/summer|independence|july/i.test(cr.reason))type="Summer break";else if(cr.hol)type="Holiday";else if(/quiet/i.test(first))type="Quiet season";else if(/^fall/i.test(first))type="Fall season";else type="Normal park day";
+  out.push([type,"t"]);
+  if(cr.hol&&first&&first.toLowerCase()!==type.toLowerCase())out.push([first,""]);
+  parts.slice(1).forEach(x=>{if(/fridays/i.test(x))out.push(["Busiest day of the week",""]);else if(x&&!out.some(o=>o[0]===x))out.push([x,""])});
+  if((dw===0||dw===6)&&!cr.hol)out.push(["Weekend",""]);
+  if(hl.horror)out.push(["Horror Nights",""]);
+  if(hl.why)out.push([hl.why,"bad"]);
+  const al=(Core.alertsFor?Core.alertsFor(di):[]).filter(x=>/hurricane|tropical storm|flood warning|flood watch/i.test(x.event));
+  [...new Set(al.map(x=>x.event))].forEach(e=>out.push([e,"warn"]));
+  return out}
+
 function scrubTo(s,fromLive){const sk=S.scrub&&S.scrub.k;if(!sk)return;const sy=Math.floor(sk/10000),sm=Math.floor(sk/100)%100,sd=sk%100,P=Core.popDay24(dayIndex({y:sy,m:sm,d:sd}));if(!P)return;
   const c=C(),isToday=sk===c.key,ls=liveSlot(c);
   let live=false;if(isToday&&(fromLive||s>=ls||Math.abs(s-ls)<=LIVE_PULL)){s=ls;live=true}           // the live magnet; you can't go past right now
@@ -1856,8 +1950,7 @@ function scrubTo(s,fromLive){const sk=S.scrub&&S.scrub.k;if(!sk)return;const sy=
   const ic=hd.querySelector(".dicon");
   if(ic.dataset.k!==n.k){hd.dataset.mode=mode;hd.innerHTML=headHtml(n,mode,c);hd.querySelector(".dtxt").classList.add("swap")}
   else{hd.dataset.mode=mode;hd.querySelector("small").textContent=live?"Right now, most people are":"Most people are";hd.querySelector(".dline").textContent=n.line}
-  sec.querySelector(".dbar").innerHTML=n.bar;sec.querySelector(".dleg").innerHTML=n.legend;
-  sec.querySelectorAll(".dwalkers i").forEach((w,i)=>w.hidden=i>=n.walk);
+  sec.querySelector(".dleg").innerHTML=n.legend;sec.querySelector(".dins").innerHTML=n.inside;
   const tl=sec.querySelector(".tline"),pct=(s/95*100).toFixed(2)+"%",sc=sec.querySelector("#scrub");
   tl.style.setProperty("--p",pct);tl.classList.toggle("islive",live);if(+sc.value!==s)sc.value=s;sc.setAttribute("aria-valuetext",(live?"Live, ":"")+slotLabel(s));
   tl.querySelector(".tl-time").textContent=live?"Live":slotLabel(s);
@@ -1879,18 +1972,21 @@ function wxWhy(r,why){
   if(why==="Standing water")return "Its magnetic track runs fine in light rain, but once puddles form (after steady light rain or any heavier rain) it's weather delayed. It reopens "+r.puddle+" minutes after the last rainfall.";
   if(why==="Rain in the area")return "Its magnetic ride system can't run within "+r.rainHold+" minutes of any rain. It reopens once it's been dry for "+r.rainHold+" minutes.";
   if(why==="High winds")return r.windNote||"Gusts went over this ride's "+r.wind+" mph limit. It reopens once the wind has stayed under the limit for "+(r.windHold||15)+" minutes.";
+  if(why==="Freezing temperatures")return "After 6 hours or more below freezing (overnight counts too), Skyspinner's gears can freeze, so it stays closed until it has been above 32°F for 2 hours in a row.";
   if(why==="Cold temperatures")return "This ride runs at "+r.minTemp+"°F and up"+(r.seasonal==="water"?". Water rides close below that so guests don't get soaked in the cold.":", the manufacturer's cold-weather limit. In the cold, trains can stall on the track.")+" It reopens once it warms up.";
   return (r.rainMax===0?"This ride can't run in any rain.":r.rainMax===1?"This ride runs in light rain but not in steady or heavy rain.":"This ride runs in rain but not in heavy rain.")+" Once the rain eases, crews dry it off and do "+(r.rainClear||15)+" minutes of test runs before reopening.";
 }
 function wxBack(K,r,c){const b=K.wxReopen(r,K.dayIndex(c),c.h);return b?" If the weather cooperates, it should be back around "+fmtShort(Math.ceil(b*4)/4)+".":""}
 /* A plain summary of the ride's weather limits for its detail sheet */
-function wxRules(r){if(!r.outdoor)return "Indoors · runs in any weather";const p=[];
+function wxRules(r){if(r.freeze)return "Mostly enclosed · runs in any rain and lightning · closes for tornado warnings, gusts over "+r.wind+" mph, or after 6+ hours below freezing (until 2 hours above 32°F)";
+  if(!r.outdoor)return "Indoors · runs in any weather";const p=[];
   p.push(r.puddle?"Light rain OK; puddles close it until "+r.puddle+" min after the rain":r.rainHold?"No rain within "+r.rainHold+" min":r.rainMax===0?"No rain":r.rainMax===1?"Light rain only":r.rainMax===2?"Rain OK, not heavy":"Any rain");
   p.push("Lightning: "+(r.ltHold||30)+" min after last strike");
   if(r.wind)p.push("Gusts under "+r.wind+" mph");if(r.minTemp)p.push(r.minTemp+"°F and up");return p.join(" · ")}
 function sheetRide(r,c){
   const s=statusOf(r,c),a=areaOf(r),park=parkOf(r);
   let wt,note="";
+  const th=r.theaters&&s.st==="open"?Core.theatersAt(r,dayIndex(c),c.h):null,thNote=!th?"":th.down.length?'<div class="note" style="--wc:var(--w3)"><b>'+(th.down.length>1?th.down.length+" theaters are down":"Theater "+th.down[0].th+" is down")+'</b>'+esc(th.down[0].sc.text)+' The other '+(th.up===1?'theater is':th.up+' theaters are')+' still flying, so the line moves a little slower than usual.</div>':th.two?'<div class="note" style="--wc:var(--faint)"><b>Running 2 of 3 theaters today</b>It\'s one of the quietest days of the year, so the crew is running one theater fewer. The line moves a little slower than usual.</div>':"";
   if(s.st==="open")wt='<div class="wt" style="--wc:'+waitColor(s.wait)+'"><b class="num">'+s.wait+'</b><small>'+(s.ee?"min · early entry":"min wait")+'</small></div>';
   else if(s.st==="delayed"||s.st==="weather"){wt='<div class="wt txt" style="--wc:var(--w3)"><b>'+(s.st==="weather"?"Weather":"Delayed")+'</b><span class="sw num" data-since="'+s.since+'">'+minsSince(s.since)+'</span></div>';
     note=s.st==="weather"?'<div class="note" style="--wc:var(--w3)"><b>'+esc(s.why)+'</b>'+esc(wxWhy(r,s.why)+wxBack(Core,r,c))+'</div>':'<div class="note" style="--wc:var(--w3)"><b>'+esc(s.s.name)+'</b>'+esc(s.s.text)+'</div>'}
@@ -1901,7 +1997,7 @@ function sheetRide(r,c){
   else wt='<div class="wt txt" style="--wc:var(--faint)"><b>'+esc(s.label)+'</b><small>'+esc(s.note||"")+'</small></div>';
   const fav=S.favs.has(r.id);
   return banner(r,areaScene(r))+'<div class="sb gut"><div class="sland"><span class="dot" style="background:'+cvar(a.color)+'"></span>'+esc(r.land)+' · '+esc(a.name)+'</div>'+
-   '<div class="stitle"><h2 style="'+fontCss(r.font)+'">'+esc(r.name)+'</h2>'+wt+'</div>'+note+
+   '<div class="stitle"><h2 style="'+fontCss(r.font)+'">'+esc(r.name)+'</h2>'+wt+'</div>'+note+thNote+
    '<div class="desc">'+r.desc.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>'+
    '<div class="tiles">'+tile("Thrill",starsHTML(r.thr))+tile("Family",starsHTML(r.fam))+tile("Early entry",park.earlyEntry&&r.ee&&r.area!=="fire"?"Eligible":"Not eligible")+tile("Height",esc(r.height))+tile("Duration",esc(r.duration))+tile("Opened","Since "+esc(r.opened)+(r.reopened?" · reopened "+esc(r.reopened):""))+(r.rph?tile("Capacity",(()=>{const P=Core.popDay(Core.dayIndex(c)),now=P&&P.rph[r.id];return (now||r.rph[1]).toLocaleString()+" riders/hr today · up to "+r.rph[0].toLocaleString()})(),1):"")+tile("Ride type",esc(r.type),1)+tile("Ride system",esc(r.system),1)+tile("Weather limits",esc(wxRules(r)),1)+refurbTile(r,c)+'</div>'+
    '<button class="favb press'+(fav?" on":"")+'" data-fav="'+r.id+'">'+I.star+(fav?"Saved to favorites":"Add to favorites")+'</button></div>';
@@ -2072,6 +2168,7 @@ document.addEventListener("click",e=>{
   if(d.cal){let {y,m}=S.calM;m+=+d.cal;if(m<1){m=12;y--}if(m>12){m=1;y++}const mi=y*12+m-1;if(mi<CAL_MIN||mi>calMax(C()))return;S.calM={y,m};S.calSel=null;S.scrub=null;render();return}
   if(d.day){S.calSel=+d.day;S.scrub=null;render();return}
   if(d.live){scrubTo(0,true);return}
+  if(d.act==="calmore"){S.calMore=!S.calMore;const cd=$(".dcard");if(cd){cd.classList.toggle("open",S.calMore);const sp=cd.querySelector(".dmorebtn span");if(sp)sp.textContent=S.calMore?"Show less":"Show more"}return}
 });
 scrim.addEventListener("click",closeSheet);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.sheet)closeSheet()});
