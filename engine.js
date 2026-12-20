@@ -956,7 +956,8 @@ function diningStatus(r,c){
 function hotelOccupancy(ht,c){ // tonight
   if(ht.closed)return null;
   const cr=crowdFor(c.y,c.m,c.d),dow=dowOf(c.y,c.m,c.d);
-  let o=interp([[1,.58],[3,.7],[5,.81],[7,.88],[8,.91],[9,.94],[10,.975]],cr.score)+({Value:.02,Moderate:0,Deluxe:-.03}[ht.tier]||0)+(ht.occAdj||0);
+  // about 3.5 points busier than before, to match real Orlando resort hotels (Disney's run about 87% full, Universal's 95%+ in summer and sold out over New Year's)
+  let o=interp([[1,.615],[3,.735],[5,.845],[7,.915],[8,.945],[9,.975],[10,1.01]],cr.score)+({Value:.02,Moderate:0,Deluxe:-.03}[ht.tier]||0)+(ht.occAdj||0);
   if(ht.id==="gearline"&&c.m>=6&&c.m<=8)o+=.05;                         // Elemental Explorers Camp season
   if(dow===5||dow===6)o+=.03;
   o=Math.min(1,Math.max(.4,o+(rnd("occ|"+ht.id+"|"+(c.y*10000+c.m*100+c.d))-.5)*.04));

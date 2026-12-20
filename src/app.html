@@ -926,6 +926,46 @@ section .sh button{color:var(--sc2,var(--brand))}
 .tline+.dsub{border-top:0;padding-top:2px}
 .dstats2>div,.dpk{box-shadow:inset 0 0 0 1px var(--line)}
 .dcard .dscore small{white-space:nowrap}
+
+/* Home v2: app-like layout */
+.home2 .hm-head{padding:18px 0 4px}
+.hm-head small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.hm-head h2{margin:2px 0 0;font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.home2 .hchips{margin-top:12px}
+.hm-parks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.hm-parks.one{grid-template-columns:minmax(0,1fr)}
+.hm-pk{display:grid;gap:2px;align-content:start;text-align:left;padding:12px 14px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.hm-pk-n{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-pk-n i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--pc)}
+.hm-pk b{font-size:18px;letter-spacing:-.01em;margin-top:4px;white-space:nowrap}
+.hm-pk-s{font-size:12.5px;font-weight:700}
+.hm-pk small{font-size:12px;color:var(--muted)}
+.home2 section .sh h3::before{display:none}
+.home2 .sh{margin:28px 0 12px}
+.pkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pk{position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;text-align:left;background:var(--bg2);color:#fff;isolation:isolate}
+.pk-a{position:absolute;inset:0;z-index:-2}
+.pk-a>img,.pk-a>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pk::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,14,30,0) 38%,rgba(5,14,30,.78) 100%)}
+.pk-w{position:absolute;top:10px;right:10px;display:grid;justify-items:center;min-width:46px;padding:6px 8px 5px;border-radius:14px;background:rgba(255,255,255,.95);color:#0b1a2e;line-height:1}
+.pk-w b{font:800 20px/1 "Sofia Sans Condensed",system-ui,sans-serif}
+.pk-w small{font-size:10px;font-weight:700;color:#475569;margin-top:2px}
+.pk-tag{justify-self:start;margin-bottom:5px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:rgba(15,118,110,.95);color:#fff;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-t{position:absolute;left:12px;right:12px;bottom:11px;display:grid;gap:1px}
+.pk-t b{font-size:15.5px;line-height:1.2;text-shadow:0 1px 6px rgba(0,0,0,.35);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pk-t small{font-size:12px;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.td-rail{gap:10px;align-items:start}
+.td{flex:none;width:156px;scroll-snap-align:start;text-align:left}
+.td-a{display:block;position:relative;height:110px;border-radius:18px;overflow:hidden;background:var(--bg2)}
+.td-a>img,.td-a>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.td-b{display:grid;gap:1px;padding:8px 2px 0}
+.td-b b{font-size:14.5px;line-height:1.25}
+.td-b small{font-size:12.5px;color:var(--muted);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rail.sm .hc{width:min(56vw,210px)}
+.rail.sm .hca{height:108px}
+.rail.sm .hca .ttl{font-size:18px}
+.home2 .qlinks{margin-top:28px;gap:10px}
+.home2 .ql{border-radius:18px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1220,6 +1260,17 @@ function picksSec(list,attr,th){if(!list.length)return "";
 /* Today's park hours card for the home pages */
 function hoursCard(rows){return '<div class="phours"><div class="phh">Today\'s park hours</div>'+rows.map(x=>'<div class="phr"><span class="dot'+(x.live?" live":"")+'" style="background:'+x.col+'"></span><b>'+esc(x.name)+'</b><span class="pht">'+x.t+(x.tag?'<i>'+x.tag+'</i>':'')+'</span></div>').join("")+'</div>'}
 function parkHoursRow(park,h,st){return {name:park.name,col:st[1],live:st[1]==="var(--w1)",t:(h.ee?"Early entry "+fmtShort(h.ee)+" · ":"")+fmtShort(h.open)+" to "+fmtShort(h.close%24||24).replace("12 AM","midnight"),tag:h.note==="late"?"Open late":""}}
+/* ── Home (both resorts): a cleaner, app-like layout ───────────────── */
+function homeHead(greet,y,m,d,chips){return '<div class="hm-head"><small>'+DOW[dowOf(y,m,d)]+', '+MON[m-1]+' '+d+'</small><h2>'+greet+'</h2><div class="hchips">'+chips+'</div></div>'}
+function parkTiles(list){return '<div class="hm-parks'+(list.length===1?' one':'')+'">'+list.map(p=>'<button class="hm-pk press" '+p.attr+' style="--pc:'+p.col+'"><span class="hm-pk-n"><i></i>'+esc(p.name)+'</span><b>'+p.hours+'</b><span class="hm-pk-s" style="color:'+p.stc+'">'+esc(p.st)+'</span>'+(p.sub?'<small>'+p.sub+'</small>':'')+'</button>').join("")+'</div>'}
+function picksGrid(list,attr,art){if(!list.length)return "";
+  return '<section class="hm-sec"><div class="sh"><h3>Good picks right now</h3></div><div class="pkgrid">'+list.map(x=>'<button class="pk press" '+attr+'="'+x.r.id+'"><span class="pk-a">'+art(x.r)+'</span>'+
+    '<span class="pk-w"><b style="color:'+waitColor(x.s.wait)+'">'+x.s.wait+'</b><small>min</small></span>'+
+    '<span class="pk-t">'+(x.s.wait<=x.r.w5*.65?'<span class="pk-tag">Shorter than usual</span>':'')+'<b>'+esc(x.r.name)+'</b><small>'+esc(x.r.land||"")+'</small></span></button>').join("")+'</div></section>'}
+function todoRail(items){return '<section class="hm-sec"><div class="sh"><h3>Things to do</h3></div><div class="rail td-rail">'+items.map(t=>'<button class="td press" '+t.attr+'><span class="td-a">'+t.art+'</span><span class="td-b"><b>'+esc(t.name)+'</b><small>'+t.line+'</small></span></button>').join("")+'</div></section>'}
+const jaxArt=r=>r.img?'<img src="'+r.img+'" alt="" loading="lazy">':scene(areaScene(r));
+function golfScene(){return '<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="gsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc6f0"/><stop offset="1" stop-color="#e9f4fb"/></linearGradient></defs><rect width="400" height="200" fill="url(#gsk)"/><path d="M0 120q90-30 200-10t200-14v104H0z" fill="#6fa35a"/><path d="M0 150q120-26 250-6t150-6v62H0z" fill="#4f8a43"/><ellipse cx="250" cy="150" rx="70" ry="16" fill="#8cc46f"/><rect x="262" y="96" width="2.5" height="54" fill="#f8fafc"/><path d="M264.5 96l26 9-26 9z" fill="#dc2626"/><circle cx="250" cy="152" r="4" fill="#1f3d1a"/>'+[[40,118,26],[80,112,20],[352,108,24],[380,116,18]].map(([x,y,r])=>'<circle cx="'+x+'" cy="'+(y-r*.5)+'" r="'+r+'" fill="#2f6b34"/><circle cx="'+(x-r*.3)+'" cy="'+(y-r*.8)+'" r="'+(r*.5)+'" fill="#3f8443"/>').join("")+'</svg>'}
+function orbitArt(){return '<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="200" fill="#0e9f8e"/><circle cx="330" cy="40" r="80" fill="#14b8a6" opacity=".5"/><path d="M-10 150Q200 90 410 140" stroke="#e6fffb" stroke-width="10" fill="none" opacity=".9"/><path d="M-10 150Q200 90 410 140" stroke="#0f766e" stroke-width="3" fill="none" stroke-dasharray="2 14"/><g transform="translate(150 96) rotate(-9)"><rect width="120" height="34" rx="17" fill="#fff"/><rect x="14" y="8" width="18" height="12" rx="4" fill="#0f766e"/><rect x="40" y="8" width="18" height="12" rx="4" fill="#0f766e"/><rect x="66" y="8" width="18" height="12" rx="4" fill="#0f766e"/><rect x="92" y="8" width="16" height="12" rx="4" fill="#0f766e"/></g></svg>'}
 function hubView(c){
   const cr=crowdFor(c.y,c.m,c.d),L=RES.parks[0],B=RES.parks[1],[ls,lc]=parkStatus(L,c),hl=hoursFor(L,c.y,c.m,c.d),w=wxNow(c);
   const greet=c.H<5||c.H>=17?"Good evening":c.H<12?"Good morning":"Good afternoon",late=c.h>=hl.close;
@@ -1229,19 +1280,26 @@ function hubView(c){
   const shows=D.shows.map(x=>({x,n:showNext(x,c)}));
   const dine=D.dining.filter(r=>r.park!=="harbor"&&r.kind!=="snack").map(r=>({r,d:Core.diningStatus(r,c)})).sort((x,y)=>(y.d.st==="open")-(x.d.st==="open")||(y.r.hot||1)-(x.r.hot||1)).slice(0,10),hcount=D.dining.filter(r=>r.park==="harbor").length;
   const ents=D.districts.filter(d=>!d.seasonal||hhnSeason(c));
-  return '<div class="stag"><div class="hello"><h2>'+greet+'</h2><div class="sub">'+(late?"The parks are closed for the night. Here's what's still going on at Elemental Jacksonville.":"There's a lot for you to do today at Elemental Jacksonville.")+'</div>'+
-    '<div class="hchips"><button class="chip press" data-act="wx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+cr.color+'"></span>'+cr.label+'</span>'+alertChip(Core,c,"wx")+'</div>'+hoursCard(RES.parks.map(p=>parkHoursRow(p,hoursFor(p,c.y,c.m,c.d),parkStatus(p,c))))+'</div>'+(parksClosedNow(c)?closedSec(c):picksSec(goodPicks(Core,D.rides,c),"data-ride",thumb))+
-    '<section class="sec-shows">'+sh("Shows","shows")+'<div class="rail">'+shows.map(({x,n})=>'<button class="hc press" data-show="'+x.id+'">'+cardArt(x,areaScene(x),n.tag)+'<span class="hcb"><b>'+esc(x.land)+'</b><span>'+x.length+' min'+(n.line?' · '+esc(n.line):'')+'</span></span></button>').join("")+'</div></section>'+
+  const chips='<button class="chip press" data-act="wx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+cr.color+'"></span>'+cr.label+'</span>'+alertChip(Core,c,"wx");
+  const tiles=RES.parks.map(p=>{const h=hoursFor(p,c.y,c.m,c.d),st=parkStatus(p,c);return {name:p.name,col:p.id==="lands"?"var(--earth)":"var(--brand)",attr:'data-park-open="'+p.id+'"',
+    hours:h.closed?"Closed":fmtShort(h.open)+' – '+(h.close>=24?"midnight":fmtShort(h.close)),st:st[0],stc:st[1]==="var(--faint)"?"var(--muted)":st[1],sub:h.closed?"":h.ee?"Early entry "+fmtShort(h.ee):h.note==="late"?"Open late tonight":""}});
+  const CH=Core.celestialHours(c),cpOpen=c.h>=CH.open&&c.h<CH.close,hh=Core.harborHours(c),hbOpen=(c.h>=hh.open&&c.h<hh.close)||c.h<hh.close-24;
+  const shortest=open.length?Math.min(...open.map(x=>x.s.wait)):null,topImg=(open.find(x=>x.r.img&&x.r.id==='mountain-ranger-rescue')||open.find(x=>x.r.img&&x.r.id!=='flyin-europe')||{}).r,nshow=shows.map(x=>x.n).find(n=>!/Done|Dark/.test(n.tag))||null,showImg=D.shows.find(x=>x.img);
+  const todo=[{attr:'data-to="waits"',art:topImg?jaxArt(topImg):scene("earth"),name:"Rides",line:open.length?open.length+' open · shortest '+shortest+' min':(()=>{const o=RES.parks.map(p=>hoursFor(p,c.y,c.m,c.d)).filter(h=>!h.closed&&c.h<h.open);return o.length?'Opens '+fmtShort(Math.min(...o.map(h=>h.open))):'Closed for the night'})()},
+    {attr:'data-to-celestial="1"',art:celestialScene(),name:"Celestial Park",line:cpOpen?'Open until '+fmtShort(CH.close):CH.close<=CH.open?'Closed today':'Opens '+fmtShort(CH.open)},
+    {attr:'data-to-harbor="1"',art:harborScene(),name:"Elemental Harbor",line:hbOpen?'Open until '+fmtShort(hh.close%24||24).replace("12 AM","midnight"):'Opens '+fmtShort(hh.open)},
+    {attr:'data-to="shows"',art:showImg?'<img src="'+showImg.img+'" alt="" loading="lazy">':scene("earth"),name:"Shows",line:nshow?nshow.tag.replace(/<[^>]+>/g,""):"Done for today"},
+    {attr:'data-dist="vallee"',art:golfScene(),name:"Vallée Reserve",line:"Golf and The Range"}];
+  if(ents.some(d=>d.seasonal))todo.push({attr:'data-dist="'+ents.find(d=>d.seasonal).id+'"',art:scene("fire"),name:"Horror Nights",line:hl.horror?"Tonight":"This season"});
+  return '<div class="stag home2">'+homeHead(greet,c.y,c.m,c.d,chips)+parkTiles(tiles)+(parksClosedNow(c)?closedSec(c):picksGrid(goodPicks(Core,D.rides,c,4),"data-ride",jaxArt))+todoRail(todo)+
     '<section class="sec-dining">'+sh("Dining","dining")+'<div class="rail">'+dine.map(({r,d})=>'<button class="hc press" data-dine="'+r.id+'">'+cardArt(r,r.scene||areaScene(r),dineTag(d))+'<span class="hcb"><b>'+esc(r.cuisine)+'</b><span>'+r.price+' · '+(r.service==="host"?"Seated by a host":"Scan to order")+'</span></span></button>').join("")+
       '<button class="hc more press" data-to-harbor="1"><span class="hca">'+harborScene()+'<span class="ttl" style="font-family:Josefin Sans,system-ui,sans-serif;font-weight:600">Elemental Harbor</span></span><span class="hcb"><b>'+hcount+' more places to eat</b><span>Hard Rock Cafe, Nobu, Starbucks and more</span></span></button></div></section>'+
+    '<section class="sec-shows">'+sh("Shows","shows")+'<div class="rail sm">'+shows.map(({x,n})=>'<button class="hc press" data-show="'+x.id+'">'+cardArt(x,areaScene(x),n.tag)+'<span class="hcb"><b>'+esc(x.land)+'</b><span>'+x.length+' min'+(n.line?' · '+esc(n.line):'')+'</span></span></button>').join("")+'</div></section>'+
     '<div class="qlinks">'+
-
+      '<button class="ql press" data-to="hotels">'+NAVSVG("hotels")+'Hotels<small>'+avg+'% booked tonight</small></button>'+
+      '<button class="ql press" data-to="crowds">'+NAVSVG("crowds")+'Crowd Calendar<small>'+cr.label+' today</small></button>'+
+      '<button class="ql press" data-act="wx">'+NAVSVG("laweather")+'Weather<small>'+w.temp+'° · '+esc(w.cond.replace(" night",""))+'</small></button>'+
       '<button class="ql press" data-to-harbor="1">'+NAVSVG("dining")+'Elemental Harbor<small>Free to visit</small></button>'+
-      '<button class="ql press" data-to-celestial="1">'+NAVSVG("shows")+'Celestial Park<small>'+(c.h>=Core.celestialHours(c).open&&c.h<Core.celestialHours(c).close?'Open until '+fmtShort(Core.celestialHours(c).close):'Opens '+fmtShort(Core.celestialHours(c).open))+'</small></button>'+
-      (ents.some(d=>d.seasonal)?'<button class="ql press" data-dist="'+ents.find(d=>d.seasonal).id+'">'+NAVSVG("shows")+'Horror Nights<small>'+(hl.horror?"Tonight":"This season")+'</small></button>':'')+
-      '<button class="ql press" data-to="hotels">'+NAVSVG("hotels")+'Hotels<small>'+avg+'% booked</small></button>'+
-      '<button class="ql press" data-to="crowds">'+NAVSVG("crowds")+'Crowds<small>'+cr.label+'</small></button>'+
-      (ents.some(d=>d.seasonal)?'':'<button class="ql press" data-act="wx">'+NAVSVG("laweather")+'Weather<small>'+w.temp+'° · '+esc(w.cond.replace(" night",""))+'</small></button>')+
     '</div></div>';
 }
 const NAVSVG=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+NAVI[k][1]+'</svg>';
@@ -1399,12 +1457,16 @@ function laView(c){
   const L=D.la,lc=LAC.C(),lh=lc.h,greet=lh<5||lh>=17?"Good evening":lh<12?"Good morning":"Good afternoon",w=LAC.wxNow(lc),ps=laStatusLine(lc),ob=orbit(lc);
   const sh=(t,to)=>'<div class="sh"><h3>'+t+'</h3>'+(to?'<button data-to="'+to+'">See all'+I.next+'</button>':'')+'</div>';
   const byW=id=>laRides().filter(r=>r.world===id).map(r=>LAC.statusOf(r,lc)).filter(s=>s.st==="open");
-  return '<div class="stag"><div class="hello"><h2>'+greet+'</h2><div class="sub">There’s a lot to do today at Elemental L.A. It’s '+fmtTime(lh)+' in Los Angeles.</div>'+
-    '<div class="hchips"><button class="chip press" data-act="lawx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+ps.cr.color+'"></span>'+ps.cr.label+'</span>'+alertChip(LAC,LAC.C(),"lawx")+'</div>'+hoursCard([parkHoursRow(LAP(),ps.h,[ps.st,ps.open?"var(--w1)":"var(--faint)"])])+'</div>'+picksSec(goodPicks(LAC,laRides(),lc),"data-lar",laThumb)+
-    '<section class="sec-shows">'+sh("Shows","lashows")+'<div class="rail">'+laShowList().map(x=>laShowCard(x,lc)).join("")+'</div></section>'+
+  const chips='<button class="chip press" data-act="lawx">'+wxIcon(w.cond)+w.temp+'° · '+w.cond.replace(" night","")+'</button><span class="chip"><span class="dot" style="background:'+ps.cr.color+'"></span>'+ps.cr.label+'</span>'+alertChip(LAC,LAC.C(),"lawx");
+  const P=LAP(),tiles=[{name:P.name,col:"#3b82f6",attr:'data-to="universe"',hours:fmtShort(ps.h.open)+' – '+(ps.h.close>=24?"midnight":fmtShort(ps.h.close)),st:ps.st,stc:ps.open?"var(--w1)":"var(--muted)",sub:ps.h.ee&&lh<ps.h.open?"":ps.h.ee?"Early entry "+fmtShort(ps.h.ee):""}];
+  const all=laRides().map(r=>LAC.statusOf(r,lc)).filter(s=>s.st==="open"),wl=id=>{const o=byW(id);return o.length?o.length+' rides open · up to '+Math.max(...o.map(s=>s.wait))+' min':'Rides closed'};
+  const todo=[{attr:'data-to="lawaits"',art:laScene("minecraft"),name:"Rides",line:all.length?all.length+' open · shortest '+Math.min(...all.map(s=>s.wait))+' min':lc.h<ps.h.open?'Opens '+fmtShort(ps.h.open):'Closed for the night'}]
+    .concat(D.la.worlds.map(wd=>({attr:'data-law="'+wd.id+'"',art:laArt(wd),name:wd.name,line:wd.hub?'The free hub · shops, food, indoor skydiving':wl(wd.id)})))
+    .concat([{attr:'data-law="stellar-landing"',art:laScene("celestial"),name:"Stellar Landing",line:"Desert district"},{attr:'data-to="laorbit"',art:orbitArt(),name:ob.M.name,line:ob.open?(ob.delay?"Running a few minutes behind":"Next train in "+orbitMins(ob.stops[0].next[0],lc)):"Trains start at 7 AM"}]);
+  return '<div class="stag home2">'+homeHead(greet,lc.y,lc.m,lc.d,chips)+parkTiles(tiles)+picksGrid(goodPicks(LAC,laRides(),lc,4),"data-lar",r=>laScene(r.world))+todoRail(todo)+
     (()=>{const ds=laDines().map(r=>({r,d:LAC.diningStatus(r,lc)})).sort((a,b)=>(b.d.st==="open")-(a.d.st==="open"));return '<section class="sec-dining">'+sh("Dining","ladining")+'<div class="rail">'+ds.map(x=>laDineCard(x.r,lc)).join("")+'</div></section>'})()+
-    '<button class="orbitcard press" data-to="laorbit"><span class="ob-ic">'+NAVSVG("laorbit")+'</span><span><b>'+esc(ob.M.name)+'</b><small>'+(ob.open?(ob.delay?"Running a few minutes behind":(orbitMins(ob.stops[0].next[0],lc)==="Arriving"?"A train is arriving at Celestial City":"Next train at Celestial City in "+orbitMins(ob.stops[0].next[0],lc))):"Trains start at 7 AM")+'</small></span>'+I.next+'</button>'+
-    '<div class="qlinks"><button class="ql press" data-to="lashops">'+NAVSVG("shop")+'Shops<small>'+D.la.shops.length+' shops</small></button><button class="ql press" data-to="lahotels">'+NAVSVG("lahotels")+'Hotels<small>5 on property</small></button><button class="ql press" data-to="lacrowds">'+NAVSVG("crowds")+'Crowd Calendar<small>Plan your days</small></button><button class="ql press" data-law="stellar-landing">'+NAVSVG("universe")+'Stellar Landing<small>Desert district</small></button></div></div>';
+    '<section class="sec-shows">'+sh("Shows","lashows")+'<div class="rail sm">'+laShowList().map(x=>laShowCard(x,lc)).join("")+'</div></section>'+
+    '<div class="qlinks"><button class="ql press" data-to="lahotels">'+NAVSVG("lahotels")+'Hotels<small>5 on property</small></button><button class="ql press" data-to="lacrowds">'+NAVSVG("crowds")+'Crowd Calendar<small>'+ps.cr.label+' today</small></button><button class="ql press" data-act="lawx">'+NAVSVG("laweather")+'Weather<small>'+w.temp+'° · '+esc(w.cond.replace(" night",""))+'</small></button><button class="ql press" data-to="lashops">'+NAVSVG("shop")+'Shops<small>'+D.la.shops.length+' shops</small></button></div></div>';
 }
 function laShowsView(c){const lc=LAC.C();let out='<div style="height:6px"></div>';
   laShowList().forEach(sh=>{const day=LAC.showDay(sh,lc);let nextDone=false;
