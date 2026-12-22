@@ -955,7 +955,7 @@ function diningStatus(r,c){
 }
 const STAD=JAX&&typeof window!=="undefined"&&window.EA_STADIUM?window.EA_STADIUM:null,stadMap={};
 if(STAD)STAD.events.forEach(e=>{const p=e.d.split("-").map(Number);e.key=p[0]*10000+p[1]*100+p[2];e.di=dayIndex({y:p[0],m:p[1],d:p[2]});(stadMap[e.key]=stadMap[e.key]||[]).push(e);
-  if(e.type==="league"){const A=STAD.teams[e.a],B=STAD.teams[e.b];e.sport=STAD.sports[e.k];e.name=e.title||A.name+" vs. "+B.name;if(!e.desc)e.desc="Field Day "+e.sport.toLowerCase()+": "+A.name+" ("+A.of+") against "+B.name+" ("+B.of+"). It's a real game with a real winner, but the breaks are half the show: dances, crowd challenges, trick plays and whatever the producers cooked up this week."}});
+  if(e.type==="league"){const A=STAD.teams[e.a],B=STAD.teams[e.b];e.sport=e.title?"Flag football, soccer and kickball":STAD.sports[e.k];e.name=e.title||"Field Day "+e.sport;if(A&&B){e.sub=A.name+" vs. "+B.name;if(!e.desc)e.desc=A.name+" plays for "+A.of+", and "+B.name+" plays for "+B.of+"."+(e.k==="kickball"?" It’s kickball on grass, with no dirt and no infield, just bases and a lot of noise.":e.k==="soccer"?" Two fast halves, with music, stunts and crowd games every time play stops.":" No tackling, a lot of trick plays, and a party every time play stops.")}}});
 function stadiumDay(c){return (STAD&&stadMap[c.y*10000+c.m*100+c.d])||[]}
 function stadiumOff(e){const o=fromIndex(e.di),cl=closureFor(o.y,o.m,o.d);if(!cl)return false;const h=hoursFor(RES.parks[0],o.y,o.m,o.d);return !!(h.closed||(h.early&&e.t+e.len>h.close)||(h.gap&&e.t<h.gap[1]&&e.t+e.len>h.gap[0]))}
 function stadiumCrew(c){if(!STAD)return null;const k=c.y+"-"+String(c.m).padStart(2,"0")+"-"+String(c.d).padStart(2,"0");return STAD.blocks.find(b=>k>=b.a&&k<=b.b)||null}

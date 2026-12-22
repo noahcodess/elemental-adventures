@@ -9,12 +9,12 @@ This is the playbook for the scheduled task that keeps the ESPN Stadium schedule
 3. **Is there room?** If big events are already booked with no month empty out to the 9-month line, skip the new research. Just fill the league (step 5) and finish.
 4. **Research new real events.** Aim for 2 to 5 new big ones, spread out, for the open weeks out to the 9-month line. See "What fits" below. Write them to a file and run `node tools/stadium.mjs add new.json`. Adding an event on a Field Day date bumps the game off by itself.
    Add field-crew days around anything that changes the floor: `node tools/stadium.mjs block blocks.json`.
-5. **Fill in Field Day.** `node tools/stadium.mjs league YYYY-MM-DD` with the 9-month line (August 21 at the latest for the 2027 season). It leaves booked days alone. The league season rests in late August and September, after the Cup Final.
+5. **Fill in Field Day.** `node tools/stadium.mjs league YYYY-MM-DD` with the 9-month line (August 12, 2027 is the last regular season day; the tool stops there by itself). It leaves booked days alone. The league season rests in late August and September, after Championship Night.
 6. **Check the rules.** `node tools/stadium.mjs check` must pass. Never commit a schedule that fails.
 7. **Stamp it.** `node tools/stadium.mjs done YYYY-MM-DD` with today's date. This sets the next run.
 8. **Build and test.** `python3 tools/build_site.py`, then `node tools/smoke.mjs`.
 9. **Push.** Commit to `main` with a short message. The website updates in a minute or two.
-10. **Update the artifact.** Slug `6b111853-6dbf-4594-8bfe-cc5723837fbb`. Only `stadium.js` changed, so send only that file, on top of the live version.
+10. **Update the artifact.** Slug `6b111853-6dbf-4594-8bfe-cc5723837fbb`. Send `stadium.js` and any new files in `images/events/`, on top of the live version.
 11. **Notion, only if the lore changed.** New dates do not go in Notion. A new yearly tradition, team or rule does, as one or two lines under ESPN Stadium on the Jacksonville page (`362ce0938bf780b69d91c89dc585f498`). Never open any other Notion page and never use Notion search.
 12. **Add one line to the log** at the bottom of this file, before the commit in step 9.
 
@@ -28,7 +28,7 @@ This is the playbook for the scheduled task that keeps the ESPN Stadium schedule
 - Concerts stay at or under a quarter of the big event days.
 - **Yearly traditions, always booked:** Fourth of July Parade and Fireworks (plus a warm-up on July 3), Team Water vs. Team Fire on the first Sunday of August, Christmas Eve Parade, New Year's Eve Light Show, Memorial Day Tribute, First Responders Night on September 11. New holiday parades and light shows are welcome.
 - **Tournaments:** local lacrosse, football and soccer tournaments play their finals here over 2 or 3 days, every month or two.
-- **Field Day comes last.** It moves for everything else. Aim for 4 or 5 games a month from February to August. Fewer is fine when a month is packed.
+- **Field Day moves for everything else, but plays a lot.** Three sports, all in season at once: flag football, soccer and kickball (on grass, no dirt). Opening Day has all three. About 14 games a month from February to mid August, fewer when a month is packed. The Semifinals and Championship Night close the season.
 - Cool months: weekday 6 PM games plus 1 PM matinees on Thursdays and weekends. The matinees pull people out of the parks at their busiest hours.
 - May to September: evenings only. Afternoons are too hot and that's when lightning hits.
 - Never invent a real event. Every one needs the real name, date, place and a source link, because the app shows them. If a date isn't announced, wait for the next run and leave a lead below.
@@ -55,14 +55,22 @@ Put two dirt or sand events close together when you can, so the grass is only to
 ## An event
 
 ```json
-{"id":"monster-jam-27","d":"2027-03-27","t":17,"len":3,"gates":4.5,"k":"trucks","type":"real","name":"Monster Jam","att":39000,
+{"id":"monster-jam-2","d":"2027-03-27","t":17,"len":3,"gates":4.5,"type":"real","name":"Monster Jam","att":49500,"run":"monster-jam","day":2,"of":2,
+ "art":{"icon":"truck","color":"sunset","pattern":"rays"},
  "desc":"Two or three short, fun sentences.",
  "real":{"name":"...","when":"...","where":"...","url":"https://..."}}
 ```
 
-`t` is the start in 24-hour time (17.5 is 5:30 PM). `len` is hours. `att` is the crowd, 50,000 at most. `k` picks the art: football, classic, flag, states, soccer, womens, miami, kickball, bananas, ultimate, lacrosse, rugby, trucks, moto, horses, concert, band, sky, fireworks, cup, guests, practice, states, and the simple stand-ins parade, lights, tribute, tlax, tfoot, tsoccer. `type` is `real`, `invited`, `original` (Elemental's own) or `league`. Use `invited` for a real star booked for a show that isn't really happening. It needs a `fake` line saying plainly that Elemental made it up, because the website is public. If a real event gets extra made-up days, say so in `real.note`. The page shows the start and end time, so make `len` realistic: soccer about 2 hours, football 3 to 3.5, concerts 3.5 to 4. `free` means free for hotel guests.
+`t` is the start in 24-hour time (17.5 is 5:30 PM). `len` is hours, and the page shows the start and end, so keep it realistic: soccer about 2, football 3 to 3.5, concerts 3.5 to 4. `att` is the crowd, 50,000 at most. `type` is `real`, `invited`, `original` (Elemental's own) or `league`. `free` means free for hotel guests. Use `invited` for a real star booked for a show that isn't really happening: it needs a `fake` line saying plainly that Elemental made it up, because the website is public. If a real event gets extra made-up days, say so in `real.note`.
 
-Every image has words on its screen, so check the art still makes sense for a new event (`football` says Water vs Fire, `classic` says Game Day, `states` says State Finals, `miami` says Orlando and Miami, `fireworks` says Happy 4th, `band` says Finals).
+## Its graphic
+
+**Every event gets its own 2D graphic. No renderings and no people.** The style is a bold flat color, one big pattern and one clean object, with nothing else going on.
+
+- `node tools/graphics.mjs list` shows the icons, colors and patterns. Pick a mix that isn't already used by an event close to it on the calendar.
+- If no icon fits, draw a new one in `tools/graphics.mjs` in the same style: flat shapes around 0,0, one darker shade, simple enough to read at thumbnail size. Never a real logo, mascot, team crest or person.
+- Days in the same `run` share one graphic. Field Day games get theirs automatically.
+- `add` and `league` make the files in `images/events/`. Look at each new one before you commit it, and send the new files to the artifact too.
 
 ## Leads to check
 
@@ -72,7 +80,7 @@ Every image has words on its screen, so check the art still makes sense for a ne
 - SuperMotocross playoffs (Sept 11, 18, 25, 2027): places announced in January
 - Gold Cup (June 17 to July 11, 2027): draw is April 8
 - Hondo Rodeo Fest: three days in Tampa in late February. A great fit for 2028
-- U2 plays Miami August 13 and 14, 2027, the same weekend as the Field Day Cup semifinals
+- U2 plays Miami August 13 and 14, 2027, the same weekend as the Field Day Semifinals
 - Father's Day lacrosse in Palm Coast: 2027 dates not announced
 - Stetson football: 2027 schedule not posted
 
@@ -80,3 +88,4 @@ Every image has words on its screen, so check the art still makes sense for a ne
 
 - 2026-12-21: First schedule. 84 dates through Sept 25, 2027.
 - 2026-12-22: Stadium grew to 50,000. Added parades, light shows, tournaments and 3-night concerts. Field Day dropped to 4 or 5 a month. 92 dates.
+- 2026-12-22: Event renderings replaced with 2D graphics. Field Day is now three sports with one Opening Day and about 14 games a month. 144 dates.

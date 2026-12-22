@@ -1,7 +1,8 @@
-# ESPN Stadium art
+# ESPN Stadium and Sports Resort renderings
 
-**Outside (new design, Dec 2026):** `posters.py` draws the banners and the field, `site3d.py` builds the hotel and the 50,000-seat stadium as one site and renders either view (`python3 site3d.py hotel out.png 40 1400` or `stadium`), and `fin.py` does the final color. It borrows people, palms and cars from `blend.py` (imported as `blend_final`). Needs `pip install bpy opencv-python pillow`.
+`posters.py` and `screens.py` draw the banners, scoreboards and courts. `site4d.py` builds the hotel and the stadium as one site, `around.py` adds the fan zone, lawns, parking and nearby resorts for the stadium picture, and `fin2.py` (stadium) or `fin.py` (hotel) does the final color. `rng_hotel.json` keeps every window, palm and person in the hotel picture in the same place between renders. People, palms, trees and cars come from `blend.py`, imported as `blend_final`. Needs `pip install bpy opencv-python pillow OpenEXR`.
 
-**Inside (old design, to be redone):** `scene.js` is the 3D scene, `shoot.js` with `jobs.py` exports it, `blend.py` ray-traces it and `post.py` does the final color. Every inside picture still shows the old stadium.
+    python3 site4d.py stadium out.png 32 1700    # about 9 minutes on two cores
+    python3 site4d.py hotel out.png 40 1400      # simple lighting, about 4 minutes
 
-Pictures go in `images/` as `stad-<scene>.jpg`. `stad-night.jpg` is the stadium, `espn-resort.jpg` is the hotel.
+`images/stad-night.jpg` is the stadium and `images/espn-resort.jpg` is the hotel. Events use 2D graphics instead (`tools/graphics.mjs`).
