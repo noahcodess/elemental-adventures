@@ -183,7 +183,19 @@ for x in np.arange(-190,36,11): box('warmled',x,BY+16.2,0,.16,.16,.75)
 # streets and paths between the other resorts, so the distance isn't a black field
 for k in range(420):
     t=k/420;c_=[(-700+1300*t,250+26*math.sin(t*9)),(-600+1100*t,560+40*math.sin(t*7)),(330+60*math.sin(t*5),260+900*t),(-520+30*math.sin(t*6),120+900*t)][k%4];box('bulb',c_[0]+R.normal(0,1),c_[1]+R.normal(0,1),5.5,.55,.55,.4)
-for i in range(520):
-    x,y=R.uniform(-760,420),R.uniform(255,760)
-    if ((x+190)/222)**2+((y-205)/58)**2<1: continue
-    treeat(x,y,R.uniform(1.6,2.6),False)
+# woods past the resorts, thick enough to read as a forest, fading into the evening haze (only what this camera can see)
+RS=[(-150,300,95),(30,365,85),(-420,250,105),(210,400,105),(-640,90,95),(-300,470,120),(-820,330,110)];RF=np.random.default_rng(5);nf=0
+cam_=np.array([326.,-176.]);dr=np.array([-283.,145.]);dr/=np.linalg.norm(dr)
+for gx in np.arange(-1500,760,13.):
+    for gy in np.arange(-560,1500,13.):
+        x,y=gx+RF.uniform(-5.5,5.5),gy+RF.uniform(-5.5,5.5);v=np.array([x,y])-cam_;r_=np.linalg.norm(v)
+        if r_>1500 or v@dr<r_*.885: continue
+        if y<230 and x>-345: continue                                   # the stadium, hotel, lake and parking
+        if -190<y<-125 and x<-300: continue                               # the boulevard
+        if y<300 and 150<x<450: continue
+        if ((x+190)/232)**2+((y-205)/68)**2<1: continue
+        if any((x-a_)**2+(y-b_)**2<c_**2 for a_,b_,c_ in RS): continue
+        if math.sin(x*.011+1.3)*math.sin(y*.013)+.25*math.sin(x*.031+y*.027)<-.62: continue   # clearings
+        if r_>900 and RF.random()<.25: continue
+        o=B.obj('t',TR[int(RF.integers(3))]);k=RF.uniform(1.7,2.7);o.matrix_world=Matrix.Translation((x,y,0))@Matrix.Rotation(RF.uniform(0,6.28),4,'Z')@Matrix.Diagonal((k*1.15,k*1.15,k,1));nf+=1
+print('woods',nf)

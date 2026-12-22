@@ -323,8 +323,6 @@ def front(sg,name,ztop=26.5):
     text('ESPN STADIUM','letterf',P(3.1,0,ztop+4.3),6.1,face,.7)
     for t in np.arange(-18,18.1,4): beam('steel',P(2.2,t,ztop+1),P(2.6,t,ztop+6),.14)
     text(name,'letterr',P(8.45,0,10.35),1.7,face,.25);stand([P(R.uniform(-8,1),R.uniform(-13,13),ztop+1.1) for _ in range(30)]+[P(R.uniform(-8,1),s*R.uniform(19,35),ztop+1.1) for s in(-1,1) for _ in range(18)])
-    for s in(-1,1):       # tall printed banners on the outer pylons
-        c=P(4.66,s*PYL+2.45,0);q=TG*1.35;a_,b_=c-q,c+q;panel('flagA' if s>0 else 'flagB',a_[:2],b_[:2],11.5,16.1)
 front(1,'EAST ENTRANCE');front(-1,'RESORT ENTRANCE')
 # corner terraces where the walkways meet the open end
 for s in(-1,1):
@@ -338,7 +336,7 @@ for s in(-1,1):
     face=math.atan2(d[1],d[0]);
     for e in(-1,1): q=b+u*e*2.75+d*.08;vline(q,.4,h-.3,.32)
     for k,c in enumerate('ESPN'): text(c,'letterr',(*(b+d*.2),h-6-k*6.0),6.2,face,.4)
-    out=u if (u[0]>0) else -u;q=(a*.2+b*.8)+out*3.3;fo=math.atan2(out[1],out[0]);tq=np.array([-out[1],out[0]]);p0,p1=q-tq*4.2,q+tq*4.2;panel('flagA' if s<0 else 'flagB',p0+out*.02,p1+out*.02,25.2,39.2) if 1 else None
+    out=u if (u[0]>0) else -u;q=(a*.2+b*.8)+out*3.3;fo=math.atan2(out[1],out[0]);tq=np.array([-out[1],out[0]]);p0,p1=q-tq*4.2,q+tq*4.2;pass
 # ── the giant curved scoreboard ──
 et=np.linspace(-OPEN+.085,OPEN-.085,61);Z0,Z1=19.6,45.2;SF=ring(et,38.4);SB=ring(et,41.4)
 curved('screenE',SF[::-1],Z0,Z1);strip('clad',np.c_[SB,np.full(61,Z0-.8)],np.c_[SB,np.full(61,Z1+.9)]);strip('clad',np.c_[SF,np.full(61,Z0-.8)],np.c_[SB,np.full(61,Z0-.8)]);strip('clad',np.c_[SF,np.full(61,Z1+.9)],np.c_[SB,np.full(61,Z1+.9)]);strip('clad',np.c_[SF,np.full(61,Z1)],np.c_[SF,np.full(61,Z1+.9)]);strip('clad',np.c_[SF,np.full(61,Z0-.8)],np.c_[SF,np.full(61,Z0)])
@@ -566,17 +564,17 @@ if DUSK:
     hot=ramp(E,[(0,(1.15,.42,.10)),(.05,(1.0,.33,.13)),(.13,(.62,.21,.24)),(.26,(.20,.13,.33)),(.5,(.045,.075,.26)),(1,(.015,.03,.12))]);cool=ramp(E,[(0,(.30,.15,.24)),(.07,(.17,.12,.29)),(.2,(.07,.09,.28)),(.5,(.03,.055,.21)),(1,(.012,.025,.11))])
     sky=hot*az[...,None]+cool*(1-az[...,None]);st=cv2.resize(nz,None,fx=1,fy=1);cl=np.clip((nz-.35)*.8,0,1)*np.clip(E*9,0,1)*np.clip(1.25-E*1.7,0,1);cc_=ramp(E,[(0,(1.1,.34,.12)),(.12,(.62,.17,.17)),(.3,(.17,.09,.19)),(1,(.05,.05,.13))])*(.35+.9*az[...,None]);sky=sky*(1-.62*cl[...,None])+cc_*.62*cl[...,None];K=.5
 else:
-    az=np.clip(np.cos(PH-math.radians(172))*.5+.5,0,1)**3.2
-    hot=ramp(E,[(0,(.30,.125,.070)),(.018,(.20,.092,.082)),(.045,(.105,.068,.112)),(.10,(.055,.055,.125)),(.22,(.032,.043,.125)),(.5,(.016,.026,.095)),(1,(.008,.014,.05))]);cool=ramp(E,[(0,(.085,.062,.105)),(.07,(.05,.052,.12)),(.2,(.028,.038,.115)),(.5,(.014,.023,.082)),(1,(.007,.012,.045))])
+    az=np.clip(np.cos(PH-math.radians(152))*.5+.5,0,1)**5
+    hot=ramp(E,[(0,(1.25,.52,.20)),(.03,(.95,.38,.19)),(.08,(.50,.21,.19)),(.16,(.20,.115,.19)),(.30,(.06,.06,.16)),(.5,(.016,.026,.095)),(1,(.008,.014,.05))]);cool=ramp(E,[(0,(.17,.10,.15)),(.07,(.095,.075,.16)),(.2,(.045,.052,.15)),(.5,(.014,.023,.082)),(1,(.007,.012,.045))])
     sky=hot*az[...,None]+cool*(1-az[...,None]);cl=np.clip((nz-.1)*.75,0,1)*np.clip(E*16,0,1)*np.clip(1.2-E*1.5,0,1);cc_=ramp(E,[(0,(.36,.13,.08)),(.05,(.20,.085,.095)),(.15,(.07,.06,.105)),(1,(.03,.035,.075))])*(.45+.9*az[...,None]);sky=sky*(1-.6*cl[...,None])+cc_*.6*cl[...,None]
     s=R.random((H,Wd))>.9997;sky[s&(E>.2)]+=R.uniform(.05,.35,(int((s&(E>.2)).sum()),1));K=1.9
 sky[E<0]=np.array([.012,.013,.018]);im=bpy.data.images.new('sky',Wd,H,float_buffer=True);im.colorspace_settings.name='Linear Rec.709';im.pixels.foreach_set(np.dstack([sky,np.ones((H,Wd))]).astype(np.float32).ravel())
 w=bpy.data.worlds.new('W');sc.world=w;w.use_nodes=True;nt=w.node_tree;bg=next(n for n in nt.nodes if n.type=='BACKGROUND');e=B.nd(nt,'ShaderNodeTexEnvironment');e.image=im;nt.links.new(e.outputs[0],bg.inputs[0]);bg.inputs[1].default_value=K
-l=bpy.data.lights.new('sun','SUN');l.energy=.5 if DUSK else .1;l.angle=.6;l.color=(1,.5,.35) if DUSK else (.5,.62,1);o=bpy.data.objects.new('sun',l);sc.collection.objects.link(o);o.rotation_euler=Vector((-120,-60,70) if DUSK else (60,-90,120)).to_track_quat('Z','Y').to_euler()
+l=bpy.data.lights.new('sun','SUN');l.energy=.5 if DUSK else 1.5;l.angle=.6 if DUSK else .05;l.color=(1,.5,.35) if DUSK else (1,.50,.22);o=bpy.data.objects.new('sun',l);sc.collection.objects.link(o);o.rotation_euler=Vector((-120,-60,70) if DUSK else (-283,150,40)).to_track_quat('Z','Y').to_euler()
 k=1500;rr=(900 if DUSK else 1500)+R.random(k)**1.5*6500;w_=R.uniform(0,6.28,k);cl_=np.array([(1,.6,.28),(1,.8,.55),(1,.5,.2),(.8,.9,1)])[R.integers(0,4,k)]*R.uniform(.3,1.6,(k,1));q=np.c_[np.cos(w_)*rr,np.sin(w_)*rr,np.full(k,4.)];sz=(rr*(.0011 if DUSK else .0007))[:,None];tx_=np.c_[-np.sin(w_),np.cos(w_),np.zeros(k)]*sz;uz=np.c_[np.zeros((k,2)),np.ones(k)]*sz
 me=B.mesh_from('town',np.stack([q-tx_-uz,q+tx_-uz,q+tx_+uz,q-tx_+uz],1).reshape(-1,3),np.concatenate([np.arange(k)[:,None]*4+[0,1,2],np.arange(k)[:,None]*4+[0,2,3]],1).reshape(-1,3),fcol=np.repeat(cl_,2,0),smooth=0,weld=False);B.obj('town',me,MT['glow'])
 # ── camera ──
-CAM={'hotel':((-338,-208,23),(-236.5,-46,36),71),'stadium':((326,-176,86),(43,-31,13),49),'plan':((-110,-60,620),(-110,-59,0),50)}[VIEW]
+CAM={'hotel':((-338,-208,23),(-236.5,-46,36),71),'stadium':((326,-176,86),(43,-31,2.5),49),'plan':((-110,-60,620),(-110,-59,0),50)}[VIEW]
 if len(sys.argv)>5: CAM=eval(sys.argv[5])
 cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co;co.location=CAM[0];co.rotation_euler=(Vector(CAM[0])-Vector(CAM[1])).to_track_quat('Z','Y').to_euler();cam.sensor_fit='HORIZONTAL';cam.angle=math.radians(CAM[2]);cam.clip_end=20000
 sc.render.resolution_x=WID;sc.render.resolution_y=round(WID*.62);sc.render.engine='CYCLES';c=sc.cycles;c.device='CPU';c.samples=SMP;c.use_adaptive_sampling=True;c.adaptive_threshold=.04 if DUSK else .05;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.time_limit=0 if DUSK else 545;c.max_bounces=5;c.diffuse_bounces=2;c.glossy_bounces=2;c.transparent_max_bounces=10 if DUSK else 8;c.light_sampling_threshold=.01 if DUSK else .03;c.sample_clamp_indirect=4;c.sample_clamp_direct=0;c.caustics_reflective=c.caustics_refractive=False
