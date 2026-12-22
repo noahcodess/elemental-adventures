@@ -12,6 +12,7 @@ The resort app for Elemental Adventures, a fictional theme park company: live wa
 | `src/app.html` | The app's screens and styles (also published as the Claude artifact). |
 | `engine.js` | **Elemental Core**: the simulation behind every number (calendar, weather, guests, delays, shows, waits). All tuning numbers are at the top. |
 | `data.js` | Rides, shows and hotels, with descriptions from the Notion lore. |
+| `stadium.js` | The ESPN Stadium schedule. Change it with `node tools/stadium.mjs`; the every-3-weeks update follows `tools/STADIUM_ROUTINE.md`. |
 | `live.js` + `config.js` | Pulls live weather from Supabase every 5 minutes. |
 | `supabase/` | The database tables and the `weather-sync` function. |
 | `brand/` | Full-size Elemental Adventures logos (transparent PNGs). |

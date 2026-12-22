@@ -561,11 +561,11 @@ hotels: [
       "Gearline Hotel is a uniquely designed resort property located directly beside Elemental BETA and connected to the park through a dedicated walking path. The hotel is most recognizable for its massive gear-shaped structure and full-glass exterior façade, making it one of the resort’s most visually distinctive hotels.",
       "Since 2023, Gearline Hotel has also served as the home of Elemental Explorers Camp, a multi-day summer camp program for guests ages 8–14 that has become one of the resort’s most in-demand experiences."
     ] },
-  { id: "espn", name: "Elemental ESPN Sports Resort", font: "Graduate", tier: "Value", rooms: "About 1,000", opened: "July 10, 2026",
+  { id: "espn", name: "Elemental ESPN Sports Resort", font: "Graduate", img: "images/espn-resort.jpg", tier: "Value", rooms: "About 1,000", opened: "July 10, 2026",
     perk: "Next to ESPN Stadium",
     desc: [
       "Elemental ESPN Sports Resort is a large value-category resort developed through a partnership with ESPN. Guest rooms and public areas feature themes, memorabilia, artwork, and displays inspired by athletes from a variety of professional sports, along with interactive recreation spaces and sports-themed dining venues.",
-      "Adjacent to the resort is ESPN Stadium, a modern multi-purpose venue capable of hosting football, soccer, lacrosse, field hockey, track and field competitions, concerts, and other large-scale events."
+      "Right next door is ESPN Stadium, a modern 40,000-seat venue with something on the field most weeks: games, monster trucks, show jumping, a few concerts, and Field Day, Elemental’s own league. Hotel guests get 30% off event tickets."
     ] }
 ],
 

@@ -953,6 +953,18 @@ function diningStatus(r,c){
   const raw=dineDay(r,c)[slotOf(h)]||0,wait=raw<3?0:Math.max(5,Math.round(raw/5)*5);
   return !wait?{st:"open",wait:0,label:ctr?"No line":"Walk in",close}:{st:"open",wait,label:ctr?"min line":"min wait",close};
 }
+const STAD=JAX&&typeof window!=="undefined"&&window.EA_STADIUM?window.EA_STADIUM:null,stadMap={};
+if(STAD)STAD.events.forEach(e=>{const p=e.d.split("-").map(Number);e.key=p[0]*10000+p[1]*100+p[2];e.di=dayIndex({y:p[0],m:p[1],d:p[2]});(stadMap[e.key]=stadMap[e.key]||[]).push(e);
+  if(e.type==="league"){const A=STAD.teams[e.a],B=STAD.teams[e.b];e.sport=STAD.sports[e.k];e.name=e.title||A.name+" vs. "+B.name;if(!e.desc)e.desc="Field Day "+e.sport.toLowerCase()+": "+A.name+" ("+A.of+") against "+B.name+" ("+B.of+"). It's a real game with a real winner, but the breaks are half the show: dances, crowd challenges, trick plays and whatever the producers cooked up this week."}});
+function stadiumDay(c){return (STAD&&stadMap[c.y*10000+c.m*100+c.d])||[]}
+function stadiumOff(e){const o=fromIndex(e.di),cl=closureFor(o.y,o.m,o.d);if(!cl)return false;const h=hoursFor(RES.parks[0],o.y,o.m,o.d);return !!(h.closed||(h.early&&e.t+e.len>h.close)||(h.gap&&e.t<h.gap[1]&&e.t+e.len>h.gap[0]))}
+function stadiumCrew(c){if(!STAD)return null;const k=c.y+"-"+String(c.m).padStart(2,"0")+"-"+String(c.d).padStart(2,"0");return STAD.blocks.find(b=>k>=b.a&&k<=b.b)||null}
+function stadiumStatus(e,c){ // where an event stands at this moment
+  if(stadiumOff(e))return {st:"off",label:"Postponed for weather"};const di=dayIndex(c),dd=e.di-di,mins=Math.round((dd*24+e.t-c.h)*60),g=e.gates||1.5;
+  if(mins>g*60)return {st:"soon",mins};const past=c.h-e.t+(di-e.di)*24;if(past>=e.len)return {st:"done",label:"Finished"};
+  const w=wxDay(di);let hold=false;if(!dd)for(let s=Math.max(0,slotOf(c.h)-1);s<=slotOf(c.h);s++)if(w[s]&&w[s].lt)hold=true;
+  if(hold)return {st:"hold",label:"Weather delay",mins};return mins>0?{st:"gates",label:"Gates open",mins}:{st:"live",label:"On now",mins}}
+function stadiumNow(c){const A=popAt(c);return A&&A.P.series.stadium?A.P.series.stadium[A.s]||0:0}
 function hotelOccupancy(ht,c){ // tonight
   if(ht.closed)return null;
   const cr=crowdFor(c.y,c.m,c.d),dow=dowOf(c.y,c.m,c.d);
@@ -960,6 +972,7 @@ function hotelOccupancy(ht,c){ // tonight
   let o=interp([[1,.615],[3,.735],[5,.845],[7,.915],[8,.945],[9,.975],[10,1.01]],cr.score)+({Value:.02,Moderate:0,Deluxe:-.03}[ht.tier]||0)+(ht.occAdj||0);
   if(ht.id==="gearline"&&c.m>=6&&c.m<=8)o+=.05;                         // Elemental Explorers Camp season
   if(dow===5||dow===6)o+=.03;
+  if(STAD)for(const e of stadiumDay(c))if(!stadiumOff(e)){const big=Math.min(1,e.att/STAD.cap);o+=ht.id==="espn"?.02+.07*big:big>.7?.012:0}   // event nights fill the Sports Resort first
   o=Math.min(1,Math.max(.4,o+(rnd("occ|"+ht.id+"|"+(c.y*10000+c.m*100+c.d))-.5)*.04));
   let pct=Math.round(o*100);if(pct>=99)pct=100;                          // 99% means a handful of held rooms: it's sold out
   return {pct,label:pct>=100?"Sold out":pct>=94?"Nearly full":pct>=85?"Busy":"Rooms available"};
@@ -1084,7 +1097,8 @@ function popDay(di){
   const live=liveActive(di),ck=di+"|"+(live?LIVE.version:"s");
   if(popCache[di]&&popCache[di].ck===ck)return popCache[di];
   const o=fromIndex(di),c0={y:o.y,m:o.m,d:o.d,dow:dowOf(o.y,o.m,o.d),key:keyOf(o),h:0},cr=crowdFor(o.y,o.m,o.d),R=rng("pop|"+di);
-  const wx=wxDay(di),parks=RES.parks,P={};parks.forEach(p=>{const hours=hoursFor(p,o.y,o.m,o.d);P[p.id]={p,hours,day:hours.closed?0:Math.round(guestsDay(p,c0)*(hours.closure==='hurricane'?(hours.early?.6:.7):1))}});   // a hurricane day keeps a lot of people away; a closed day keeps everyone at the hotels
+  const seToday=STAD?stadiumDay(c0).find(e=>!stadiumOff(e)):null,seIn=p=>seToday?Math.round(seToday.att*(p.id==="lands"?.045:.015)):0;   // some out-of-town fans make a day of it and buy a park ticket too
+  const wx=wxDay(di),parks=RES.parks,P={};parks.forEach(p=>{const hours=hoursFor(p,o.y,o.m,o.d);P[p.id]={p,hours,day:hours.closed?0:seIn(p)+Math.round(guestsDay(p,c0)*(hours.closure==='hurricane'?(hours.early?.6:.7):1))}});   // a hurricane day keeps a lot of people away; a closed day keeps everyone at the hotels
   // on a packed day people come expecting long lines: they put up with more and give up on rides less
   const EXPECT=Math.max(.9,Math.min(1.35,1+.07*(cr.score-5))),ALTDAY=Math.max(.75,Math.min(1.15,1-.06*(cr.score-5)));
   const CH=D.celestialPark&&JAX?celestialHours(c0):null;   // Celestial Park's hours today
@@ -1108,6 +1122,7 @@ function popDay(di){
     (sd.canceled||[]).forEach(p=>{if(sh.nightly)shows.push({sh,park:sh.park,canceled:true,start:p.t,key:sh.id+"|"+p.t})})});
   const fw=shows.find(x=>x.nightly&&!x.canceled),fwCancel=shows.find(x=>x.nightly&&x.canceled);
   // how many people
+  const SE=seToday;
   const hotels=(D.hotels||[]).filter(h=>!h.closed),hotelPeople=hotels.map(h=>{const oc=hotelOccupancy(h,c0);return oc?rooms(h)*oc.pct/100*PARTY_PER_ROOM:0});
   const hotelTotal=hotelPeople.reduce((a,b)=>a+b,0),parkTotal=parks.reduce((a,p)=>a+P[p.id].day,0);
   const W=Math.max(8,Math.round((parkTotal+hotelTotal*.25)/5000));     // real people per modeled party
@@ -1177,9 +1192,16 @@ function popDay(di){
   if(RV){const busy=(c0.dow===0||c0.dow===5||c0.dow===6?1.3:1)*(usHoliday(o.y,o.m,o.d)?1.2:1),golfers=Math.round(RV.course.golfers*busy/W),range=Math.round(RV.range.daily*busy/W);
     for(let i=0;i<golfers;i++){const a=mk("reserve");a.hotel=R()<.25?Math.floor(R()*hotels.length):null;a.arr=7+R()*Math.max(1,ssT-12);a.stay=4+R()*1.2;a.golf=1;A.push(a)}
     for(let i=0;i<range;i++){const a=mk("reserve");a.hotel=R()<.3?Math.floor(R()*hotels.length):null;const u=R();a.arr=u<.25?10+R()*6:u<.85?16.5+R()*4.5:21+R()*1.8;a.stay=1.75+R()*1.5;A.push(a)}}
+  // ESPN Stadium: Sports Resort guests get discounted tickets, so a lot of them go; some guests from the other hotels do too. The rest drive in
+  if(SE){const g=SE.gates||1.5,end=SE.t+SE.len,big=SE.att/STAD.cap,ei=hotels.findIndex(h=>h.id==="espn"),cap=SE.att/W;
+    const pool=A.filter(a=>a.hotel!=null&&!a.golf&&!a.sunset),e1=pool.filter(a=>a.hotel===ei),e2=pool.filter(a=>a.hotel!==ei),take=(arr,n)=>{let k=0;for(let i=0;i<arr.length&&k<n;i++){const j=i+Math.floor(R()*(arr.length-i)),x=arr[j];arr[j]=arr[i];arr[i]=x;
+        x.st=1;x.stT=SE.t-g*Math.pow(R(),1.25)*.95-.1;x.stEnd=(R()<.07?end-.5*R():end)+.04+R()*(.2+.45*big);k++}return k};
+    let n=take(e1,Math.min(e1.length,Math.round(hotelPeople[ei]/W*(.34+.24*big)),Math.round(cap*(SE.free?.8:.4))));
+    n+=take(e2,Math.min(e2.length,Math.round((hotelTotal-(hotelPeople[ei]||0))/W*(.015+.07*big)),Math.round(cap*.35)));
+    for(let i=n;i<Math.round(cap);i++){const a=mk("stadium");a.hotel=null;a.trip=0;a.arr=SE.t-g*Math.pow(R(),1.1)+(R()<.08?.35:0);a.stEnd=(R()<.09?end-.6*R():end)+.04+R()*(.2+.5*big);a.post=R()<.09;A.push(a)}}
   // ride lines
   const Q=rides.map(()=>[]),carry=new Float64Array(NR),wait=rides.map(()=>new Array(96).fill(null)),served=new Float64Array(NR),down=new Int16Array(NR),upFor=new Int16Array(NR);
-  const where={},WK=["lands","beta","harbor","hotel","pool","transit","offsite","queue","ride","show","eat","walk","fireworks","launch","reserve","hEat","hShop","ropedrop","chill","eatL","walkL","walkB","pshop","shopL","shopB","celestial","celEat","celGrill"];
+  const where={},WK=["lands","beta","harbor","hotel","pool","transit","offsite","queue","ride","show","eat","walk","fireworks","launch","reserve","hEat","hShop","ropedrop","chill","eatL","walkL","walkB","pshop","shopL","shopB","celestial","celEat","celGrill","stadium"];
   const series={};WK.forEach(k=>series[k]=new Array(NSLOT).fill(0));const parkIn={lands:new Array(NSLOT).fill(0),beta:new Array(NSLOT).fill(0)};
   const posted=new Float64Array(NR),zoneS=[0,1,2].map(()=>new Array(NSLOT).fill(0));
   const areaOf=r=>r.area,profRide=PROFILES.map(pr=>rides.map(r=>Math.pow((pr.thr*(r.thr||2)+pr.fam*(r.fam||3))/5,1.6)));
@@ -1223,9 +1245,15 @@ function popDay(di){
       if(a.act==="queue"){continue}
       if(a.until>t+1e-9)continue;
       const pr=PROFILES[a.pi];
+      if(a.st===1&&t>=a.stT-(a.loc==="hotel"||a.loc==="away"?.2:.4)&&a.loc!=="transit"&&a.loc!=="reserve"){   // off to the stadium
+        if(a.loc==="harbor"){hc--;a.lzS=null}a.stFrom=a.loc==="lands"||a.loc==="beta"?a.loc:a.loc==="away"&&P[a.tk]?"new":"hotel";a.st=2;a.fw=false;a.fwAsked=1;a.act="";a.loc="transit";a.until=t+(hotels[a.hotel].id==="espn"&&a.stFrom!=="lands"&&a.stFrom!=="beta"?.12:.35);a.next="stadium";continue}
+      if(a.loc==="stadium"){a.act="";const again=a.stFrom&&a.stFrom!=="hotel"?(a.stFrom==="new"?a.tk:a.stFrom):null;a.loc="transit";
+        if(again&&P[again]&&!P[again].hours.closed&&t<P[again].hours.close-1.75&&R()<.7){a.until=t+.35;a.next=again;a.leave=Math.max(a.leave||0,Math.min(P[again].hours.close,t+2+R()*3));continue}   // a matinee: plenty head back to the park after
+        if((a.post||(a.hotel!=null&&R()<.16))&&t<Math.min(23,HCL-1.25)&&t>=HOP){a.until=t+.35;a.next="harbor";a.harborTil=t+1.4+R()*1.6;continue}   // and some go celebrate at the Harbor
+        a.until=t+.3;a.next=a.hotel!=null?"hotel":"gone";a.left=1;continue}
       if(a.loc==="away"&&P[a.tk]&&P[a.tk].hours.gap&&t>=a.arr&&t>=P[a.tk].hours.gap[0]&&t<P[a.tk].hours.gap[1]){a.arr=P[a.tk].hours.gap[1]+R()*.5;continue}   // the park is closed for flooding: wait it out
-      if(a.loc==="away"){if(t>=a.arr){if(a.tk==="harbor"){if(t>=11)enterHarbor(a,t,t+a.stay);else a.arr=11+R()*.5}else if(a.tk==="reserve")enterReserve(a,t,t+a.stay);else if(a.tk==="celestial"){a.celEnd=t+a.stay;enterCel(a,t,a.stay)}else if(a.tk==="none"){a.loc="hotel";a.until=t}else{a.loc="transit";a.until=t+a.trip;a.next=a.tk}}continue}
-      if(a.loc==="transit"){if(a.next==="gone"){a.loc="gone";continue}if(a.next==="hotel"){a.loc="hotel";a.until=t;continue}
+      if(a.loc==="away"){if(t>=a.arr){if(a.tk==="harbor"){if(t>=11)enterHarbor(a,t,t+a.stay);else a.arr=11+R()*.5}else if(a.tk==="stadium"){a.loc="stadium";a.until=Math.max(t+.1,a.stEnd)}else if(a.tk==="reserve")enterReserve(a,t,t+a.stay);else if(a.tk==="celestial"){a.celEnd=t+a.stay;enterCel(a,t,a.stay)}else if(a.tk==="none"){a.loc="hotel";a.until=t}else{a.loc="transit";a.until=t+a.trip;a.next=a.tk}}continue}
+      if(a.loc==="transit"){if(a.next==="stadium"){a.loc="stadium";a.until=Math.max(t+.1,a.stEnd);continue}if(a.next==="gone"){a.loc="gone";continue}if(a.next==="hotel"){a.loc="hotel";a.until=t;continue}
         if(a.next==="harbor"){enterHarbor(a,t,Math.max(t+1,a.harborTil||(pr.id==="thrill"||pr.id==="teens"?t+2+R()*3.5:t+1.5+R()*2)));continue}
         if(a.next==="reserve"){enterReserve(a,t,t+1.75+R()*1.5);continue}
         if(a.next==="celestial"){enterCel(a,t,a.sunset?1.75+R()*.75:1+R()*1);continue}
@@ -1378,6 +1406,9 @@ function popDay24(di){const P=popDay(di);if(!P)return null;const Q=popDay(di-1);
   const v=Object.assign({},P,{series,parkIn,zones:P.zones.map((z,i)=>mrg(z,Q.zones[i]))});for(const x of Object.keys(p24Cache))if(Math.abs(x-di)>3)delete p24Cache[x];p24Cache[di]={k,v};return v}
 function popNow(c){const A=popAt(c);if(!A)return null;const o={};for(const k in A.P.series)o[k]=A.P.series[k][A.s]||0;return {at:o,day:popDay24(dayIndex(c))}}
 
+/* ── ESPN STADIUM ─────────────────────────────────────────────────────
+   The schedule comes from stadium.js. An event is off only when the resort really has to close for a hurricane or flood
+   (real warnings or an announced closure); lightning nearby holds play, the same 30-minute rule as the outdoor rides. */
 /* ── 11 PUBLIC API ────────────────────────────────────────────────── */
 return {TUNING,RES,C,
   hash,rng,rnd,dowOf,shift,keyOf,dayIndex,fromIndex,clockIn,DOW,DOW1,MON,fmtTime,fmtShort,minsSince,dayName,slotOf,
@@ -1385,7 +1416,7 @@ return {TUNING,RES,C,
   wxDay,simDay,wxNow,condOf,wxBlock,wxReopen,alertsFor,alertsAt,alertBlock,feedAlerts,wxSource,feedLive,feedRows,feedError,LIVE,
   weatherDay,retention,guests,celestialHours,celestialNow,CEL_CAP,celVenueHours,celQuiet,celBusy,daySummary,seasonOf,sunsetOf,harborGuests,harborHours,venueOpen,venueClose,harborNight,harborCloseOf,shopBusy,shopLoad,dinePeople,dineLevel,refurbOf,harborNow,HARBOR_CAP,rooms,newMult,hypeMult,ageDays,
   severeFor,maintFor,delaysFor,downIds,
-  diningStatus,hotelOccupancy,theatersAt,closureFor,resortShutAt,frozenSlots,harborOpenOf,showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,opStatus,parkOf,popDay,popDay24,popAt,popNow,rphNow,POP_ON};
+  STAD,stadiumDay,stadiumOff,stadiumCrew,stadiumStatus,stadiumNow,diningStatus,hotelOccupancy,theatersAt,closureFor,resortShutAt,frozenSlots,harborOpenOf,showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,opStatus,parkOf,popDay,popDay24,popAt,popNow,rphNow,POP_ON};
 }
 window.EA_CORE=makeCore("jacksonville",D0);
 if(D0.resorts&&D0.resorts.la&&D0.la){
