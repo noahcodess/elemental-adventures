@@ -979,7 +979,7 @@ section .sh button{color:var(--sc2,var(--brand))}
 
 /* ESPN Stadium */
 #app[data-tab=stadium]{--acc:light-dark(#c8102e,#e8364f)}
-.st-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+.st-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .st-mark{display:block!important}.hb-mark.st-mark h2{font:400 clamp(28px,7.6vw,44px)/1.05 "Graduate",serif;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.55)}
 .hb-mark.st-mark p{text-shadow:0 1px 8px rgba(0,0,0,.6);color:#fff;opacity:.95}
 .ev-hero{position:relative;display:block;width:100%;aspect-ratio:16/10;max-height:440px;border-radius:22px;overflow:hidden;text-align:left;color:#fff;background:var(--bg2)}
@@ -1022,6 +1022,8 @@ section .sh button{color:var(--sc2,var(--brand))}
 .fd-n{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px;border-radius:15px;background:rgba(255,255,255,.12);color:#fff;text-align:left;font-size:14px}.fd-n>span:first-child{display:grid;gap:2px}.fd-n>span:last-child{white-space:nowrap}.fd-n small{font-size:12.5px;color:#cfc7f3}.fd-n b{font-size:15.5px}
 .cp-stay-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ev-when{display:grid;gap:2px;margin-top:6px}.ev-when b{font-size:17px}.ev-when span{font-size:14.5px;color:var(--muted)}
+.evr-b{display:flex;flex-wrap:wrap;gap:6px}
+.ev-run{display:flex;gap:8px;margin-top:12px}.ev-run button{flex:1 1 0;display:grid;justify-items:center;gap:2px;padding:9px 6px;border-radius:14px;background:var(--bg2);color:var(--ink)}.ev-run small{font-size:12.5px;font-weight:600;color:var(--muted)}.ev-run b{font-size:15px}.ev-run .on{background:#c8102e;color:#fff}.ev-run .on small{color:#fff}
 .ev-real{margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--bg2)}.ev-real small{font-size:12.5px;font-weight:700;color:var(--muted)}.ev-real b{display:block;font-size:16px;margin-top:2px}.ev-real p{margin:5px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}.ev-real a{display:inline-block;margin-top:8px;font-weight:700;font-size:14px;color:var(--brand)}
 .dtag.st{background:color-mix(in srgb,#c8102e 14%,var(--card));color:var(--ink)}
 .cday{position:relative}.stdot{position:absolute;left:7px;bottom:8px;width:7px;height:7px;border-radius:50%;background:#c8102e;box-shadow:0 0 0 1.5px var(--card)}.stdot.k{position:static;display:inline-block;margin-right:6px}
@@ -1059,11 +1061,11 @@ section .sh button{color:var(--sc2,var(--brand))}
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></section>
 
-<script src="data.js?v=fa57a144a6"></script>
-<script src="stadium.js?v=fa57a144a6"></script>
-<script src="engine.js?v=fa57a144a6"></script>
-<script src="config.js?v=fa57a144a6"></script>
-<script src="live.js?v=fa57a144a6"></script>
+<script src="data.js?v=21cddfe9ac"></script>
+<script src="stadium.js?v=21cddfe9ac"></script>
+<script src="engine.js?v=21cddfe9ac"></script>
+<script src="config.js?v=21cddfe9ac"></script>
+<script src="live.js?v=21cddfe9ac"></script>
 <script>
 {
 "use strict";
@@ -1350,7 +1352,7 @@ function hubView(c){
   const CH=Core.celestialHours(c),cpOpen=c.h>=CH.open&&c.h<CH.close,hh=Core.harborHours(c),hbOpen=(c.h>=hh.open&&c.h<hh.close)||c.h<hh.close-24;
   const shortest=open.length?Math.min(...open.map(x=>x.s.wait)):null,topImg=(open.find(x=>x.r.img&&x.r.id==='mountain-ranger-rescue')||open.find(x=>x.r.img&&x.r.id!=='flyin-europe')||{}).r,nshow=shows.map(x=>x.n).find(n=>!/Done|Dark/.test(n.tag))||null,showImg=D.shows.find(x=>x.img);
   const todo=[{attr:'data-to="waits"',art:topImg?jaxArt(topImg):scene("earth"),name:"Rides",line:open.length?open.length+' open · shortest '+shortest+' min':(()=>{const o=RES.parks.map(p=>hoursFor(p,c.y,c.m,c.d)).filter(h=>!h.closed&&c.h<h.open);return o.length?'Opens '+fmtShort(Math.min(...o.map(h=>h.open))):'Closed for the night'})()},
-    ...(STAD?[(()=>{const e=evNext(c),s=e&&evStat(e,c);return {attr:'data-to-stadium="1"',art:'<img src="'+stImg("day")+'" alt="" loading="lazy">',name:"ESPN Stadium",line:e?(s?s.label:evWhen(e,c))+": "+esc(e.name):"See the schedule"}})()]:[]),
+    ...(STAD?[(()=>{const e=evNext(c),s=e&&evStat(e,c);return {attr:'data-to-stadium="1"',art:'<img src="'+stImg("night")+'" alt="" loading="lazy">',name:"ESPN Stadium",line:e?(s?s.label:evWhen(e,c))+": "+esc(e.name):"See the schedule"}})()]:[]),
     {attr:'data-to-celestial="1"',art:celestialScene(),name:"Celestial Park",line:cpOpen?'Open until '+fmtShort(CH.close):CH.close<=CH.open?'Closed today':'Opens '+fmtShort(CH.open)},
     {attr:'data-to-harbor="1"',art:harborScene(),name:"Elemental Harbor",line:hbOpen?'Open until '+fmtShort(hh.close%24||24).replace("12 AM","midnight"):'Opens '+fmtShort(hh.open)},
     {attr:'data-to="shows"',art:showImg?'<img src="'+showImg.img+'" alt="" loading="lazy">':scene("earth"),name:"Shows",line:nshow?nshow.tag.replace(/<[^>]+>/g,""):"Done for today"},
@@ -1827,23 +1829,23 @@ function cdParts(ms){const r=Math.max(0,Math.floor((ms-Date.now())/1000));return
 function cdHtml(e){const ms=etMs(e.di,e.t),x=cdParts(ms);return '<div class="cdn" data-cd="'+ms+'" role="timer" aria-label="Countdown">'+["days","hours","min","sec"].map((l,i)=>'<span><b class="num"></b><small>'+l+'</small></span>').join("")+'</div>'}
 function evWhen(e,c){const n=e.di-dayIndex(c);return n<0?"Past":n===0?(e.t>=17?"Tonight":"Today"):n===1?"Tomorrow":"In "+n+" days"}
 const evDate=e=>{const o=Core.fromIndex(e.di);return DOW[dowOf(o.y,o.m,o.d)].slice(0,3)+", "+MON[o.m-1].slice(0,3)+" "+o.d};
-const evTime=e=>fmtShort(e.t),evLg=e=>e.type==="league"&&!e.title;
+const evTime=e=>fmtShort(e.t),evEnd=e=>fmtShort(Math.round((e.t+e.len)*4)/4),evSpan=e=>evTime(e)+" to "+evEnd(e),evNth=e=>e.day?(e.night?"Night ":"Day ")+e.day+" of "+e.of:"",evRunOf=e=>e.run?STAD.events.filter(x=>x.run===e.run):[e],evLg=e=>e.type==="league"&&!e.title;
+const evDates=(L)=>{const a=Core.fromIndex(L[0].di),b=Core.fromIndex(L[L.length-1].di),w=o=>DOW[dowOf(o.y,o.m,o.d)].slice(0,3);return L.length<2?evDate(L[0]):w(a)+" to "+w(b)+", "+MON[a.m-1].slice(0,3)+" "+a.d+" to "+(a.m===b.m?"":MON[b.m-1].slice(0,3)+" ")+b.d};
 const evTag=e=>e.type==="league"?["Field Day","#6d4df2"]:e.type==="original"?["Elemental Original","#c8102e"]:["Big Event","#1167a8"];
 function evNext(c,f){const di=dayIndex(c);return STAD.events.find(e=>e.di>=di&&(!f||f(e))&&!["done","off"].includes(Core.stadiumStatus(e,c).st))}
 function evStat(e,c){const s=Core.stadiumStatus(e,c);return s.st==="soon"?null:s}
 function evBadge(e,c){const s=evStat(e,c);return s?'<span class="ev-st '+s.st+'">'+s.label+'</span>':'<span class="ev-st">'+evWhen(e,c)+'</span>'}
 const teamChip=k=>{const t=STAD.teams[k];return '<span class="tmc" style="--tc:'+t.col+'">'+esc(t.name)+'</span>'};
-function evRow(e,c){const o=Core.fromIndex(e.di);
+function evRow(e,c,all){const o=Core.fromIndex(e.di),L=all?evRunOf(e).filter(x=>x.di>=e.di):[e];
   if(evLg(e))return '<button class="evl press" data-ev="'+e.id+'"><span class="evl-d"><small>'+DOW[dowOf(o.y,o.m,o.d)].slice(0,3)+'</small><b>'+o.d+'</b></span><span class="evl-t"><span class="evl-m">'+teamChip(e.a)+'<i>vs</i>'+teamChip(e.b)+'</span><small>'+esc(e.sport)+' · '+evTime(e)+'</small></span>'+evBadge(e,c)+'</button>';
-  return '<button class="evr press" data-ev="'+e.id+'"><span class="evr-a"><img src="'+stImg(e.k)+'" alt="" loading="lazy"></span><span class="evr-t"><small>'+evDate(e)+' · '+evTime(e)+'</small><b>'+esc(e.name)+'</b>'+evBadge(e,c)+'</span></button>'}
+  return '<button class="evr press" data-ev="'+e.id+'"><span class="evr-a"><img src="'+stImg(e.k)+'" alt="" loading="lazy"></span><span class="evr-t"><small>'+(L.length>1?evDates(L):evDate(e)+' · '+evTime(e))+'</small><b>'+esc(e.name)+'</b><span class="evr-b">'+evBadge(e,c)+(e.day?'<span class="ev-st">'+(all&&L.length>1?L.length+(e.night?" nights":" days"):evNth(e))+'</span>':'')+'</span></span></button>'}
 function stadiumView(c){
   if(!STAD)return '<div class="empty">The schedule is still loading.</div>';
-  const di=dayIndex(c),today=Core.stadiumDay(c)[0],nx=evNext(c),big=evNext(c,e=>!evLg(e)&&e!==nx),ss=Core.sunsetOf(hoursFor(RES.parks[0],c.y,c.m,c.d)),night=c.h>ss+.25||c.h<6.5,n=Core.stadiumNow(c),ts=today?Core.stadiumStatus(today,c):null,open=ts&&["gates","live","hold"].includes(ts.st),crew=Core.stadiumCrew(c);
-  let out='<div class="hb-hero st-hero"><img src="'+stImg(night?"night":"day")+'" alt="ESPN Stadium and the Elemental ESPN Sports Resort"><div class="hb-mark st-mark"><h2>ESPN Stadium</h2><p>Right next to the Elemental ESPN Sports Resort</p></div></div>';
-  out+='<div class="hb-status"><div><small>Today</small><b>'+(today?(ts.st==="soon"?evTime(today):ts.st==="off"?"Postponed":ts.label):crew?"Field work":"No event")+'</b></div><div><small>Right now</small>'+(open?busyMeter(lvlOf(n/STAD.cap/.85)):'<b>Quiet</b>')+'</div><div><small>Seats</small><b>'+STAD.cap.toLocaleString()+'</b></div></div>';
+  const di=dayIndex(c),today=Core.stadiumDay(c)[0],nx=evNext(c),n=Core.stadiumNow(c),ts=today?Core.stadiumStatus(today,c):null,open=ts&&["gates","live","hold"].includes(ts.st),crew=Core.stadiumCrew(c);
+  let out='<div class="hb-hero st-hero"><img src="'+stImg("night")+'" alt="ESPN Stadium and the Elemental ESPN Sports Resort"><div class="hb-mark st-mark"><h2>ESPN Stadium</h2><p>Right next to the Elemental ESPN Sports Resort</p></div></div>';
+  out+='<div class="hb-status"><div><small>Today</small><b>'+(today?(ts.st==="soon"?evTime(today):ts.st==="off"?"Postponed":ts.label):crew?"Field work":"No event")+'</b></div><div><small>Right now</small>'+busyMeter(open?lvlOf(n/STAD.cap/.85):0)+'</div><div><small>Seats</small><b>'+STAD.cap.toLocaleString()+'</b></div></div>';
   if(nx){const s=evStat(nx,c),tg=evTag(nx);
-    out+='<div class="cp-sec"><h3>Up next</h3></div><button class="ev-hero press" data-ev="'+nx.id+'"><img src="'+stImg(nx.k)+'" alt=""><span class="ev-hero-t"><span class="ev-tag" style="--tg:'+tg[1]+'">'+(evLg(nx)?esc(nx.sport):tg[0])+'</span><b>'+esc(nx.name)+'</b><small>'+evDate(nx)+' · '+evTime(nx)+(nx.free?' · free for hotel guests':'')+'</small></span></button>'+(s&&s.st!=="gates"?'<div class="cdn-live '+s.st+'"><i></i>'+(s.st==="hold"?"Lightning nearby. Play restarts 30 minutes after the last strike.":"Happening right now")+'</div>':cdHtml(nx))}
-  if(big)out+='<button class="ev-big press" data-ev="'+big.id+'"><span class="evr-a"><img src="'+stImg(big.k)+'" alt="" loading="lazy"></span><span class="evr-t"><small>'+(nx&&!evLg(nx)?"After that":"Next big event")+'</small><b>'+esc(big.name)+'</b><small>'+evDate(big)+' · '+evWhen(big,c).toLowerCase()+'</small></span>'+I.next+'</button>';
+    out+='<div class="cp-sec"><h3>Up next</h3></div><button class="ev-hero press" data-ev="'+nx.id+'"><img src="'+stImg(nx.k)+'" alt=""><span class="ev-hero-t"><span class="ev-tag" style="--tg:'+tg[1]+'">'+(evLg(nx)?esc(nx.sport):tg[0])+'</span><b>'+esc(nx.name)+'</b><small>'+evDate(nx)+' · '+evSpan(nx)+(nx.day?' · '+evNth(nx):'')+'</small></span></button>'+(s&&s.st!=="gates"?'<div class="cdn-live '+s.st+'"><i></i>'+(s.st==="hold"?"Lightning nearby. Play restarts 30 minutes after the last strike.":"Happening right now")+'</div>':cdHtml(nx))}
   const last=STAD.events[STAD.events.length-1].di,sel=S.stSel!=null&&S.stSel>=di?S.stSel:(today?di:nx?nx.di:di);let strip="",mo=-1;
   for(let k=di;k<=last;k++){const o=Core.fromIndex(k),e=Core.stadiumDay(o)[0],w=!e&&Core.stadiumCrew(o);if(o.m!==mo){strip+=(mo<0?'':'</div></div>')+'<div class="stm"><b>'+MON[o.m-1]+'</b><div class="std-r">';mo=o.m}
     strip+='<button class="std'+(k===sel?' on':'')+(e?' ev'+(evLg(e)?' lg':''):w?' cw':'')+'" data-std="'+k+'" aria-label="'+MON[o.m-1]+' '+o.d+(e?', '+esc(e.name):'')+'"><small>'+DOW1[dowOf(o.y,o.m,o.d)]+'</small><b>'+o.d+'</b><i></i></button>'}
@@ -1852,20 +1854,19 @@ function stadiumView(c){
   out+='<div class="cp-sec"><h3>Day by day</h3></div><div class="scroller st-strip">'+strip+'</div><div class="st-day"><div class="st-day-h">'+(sel===di?"Today, ":"")+DOW[dowOf(so.y,so.m,so.d)]+', '+MON[so.m-1]+' '+so.d+'</div>'+
     (se.length?se.map(e=>evRow(e,c)).join(""):sw?'<div class="st-none"><img src="'+stImg("work")+'" alt="" loading="lazy"><span><b>Field crew day</b><small>'+esc(sw.why)+'</small></span></div>':'<div class="st-none plain"><span><b>Nothing on the field</b><small>'+(after?'Next up is '+esc(after.name)+' on '+evDate(after)+'.':'More events are on the way.')+'</small></span></div>')+'</div>'+
     '<div class="st-key"><span><i class="k1"></i>Big event</span><span><i class="k2"></i>Field Day</span><span><i class="k3"></i>Field crew</span></div>';
-  const f=S.stF||"big",list=STAD.events.filter(e=>e.di>=di&&Core.stadiumStatus(e,c).st!=="done"&&(f==="all"||(f==="big"?!evLg(e):e.type==="league")));let m2=-1;
-  out+='<div class="cp-sec"><h3>The schedule</h3></div><div class="filters" style="position:static;margin:0;padding-top:0"><div class="scroller">'+[["big","Big events"],["league","Field Day"],["all","Everything"]].map(x=>'<button class="fchip'+(f===x[0]?" on":"")+'" data-stf="'+x[0]+'">'+x[1]+'</button>').join("")+'</div></div>'+
-    list.map(e=>{const o=Core.fromIndex(e.di);let h="";if(o.m!==m2){h='<div class="st-mon">'+MON[o.m-1]+(o.y!==c.y?' '+o.y:'')+'</div>';m2=o.m}return h+evRow(e,c)}).join("");
+  const seen={},list=STAD.events.filter(e=>e.di>=di&&Core.stadiumStatus(e,c).st!=="done"&&(!e.run||(!seen[e.run]&&(seen[e.run]=1))));let m2=-1;
+  out+='<div class="cp-sec"><h3>The schedule</h3></div>'+list.map(e=>{const o=Core.fromIndex(e.di);let h="";if(o.m!==m2){h='<div class="st-mon">'+MON[o.m-1]+(o.y!==c.y?' '+o.y:'')+'</div>';m2=o.m}return h+evRow(e,c,1)}).join("");
   const lg=evNext(c,e=>e.type==="league");
-  out+='<div class="fdc"><h3>Field Day</h3><p>Elemental’s own league, played only here. Four teams, five sports, about three games a week. The games are real; everything between plays is a party.</p><div class="fd-t">'+Object.values(STAD.teams).map(t=>'<div style="--tc:'+t.col+'"><b>'+esc(t.name)+'</b><small>'+esc(t.of)+'</small></div>').join("")+'</div><div class="fd-s rail0">'+Object.keys(STAD.sports).map(k=>'<span><img src="'+stImg(k)+'" alt="" loading="lazy"><b>'+esc(STAD.sports[k])+'</b></span>').join("")+'</div>'+(lg?'<button class="fd-n press" data-ev="'+lg.id+'"><span><small>'+(lg.title?"First game ever":"Next game")+'</small><b>'+esc(lg.name)+'</b></span><span>'+evDate(lg)+'</span></button>':'')+'</div>';
+  out+='<div class="fdc"><h3>Field Day</h3><p>Elemental’s own league, played only here. Four teams, five sports, about five games a month, moved around everything else. The games are real; everything between plays is a party.</p><div class="fd-t">'+Object.values(STAD.teams).map(t=>'<div style="--tc:'+t.col+'"><b>'+esc(t.name)+'</b><small>'+esc(t.of)+'</small></div>').join("")+'</div><div class="fd-s rail0">'+Object.keys(STAD.sports).map(k=>'<span><img src="'+stImg(k)+'" alt="" loading="lazy"><b>'+esc(STAD.sports[k])+'</b></span>').join("")+'</div>'+(lg?'<button class="fd-n press" data-ev="'+lg.id+'"><span><small>'+(lg.title?"First game ever":"Next game")+'</small><b>'+esc(lg.name)+'</b></span><span>'+evDate(lg)+'</span></button>':'')+'</div>';
   const ht=D.hotels.find(h=>h.id==="espn");if(ht)out+='<div class="cp-sec"><h3>Stay next door</h3></div><button class="cp-stay press" data-hotel="espn"><span class="cp-stay-art"><img src="'+ht.img+'" alt=""></span><span class="cp-stay-t"><small>'+esc(ht.tier)+' resort hotel</small><b>'+esc(ht.name)+'</b><span>Guests get '+STAD.discount+'% off tickets</span></span>'+I.next+'</button>';
-  out+='<details class="hb-more"><summary><span>About the stadium</span>'+I.next+'</summary><p>'+STAD.cap.toLocaleString()+' seats, a wide canopy over the upper deck, and an open end with a giant screen facing the resort. It opened on August 1, 2026 with an exhibition football game, Team Water against Team Fire.</p><p>The floor swaps out: grass for games, dirt for trucks and bikes, sand for horses, and a stage for the few concerts each year.</p><p>If lightning gets close, play stops and restarts 30 minutes after the last strike.</p></details>';
+  out+='<details class="hb-more"><summary><span>About the stadium</span>'+I.next+'</summary><p>'+STAD.cap.toLocaleString()+' seats, two full rings of suites, a sweeping roof wrapped in a red LED ribbon, and an open end facing the plaza. A glass sky bridge connects it straight to the Sports Resort. It opened on August 1, 2026 with Team Water against Team Fire, a game that now comes back every year on the first Sunday of August.</p><p>The floor swaps out: grass for games, dirt for trucks and bikes, sand for horses, and a stage for concerts, which usually stay three nights.</p><p>If lightning gets close, play stops and restarts 30 minutes after the last strike.</p></details>';
   return out}
-function sheetEvent(e,c){if(!e)return "";const s=evStat(e,c),tg=evTag(e),o=Core.fromIndex(e.di),g=e.gates||1.5,mat=e.t<14.5&&e.t+e.len<17.5&&!e.real;
+function sheetEvent(e,c){if(!e)return "";const s=evStat(e,c),tg=evTag(e),o=Core.fromIndex(e.di),L=evRunOf(e),r=e.real;
   return '<div class="banner ev-ban"><img src="'+stImg(e.k)+'" alt=""><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="sb gut"><div class="sland"><span class="dot" style="background:'+tg[1]+'"></span>'+(e.type==="league"?"Field Day · "+esc(e.sport):tg[0])+'</div><div class="stitle"><h2 style="font-weight:800;font-size:clamp(25px,7vw,32px);letter-spacing:-.02em;line-height:1.12">'+esc(e.name)+'</h2></div>'+
-    '<div class="ev-when"><b>'+DOW[dowOf(o.y,o.m,o.d)]+', '+MON[o.m-1]+' '+o.d+(o.y!==c.y?', '+o.y:'')+'</b><span>'+evTime(e)+' · gates open '+fmtShort(e.t-g)+'</span></div>'+
-    (s&&s.st!=="gates"?'<div class="cdn-live '+s.st+'"><i></i>'+esc(s.label)+'</div>':cdHtml(e))+'<div class="desc"><p>'+esc(e.desc)+'</p></div>'+
-    '<div class="tiles">'+tile("Expected crowd",e.att>=STAD.cap*.985?"Sold out":"About "+e.att.toLocaleString())+tile("Should end",fmtShort(Math.round((e.t+e.len)*4)/4))+tile("ESPN Resort guests",e.free?"Free":STAD.discount+"% off tickets")+tile(mat?"Good for":"Getting in",mat?"A midday park break":e.att>25000?"Roads fill from "+fmtShort(e.t-g):"Easy in, easy out")+'</div>'+
-    (e.real?'<div class="ev-real"><small>In real life</small><b>'+esc(e.real.name)+'</b><p>'+esc(e.real.when)+'. '+esc(e.real.where)+'.</p><p>Elemental is a made-up resort, so this is where the event really happens.</p><a href="'+esc(e.real.url)+'" target="_blank" rel="noopener">See the source</a></div>':'')+(top().s==="stadium"?'':'<button class="linkrow press" data-to-stadium="1"><b>Everything at ESPN Stadium</b></button>')+'</div>'}
+    '<div class="ev-when"><b>'+DOW[dowOf(o.y,o.m,o.d)]+', '+MON[o.m-1]+' '+o.d+(o.y!==c.y?', '+o.y:'')+'</b><span>'+evSpan(e)+(e.day?' · '+evNth(e):'')+'</span></div>'+
+    (L.length>1?'<div class="ev-run">'+L.map(x=>{const q=Core.fromIndex(x.di);return '<button class="press'+(x===e?' on':'')+'" data-ev="'+x.id+'"'+(x===e?' aria-current="true"':'')+'><small>'+DOW[dowOf(q.y,q.m,q.d)].slice(0,3)+'</small><b>'+MON[q.m-1].slice(0,3)+' '+q.d+'</b></button>'}).join("")+'</div>':'')+
+    (s&&s.st!=="gates"?'<div class="cdn-live '+s.st+'"><i></i>'+esc(s.label)+'</div>':cdHtml(e))+'<div class="desc"><p>'+esc(e.desc)+'</p>'+(e.free||e.type!=="league"?'<p>'+(e.free?"Free for hotel guests.":"Sports Resort guests get "+STAD.discount+"% off tickets.")+'</p>':'')+'</div>'+
+    (r?'<div class="ev-real"><small>In real life</small><b>'+esc(r.name)+'</b><p>'+esc(r.when)+'. '+esc(r.where)+'.'+(r.note?' '+esc(r.note):'')+'</p><p>Elemental is a made-up resort, so this is where the event really happens.</p><a href="'+esc(r.url)+'" target="_blank" rel="noopener">See the source</a></div>':e.fake?'<div class="ev-real"><small>In real life</small><p>'+esc(e.fake)+'</p></div>':'')+(top().s==="stadium"?'':'<button class="linkrow press" data-to-stadium="1"><b>Everything at ESPN Stadium</b></button>')+'</div>'}
 const SUNI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 17a5 5 0 0 1 10 0" fill="currentColor"/><path d="M12 6v3M5.6 9.6l2 2M18.4 9.6l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>';
 function celSunCard(c){const H=Core.celestialHours(c),ss=Math.round(Core.sunsetOf(hoursFor(RES.parks[0],c.y,c.m,c.d))*12)/12,span=H.close-H.open,pct=x=>Math.max(0,Math.min(100,(x-H.open)/span*100)).toFixed(1);
   const mins=Math.round((ss-c.h)*60),rel=mins>90?'in '+Math.floor(mins/60)+' hr'+(mins%60?' '+mins%60+' min':''):mins>0?'in '+mins+' min':mins>-20?'happening now':'tonight\u2019s is over';
@@ -2303,7 +2304,7 @@ function tick(only){
 
 /* ── Events ── */
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-live],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-latag],[data-lash],[data-ladine],[data-lashop],[data-ladtag],[data-dtag],[data-to-celestial],[data-to-stadium],[data-ev],[data-std],[data-stf],[data-atab],[data-ljump],[data-oline],[data-to-harbor],[data-htab],[data-hf],[data-shop]");if(!t)return;
+  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-live],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-latag],[data-lash],[data-ladine],[data-lashop],[data-ladtag],[data-dtag],[data-to-celestial],[data-to-stadium],[data-ev],[data-std],[data-atab],[data-ljump],[data-oline],[data-to-harbor],[data-htab],[data-hf],[data-shop]");if(!t)return;
   const d=t.dataset;
   if(d.back){if(S.sheet)closeSheet();back();return}
   if(d.to==="laweather"){openSheet("la-wx");return}
@@ -2313,7 +2314,7 @@ document.addEventListener("click",e=>{
   if(d.toStadium){if(S.sheet)closeSheet();S.stSel=null;go("stadium",{},true);return}
   if(d.ev){openSheet("event",d.ev);return}
   if(d.std){S.stSel=+d.std;render();return}
-  if(d.stf){S.stF=d.stf;render();return}
+  
   if(d.toCelestial){if(S.sheet)closeSheet();go("celestial",{},true);return}
   if(d.toHarbor){if(S.sheet)closeSheet();S.hTab=d.htabGo||S.hTab||"eat";S.hF="all";go("harbor",{},true);return}
   if(d.htab){if(d.htab===S.hTab)return;S.hTab=d.htab;S.hF="all";const sg=t.closest(".seg");if(sg){sg.classList.toggle("r",d.htab==="shop");sg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t));setTimeout(render,230)}else render();return}

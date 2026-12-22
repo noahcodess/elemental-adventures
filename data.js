@@ -565,7 +565,7 @@ hotels: [
     perk: "Next to ESPN Stadium",
     desc: [
       "Elemental ESPN Sports Resort is a large value-category resort developed through a partnership with ESPN. Guest rooms and public areas feature themes, memorabilia, artwork, and displays inspired by athletes from a variety of professional sports, along with interactive recreation spaces and sports-themed dining venues.",
-      "Right next door is ESPN Stadium, a modern 40,000-seat venue with something on the field most weeks: games, monster trucks, show jumping, a few concerts, and Field Day, Elemental’s own league. Hotel guests get 30% off event tickets."
+      "Right next door is ESPN Stadium, a futuristic 50,000-seat venue connected to the hotel by a glass sky bridge. There’s something on most weekends: big games, monster trucks, parades, concerts, tournaments, and Field Day, Elemental’s own league. Hotel guests get 30% off event tickets."
     ] }
 ],
 

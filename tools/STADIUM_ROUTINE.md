@@ -9,7 +9,7 @@ This is the playbook for the scheduled task that keeps the ESPN Stadium schedule
 3. **Is there room?** If big events are already booked with no month empty out to the 9-month line, skip the new research. Just fill the league (step 5) and finish.
 4. **Research new real events.** Aim for 2 to 5 new big ones, spread out, for the open weeks out to the 9-month line. See "What fits" below. Write them to a file and run `node tools/stadium.mjs add new.json`. Adding an event on a Field Day date bumps the game off by itself.
    Add field-crew days around anything that changes the floor: `node tools/stadium.mjs block blocks.json`.
-5. **Fill in Field Day.** `node tools/stadium.mjs league YYYY-MM-DD` with the 9-month line. It leaves booked days alone. The league season rests in late August and September, after the Cup Final.
+5. **Fill in Field Day.** `node tools/stadium.mjs league YYYY-MM-DD` with the 9-month line (August 21 at the latest for the 2027 season). It leaves booked days alone. The league season rests in late August and September, after the Cup Final.
 6. **Check the rules.** `node tools/stadium.mjs check` must pass. Never commit a schedule that fails.
 7. **Stamp it.** `node tools/stadium.mjs done YYYY-MM-DD` with today's date. This sets the next run.
 8. **Build and test.** `python3 tools/build_site.py`, then `node tools/smoke.mjs`.
@@ -20,10 +20,15 @@ This is the playbook for the scheduled task that keeps the ESPN Stadium schedule
 
 ## The rules (the tool enforces most of these)
 
-- The stadium holds 40,000. One event a day. Never more than 14 days with nothing on.
+- The stadium holds 50,000. One event a day. Never more than 14 days with nothing on.
 - Book up to 9 months ahead, never past 10. Real stadiums this size sell about 6 to 8 months out; the biggest ones reach about 11.
-- Mostly sports, shows and things families can enjoy. Concerts stay at or under a quarter of the big events. A few big names are welcome.
-- Field Day plays about 3 games a week and moves out of the way for anything bigger.
+- **Most big events run more than one day.** Concerts are usually 3 nights, Friday to Sunday. Monster trucks, tournaments and anything else that takes days to set up should get 2 or 3 days too. Give each day its own entry with the same `run`, plus `day` and `of` (add `"night":1` if they're nights).
+- **Book names people know.** Check how big the artist is. Relatively big is the goal (think Morgan Wallen, Kenny Chesney, Jonas Brothers, Imagine Dragons), not the very biggest stars like Drake, and not acts most families haven't heard of. Mix the styles so it isn't all country.
+- **Check that they're free.** An artist can only be booked on dates they aren't playing somewhere else, and only if a stadium show in Florida is something they'd really do.
+- Concerts stay at or under a quarter of the big event days.
+- **Yearly traditions, always booked:** Fourth of July Parade and Fireworks (plus a warm-up on July 3), Team Water vs. Team Fire on the first Sunday of August, Christmas Eve Parade, New Year's Eve Light Show, Memorial Day Tribute, First Responders Night on September 11. New holiday parades and light shows are welcome.
+- **Tournaments:** local lacrosse, football and soccer tournaments play their finals here over 2 or 3 days, every month or two.
+- **Field Day comes last.** It moves for everything else. Aim for 4 or 5 games a month from February to August. Fewer is fine when a month is packed.
 - Cool months: weekday 6 PM games plus 1 PM matinees on Thursdays and weekends. The matinees pull people out of the parks at their busiest hours.
 - May to September: evenings only. Afternoons are too hot and that's when lightning hits.
 - Never invent a real event. Every one needs the real name, date, place and a source link, because the app shows them. If a date isn't announced, wait for the next run and leave a lead below.
@@ -32,7 +37,7 @@ This is the playbook for the scheduled task that keeps the ESPN Stadium schedule
 
 ## What fits
 
-Real events that happen in or near Florida or on the East Coast, and could believably be held at or moved to a 40,000-seat stadium in DeLand: bowl games and college kickoffs, spring football, high school finals, MLS, NWSL and national team soccer, rugby, lacrosse, flag football, Monster Jam, Supercross, show jumping, rodeo, drum corps and marching band finals, Banana Ball, air and skydiving shows, holiday events, and a few concerts.
+Real events that happen in or near Florida or on the East Coast, and could believably be held at or moved to a 50,000-seat stadium in DeLand: bowl games and college kickoffs, spring football, high school finals, MLS, NWSL and national team soccer, rugby, lacrosse, flag football, Monster Jam, Supercross, show jumping, rodeo, drum corps and marching band finals, Banana Ball, air and skydiving shows, holiday events, and a few concerts.
 
 Good places to look: camping world stadium, Hard Rock Stadium, EverBank Stadium and Daytona event calendars; floridacitrussports, orlandocitysc, orlandostorm / theufl, pll, mlr, ussoccer, monsterjam, supercrosslive, supermotocross, dci, bands of america, thesavannahbananas, fhsaa, usef, world equestrian center Ocala, gohatters (Stetson, DeLand).
 
@@ -55,7 +60,7 @@ Put two dirt or sand events close together when you can, so the grass is only to
  "real":{"name":"...","when":"...","where":"...","url":"https://..."}}
 ```
 
-`t` is the start in 24-hour time (17.5 is 5:30 PM). `len` is hours. `att` is the crowd, 40,000 at most. `k` picks the art: football, classic, flag, states, soccer, womens, miami, kickball, bananas, ultimate, lacrosse, rugby, trucks, moto, horses, concert, band, sky, fireworks, cup, guests, practice. `type` is `real`, `original` (Elemental's own) or `league`. `free` means free for hotel guests.
+`t` is the start in 24-hour time (17.5 is 5:30 PM). `len` is hours. `att` is the crowd, 50,000 at most. `k` picks the art: football, classic, flag, states, soccer, womens, miami, kickball, bananas, ultimate, lacrosse, rugby, trucks, moto, horses, concert, band, sky, fireworks, cup, guests, practice, states, and the simple stand-ins parade, lights, tribute, tlax, tfoot, tsoccer. `type` is `real`, `invited`, `original` (Elemental's own) or `league`. Use `invited` for a real star booked for a show that isn't really happening. It needs a `fake` line saying plainly that Elemental made it up, because the website is public. If a real event gets extra made-up days, say so in `real.note`. The page shows the start and end time, so make `len` realistic: soccer about 2 hours, football 3 to 3.5, concerts 3.5 to 4. `free` means free for hotel guests.
 
 Every image has words on its screen, so check the art still makes sense for a new event (`football` says Water vs Fire, `classic` says Game Day, `states` says State Finals, `miami` says Orlando and Miami, `fireworks` says Happy 4th, `band` says Finals).
 
@@ -66,8 +71,12 @@ Every image has words on its screen, so check the art still makes sense for a ne
 - Bands of America Florida Regional: 2027 date and place TBD
 - SuperMotocross playoffs (Sept 11, 18, 25, 2027): places announced in January
 - Gold Cup (June 17 to July 11, 2027): draw is April 8
+- Hondo Rodeo Fest: three days in Tampa in late February. A great fit for 2028
+- U2 plays Miami August 13 and 14, 2027, the same weekend as the Field Day Cup semifinals
+- Father's Day lacrosse in Palm Coast: 2027 dates not announced
 - Stetson football: 2027 schedule not posted
 
 ## Log
 
 - 2026-12-21: First schedule. 84 dates through Sept 25, 2027.
+- 2026-12-22: Stadium grew to 50,000. Added parades, light shows, tournaments and 3-night concerts. Field Day dropped to 4 or 5 a month. 92 dates.
