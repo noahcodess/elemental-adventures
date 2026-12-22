@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
+const jobs=JSON.parse(process.argv[2]);
+(async()=>{const srv=http.createServer((q,s)=>{const f=path.join(__dirname,decodeURIComponent(q.url.split('?')[0]==='/'?'/index.html':q.url));fs.readFile(f,(e,d)=>{if(e){s.writeHead(404);return s.end()}s.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.html')?'text/html':'application/octet-stream'});s.end(d)})}).listen(8123);
+ const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ for(const [n,o,out] of jobs){const p=await b.newPage({viewport:{width:(o.w||1200),height:(o.h||750)}});p.on('pageerror',e=>console.log('ERR',n,e.message));p.on('console',m=>{if(m.type()==='error')console.log('C',m.text())});await p.goto('http://localhost:8123/');await p.waitForFunction(()=>window.ready,{timeout:20000});const t=Date.now();
+  try{const k=await p.evaluate(([n,o])=>window.shot(n,o),[n,o]);if(o.dump){fs.writeFileSync(out,k);console.log(n,'dumped',(k.length/1e6).toFixed(1)+' MB');await p.close();continue}const d=await p.evaluate(()=>window.__r.domElement.toDataURL('image/png'));fs.writeFileSync(out||('o_'+n+'.png'),Buffer.from(d.split(',')[1],'base64'));console.log(n,k,(Date.now()-t)+'ms')}catch(e){console.log('FAIL',n,e.message.slice(0,300))}await p.close()}
+ await b.close();srv.close()})();
