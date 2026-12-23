@@ -1,4 +1,4 @@
-/* Public website settings. The publishable key only allows reading the weather tables
+/* Public website settings. The publishable key only allows reading the weather and crowd tables
    (row level security blocks every write), so it is safe to have in a public repo. */
 window.EA_CONFIG = {
   supabaseUrl: "https://ixbyvrwrjdxsdxjjrhzj.supabase.co",

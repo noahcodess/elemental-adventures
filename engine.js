@@ -7,7 +7,7 @@
 
     1  Tuning         every knob in one place
     2  Utilities      seeded randomness, resort clock, formatting
-    3  Calendar       holidays and the daily crowd score (1–10)
+    3  Calendar       the crowd forecast: season, trips and real travel and park numbers (1–10)
     4  Park hours     opening times, early entry, Horror Nights
     5  Weather        live AccuWeather feed, with a DeLand weather model behind it
     6  Guests         how many people come, leave and come back
@@ -30,10 +30,13 @@ const JAX=RES.id==="jacksonville",SOCAL=RES.weather==="socal";
 const TUNING={
   // Guests. Annual attendance is about avg × 365. For scale, in 2024 Magic Kingdom drew 17.8M
   // (~49k a day) and Universal Studios Florida 9.5M (~26k a day), per TEA/AECOM.
-  parks:{ lands:{avg:44500,cap:85000}, beta:{avg:31000,cap:45000}, universe:{avg:24000,cap:44000} },
+  // full = a full day the park is comfortable with. holiday = what it lets in on the busiest holiday weeks, a little more than it
+  // probably should. After that entry is limited: day tickets stop, resort hotel guests still get in, and everyone else is sent to
+  // the Harbor, Celestial Park or another day.
+  parks:{ lands:{avg:44500,full:62000,holiday:70000}, beta:{avg:31000,full:40000,holiday:45000}, universe:{avg:24000,cap:44000} },
   attendanceByScore:[[1,.5],[3,.72],[5,.95],[7,1.25],[8,1.45],[9,1.7],[10,2.0]],
   // Jacksonville's population model: lines grow faster than linearly with people, so the top end is flatter
-  attendancePop:[[1,.55],[3,.76],[5,.95],[7,1.13],[8,1.25],[9,1.38],[10,1.52]],
+  attendancePop:[[1,.66],[2,.745],[3,.825],[4,.91],[5,.99],[6,1.065],[7,1.145],[8,1.25],[9,1.38],[10,1.52]],
   // Delays
   delaysPerDay:1.5, maxDelays:2, thirdDelayChance:.07, morningFaultShare:.3,
   // All-day breakdowns
@@ -74,51 +77,118 @@ const slotOf=h=>Math.max(0,Math.min(95,Math.floor(h*4)));
 /* ── 3 CALENDAR ───────────────────────────────────────────────────── */
 function nthDow(y,m,wd,n){if(n>0){let d=1;while(dowOf(y,m,d)!==wd)d++;return d+7*(n-1)}let d=new Date(Date.UTC(y,m,0)).getUTCDate();while(dowOf(y,m,d)!==wd)d--;return d}
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451);return {m:Math.floor((h+l-7*mm+114)/31),d:((h+l-7*mm+114)%31)+1}}
-const yearCache={};
-function eventsFor(y){
-  if(yearCache[y])return yearCache[y];
-  if(!JAX)return yearCache[y]=eventsLA(y);
-  const ev=[],K=(m,d)=>y*10000+m*100+d;
-  const add=(a,b,s,name,kind)=>ev.push({a,b,s,name,kind:kind||"holiday"});
-  const span=(m,d,from,to,s,name,kind)=>add(keyOf(shift(y,m,d,from)),keyOf(shift(y,m,d,to)),s,name,kind);
-  // seasons
-  add(K(6,1),K(6,26),6.5,"Summer break","season");add(K(6,27),K(6,30),7,"Summer break","season");
-  add(K(7,7),K(7,31),7,"Peak summer","season");add(K(8,1),K(8,10),7,"Last weeks of summer","season");
-  add(K(10,1),K(10,31),6,"Fall","season");add(K(11,1),K(11,7),6.5,"Fall travel","season");add(K(12,6),K(12,11),7,"Holiday decorations are up","season");
-  // quiet windows
-  [[1,8,1,14],[2,1,2,12],[2,23,3,8],[5,6,5,21],[8,11,8,31],[9,1,9,30],[11,8,11,19],[12,1,12,5]].forEach(q=>add(K(q[0],q[1]),K(q[2],q[3]),0,"Quiet window","quiet"));
-  // fixed dates
-  add(K(1,1),K(1,1),10,"New Year's Day");add(K(1,2),K(1,4),9,"Winter break");add(K(1,5),K(1,7),7,"Last days of winter break");
-  add(K(2,14),K(2,14),7.5,"Valentine's Day");add(K(5,5),K(5,5),5.5,"Cinco de Mayo in Fiesta Plaza");
-  add(K(7,1),K(7,6),10,"Independence Day week");add(K(10,31),K(10,31),7.5,"Halloween");
-  add(K(12,12),K(12,19),8,"Holiday season");add(K(12,20),K(12,23),8.5,"Winter break begins");add(K(12,24),K(12,30),10,"Christmas week");add(K(12,31),K(12,31),10,"New Year's Eve");
-  // Monday holidays become Sat-Mon long weekends with a Friday bump
-  const monday=(m,n,s,name)=>{const d=nthDow(y,m,1,n);span(m,d,-2,0,s,name+" weekend");span(m,d,-3,-3,Math.max(6.5,s-1.5),name+" weekend starts")};
-  monday(1,3,8,"MLK Day");monday(2,3,8,"Presidents' Day");monday(5,-1,8,"Memorial Day");monday(9,1,6.5,"Labor Day");
-  {const pd=nthDow(y,2,1,3);span(2,pd,1,4,7,"Winter break week")}
-  {const cd=nthDow(y,10,1,2);span(10,cd,-2,6,8,"Fall break")}
-  const fixedLong=(m,d,s,name)=>{add(K(m,d),K(m,d),s,name);const w=dowOf(y,m,d);
-    if(w===5)span(m,d,1,2,s,name+" weekend");if(w===1)span(m,d,-2,-1,s,name+" weekend");
-    if(w===4)span(m,d,1,1,s-.5,name+" long weekend");if(w===2)span(m,d,-1,-1,s-.5,name+" long weekend")};
-  fixedLong(6,19,8,"Juneteenth");fixedLong(11,11,8,"Veterans Day");
-  {const t=nthDow(y,11,4,4);span(11,t,-6,-2,7.5,"Thanksgiving week");span(11,t,-1,2,9,"Thanksgiving");span(11,t,3,3,7.5,"Thanksgiving weekend")}
-  {const e=easter(y),s=K(3,10),endB=shift(y,e.m,e.d,9),endKey=Math.max(keyOf(endB),K(4,15));
-    add(s,endKey,8,"Spring break season");span(e.m,e.d,-8,1,9,"Easter week");
-    const ek=Math.floor(endKey/10000),em=Math.floor(endKey/100)%100,ed=endKey%100;add(endKey,keyOf(shift(ek,em,ed,5)),7,"Late spring break");
-    span(e.m,e.d,0,0,-1,"Easter Sunday, calmer than the days around it","adj")}
-  // small nudges up or down
-  span(2,nthDow(y,2,0,2),0,0,-1,"Super Bowl Sunday","adj");
-  span(5,nthDow(y,5,0,2),0,0,-.8,"Mother's Day","adj");
-  span(6,nthDow(y,6,0,3),0,0,-.4,"Father's Day","adj");
-  add(K(1,15),K(1,31),.5,"International school holidays","adj");
-  yearCache[y]=ev;return ev;
-}
-const BASE=[0,4,3,5,6,4,6,7,5,3,6,5,7];
+/* ── The crowd forecast (Jacksonville) ───────────────────────────────
+   Every day has a demand number, x: how many people want to be here, where 1 is an average day.
+     x = the season (a smooth curve through the year)
+       + trips people take because of a holiday or a school break
+       + the day of the week
+       × real life: how many people are actually flying (TSA) and how busy Orlando's big parks actually are.
+   The season and the holidays were fitted to real years (2025 and 2026 Orlando wait times by month and by day, Orlando hotel
+   occupancy, TSA counts). The real-life part comes from the crowd-sync feed. A day's number is locked once the day starts, because
+   it only uses data from the days before it; days ahead keep moving, and the nearest ones move the most.
+   The 1 to 10 score is just x on a scale people can read. x keeps going past 10 when more people want in than the parks can hold. */
+const X_SCORE=[[.56,1],[.66,2],[.77,3],[.885,4],[1,5],[1.115,6],[1.24,7],[1.37,8],[1.51,9],[1.66,10]];
+const SCORE_X=X_SCORE.map(p=>[p[1],p[0]]);
+// Season, by month (1st of the month to the 1st of the next, blended), before any holiday or weekend
+const SEASON=[0,.905,1.005,.985,.955,.880,.840,.865,.775,.655,.800,.855,.835];
+const DOW_X=[.035,.015,-.035,-.05,-.03,.045,.085];   // Sunday to Saturday: Saturday leads, Friday is close behind
+function seasonX(m,d,dim){const mid=(d-.5)/dim-.5,o=mid<0?(m===1?12:m-1):(m===12?1:m+1),t=Math.abs(mid);return SEASON[m]*(1-t)+SEASON[o]*t}
+const tripCache={};
+// Extra trips by date: {key: [[how much, name], ...]}
+function tripsFor(y){if(tripCache[y])return tripCache[y];const T={};
+  const put=(o,v,name)=>{const k=keyOf(o);(T[k]=T[k]||[]).push([v,name])};
+  const around=(m,d,from,vals,name)=>vals.forEach((v,i)=>{if(v)put(shift(y,m,d,from+i),v,name)});
+  const range=(a,b,f,name)=>{for(let i=dayIndex(a),n=dayIndex(b);i<=n;i++){const v=f(i);if(v)put(fromIndex(i),v,name)}};
+  // Christmas and New Year's. Schools let out the weekend before, the real wave lands two or three days ahead of Christmas,
+  // it dips on Christmas Eve, and the days between the 27th and New Year's Eve are the busiest of the year.
+  const winter=(Y,part)=>{   // Y is the December's year
+    if(part==="dec"){const xm=dayIndex({y:Y,m:12,d:25}),out=xm-(((dowOf(Y,12,22)+1)%7)+3);   // the Saturday on or before the 22nd
+      for(let i=out;i<=xm+6;i++){const n=i-xm,k=i-out,v=n>=0?[.44,.60,.72,.86,.93,.93,.92][n]:n===-1?.44:n===-2?.56:n===-3?.60:n===-4?.56:k<2?.24:.34;put(fromIndex(i),v,n<-1?"Winter break begins":n===6?"New Year's Eve":n===0?"Christmas Day":"Christmas week")}}
+    else{const mon=1+((8-dowOf(y,1,1))%7);   // back to school from the first Monday after New Year's Day
+      put({y,m:1,d:1},.60,"New Year's Day");
+      for(let d=2;d<=12;d++){const k=d-mon;const v=k<0?(d===2?.66:k===-1?.42:.56):[.26,.17,.11,.08,.06][k]||0;if(v)put({y,m:1,d},v,k<0?"Winter break":"Last days of winter break")}}};
+  winter(y-1,"jan");winter(y,"dec");
+  const mlk=nthDow(y,1,1,3),pres=nthDow(y,2,1,3),mem=nthDow(y,5,1,-1),lab=nthDow(y,9,1,1),col=nthDow(y,10,1,2),thx=nthDow(y,11,4,4),E=easter(y);
+  around(1,mlk,-3,[.16,.34,.38,.30,.08],"MLK Day weekend");
+  around(2,pres,-3,[.18,.34,.38,.38],"Presidents' Day weekend");around(2,pres,1,[.36,.28,.24,.22,.16],"Winter break week");
+  {const mg=shift(y,E.m,E.d,-47);if(keyOf(mg)<y*10000+200+pres-3||keyOf(mg)>y*10000+200+pres+5)around(mg.m,mg.d,-1,[.05,.07,.06,.05,.05],"Winter break week")}
+  // Spring break: a wave through March that peaks in the third week, and a second one around Easter (the week after is just as busy)
+  const spring={};for(let d=5;d<=44;d++){const o=shift(y,3,d,0),v=.27*Math.exp(-Math.pow((d-17.5)/7,2));spring[keyOf(o)]=[v,"Spring break season"]}
+  for(let n=-9;n<=13;n++){const o=shift(y,E.m,E.d,n),k=keyOf(o),v=n<-7?.1:n<0?.25:n===0?.08:n<=5?.29:n<=7?.18:.1-.015*(n-7),was=spring[k]?spring[k][0]:0;
+    spring[k]=[n===0?Math.min(.16,.08+was*.5):1-(1-v)*(1-was*.6),n===0?"Easter Sunday":n<8?"Easter week":"Late spring break"]}
+  for(const k in spring)if(spring[k][0]>.02)(T[k]=T[k]||[]).push(spring[k]);
+  around(2,14,0,[.06],"Valentine's Day");around(5,5,0,[.06],"Cinco de Mayo in Fiesta Plaza");
+  around(5,mem,-3,[.08,.17,.17,.11],"Memorial Day weekend");
+  // Summer: long and spread out, so no single week is packed. It builds through June and drains as schools go back in August
+  range({y,m:5,d:24},{y,m:8,d:31},i=>{const o=fromIndex(i),t=o.m===5?.03:o.m===6?.04+.14*Math.min(1,o.d/22):o.m===7?.20:Math.max(0,.17-.17*(o.d-1)/18);return t>.015?t:0},"Summer break");
+  around(6,19,0,[.07],"Juneteenth");{const w=dowOf(y,6,19);if(w===5)around(6,20,0,[.07,.05],"Juneteenth weekend");if(w===1)around(6,17,0,[.07,.07],"Juneteenth weekend")}
+  around(7,4,-3,[.08,.13,.18,.24,.14,.08],"Independence Day week");
+  around(9,lab,-3,[.10,.22,.25,.16],"Labor Day weekend");
+  around(10,col,-4,[.10,.18,.28,.29,.27,.22,.20,.17,.15,.12],"Fall break");
+  around(10,31,0,[.09],"Halloween");
+  // Veterans Day and the first full week of November, when New Jersey schools close
+  {const f=nthDow(y,11,4,1);around(11,f,-1,[.08,.20,.23,.24,.18],"Fall travel");around(11,11,-1,[.10,0,.08],"Fall travel");around(11,11,0,[.25],"Veterans Day")}
+  around(11,thx,-6,[.14,.24,.32,.44,.44],"Thanksgiving week");around(11,thx,-1,[.36,.30,.42,.36],"Thanksgiving");around(11,thx,3,[.10],"Thanksgiving weekend");
+  range({y,m:12,d:4},{y,m:12,d:18},i=>{const w=dowOf(...Object.values(fromIndex(i)));return w===5||w===6||w===0?.07:.025},"Holiday decorations are up");
+  // days people stay home or watch the game
+  around(2,nthDow(y,2,0,2),0,[-.09],"Super Bowl Sunday");around(5,nthDow(y,5,0,2),0,[-.08],"Mother's Day");around(6,nthDow(y,6,0,3),0,[-.04],"Father's Day");
+  return tripCache[y]=T}
+// What we'd expect with no live data. Schedules made weeks ahead (park hours, show counts, staffing) use this one.
+const planCache={},LONG_SEASON=/^(Summer break|Holiday decorations|Fall break|Fall travel)/;
+function crowdPlan(y,m,d){const key=y*10000+m*100+d;if(planCache[key])return planCache[key];
+  const dow=dowOf(y,m,d),dim=new Date(Date.UTC(y,m,0)).getUTCDate(),trips=tripsFor(y)[key]||[];
+  let up=0,down=0,top=null,tw=0;for(const [v,name] of trips){if(v>=0)up=1-(1-Math.min(.98,up))*(1-Math.min(.98,v));else down+=v;const w=Math.abs(v)*(LONG_SEASON.test(name)?.25:1);if(!top||w>tw){tw=w;top=[Math.abs(v),name]}}   // a real holiday names the day, not the long season around it
+  let x=seasonX(m,d,dim)+up+down+DOW_X[dow]*(up>.3?.35:1);   // on a big holiday week the day of the week hardly matters
+  const horror=horrorNight(y,m,d)&&(dow===5||dow===6);if(horror)x+=.06;
+  x+=(rnd("cw|"+key)-.5)*.05;                                 // no two Tuesdays are the same
+  const hol=!!top&&top[0]>=.07&&!/summer break|decorations|super bowl|mother|father/i.test(top[1]);
+  let reason=top&&top[0]>=.05?top[1]:null;
+  if(!reason)reason=horror?"Horror Nights weekend":x<.80?"One of the quietest weeks of the year":MON[m-1]+" average";
+  else if(horror)reason+=" · Horror Nights weekend";
+  return planCache[key]={x,trip:up,hol,reason,score:interp(X_SCORE,x)}}
+
+/* ── Real life ──
+   SIG.rows: one row a day from crowd-sync. travel = the last week's airport counts against a year earlier;
+   waits = the average posted wait across Orlando's big parks. SIG.outlook = published holiday travel forecasts. */
+const SIG={rows:{},days:[],outlook:[],version:0,at:null,live:false};
+// The average wait those parks post at each crowd score (2025 and 2026 crowd reports), before the feed's own scale
+const REAL_WAIT=[[1,15],[2,19],[3,23],[4,26],[5,29],[6,34],[7,40],[8,46],[9,52],[10,60]];
+const WAIT_SCALE=.76,TRAVEL_NORM=.985;   // the feed counts every open ride, little ones too, so it reads lower than those reports; flying ran about 1.5% under 2025 this year
+const pulseCache={};
+function feedSignals(d,live){if(!d||!Array.isArray(d.rows))return false;const rows=Object.assign({},SIG.rows);
+  d.rows.forEach(r=>{const day=r.day||r[0],t=r.day?r.travel:r[1],w=r.day?r.waits:r[2],n=r.day?r.wait_samples:r[3];const [y,m,dd]=String(day).split("-").map(Number);
+    rows[dayIndex({y,m,d:dd})]={t:t==null?null:+t,w:w==null?null:+w,n:n==null?20:+n}});
+  if(d.outlook)SIG.outlook=d.outlook;{const t=d.at?Date.parse(d.at):0;if(t&&t>=(SIG.at||0))SIG.at=t}SIG.live=!!live||SIG.live;
+  if(JSON.stringify(rows)===JSON.stringify(SIG.rows))return false;
+  SIG.rows=rows;SIG.days=Object.keys(rows).map(Number).sort((a,b)=>a-b);SIG.version++;
+  [pulseCache,crowdCache,dineCache,lwCache,hwCache,seatCache].forEach(c=>{for(const k in c)delete c[k]});   // days ahead may have moved
+  return true}
+// What the app says about it: how flying and Orlando's parks look right now, and what that does to the next week
+function signalInfo(c){const di=dayIndex(c),T=SIG.days.filter(k=>SIG.rows[k].t!=null&&k<=di),Wd=SIG.days.filter(k=>SIG.rows[k].w!=null&&k<=di),o={at:SIG.at,live:SIG.live};
+  if(T.length){const k=T[T.length-1],p=T.find(x=>x>=k-7);o.travel=SIG.rows[k].t-1;o.travelDay=k;o.travelTrend=p!=null&&p<k?SIG.rows[k].t-SIG.rows[p].t:0}
+  if(Wd.length){const k=Wd[Wd.length-1];o.wait=SIG.rows[k].w;o.waitDay=k;o.waitVs=SIG.rows[k].w/expectedWait(k)-1}
+  SIG.outlook.forEach(x=>{if(c.key<=x.b)o.outlook=x});
+  let m=0,n=0;for(let i=di+1;i<=di+7;i++){const q=fromIndex(i),z=crowdFor(q.y,q.m,q.d);m+=z.x-crowdPlan(q.y,q.m,q.d).x;n++}o.nudge=m/n/.13;return o}   // about .13 of demand is one point on the scale
+function expectedWait(di){const o=fromIndex(di);return interp(REAL_WAIT,crowdPlan(o.y,o.m,o.d).score)*WAIT_SCALE}
+// How much real life moves a day: only looks at days before it, so a day never changes once it starts
+function pulseFor(di){if(di in pulseCache)return pulseCache[di];
+  const o=fromIndex(di),key=keyOf(o);let travel=0,parks=0,out=0,days=0;
+  const back=(from,ok)=>{const a=[];for(let i=SIG.days.length-1;i>=0;i--){const k=SIG.days[i];if(k<=from&&ok(SIG.rows[k]))a.push(k);if(a.length>=28)break}return a};
+  const T=back(di-5,r=>r.t!=null);if(T.length){const lead=di-T[0];travel=(SIG.rows[T[0]].t-TRAVEL_NORM)*.8*Math.exp(-Math.max(0,lead-5)/45)}   // TSA can post holiday weekends days late, so wait five days to be sure
+  const Wd=back(di-1,r=>r.w!=null&&r.n>=8);   // a full enough day of readings
+  if(Wd.length){const ratio=Wd.map(k=>SIG.rows[k].w/expectedWait(k)),med=ratio.slice().sort((a,b)=>a-b)[Math.floor(ratio.length/2)];
+    const norm=(10+med*ratio.length)/(10+ratio.length);          // the feed settles on its own normal as days come in
+    let a=0,b=0;ratio.slice(0,6).forEach((q,i)=>{const w=Math.pow(.62,i);a+=(q/norm-1)*w;b+=w});
+    days=ratio.length;parks=a/b*.38*Math.min(1,days/3)*Math.exp(-Math.max(0,di-Wd[0]-1)/9)}
+  SIG.outlook.forEach(k=>{if(key>=k.a&&key<=k.b)out+=k.f-1});
+  const lim=(v,m)=>Math.max(-m,Math.min(m,v)),f=1+lim(lim(travel,.06)+lim(parks,.10)+lim(out,.05),.13);
+  return pulseCache[di]={f,travel:lim(travel,.06),parks:lim(parks,.10),outlook:out,days}}
 /* Elemental L.A. calendar: Southern California patterns (summer and the holidays lead, California
    spring breaks run late March into April, September to mid-October and January are quiet) plus a
    first-years boost because Elemental Universe is brand new (opened early 2026). */
 const BASE_LA=[0,4,4,5.5,6,4.5,6.5,7,6,4,4.5,5,6];
-function eventsLA(y){
+const yearCache={};
+function eventsLA(y){if(yearCache[y])return yearCache[y];
   const ev=[],K=(m,d)=>y*10000+m*100+d,add=(a,b,s,name,kind)=>ev.push({a,b,s,name,kind:kind||"holiday"});
   const span=(m,d,from,to,s,name,kind)=>add(keyOf(shift(y,m,d,from)),keyOf(shift(y,m,d,to)),s,name,kind);
   add(K(6,12),K(8,16),7.5,"Summer break","season");add(K(10,1),K(10,31),6,"Halloween season","season");add(K(11,20),K(12,19),7,"Holiday season","season");
@@ -130,31 +200,34 @@ function eventsLA(y){
   {const t=nthDow(y,11,4,4);span(11,t,-6,-2,7.5,"Thanksgiving week");span(11,t,-1,2,9,"Thanksgiving");span(11,t,3,3,7.5,"Thanksgiving weekend")}
   {const e=easter(y);add(K(3,21),K(4,19),8,"California spring breaks","season");span(e.m,e.d,-8,1,9,"Easter week")}
   span(2,nthDow(y,2,0,2),0,0,-1,"Super Bowl Sunday","adj");
-  return ev;
+  return yearCache[y]=ev;
 }
 const crowdCache={};
 function crowdFor(y,m,d){
   const key=y*10000+m*100+d;if(crowdCache[key])return crowdCache[key];
-  const dow=dowOf(y,m,d),ev=eventsFor(y);
+  if(JAX){const p=crowdPlan(y,m,d),pu=pulseFor(dayIndex({y,m,d})),x=p.x*pu.f,s=interp(X_SCORE,x);
+    return crowdCache[key]={score:s,x,plan:p.score,trip:p.trip,pulse:pu,reason:p.reason,hol:p.hol,label:crowdLabel(s),color:crowdColor(s)}}
+  const dow=dowOf(y,m,d),ev=eventsLA(y);
   let hol=null,season=null,quiet=false,adj=0,adjName=null;
   for(const e of ev){if(key<e.a||key>e.b)continue;
     if(e.kind==="holiday"){if(!hol||e.s>hol.s)hol=e}
     else if(e.kind==="season"){if(!season||e.s>season.s)season=e}
     else if(e.kind==="quiet")quiet=true;
     else if(e.kind==="adj"){adj+=e.s;if(!adjName||Math.abs(e.s)>=.8)adjName=e.name}}
-  if(JAX&&horrorNight(y,m,d)&&(dow===5||dow===6)){adj+=.5;adjName=adjName||"Horror Nights weekend"}
   let s,reason;
   if(hol){s=hol.s;reason=hol.name}
   else if(quiet){s=dow===5||dow===6||dow===0?4:3;reason="One of the quietest weeks of the year"}
   else if(season){s=season.s;reason=season.name}
-  else{s=(JAX?BASE:BASE_LA)[m];reason=MON[m-1]+" average"}
+  else{s=BASE_LA[m];reason=MON[m-1]+" average"}
   if(!quiet){const mod=[.7,.5,-.5,-.5,-.3,1,.4][dow];s+=s>=9.5?mod*.3:mod}
-  if(!JAX)s+=y<=2026?.6:y===2027?.25:0;   // Elemental Universe is new: a first-years boost
+  s+=y<=2026?.6:y===2027?.25:0;   // Elemental Universe is new: a first-years boost
   s+=adj;if(adjName&&(!hol||Math.abs(adj)>=.8))reason=hol&&adjName!==hol.name?hol.name+" · "+adjName:adjName;
   s=Math.max(1,Math.min(10,s));
   if(!hol&&!quiet&&dow===5&&!adjName)reason+=" · Fridays are the busiest day";
   return crowdCache[key]={score:s,reason,hol:!!hol,label:crowdLabel(s),color:crowdColor(s)};
 }
+// Park hours, show times and staffing are set weeks ahead, so they follow the plan and don't move with the live numbers
+function planOf(y,m,d){return JAX?crowdPlan(y,m,d):crowdFor(y,m,d)}
 function crowdLabel(s){return s<2.5?"Very quiet":s<3.8?"Quiet":s<5.2?"Moderate":s<6.6?"Busy":s<8.1?"Very busy":s<9.3?"Packed":"Peak crowds"}
 function crowdColor(s){return s<3.8?"var(--w1)":s<5.2?"var(--w2)":s<6.6?"var(--w3)":s<8.1?"var(--w4)":"var(--w5)"}
 
@@ -172,7 +245,7 @@ function betaWinter(y,m,d){const k=keyOf({y,m,d});
   return false}
 const betaLateCache={};
 function betaLateNights(y){if(betaLateCache[y])return betaLateCache[y];const R=rng("betalate|"+y),days=[];
-  for(let m=1;m<=12;m++){const n=new Date(Date.UTC(y,m,0)).getUTCDate();for(let d=1;d<=n;d++){const cr=crowdFor(y,m,d);days.push({k:keyOf({y,m,d}),s:cr.score+(cr.holiday?1:0)+R()*.6})}}
+  for(let m=1;m<=12;m++){const n=new Date(Date.UTC(y,m,0)).getUTCDate();for(let d=1;d<=n;d++){const cr=planOf(y,m,d);days.push({k:keyOf({y,m,d}),s:cr.score+R()*.6})}}
   days.sort((a,b)=>b.s-a.s);const pool=days.slice(0,22),n=6+Math.floor(R()*4),pick=new Set();
   while(pick.size<n&&pool.length)pick.add(pool.splice(Math.floor(R()*pool.length),1)[0].k);
   return betaLateCache[y]=pick}
@@ -417,9 +490,8 @@ function retention(di,s){ // share of today's guests still here after weather (1
 }
 const IN_PARK=[[8,.15],[9,.4],[10,.62],[11,.78],[12,.88],[13,.93],[14,.95],[15,.93],[16,.88],[17,.82],[18,.74],[19,.64],[20,.52],[21,.38],[22,.25],[24,.05]];
 function guests(park,c,h){
-  const p=TUNING.parks[park.id]||TUNING.parks.lands,cr=crowdFor(c.y,c.m,c.d),di=dayIndex(c),wd=weatherDay(di);
-  const bump=D.rides.reduce((a,r)=>{const g=r.park===park.id&&r.flagship?ageDays(r,di):null;return g!=null&&g>=0?a+.04*Math.exp(-g/240):a},0); // a new headliner sells a few more tickets for a while
-  const day=Math.round(Math.min(p.cap,p.avg*interp(POP_ON?TUNING.attendancePop:TUNING.attendanceByScore,cr.score)*wd.f*(1+bump))/500)*500;
+  const di=dayIndex(c),wd=weatherDay(di);
+  const day=guestsDay(park,c);
   const hours=hoursFor(park,c.y,c.m,c.d),hh=h==null?c.h:h;
   let now=hh<(hours.ee||hours.open)||hh>=hours.close?0:Math.round(day*interp(IN_PARK,hh)*retention(di,slotOf(hh))/500)*500;
   if(POP_ON&&!guests.busy){const Pd=popDay(di);if(Pd&&Pd.parkIn[park.id])now=Math.round(Pd.parkIn[park.id][Math.min(95,slotOf(Math.max(0,hh)))]/100)*100}
@@ -595,7 +667,7 @@ const showCache={};
    already planned to open later. */
 function stagedDay(sh,c,hours,R){
   const di=dayIndex(c),boost=parkBoost(di),len=sh.length/60,out=[],last=hours.close-1-len,q=x=>Math.ceil(x*12)/12;
-  const cr=crowdFor(c.y,c.m,c.d),M=rng("stagemode|"+sh.id+"|"+c.key),mode=cr.score<4?"one":M()<(cr.score<6.5?.55:cr.score<8.5?.3:.1)?"late":"both";
+  const cr=planOf(c.y,c.m,c.d),M=rng("stagemode|"+sh.id+"|"+c.key),mode=cr.score<4?"one":M()<(cr.score<6.5?.55:cr.score<8.5?.3:.1)?"late":"both";
   const bPlan=mode==="late"?12+Math.floor(M()*9)/4:null;
   const dp=Math.min(.75,(sh.downP||.07)*boost);
   const mk=k=>{const D=rng("stage|"+sh.id+"|"+c.key+"|"+k);if(D()>dp)return null;const lo=(k===1&&bPlan?bPlan:sh.first)+.5,hi=Math.max(lo+.25,last-1);const a=q(lo+D()*(hi-lo));return {a,b:q(a+.75+D()*1.25+(D()<.3?1+D()*1.5:0)),why:sh.stageDown[Math.floor(D()*sh.stageDown.length)]}};
@@ -617,7 +689,7 @@ function stagedDay(sh,c,hours,R){
 }
 function rawShowDay(sh,c){
   const ck=sh.id+"|"+c.key;if(showCache[ck])return showCache[ck];
-  const park=RES.parks.find(p=>p.id===sh.park),hours=hoursFor(park,c.y,c.m,c.d),cr=crowdFor(c.y,c.m,c.d),R=rng("show|"+ck);
+  const park=RES.parks.find(p=>p.id===sh.park),hours=hoursFor(park,c.y,c.m,c.d),cr=planOf(c.y,c.m,c.d),R=rng("show|"+ck);
   if(R()<sh.darkP)return showCache[ck]={dark:sh.dark,perf:[]};
   if(hours.closed)return showCache[ck]={dark:hours.why||"Closed today",perf:[]};
   if(sh.stages)return showCache[ck]=stagedDay(sh,c,hours,R);
@@ -834,9 +906,9 @@ function celestialHours(c){const h=hoursFor(RES.parks[0],c.y,c.m,c.d),H=h.dst?{o
   return H}
 const CEL_CAP=(D.celestialPark&&D.celestialPark.cap)||12000;
 // The quietest days of the year (about a dozen): a slow weekday with the resort at its emptiest
-function celQuiet(c){const cr=crowdFor(c.y,c.m,c.d),dw=dowOf(c.y,c.m,c.d);return dw>=1&&dw<=4&&!cr.hol&&cr.score<=3.05&&rnd("celq|"+keyOf(c))<.19}
+function celQuiet(c){const cr=planOf(c.y,c.m,c.d),dw=dowOf(c.y,c.m,c.d);return dw>=1&&dw<=4&&!cr.hol&&cr.score<=3.05&&rnd("celq|"+keyOf(c))<.19}
 // Busy days at Celestial Park: weekends, holidays, the Christmas weeks and the resort's packed days
-function celBusy(c){const cr=crowdFor(c.y,c.m,c.d),dw=dowOf(c.y,c.m,c.d);return dw===0||dw===6||!!cr.hol||(c.m===12&&c.d>=20)||(c.m===1&&c.d<=2)||cr.score>=8}
+function celBusy(c){const cr=planOf(c.y,c.m,c.d),dw=dowOf(c.y,c.m,c.d);return dw===0||dw===6||!!cr.hol||(c.m===12&&c.d>=20)||(c.m===1&&c.d<=2)||cr.score>=8}
 // Each place keeps its own hours inside the park's: Eclipse 11 AM (11:30 on the quietest days), the Grill Market 9 AM
 // (8 AM on about 70% of busy days), Comet with the park until 2 hours before close in winter and 1 hour in summer
 function celVenueHours(r,c){const H=celestialHours(c);let o=r.open,cl=H.close;
@@ -971,7 +1043,9 @@ function hotelOccupancy(ht,c){ // tonight
   if(ht.closed)return null;
   const cr=crowdFor(c.y,c.m,c.d),dow=dowOf(c.y,c.m,c.d);
   // about 3.5 points busier than before, to match real Orlando resort hotels (Disney's run about 87% full, Universal's 95%+ in summer and sold out over New Year's)
-  let o=interp([[1,.615],[3,.735],[5,.845],[7,.915],[8,.945],[9,.975],[10,1.01]],cr.score)+({Value:.02,Moderate:0,Deluxe:-.03}[ht.tier]||0)+(ht.occAdj||0);
+  // Rooms are booked weeks ahead, so they follow the season and how much people are traveling more than this week's lines.
+  const hs=JAX?interp(X_SCORE,crowdPlan(c.y,c.m,c.d).x*(1+cr.pulse.travel+cr.pulse.outlook+cr.pulse.parks*.3)):cr.score,trip=JAX?cr.trip:0;
+  let o=interp(JAX?[[1,.71],[2,.77],[3,.82],[4,.855],[5,.885],[6,.905],[7,.93],[8,.965],[9,1],[10,1.05]]:[[1,.615],[3,.735],[5,.845],[7,.915],[8,.945],[9,.975],[10,1.01]],hs)+trip*.01+({Value:.02,Moderate:0,Deluxe:-.03}[ht.tier]||0)+(ht.occAdj||0);
   if(ht.id==="gearline"&&c.m>=6&&c.m<=8)o+=.05;                         // Elemental Explorers Camp season
   if(dow===5||dow===6)o+=.03;
   if(STAD)for(const e of stadiumDay(c))if(!stadiumOff(e)){const big=Math.min(1.1,e.att/STAD.cap);o+=ht.id==="espn"?.02+.07*big:big>.7?.012:0}   // event nights fill the Sports Resort first
@@ -1090,17 +1164,22 @@ function rphNow(r,di,cr){   // riders per hour it can load today
 function parseD(s){const p=s.split("-").map(Number);return {y:p[0],m:p[1],d:p[2]}}
 function durOf(r){const m=String(r.duration||"4").match(/[\d.]+/);return Math.min(60,m?+m[0]:4)/60}
 function rooms(h){const m=String(h.rooms||"0").replace(/,/g,"").match(/\d+/);return m?+m[0]:0}
-function guestsDay(park,c){const p=TUNING.parks[park.id]||TUNING.parks.lands,cr=crowdFor(c.y,c.m,c.d),di=dayIndex(c),wd=weatherDay(di);
-  const bump=D.rides.reduce((a,r)=>{const g=r.park===park.id&&r.flagship?ageDays(r,di):null;return g!=null&&g>=0?a+.04*Math.exp(-g/240):a},0);
-  return Math.round(Math.min(p.cap,p.avg*interp(TUNING.attendancePop,cr.score)*wd.f*(1+bump))/500)*500}
+/* Who comes in the gates. Demand is everyone who wants in; the park takes them up to its limit, and in holiday weeks the limit stretches. */
+function parkDay(park,c){const p=TUNING.parks[park.id]||TUNING.parks.lands,cr=crowdFor(c.y,c.m,c.d),di=dayIndex(c),wd=weatherDay(di);
+  const bump=D.rides.reduce((a,r)=>{const g=r.park===park.id&&r.flagship?ageDays(r,di):null;return g!=null&&g>=0?a+.04*Math.exp(-g/240):a},0);   // a new headliner sells a few more tickets for a while
+  const curve=interp(POP_ON?TUNING.attendancePop:TUNING.attendanceByScore,cr.score)+(cr.x>1.66?(cr.x-1.66)*1.15:0);   // demand keeps climbing past a 10
+  const stretch=JAX?Math.max(0,Math.min(1,((cr.trip||0)-.5)/.35)):0,limit=JAX?Math.round((p.full+(p.holiday-p.full)*stretch)/500)*500:p.cap;   // only the big holiday weeks stretch
+  const demand=Math.round(p.avg*curve*wd.f*(1+bump)/500)*500,day=Math.min(limit,demand);
+  return {demand,day,limit,full:p.full||p.cap,over:Math.max(0,demand-limit),limited:demand>limit,holiday:JAX&&limit>p.full&&day>p.full}}
+function guestsDay(park,c){return parkDay(park,c).day}
 
 function popDay(di){
   if(!POP_ON)return null;
-  const live=liveActive(di),ck=di+"|"+(live?LIVE.version:"s");
+  const live=liveActive(di),o=fromIndex(di),cr=crowdFor(o.y,o.m,o.d),ck=di+"|"+(live?LIVE.version:"s")+(cr.x?"|"+cr.x.toFixed(4):"");
   if(popCache[di]&&popCache[di].ck===ck)return popCache[di];
-  const o=fromIndex(di),c0={y:o.y,m:o.m,d:o.d,dow:dowOf(o.y,o.m,o.d),key:keyOf(o),h:0},cr=crowdFor(o.y,o.m,o.d),R=rng("pop|"+di);
+  const c0={y:o.y,m:o.m,d:o.d,dow:dowOf(o.y,o.m,o.d),key:keyOf(o),h:0},R=rng("pop|"+di);
   const seToday=STAD?stadiumDay(c0).find(e=>!stadiumOff(e)):null,seIn=p=>seToday?Math.round(seToday.att*(p.id==="lands"?.02:.006)):0;   // some out-of-town fans make a day of it and buy a park ticket too
-  const wx=wxDay(di),parks=RES.parks,P={};parks.forEach(p=>{const hours=hoursFor(p,o.y,o.m,o.d);P[p.id]={p,hours,day:hours.closed?0:seIn(p)+Math.round(guestsDay(p,c0)*(hours.closure==='hurricane'?(hours.early?.6:.7):1))}});   // a hurricane day keeps a lot of people away; a closed day keeps everyone at the hotels
+  const wx=wxDay(di),parks=RES.parks,P={};parks.forEach(p=>{const hours=hoursFor(p,o.y,o.m,o.d);const g=parkDay(p,c0);P[p.id]={p,hours,day:hours.closed?0:Math.min(g.limit,seIn(p)+Math.round(g.day*(hours.closure==='hurricane'?(hours.early?.6:.7):1)))}});   // a hurricane day keeps a lot of people away; a closed day keeps everyone at the hotels
   // on a packed day people come expecting long lines: they put up with more and give up on rides less
   const EXPECT=Math.max(.9,Math.min(1.35,1+.07*(cr.score-5))),ALTDAY=Math.max(.75,Math.min(1.15,1-.06*(cr.score-5)));
   const CH=D.celestialPark&&JAX?celestialHours(c0):null;   // Celestial Park's hours today
@@ -1182,10 +1261,12 @@ function popDay(di){
     else{a.arr=u<.2?11+R()*6:u<.65?17+R()*3:20+R()*2;a.party=u>=.65&&R()<.4}
     a.stay=a.party?2.5+R()*(LATEN?3.5:2.5):1.5+R()*2;A.push(a)}
   // day-trippers: people driving in from Orlando or stopping on a road trip, just for the Harbor. They park, eat, look around and leave
-  const trippers=Math.round(6500*harborNight(c0)*(c0.dow===0||c0.dow===6?1.35:c0.dow===5?1.15:1)/W);
+  // when the parks limit entry, some of the people who didn't get a ticket spend the day at the Harbor or Celestial Park instead (most just pick another day)
+  const spill=parks.reduce((a,p)=>a+(P[p.id].hours.closed?0:parkDay(p,c0).over),0);
+  const trippers=Math.round((6500*harborNight(c0)*(c0.dow===0||c0.dow===6?1.35:c0.dow===5?1.15:1)+spill*.35)/W);
   for(let i=0;i<trippers;i++){const a=mk("harbor");a.hotel=null;const u=R();a.arr=u<.55?11+R()*4:u<.95?15+R()*2.5:17.5+R()*1.5;a.stay=1.5+R()*1.25;a.trip=0;A.push(a)}   // mostly lunch and an early dinner, gone before the night crowd
   if(CH){const dw=c0.dow,hol=usHoliday(o.y,o.m,o.d),xmas=(o.m===12&&o.d>=20)||(o.m===1&&o.d<=2);
-    const n=Math.round(2600*([1.6,.9,.85,.8,.95,1.3,1.8][dw])*(hol?3.8:xmas?1.4:1)*(wx[72]&&wx[72].rain>=2?.55:1)/W);   // locals mostly; a typical Wednesday night is quiet
+    const n=Math.round(2600*([1.6,.9,.85,.8,.95,1.3,1.8][dw])*(hol?3.8:xmas?1.4:1)*(wx[72]&&wx[72].rain>=2?.55:1)/W+spill*.12/W);   // locals mostly; a typical Wednesday night is quiet
     for(let i=0;i<n;i++){const a=mk("celestial");a.hotel=null;a.local=R()<.8;const u=R();
       // early walkers and joggers; a midday picnic and lunch crowd; then most come for sunset, and the rest grill and stroll into the evening
       if(u<.12){a.arr=CH.open+R()*2.5;a.stay=.6+R()*.9}else if(u<.38){a.arr=10.5+R()*4.5;a.stay=1.25+R()*1.75}
@@ -1400,7 +1481,7 @@ function popDay(di){
   for(let i=0;i<NR;i++)for(let s=0;s<96;s++)if(op[i][s]>0&&wait[i][s]==null)wait[i][s]=5;
   const lzNext=new Array(96).fill(null);if(lz)for(let k=0;k<96;k++){const t=k/4;if(t<lz.open-.5||t>=lz.close)continue;for(let st=Math.max(lz.open,Math.ceil(t*2-1e-9)/2);st<lz.close-.74;st+=.5)if(lzOcc[Math.round(st*2)]+1<=lzCap*.97){lzNext[k]=st;break}}
   const out={ck,W,agents:A.length,wait:{},series,parkIn,shows:{},fw,fwCancel,lz:{next:lzNext,cap:lz?lz.cap:0,booked:Array.from(lzOcc,x=>x*W)},turned,rph:{},zones:zoneS,hotelPeople:Math.round(hotelTotal),hotelRooms:hotels.reduce((a,h)=>a+rooms(h),0),hotelBooked:Math.round(hotels.reduce((a,h,i)=>a+hotelPeople[i]/PARTY_PER_ROOM,0)),partySize:PARTY_PER_ROOM,parkDay:{},stad:SE?{att:SE.att,cap:stadiumCap(SE),fromHotels:stFromHotels,lastDay:stLastDay,checkout:stCheckout}:null};
-  parks.forEach(p=>out.parkDay[p.id]=P[p.id].day);
+  parks.forEach(p=>out.parkDay[p.id]=P[p.id].day);out.gate={};if(JAX)parks.forEach(p=>out.gate[p.id]=parkDay(p,c0));
   rides.forEach((r,i)=>{out.wait[r.id]=wait[i];out.rph[r.id]=Math.round(rph[i])});
   shows.forEach(x=>{if(!x.canceled)out.shows[x.key]={fill:x.fill,taken:x.taken*W,seats:x.seats}});
   popCache[di]=out;popOrder=popOrder.filter(x=>x!==di);popOrder.push(di);while(popOrder.length>6)delete popCache[popOrder.shift()];
@@ -1426,13 +1507,14 @@ function popNow(c){const A=popAt(c);if(!A)return null;const o={};for(const k in 
 /* ── 11 PUBLIC API ────────────────────────────────────────────────── */
 return {TUNING,RES,C,
   hash,rng,rnd,dowOf,shift,keyOf,dayIndex,fromIndex,clockIn,DOW,DOW1,MON,fmtTime,fmtShort,minsSince,dayName,slotOf,
-  crowdFor,crowdLabel,crowdColor,horrorNight,hoursFor,
+  crowdFor,crowdPlan,pulseFor,feedSignals,signalInfo,SIG,parkDay,crowdLabel,crowdColor,horrorNight,hoursFor,
   wxDay,simDay,wxNow,condOf,wxBlock,wxReopen,alertsFor,alertsAt,alertBlock,feedAlerts,wxSource,feedLive,feedRows,feedError,LIVE,
   weatherDay,retention,guests,celestialHours,celestialNow,CEL_CAP,celVenueHours,celQuiet,celBusy,daySummary,seasonOf,sunsetOf,harborGuests,harborHours,venueOpen,venueClose,harborNight,harborCloseOf,shopBusy,shopLoad,dinePeople,dineLevel,refurbOf,harborNow,HARBOR_CAP,rooms,newMult,hypeMult,ageDays,
   severeFor,maintFor,delaysFor,downIds,
   STAD,stadiumCap,stadiumDay,stadiumOff,stadiumCrew,stadiumStatus,stadiumNow,diningStatus,hotelOccupancy,theatersAt,closureFor,resortShutAt,frozenSlots,harborOpenOf,showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,opStatus,parkOf,popDay,popDay24,popAt,popNow,rphNow,POP_ON};
 }
 window.EA_CORE=makeCore("jacksonville",D0);
+if(window.EA_SIGNALS)window.EA_CORE.feedSignals(window.EA_SIGNALS,false);   // saved real-world numbers (signals.js); the website adds the live ones on top
 if(D0.resorts&&D0.resorts.la&&D0.la){
   const LA=D0.la,laRides=LA.rides.map(r=>Object.assign({park:"universe",area:r.world,land:(LA.worlds.find(w=>w.id===r.world)||{}).name||""},r));
   const laShows=(LA.shows||[]).map(x=>Object.assign({park:"universe",area:x.world,land:(LA.worlds.find(w=>w.id===x.world)||{}).name||""},x));

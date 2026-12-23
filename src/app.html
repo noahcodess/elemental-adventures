@@ -896,6 +896,21 @@ section .sh button{color:var(--sc2,var(--brand))}
 .dstats2 small{font-size:11.5px;font-weight:700;color:var(--muted)}
 .dstats2 b{font-size:15px;line-height:1.25}
 .dstats2 span{font-size:12px;color:var(--muted);line-height:1.3}
+.dgate{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.dgate b{color:var(--ink)}
+.sigc{margin-top:14px;padding:16px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 6px 18px -12px rgba(15,23,42,.25);display:grid;gap:10px}
+.sig-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.sig-h h4{margin:0;font-size:16px;font-weight:800}
+.sig-h span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted)}
+.sig-h i{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.sig-h .on i{background:var(--w1)}
+.sig-r{display:grid}
+.sig-r>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 0;border-top:1px solid var(--line)}
+.sig-r small{grid-row:span 2;align-self:center;font-size:14px;font-weight:700;color:var(--ink)}
+.sig-r b{font-size:14.5px;text-align:right}
+.sig-r span{font-size:12.5px;color:var(--muted);text-align:right}
+.sigc p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.sigc a{justify-self:start;font-size:13px;font-weight:700;color:var(--brand)}
 .dmorebtn{justify-self:center;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:700;background:var(--bg2);color:var(--ink)}
 .dmorebtn svg{width:14px;height:14px;transform:rotate(90deg);transition:transform .3s}
 .dcard.open .dmorebtn svg{transform:rotate(-90deg)}
@@ -1054,6 +1069,7 @@ section .sh button{color:var(--sc2,var(--brand))}
 
 <script src="data.js"></script>
 <script src="stadium.js"></script>
+<script src="signals.js"></script>
 <script src="engine.js"></script>
 <script>
 {
@@ -2092,9 +2108,13 @@ function crowdView(c){
       ["Harbor at its busiest",hb.v?fmtK(hb.v)+' people':'Closed',hb.v?'around '+fmtShort(hb.at/4):''],["Celestial Park peak",cp.v?fmtK(cp.v)+' people':'Closed',cp.v?'around '+fmtShort(cp.at/4):''],
       ...(STAD&&Core.stadiumDay({y:sy,m:sm,d:sd}).length?[["ESPN Stadium",fmtK(peak("stadium").v)+' people',evTime(Core.stadiumDay({y:sy,m:sm,d:sd})[0])+' start'],["Sports Resort",Core.hotelOccupancy(D.hotels.find(h=>h.id==="espn"),{y:sy,m:sm,d:sd}).pct+'% booked','']]:[]),
       ["Weather",hi+'° / '+lo+'°',rainH?'About '+(rainH>=1?Math.round(rainH)+' hr':Math.round(rainH*60)+' min')+' of rain':'Dry all day'],["Sunset",fmtShort(Math.round(ss*12)/12),'']];
-    g+='<div class="dmore"><div class="dstats2">'+st.map((x,i)=>'<div style="--i:'+i+'"><small>'+x[0]+'</small><b>'+x[1]+'</b>'+(x[2]?'<span>'+x[2]+'</span>':'')+'</div>').join("")+'</div></div>'+
+    const gt=RES.parks.map(p=>[p.name.replace("Elemental ",""),(P.gate||{})[p.id]]).filter(x=>x[1]&&P.parkDay[RES.parks.find(p=>p.name.endsWith(x[0])).id]);
+    const full=gt.filter(x=>x[1].limited),packed=gt.filter(x=>!x[1].limited&&x[1].day>x[1].full);
+    const gnote=full.length?'<p class="dgate"><b>'+(full.length>1?'Both parks fill up':full[0][0]+' fills up')+'.</b> '+(full.some(x=>x[1].holiday)?'They take in a few more guests than usual this time of year, with extra going on around the resort to spread everyone out. ':'')+'Once a park is full, only resort hotel guests can still get in.</p>'
+      :packed.length?'<p class="dgate"><b>'+(packed.length>1?'Both parks are':packed[0][0]+' is')+' over a normal full day.</b> There’s extra going on around the resort to spread everyone out.</p>':'';
+    g+=gnote+'<div class="dmore"><div class="dstats2">'+st.map((x,i)=>'<div style="--i:'+i+'"><small>'+x[0]+'</small><b>'+x[1]+'</b>'+(x[2]?'<span>'+x[2]+'</span>':'')+'</div>').join("")+'</div></div>'+
       '<button class="dmorebtn press" data-act="calmore"><span>'+(S.calMore?'Show less':'Show more')+'</span>'+I.next+'</button>'}
-  g+='</section>';
+  g+='</section>'+signalCard(c);
   if(P){const isToday=isTd,ls=liveSlot(c),def=isToday?ls:56;
     if(!S.scrub||S.scrub.k!==sk)S.scrub={k:sk,s:def,user:false};if(isToday&&!S.scrub.user)S.scrub.s=ls;
     const live=isToday&&!S.scrub.user,s=S.scrub.s,n=nowPanel(P,s),mode=live?"live":"scrub";
@@ -2104,14 +2124,27 @@ function crowdView(c){
       '<div class="dsub dins-w"><h4>Inside the parks</h4><div class="dins">'+n.inside+'</div></div></section>'}
   return g;
 }
+/* What's moving the forecast: real air travel and the real lines at Orlando's big parks. Days ahead shift as these come in. */
+function signalCard(c){const q=Core.signalInfo?Core.signalInfo(c):null;if(!q||(q.travel==null&&q.wait==null))return "";
+  const pct=v=>{const n=Math.round(Math.abs(v)*100);return n?n+'% '+(v<0?'below':'above')+' last year':'Same as last year'};
+  const day=k=>{const o=Core.fromIndex(k);return Core.dayIndex(c)===k?'today':MON[o.m-1].slice(0,3)+' '+o.d};
+  const rows=[];
+  if(q.travel!=null)rows.push(['Air travel',pct(q.travel),q.travelTrend>.008?'and climbing':q.travelTrend<-.008?'and slowing down':'and holding steady']);
+  if(q.wait!=null)rows.push(['Orlando’s parks',Math.round(q.wait)+' min average wait',day(q.waitDay)+', '+(q.waitVs>.1?'busier than expected':q.waitVs<-.1?'quieter than expected':'about what we expected')]);
+  if(q.outlook)rows.push([q.outlook.name,'+'+Math.round((q.outlook.f-1)*100)+'% expected','Orlando’s airport']);
+  const n=Math.round(q.nudge*10)/10,mv=Math.abs(n)<.1?'Right now it all adds up to a normal season, so the next week stays on forecast.':'Right now that moves the next week '+(n>0?'up':'down')+' about '+Math.abs(n).toFixed(1)+(Math.abs(n)===1?' point.':' points.');
+  const at=q.at?new Intl.DateTimeFormat("en-US",{timeZone:RES.tz,month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).format(q.at):"";
+  return '<section class="sigc"><div class="sig-h"><h4>What’s moving the forecast</h4>'+(at?'<span class="'+(q.live?'on':'')+'"><i></i>'+(q.live?'Updated ':'Saved ')+at+'</span>':'')+'</div><div class="sig-r">'+rows.map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></div>').join("")+'</div><p>'+mv+'</p><a href="https://queue-times.com/" target="_blank" rel="noopener">Powered by Queue-Times.com</a></section>'}
 /* What kind of day it is, as short tags: the season or holiday, the weekend, Horror Nights, and any closure or real weather warning */
 function dayTags(y,m,d,cr,di){const out=[],parts=String(cr.reason||"").split(" · "),first=parts[0]||"",dw=dowOf(y,m,d),hl=hoursFor(RES.parks[0],y,m,d);
-  let type;if(/spring break|easter/i.test(cr.reason))type="Spring break season";else if(/christmas|new year|winter break|holiday season|decorations/i.test(cr.reason))type="Holiday season";
+  let type;if(/spring break|easter/i.test(cr.reason))type="Spring break season";else if(/christmas|new year|winter break(?! week)|holiday season|decorations/i.test(cr.reason))type="Holiday season";
   else if(/summer|independence|july/i.test(cr.reason))type="Summer break";else if(cr.hol)type="Holiday";else if(/quiet/i.test(first))type="Quiet season";else if(/^fall/i.test(first))type="Fall season";else type="Normal park day";
   out.push([type,"t"]);
   if(cr.hol&&first&&first.toLowerCase()!==type.toLowerCase())out.push([first,""]);
   parts.slice(1).forEach(x=>{if(/fridays/i.test(x))out.push(["Busiest day of the week",""]);else if(x&&!out.some(o=>o[0]===x))out.push([x,""])});
   if((dw===0||dw===6)&&!cr.hol)out.push(["Weekend",""]);
+  {const g=RES.parks.map(p=>[p,Core.parkDay(p,{y,m,d})]).filter(x=>!hoursFor(x[0],y,m,d).closed&&x[1].limited);
+    if(g.length)out.push([g.length===RES.parks.length?"Both parks expected to fill up":g[0][0].name.replace("Elemental ","")+" expected to fill up","warn"])}
   if(hl.horror)out.push(["Horror Nights",""]);
   if(STAD)Core.stadiumDay({y,m,d}).forEach(e=>out.push(["Stadium: "+e.name,"st"]));
   if(hl.why)out.push([hl.why,"bad"]);
