@@ -256,6 +256,6 @@ def fathom():
     P.ln("M380 186Q400 198 420 186","#5df0e4",5); P.p("M356 128Q372 114 396 112Q372 124 364 142Z","#fff",'opacity=".35"'); P.rect(394,52,12,24,dk,4); glow(P,400,48,24,"#ffb14a",.9); P.c(400,48,7,"#ffd98f")
     P.save("fathom")
 if __name__=="__main__":
-    import sys, ent_events
-    A={f.__name__:f for f in (jack,queen,leonardo,america,washington,captain,fathom)}; A.update(ent_events.ALL)
+    import sys, ent_events, ent_more
+    A={f.__name__:f for f in (jack,queen,leonardo,america,washington,captain,fathom)}; A.update(ent_events.ALL); A.update(ent_more.ALL)
     [A[k]() for k in (sys.argv[1:] or A)]

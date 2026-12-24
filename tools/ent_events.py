@@ -53,28 +53,6 @@ def nyelands():
         P.ln(f"M{x-9} 392V262M{x+9} 392V262","#e7bd55",7); P.ln(f"M{x-14} 218L{x-46} 184M{x+14} 218L{x+46} 180",c,9); P.p(f"M{x-22} 270L{x-14} 208H{x+14}L{x+22} 270Z",c); P.c(x,192,15,"#d99f7c"); P.c(x-5,192,1.8,"#1c1420"); P.c(x+5,192,1.8,"#1c1420"); P.ln(f"M{x-5} 198q5 4 10 0","#7a2530",2); P.rect(x-20,176,40,6,"#0d1030",3); P.rect(x-12,148,24,30,"#0d1030",3); P.rect(x-12,168,24,6,c)
     confetti(P,150,["#ffd75e","#ff6b9e","#7fe0ff","#fff","#a78bfa"],8,0,330); crowd(P,362,"#0b0d30",4,.6,1.05); P.save("nye-lands")
 
-def carnaval():
-    P=Pic(); sky(P,(0,"#2a0f4f"),(.55,"#8c2470"),(1,"#ff8a4a")); stars(P,30,3,110)
-    for x,w,h,c in [(0,130,190,"#c2560c"),(130,110,160,"#0f8a6d"),(240,90,210,"#b3204f"),(470,100,200,"#2f6fc9"),(570,110,160,"#d98a1a"),(680,130,200,"#a3266b")]:
-        P.rect(x,330-h,w,h,c); P.rect(x+w*.6,330-h,w*.4,h,"#12082a",0,'opacity=".18"'); P.rect(x-4,322-h,w+8,12,"#fff3dc",2); [P.p(f"M{x+w*f-13:.0f} {330-h+82}V{330-h+48}q13 -16 26 0v34Z","#ffd98a") for f in (.28,.72)]; P.rect(x+10,330-h+86,w-20,5,"#3a1530")
-    for y in (26,78):   # papel picado
-        for half in (0,400):
-            P.ln(f"M{half} {y}Q{half+200} {y+44} {half+400} {y}","#fff",2,'opacity=".6"')
-            for j in range(8): t=(j+.5)/8; x=half+400*t-18; yy=y+88*t*(1-t); P.p(f"M{x:.0f} {yy:.0f}h36v24l-6 7l-6 -7l-6 7l-6 -7l-6 7l-6 -7Z",["#ff5f7e","#ffd75e","#3fd0b0","#7fb0ff"][j%4]); P.c(x+18,yy+12,5,"#2a0f4f",'opacity=".45"')
-    P.rect(0,328,800,72,"#3a1440"); P.p("M210 372Q206 316 250 316H550Q594 316 590 372Z","#0f8a6d"); [P.c(236+i*30,344,7,"#ffd75e") for i in range(12)]; glow(P,400,210,190,"#ffd75e",.6)
-    for k in range(20): a=k*math.pi/10; c,s=math.cos(a),math.sin(a); P.p(f"M{400+c*88-s*14:.0f} {210+s*88+c*14:.0f}L{400+c*136:.0f} {210+s*136:.0f}L{400+c*88+s*14:.0f} {210+s*88-c*14:.0f}Z","#ff9f3c")
-    P.c(400,210,96,"#ffd75e"); P.c(400,210,84,"#ffb93c")
-    for k in range(-7,8):   # headdress
-        a=k*.2; L=172-abs(k)*7; x1,y1=400+math.sin(a)*40,176-math.cos(a)*30; x2,y2=400+math.sin(a)*L,184-math.cos(a)*L; nx,ny=math.cos(a)*17,math.sin(a)*17
-        P.p(f"M{x1:.0f} {y1:.0f}Q{(x1+x2)/2-nx:.0f} {(y1+y2)/2-ny:.0f} {x2:.0f} {y2:.0f}Q{(x1+x2)/2+nx:.0f} {(y1+y2)/2+ny:.0f} {x1:.0f} {y1:.0f}Z",["#ff3f7f","#2fc6c0","#a855f7"][abs(k)%3]); P.ln(f"M{x1:.0f} {y1:.0f}L{x2:.0f} {y2:.0f}","#fff",1.6,'opacity=".5"'); P.c(x2,y2+4,4.5,"#ffd75e")
-    P.ln("M356 268Q300 244 276 190M444 268Q500 244 524 190","#a96a45",19); [P.rect(x-13,206,26,11,"#ffd75e",4,f'transform="rotate({a} {x} 212)"') for x,a in [(287,-26),(513,26)]]; [P.c(x,184,12,"#a96a45") for x in (274,526)]
-    P.form("M334 400Q340 300 362 254H438Q460 300 466 400Z","#d6256b","M410 240H480V400H414Z",.22); [P.c(400+k*17,294-abs(k)*4,5,"#ffd75e") for k in range(-3,4)]; P.p("M334 336Q400 306 466 336L516 400H284Z","#2fc6c0"); [P.ln(f"M{400+k*12} 326L{400+k*22} 400","#12988f",3) for k in range(-4,5)]
-    P.p("M362 256Q400 296 438 256L430 246H370Z","#a96a45"); P.rect(386,226,28,30,"#8a5638"); face(P,400,192,34,"#b87850","#1d120c"); P.p("M364 184Q364 146 400 144Q436 146 436 184Q400 162 364 184Z","#ffd75e"); P.c(400,160,8,"#2fc6c0"); [P.c(x,208,5,"#ffd75e") for x in (365,435)]
-    for x,c in [(120,"#ffd75e"),(680,"#3fd0b0")]:   # drummers
-        P.form(f"M{x-46} 400Q{x-42} 316 {x-16} 306H{x+16}Q{x+42} 316 {x+46} 400Z","#fff",f"M{x+10} 300H{x+60}V400H{x+12}Z",.15); P.rect(x-9,288,18,22,"#a96a45"); face(P,x,264,25,"#c98a63","#1d120c"); P.el(x,241,46,8,c); P.p(f"M{x-22} 240Q{x-20} 214 {x} 214Q{x+20} 214 {x+22} 240Z",c); P.rect(x-22,231,44,6,"#b3204f")
-        P.form(f"M{x-34} 346H{x+34}L{x+28} 400H{x-28}Z","#b3204f",f"M{x+6} 340H{x+40}V400H{x+6}Z",.22); P.el(x,346,34,9,"#fff3dc"); P.ln(f"M{x-40} 326L{x-10} 344M{x+42} 318L{x+12} 343","#5b3620",5)
-    confetti(P,70,["#ffd75e","#ff6b9e","#3fd0b0","#fff"],5,0,300); P.save("carnaval")
-
 def starstripes():
     P=Pic(); sky(P,(0,"#2f6fc9"),(.7,"#ffc9a0"),(1,"#ffe9c9")); whitehouse(P,400,296,1.3); P.rect(0,294,800,106,"#4f9e4a"); P.p("M0 330Q400 312 800 330V400H0Z","#cbbfa8"); bunting(P,8,["#c22f3d","#fff","#24407f"],24,4,22)
     for x in (88,232,556,700):   # flags
@@ -165,4 +143,4 @@ def unite():
     P.p("M800 306H550Q600 352 578 400H800Z","#2a1420")
     for x,y,s in [(660,212,.8),(710,168,1),(768,198,.9),(616,346,1),(682,352,1.1),(754,350,1.2)]: P.p(f"M{x-13*s} {y}Q{x-20*s} {y-24*s} {x-3*s} {y-52*s}Q{x-1*s} {y-34*s} {x+7*s} {y-40*s}Q{x+20*s} {y-20*s} {x+13*s} {y}Z","#ff6a2a"); P.p(f"M{x-7*s} {y}Q{x-9*s} {y-15*s} {x} {y-28*s}Q{x+10*s} {y-13*s} {x+7*s} {y}Z","#ffd75e")
     P.p("M300 400L372 306H428L500 400Z","#3a3f78"); crowd(P,374,"#080a22",12,.35,.95); P.save("elements-unite")
-ALL={f.__name__:f for f in (holiday,nyelands,carnaval,starstripes,pumpkin,smiles,emerald,nyebeta,unite)}
+ALL={f.__name__:f for f in (holiday,nyelands,starstripes,pumpkin,smiles,emerald,nyebeta,unite)}

@@ -272,16 +272,16 @@ rides: [
   ] } },
 
 /* ───────────── ELEMENTAL BETA ───────────── */
-{ id: "chronicle-of-elements", pop: { appeal: 13.83 }, worth: [30, 6], rph: [1800, 1500], name: "Chronicle of Elements", font: "Marcellus SC", park: "beta", area: "campus", land: "Archives Sphere",
+{ id: "chronicle-of-elements", pop: { appeal: 20 }, worth: [42, 7], rph: [1800, 1500], name: "Chronicle of Elements", font: "Marcellus SC", park: "beta", area: "campus", land: "Archives Sphere",
   type: "Rotating dark ride", system: "Motion-base rotating dark ride system",
   kind: "family", opened: "Early 2012", ee: false, outdoor: false, family: true,
-  w5: 15, w8: 25, min: 5, max: 40, height: "Any height", duration: "9 min", thr: 1, fam: 4,
+  w5: 20, w8: 35, min: 5, max: 50, height: "Any height", duration: "9 min", thr: 1, fam: 4,
   desc: [
     "Located inside the Archives Sphere, Chronicle of Elements is a slow-moving historical dark ride focused on the origins and development of Elemental Adventures. The attraction transports guests through large-scale environments depicting the company’s earliest years, including its abandoned original park concepts, early ride prototypes, manufacturing operations, and the eventual creation of Elemental Lands.",
     "The attraction originally began development in 1998 as part of the company’s cancelled first theme park project. Much of the ride’s original infrastructure, layout, and queue environment still remain in operation today, including several ancient temple-inspired sections designed during the attraction’s earliest development phase.",
     "Guests board rotating ride vehicles that travel through a mixture of practical sets, projection environments, historical recreations, and large-scale industrial scenes. While the attraction received multiple upgrades following the opening of Elemental BETA in 2012, the ride is often regarded as technologically outdated compared to newer Elemental attractions.",
     "Despite remaining one of Elemental BETA’s most historically significant attractions, Chronicle of Elements has been the subject of persistent closure rumors since 2020. Much of the speculation stems from the attraction’s aging infrastructure, inconsistent maintenance quality, and increasingly outdated presentation systems compared to newer Elemental attractions. Guests have frequently criticized unreliable effects, aging animatronics, lighting inconsistencies, and operational issues that have become more noticeable in recent years.",
-    "Demand is low, so its line is usually short. The increasingly high maintenance costs associated with the aging rotating ride system have further fueled speculation that Elemental Adventures may eventually replace or fully modernize the experience. As of 2026, however, the company has made no official announcements regarding the attraction’s future, and Chronicle of Elements continues operating daily as one of the park’s original legacy experiences."
+    "More people have been making time for it lately, partly out of curiosity and partly in case it really does close, so its line is a little longer than it used to be. The increasingly high maintenance costs associated with the aging rotating ride system have further fueled speculation that Elemental Adventures may eventually replace or fully modernize the experience. As of 2026, however, the company has made no official announcements regarding the attraction’s future, and Chronicle of Elements continues operating daily as one of the park’s original legacy experiences."
   ],
   delay: { perWeek: 2, scenarios: [
     { name: "Aging Effects Reset", est: 25, w: 1, text: "Several older effects need a manual reset." }

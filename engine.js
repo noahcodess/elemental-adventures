@@ -758,20 +758,30 @@ function seasonSpan(id,y){const T=nthDow(y,11,4,4),E=easter(y),M=nthDow(y,5,1,-1
   if(id==="carnaval")return [[k({y,m:2,d:nthDow(y,2,6,1)}),k(shift(y,E.m,E.d,-1))]];
   if(id==="halloween")return [[k({y,m:10,d:nthDow(y,10,5,1)}),k({y,m:10,d:31})]];
   if(id==="stars")return [[k(shift(y,5,M,-2)),k({y,m:5,d:M})],[k({y,m:7,d:2}),k({y,m:7,d:5})]];
+  if(id==="tree")return [[k(shift(y,11,T,1)),k({y,m:12,d:25})]];                  // the night after Thanksgiving to Christmas night
+  if(id==="lanterns")return [[k(shift(y,9,nthDow(y,9,1,1),4)),k({y,m:9,d:30})]];   // the Friday after Labor Day to the end of September
   if(id==="nye")return [[k({y,m:12,d:31}),k({y,m:12,d:31})]];return []}
 function inSeason(id,o){const k=keyOf(o);return [o.y-1,o.y].some(y=>seasonSpan(id,y).some(x=>k>=x[0]&&k<=x[1]))}
-function eventRuns(e,o){ // does it run on this date?
-  const dow=dowOf(o.y,o.m,o.d),p=crowdPlan(o.y,o.m,o.d).score;
-  if(!inSeason(e.season,o))return !!(e.alsoBusy&&p>=e.alsoBusy);
-  if(e.days==="weekend")return dow===5||dow===6||dow===0||(e.season==="halloween"&&o.d>=24)||(e.season==="carnaval"&&p>=7.4);
-  return true}
+/* When an event goes out on a date: a list of start times, or an empty list if it doesn't run.
+   Times are clock hours or sun times ("sunset+.6" moves with the season, and always leaves time before the park closes).
+   Elemental Lands has two parade slots, one in the afternoon and one around sunset. A seasonal parade takes the slots it needs
+   and the everyday Parade of the Elements fills whatever is left; the sunset one only goes out on slightly busier days. */
+function onDays(e,o){const dow=dowOf(o.y,o.m,o.d),p=crowdPlan(o.y,o.m,o.d).score;
+  if(e.season&&!inSeason(e.season,o))return false;
+  if(e.season==="halloween"&&o.d>=24)return true;
+  return !e.days||e.days==="all"||e.days.includes(dow)||(e.busy!=null&&p>=e.busy&&!(e.skipDays||[]).includes(dow))}
+function eventTimes(e,o){if(!onDays(e,o))return [];
+  const p=crowdPlan(o.y,o.m,o.d).score,H=hoursFor(RES.parks.find(x=>x.id===e.park),o.y,o.m,o.d),L=e.len/60;if(H.closed)return [];
+  if(e.notHorror&&horrorNight(o.y,o.m,o.d))return [];
+  const taken=e.fills?(D.events||[]).filter(x=>x!==e&&x.park===e.park&&x.season&&x.slot&&onDays(x,o)).flatMap(x=>x.slot):[];
+  const out=[];e.times.forEach(x=>{if(x.min!=null&&p<x.min)return;if(x.slot&&taken.includes(x.slot))return;
+    let t=x.t;if(typeof t==="string"){const off=Number(t.replace("sunset",""))||0;t=Math.min(Math.round((sunsetOf(H)+off)*4)/4,Math.floor((H.close-(e.gap==null?1:e.gap)-L)*4)/4)}
+    if(x.stadium&&STAD&&stadiumDay(o).some(q=>/parade/i.test(q.name)))t=x.stadium;out.push(t)});
+  return out}
+function eventRuns(e,o){return eventTimes(e,o).length>0}
 const eventCache={};
 function eventsRaw(o){const key=keyOf(o),di=dayIndex(o),ck=key+"|"+(liveActive(di)?LIVE.version:"s");if(eventCache[key]&&eventCache[key].ck===ck)return eventCache[key].v;const W=wxDay(di),out=[];
-  const stadiumParade=STAD&&stadiumDay(o).some(e=>/parade/i.test(e.name));   // the stadium has its own parade tonight: the park's goes out in the afternoon
-  (D.events||[]).filter(e=>eventRuns(e,o)).forEach(e=>{const H=hoursFor(RES.parks.find(p=>p.id===e.park),o.y,o.m,o.d);if(H.closed)return;
-    let ts=[e.t==="sunset"?Math.round((sunsetOf(H)+.2)*4)/4:e.t];
-    if(e.kind==="parade"&&e.park==="lands"&&stadiumParade)ts=[15];
-    else if(e.extra&&crowdPlan(o.y,o.m,o.d).score>=8)ts.unshift(e.extra);
+  (D.events||[]).forEach(e=>{const ts=eventTimes(e,o);if(!ts.length)return;const H=hoursFor(RES.parks.find(p=>p.id===e.park),o.y,o.m,o.d);
     ts.forEach(t=>{const p={e,t,delay:0,len:e.len/60,reveal:null};
       // rain, lightning or strong wind on the route: hold it up to an hour, and call it off if it doesn't clear
       const bad=a=>{for(let s=slotOf(a);s<=slotOf(a+p.len-.01);s++){const w=W[s];if(w&&(w.lt||w.rain>=2||w.gust>=35))return w.lt?"Lightning in the area":w.rain>=2?"Heavy rain":"Strong winds"}return null};
@@ -787,25 +797,29 @@ function eventNextDate(e,c){for(let i=dayIndex(c)+1;i<dayIndex(c)+400;i++){const
 /* Characters. On a normal day most come out for a few visits. In the holiday season, and on the busiest days, performers keep
    trading off so they're out nearly all day. */
 function meetFull(o){const p=crowdPlan(o.y,o.m,o.d);return inSeason("holidays",o)||p.score>=7.5||(p.hol&&p.score>=6.5)}
-function robotDown(di){for(let k=di-5;k<=di;k++){if(rnd("fathom|"+k)<.011){const back=k+2+Math.floor(rnd("fathomlen|"+k)*4);if(back>di)return {from:k,back}}}return null}
+function robotDown(id,di,odds){for(let k=di-5;k<=di;k++){if(rnd(id+"|"+k)<(odds||.011)){const back=k+2+Math.floor(rnd(id+"len|"+k)*4);if(back>di)return {from:k,back}}}return null}
 const meetCache={};
 function meetDay(m,c){const ck=m.id+"|"+keyOf(c);if(meetCache[ck])return meetCache[ck];const H=hoursFor(RES.parks.find(p=>p.id===m.park),c.y,c.m,c.d),full=meetFull(c)||!!(m.fullSeason&&inSeason(m.fullSeason,c)),R=rng("meet|"+ck),P=full?m.full:m.norm,sv=v=>meetCache[ck]=v;
   if(H.closed)return {off:true,why:H.why||"Closed today",sets:[]};
-  if(m.robot){const x=robotDown(dayIndex(c));if(x)return sv({off:true,why:"In for repairs",back:x.back,sets:[]})}
-  if(!full&&m.norm.sets&&R()<.012)return sv({off:true,why:"Not out today",sets:[]});
+  if(m.robot){const x=robotDown(m.id,dayIndex(c),m.odds);if(x)return sv({off:true,why:"In for repairs",back:x.back,sets:[]})}
+  if(!full&&m.norm.sets&&R()<(m.rare||.012))return sv({off:true,why:"Not out today",sets:[]});
   const at=x=>x==="ee"?(H.ee||H.open):x==="close"?H.close:typeof x==="string"?H.close-Number(x.split("-")[1]):x;let sets;
   if(P.span){const a=Math.max(at(P.span[0]),H.ee&&m.virtual?H.ee:H.open),b=Math.min(H.close,at(P.span[1]));sets=[[a,b]];
     if(P.gaps){const g=Math.round((13+R()*2)*4)/4;sets=[[a,g],[g+.75,b]]}}
   else{const n=P.sets[0]+Math.floor(R()*(P.sets[1]-P.sets[0]+1)),first=10.25+Math.floor(R()*3)/4,last=Math.min(H.close-1.5,n<3?17.5:20)-P.len;sets=[];
     for(let i=0;i<n;i++){const a=Math.round((first+(n>1?(last-first)*i/(n-1):R()*4)+(i&&i<n-1?(R()-.5)*.5:0))*4)/4;sets.push([a,a+P.len])}}
   if(H.gap)sets=sets.flatMap(x=>x[1]<=H.gap[0]||x[0]>=H.gap[1]?[x]:[[x[0],H.gap[0]],[H.gap[1],x[1]]].filter(q=>q[1]-q[0]>.4));
-  if(m.inParade)eventsRaw(c).filter(p=>p.e.id===m.inParade&&!p.cancel).forEach(p=>{const a=Math.floor((p.t+p.delay/60)*4-1)/4,b=Math.ceil((p.t+p.delay/60+p.len)*4+1)/4;sets=sets.flatMap(x=>x[1]<=a||x[0]>=b?[x]:[[x[0],a],[b,x[1]]].filter(q=>q[1]-q[0]>.4))});   // he can't be in two places at once
+  if(m.inParade)eventsRaw(c).filter(p=>m.inParade.includes(p.e.id)&&!p.cancel).forEach(p=>{const a=Math.floor((p.t+p.delay/60)*4-1)/4,b=Math.ceil((p.t+p.delay/60+p.len)*4+1)/4;sets=sets.flatMap(x=>x[1]<=a||x[0]>=b?[x]:[[x[0],a],[b,x[1]]].filter(q=>q[1]-q[0]>.4))});   // he can't be in two places at once
   const v={sets:sets.filter(x=>x[1]-x[0]>=.4),full,allDay:!!P.span};return H.closure||H.gap?v:sv(v)}
+function meetCrowd(c){const x=crowdFor(c.y,c.m,c.d).score;return x<=5?.45+.55*(x-1)/4:x<=8?1+.4*(x-5)/3:1.4+.4*(x-8)/2}
+/* A character talks to one group at a time, so even a long line isn't many people: about 120 guests an hour (m.rate), against
+   1,000 to 3,500 on a ride. People in line = guests an hour x the wait. */
+function meetHolds(m,c,h){const v=Math.min(m.cap,m.base*meetCrowd(c)*(h<11?.75:h<16.5?1:.8));return (m.rate||120)*(v/60+.06)}
 function meetNow(m,c){const day=meetDay(m,c),h=c.h;if(day.off)return {st:"off",label:day.why,day};
   const cur=day.sets.find(x=>h>=x[0]&&h<x[1]),nx=day.sets.find(x=>h<x[0]);
   if(!cur)return {st:nx?"soon":"done",label:nx?"Next at "+fmtShort(nx[0]):"Done for today",day,next:nx};
   if(m.outdoor){const w=wxDay(dayIndex(c)),s=slotOf(h),b=[w[Math.max(0,s-1)],w[s]].find(x=>x&&(x.lt||x.rain>=2));if(b)return {st:"hold",label:b.lt?"Inside for lightning":"Inside for the rain",day,until:cur[1]}}
-  const x=crowdFor(c.y,c.m,c.d).score,cf=x<=5?.45+.55*(x-1)/4:x<=8?1+.4*(x-5)/3:1.4+.4*(x-8)/2,tod=h<10?.6:h<11?.8:h<16.5?1:h<19?.85:.65,rain=m.indoor&&(wxDay(dayIndex(c))[slotOf(h)]||{}).rain>=1?1.25:1;
+  const cf=meetCrowd(c),tod=h<10?.6:h<11?.8:h<16.5?1:h<19?.85:.65,rain=m.indoor&&(wxDay(dayIndex(c))[slotOf(h)]||{}).rain>=1?1.25:1;
   const warm=Math.min(1,.45+(h-cur[0])*1.1),v=m.base*cf*tod*rain*warm*(.9+.2*rnd(m.id+c.key+Math.floor(h*4))),wait=Math.min(m.cap,Math.max(m.virtual?0:5,Math.round(v/5)*5));
   return {st:"open",wait,until:cur[1],label:"Until "+fmtShort(cur[1]%24),day}}
 /* Seating: doors open 15 minutes before a show (30 for Icebound's arena). How fast it fills depends on
@@ -988,7 +1002,7 @@ function celestialNow(c){const A=popAt(c);return A&&A.P.series.celestial?A.P.ser
    Shown from about five months out; closed from the first day until the reopening day. */
 function refurbOf(x,c){if(!x||!x.refurb)return null;const P=t=>{const [y,m,d]=t.split("-").map(Number);return dayIndex({y,m,d})},f=P(x.refurb.from),r=P(x.refurb.reopen),di=dayIndex(c);
   if(di>=f&&di<r)return Object.assign({now:true},x.refurb);if(di<f&&f-di<=150)return Object.assign({soon:true},x.refurb);return null}
-function landsWeights(c){const k=c.key;if(lwCache[k])return lwCache[k];const di=dayIndex(c),park=RES.parks.find(p=>p.id==="lands"),hours=hoursFor(park,c.y,c.m,c.d),vs=D.dining.filter(r=>r.park==="lands");
+function landsWeights(c,pk){pk=pk||"lands";const k=pk+c.key;if(lwCache[k])return lwCache[k];const di=dayIndex(c),park=RES.parks.find(p=>p.id===pk),hours=hoursFor(park,c.y,c.m,c.d),vs=D.dining.filter(r=>r.park===pk);
   const all=new Array(96).fill(0),snk=new Array(96).fill(0),brk=new Array(96).fill(0);
   for(let s=28;s<96;s++){const h=s/4,w=wxDay(di)[s];for(const r of vs){if(h<r.open||h>=closeOf(r,c,hours)||(refurbOf(r,c)||{}).now)continue;const x=landsW(r,h,c,w);all[s]+=x;if(r.kind==="snack")snk[s]+=x;if(r.id==="maple-ridge"||r.curve==="brunch")brk[s]+=x}}
   return lwCache[k]={all,snk,brk}}
@@ -1048,7 +1062,7 @@ function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cache
     for(let s=0;s<96;s++){const v=s<12?A[96+s]:s>=44?B[s]:null;out.push(v);occ[s]=s<12?A.occ[96+s]:s>=44?B.occ[s]:0}   // after midnight is last night's run
     out.occ=occ;return dineCache[ck]=out}
   const harbor=r.park==="harbor",park=harbor?null:RES.parks.find(p=>p.id===r.park),hours=harbor?{close:24}:hoursFor(park,c.y,c.m,c.d),di=dayIndex(c),hol=usHoliday(c.y,c.m,c.d);
-  const HP=harbor&&POP_ON?popDay(di):null,HW=HP?harborWeights(c):null,LP=!harbor&&POP_ON&&r.park==="lands"?popDay(di):null,LW=LP?landsWeights(c):null;
+  const HP=harbor&&POP_ON?popDay(di):null,HW=HP?harborWeights(c):null,LP=!harbor&&POP_ON&&JAX?popDay(di):null,LW=LP?landsWeights(c,r.park):null,eatS=LP&&(r.park==="beta"?LP.series.eatB:LP.series.eatL),walkS=LP&&(r.park==="beta"?LP.series.walkB:LP.series.walkL);
   const perSlot=r.seats/(r.turn/15),curve=r.id==="maple-ridge"||r.curve==="brunch"?BRUNCH:MEAL;  // guests seated per 15 minutes
   const ref=harbor?9000:TUNING.parks[park.id].avg*(SOCAL?.95:.95*31000/(JAX&&park.id==='beta'?15000:33000));   // keeps restaurant waits where they were when attendance was retuned                                           // guests around at lunch on an average day
   let pull=r.util*(r.holPull&&hol?r.holPull[hol]:1);
@@ -1061,8 +1075,8 @@ function dineDay(r,c){ // a 15-minute queue simulation over the whole day, cache
     const g=harbor?harborGuests(c,h):r.ownHours?Math.max(guests(park,c,h).now,ref*.3):guests(park,c,h).now,w=wxDay(di)[s];
     const hPop=harbor&&HP&&h>=11&&h<24?Math.pow(Math.max(.2,HP.series.harbor[s]/Math.max(300,harborGuests(c,h))),.85)*1.3:1;   // more people at the Harbor, longer waits
     let arr=HW&&h>=11&&s<96&&HW.sum[s]>0?HP.series.hEat[s]*harborW(r,h)/HW.sum[s]*15/r.turn*(1+.08*smoothNoise(r.id,di*96+s)):harbor?perSlot*pull*harborNight(c)*interp(HCURVE[r.curve||"dine"],h<3?h+24:h)*hPop*(w&&w.rain>=1?1.1:1)*(1+.1*smoothNoise(r.id,di*96+s)):perSlot*pull*Math.pow(g/ref,.75)*interp(curve,h)*(w&&w.rain>=1?1.12:1)*(1+.1*smoothNoise(r.id,di*96+s));
-    if(LW&&LW.all[s]>0){const lw=landsW(r,h,c,w),brkf=(r.id==="maple-ridge"||r.curve==="brunch")&&LW.brk[s]>0&&h<11?LP.series.lands[s]*.05*Math.min(1,(11-h)/1.5)*lw/LW.brk[s]:0;   // breakfast and coffee before lunch
-      arr=(LP.series.eatL[s]*lw/LW.all[s]+brkf+(r.kind==="snack"&&LW.snk[s]>0?LP.series.walkL[s]*.15*lw/LW.snk[s]:0))*15/r.turn*(1+.08*smoothNoise(r.id,di*96+s))}   // people the crowd model has eating right now
+    if(LW&&LW.all[s]>0){const lw=landsW(r,h,c,w),brkf=(r.id==="maple-ridge"||r.curve==="brunch")&&LW.brk[s]>0&&h<11?LP.parkIn[r.park][s]*.05*Math.min(1,(11-h)/1.5)*lw/LW.brk[s]:0;   // breakfast and coffee before lunch
+      arr=(eatS[s]*lw/LW.all[s]+brkf+(r.kind==="snack"&&LW.snk[s]>0?walkS[s]*.15*lw/LW.snk[s]:0))*15/r.turn*(1+.08*smoothNoise(r.id,di*96+s))}   // people the crowd model has eating right now
     const wait0=q/perSlot*15;arr*=Math.max(.3,1-Math.max(0,wait0-patience*.5)/patience); // long lines turn people away
     q=Math.max(0,q+arr-perSlot);
     const rho=Math.min(1,(arr+Math.min(q,perSlot))/perSlot);hist.push(rho);if(hist.length>span)hist.shift();
@@ -1269,8 +1283,8 @@ function popDay(di){
   const shows=[];D.shows.filter(sh=>P[sh.park]).forEach(sh=>{const sd=showDay(sh,Object.assign({},c0,{h:99}));if(sd.dark)return;
     sd.perf.forEach(p=>shows.push({sh,park:sh.park,area:sh.area,start:p.t+p.delay/60,doors:p.t+p.delay/60-(sh.doors||15)/60,len:sh.length/60,seats:sh.seats,taken:0,want:0,fill:null,nightly:!!sh.nightly,key:sh.id+"|"+p.t}));
     (sd.canceled||[]).forEach(p=>{if(sh.nightly)shows.push({sh,park:sh.park,canceled:true,start:p.t,key:sh.id+"|"+p.t})})});
-  const PAR={};eventsRaw(o).forEach(p=>{if(!p.cancel)(PAR[p.e.park]=PAR[p.e.park]||[]).push({s:p.t+p.delay/60,e:p.t+p.delay/60+p.len,draw:p.e.draw,party:p.e.kind==="party"})});   // parades and street parties today
-  const MT={};parks.forEach(p=>{const L=(D.meets||[]).filter(m=>m.park===p.id).map(m=>meetDay(m,c0).sets);MT[p.id]=Array.from({length:120},(_,s)=>L.reduce((a,q)=>a+(q.some(x=>s/4>=x[0]&&s/4<x[1])?1:0),0))});   // how many characters are out, slot by slot
+  const PAR={};eventsRaw(o).forEach(p=>{if(!p.cancel)(PAR[p.e.park]=PAR[p.e.park]||[]).push({s:p.t+p.delay/60,e:p.t+p.delay/60+p.len,draw:p.e.draw,cap:p.e.holds||1e9,n:0,party:p.e.kind==="party"})});   // parades and street parties today
+  const MT={};parks.forEach(p=>{const L=(D.meets||[]).filter(m=>m.park===p.id).map(m=>[m,meetDay(m,c0).sets]);MT[p.id]=Array.from({length:120},(_,s)=>L.reduce((a,q)=>a+(q[1].some(x=>s/4>=x[0]&&s/4<x[1])?meetHolds(q[0],c0,s/4):0),0))});   // how many people the lines for characters hold, slot by slot
   const fw=shows.find(x=>x.nightly&&!x.canceled),fwCancel=shows.find(x=>x.nightly&&x.canceled);
   // how many people
   const SE=seToday;
@@ -1366,7 +1380,7 @@ function popDay(di){
     for(let i=n;i<cap;i++){const a=mk("stadium");a.hotel=null;a.trip=0;a.arr=SE.t-g*Math.pow(R(),1.1)+(R()<.08?.35:0);a.stEnd=(R()<.09?end-.6*R():end)+.04+R()*(.2+.5*big);a.post=R()<.09;A.push(a)}}
   // ride lines
   const Q=rides.map(()=>[]),carry=new Float64Array(NR),wait=rides.map(()=>new Array(96).fill(null)),served=new Float64Array(NR),down=new Int16Array(NR),upFor=new Int16Array(NR);
-  const where={},WK=["lands","beta","harbor","hotel","pool","transit","offsite","queue","ride","show","parade","meet","eat","walk","fireworks","launch","reserve","hEat","hShop","ropedrop","chill","eatL","walkL","walkB","pshop","shopL","shopB","celestial","celEat","celGrill","stadium"];
+  const where={},WK=["lands","beta","harbor","hotel","pool","transit","offsite","queue","ride","show","parade","meet","eat","walk","fireworks","launch","reserve","hEat","hShop","ropedrop","chill","eatL","eatB","walkL","walkB","pshop","shopL","shopB","celestial","celEat","celGrill","stadium"];
   const series={};WK.forEach(k=>series[k]=new Array(NSLOT).fill(0));const parkIn={lands:new Array(NSLOT).fill(0),beta:new Array(NSLOT).fill(0)};
   const posted=new Float64Array(NR),zoneS=[0,1,2].map(()=>new Array(NSLOT).fill(0));
   const areaOf=r=>r.area,profRide=PROFILES.map(pr=>rides.map(r=>Math.pow((pr.thr*(r.thr||2)+pr.fam*(r.fam||3))/5,1.6)));
@@ -1473,7 +1487,7 @@ function popDay(di){
          Families and older guests do it most; thrill-seekers and teens keep riding the indoor rides. */
       // a parade is about to come by: people off the rides drift over to watch, families most of all. A street party keeps them until midnight
       {const L=PAR[a.park];if(L)for(const p of L){if(t<p.s-.5||t>=p.e-.12||(a.pr||0)===p.s)continue;const hit=p.draw*(p.party?.9:.95)*(pr.id==="family"?1.35:pr.id==="thrill"?.45:pr.id==="teens"?.75:1);
-        if(R()<hit){if(!p.party)a.pr=p.s;a.act="parade";a.until=p.party?Math.min(p.e,Math.max(t,p.s)+.5+R()*.75):p.e+.03+R()*.08}else if(!p.party)a.pr=p.s;break}
+        if(p.n<p.cap&&R()<hit){p.n+=p.party?0:W;if(!p.party)a.pr=p.s;a.act="parade";a.until=p.party?Math.min(p.e,Math.max(t,p.s)+.5+R()*.75):p.e+.03+R()*.08}else if(!p.party)a.pr=p.s;break}
         if(a.act==="parade"&&a.until>t)continue}
       const rainy=raining&&t>=10&&!a.offLunch,hard=w.lt||w.rain>=3?1.35:w.rain===2?1.15:1,rf=hard*(RAINEAT[pr.id]||1);
       if(rainy){
@@ -1528,7 +1542,7 @@ function popDay(di){
         if(t-(a.snackAt||0)>2.5)opts.push(["snack",(t>=14&&t<17.5?2:1)*(hot?1.3:1)]);
         opts.push(["shop",.8*(t>=15?1.35:1)*(pr.id==="family"||pr.id==="couple"?1.2:1)]);
         opts.push(["explore",1]);
-        {const n=MT[a.park][Math.min(119,Math.floor(t*4))];if(n)opts.push(["meet",.045*n*(pr.id==="family"?1.6:pr.id==="thrill"?.3:1)])}
+        {const n=MT[a.park][Math.min(119,Math.floor(t*4))];const inl=(series.meet[Math.min(119,S-1)]||0)*(a.park==="lands"?.7:.3);if(n>inl)opts.push(["meet",.0011*(n-inl)*(pr.id==="family"?1.6:pr.id==="thrill"?.3:1)])}
         let sx=null;for(const x of shows){if(x.canceled||x.nightly||x.park!==a.park||a.seen[x.sh.id])continue;if(t>=x.doors-.75&&t<x.start-.03&&x.taken<x.seats/W){sx=x;break}}
         if(sx)opts.push(["show",1.3*pr.show*20*sx.sh.draw]);
         if(a.hotel!=null&&!a.altBrk&&!a.brk&&t>=12.5&&t<17.5)opts.push(["break",.45*bad*(a.park!=="beta"?1:hotels[a.hotel].id==="gearline"?1.2:.2)]);
@@ -1547,7 +1561,7 @@ function popDay(di){
       const i=ids[k],r=rides[i],walk=a.area===r.area?.04:.12+R()*.08;a.area=r.area;a.act="queue";a.rd=0;a.joinAt=t+walk;Q[i].push(a);a.until=t+walk}
     // 3) count where everyone is on the tick
     if(tick&&Math.round(t*4)===S){for(let z=0;z<3;z++)zoneS[z][S]=0;for(const a of A){if(a.act==="fireworks"&&a.loc==="lands"&&a.fwZ!=null)zoneS[a.fwZ][S]+=W;if(a.loc==="away"&&a.hotel!=null&&a.tk!=="harbor"){series.hotel[S]+=W;continue}if(a.loc==="away"||a.loc==="gone")continue;const k=a.loc==="lands"||a.loc==="beta"?a.loc:a.loc;
-        if(k==="lands"||k==="beta"){series[k][S]+=W;parkIn[k][S]+=W;const ak=a.act==="queue"?"queue":a.act==="ride"?"ride":a.act==="show"?"show":a.act==="eat"?"eat":a.act==="fireworks"?"fireworks":a.act==="ropedrop"?"ropedrop":a.act==="chill"?"chill":a.act==="parade"?"parade":a.act==="meet"?"meet":a.act==="shop"?"pshop":"walk";series[ak][S]+=W;if(ak==="pshop")series[k==="lands"?"shopL":"shopB"][S]+=W;if(k==="lands"){if(ak==="eat")series.eatL[S]+=W;else if(ak==="walk")series.walkL[S]+=W}else if(ak==="walk")series.walkB[S]+=W}
+        if(k==="lands"||k==="beta"){series[k][S]+=W;parkIn[k][S]+=W;const ak=a.act==="queue"?"queue":a.act==="ride"?"ride":a.act==="show"?"show":a.act==="eat"?"eat":a.act==="fireworks"?"fireworks":a.act==="ropedrop"?"ropedrop":a.act==="chill"?"chill":a.act==="parade"?"parade":a.act==="meet"?"meet":a.act==="shop"?"pshop":"walk";series[ak][S]+=W;if(ak==="pshop")series[k==="lands"?"shopL":"shopB"][S]+=W;if(k==="lands"){if(ak==="eat")series.eatL[S]+=W;else if(ak==="walk")series.walkL[S]+=W}else if(ak==="eat")series.eatB[S]+=W;else if(ak==="walk")series.walkB[S]+=W}
         else if(k==="hotel"){series.hotel[S]+=W;if(a.act==="pool")series.pool[S]+=W}
         else if(k==="harbor"){series.harbor[S]+=W;if(a.act==="launch")series.launch[S]+=W;else if(a.act==="eat")series.hEat[S]+=W;else if(a.act==="shop")series.hShop[S]+=W}
         else if(k==="reserve")series.reserve[S]+=W
