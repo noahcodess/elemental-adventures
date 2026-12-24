@@ -37,7 +37,7 @@ Every day gets a demand number: the season, trips for holidays and school breaks
 
 `jaxHours` in `engine.js` sets the hours from the crowd plan, not the live numbers, so posted hours never jump. Most days don't change. Busy weekdays run to 10 PM at Lands, the four or five biggest days run 8 AM to 11 PM, and New Year's Eve is the only midnight close, for both parks. `SHOW_LATEST` keeps Elements Unite at 10 PM or earlier.
 
-Parades and events live in `entertainment.js` (`D.events`). Each one lists its own `times` (a clock hour, or `"sunset+.6"`), plus `days`, `season` and `busy` (the crowd plan that adds it on other days). `min` on a time means it only runs when the plan is at least that busy, and `slot` keeps two Lands parades from sharing a spot: seasonal ones replace the everyday Parade of the Elements. They hold or cancel for real rain, lightning and wind.
+Parades and events live in `entertainment.js` (`D.events`). Each one lists its own `times` (a clock hour, or `"sunset+.6"`), plus `days`, `season` and `busy` (the crowd plan that adds it on other days). `min` on a time means it only runs when the plan is at least that busy, and `slot` keeps two Lands parades from sharing a spot: seasonal ones replace the nightly Parade of the Elements. They hold or cancel for real rain, lightning and wind.
 
 Characters have a `norm` and a `full` schedule; `full` is the holiday season and the busiest days. `rate` is how many people an hour a character can meet, which limits how many the line can hold. `holds` is how many people fit along a parade route. Both are estimates.
 

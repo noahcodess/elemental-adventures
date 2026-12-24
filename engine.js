@@ -765,7 +765,7 @@ function inSeason(id,o){const k=keyOf(o);return [o.y-1,o.y].some(y=>seasonSpan(i
 /* When an event goes out on a date: a list of start times, or an empty list if it doesn't run.
    Times are clock hours or sun times ("sunset+.6" moves with the season, and always leaves time before the park closes).
    Elemental Lands has two parade slots, one in the afternoon and one around sunset. A seasonal parade takes the slots it needs
-   and the everyday Parade of the Elements fills whatever is left; the sunset one only goes out on slightly busier days. */
+   and the Parade of the Elements goes out every evening the sunset slot is free. */
 function onDays(e,o){const dow=dowOf(o.y,o.m,o.d),p=crowdPlan(o.y,o.m,o.d).score;
   if(e.season&&!inSeason(e.season,o))return false;
   if(e.season==="halloween"&&o.d>=24)return true;

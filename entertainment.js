@@ -12,7 +12,7 @@
 const D=window.EA_DATA;
 D.meets=[
   {id:"jack",name:"Jack the Lumberjack",font:"Rye",park:"lands",area:"earth",land:"Tundra Forest",where:"The chopping yard, Tundra Forest",col:"#8a4b22",outdoor:true,
-   norm:{sets:[3,4],len:1},full:{span:[9.5,"close-1"]},inParade:["lumberjack"],base:20,cap:45,
+   norm:{sets:[3,4],len:1},full:{span:[9.5,"close-1"]},base:20,cap:45,
    tag:"An original since the early days",
    desc:["Jack is one of the park's original characters: a giant of a man in furs, braids and a Viking helmet who swears he's just a simple lumberjack.",
      "He doesn't stand still for photos. Expect him to split a log mid-sentence, size up your axe swing and hand the smallest kid in line a wood chip for luck."]},
@@ -65,15 +65,15 @@ D.meets=[
 {const u=D.shows.find(x=>x.id==="elements-unite");if(u)u.img="images/ent/elements-unite.svg"}
 D.events=[
   /* ── Elemental Lands: parades ── */
-  {id:"elements",kind:"parade",name:"Parade of the Elements",font:"Cinzel:700",park:"lands",area:"earth",land:"Element Earth",where:"The Great North to the White House, around the fountain plaza",
-   fills:true,times:[{slot:"day",t:15},{slot:"sunset",t:"sunset+.6",min:4.5}],len:25,col:"#1f7a5c",draw:.2,holds:8500,when:"Every afternoon, plus a second one at sunset on busier days",
-   desc:["The park's everyday parade, and a little of every land rolls by in it: a walking forest from Element Earth, a clipper ship that really sprays the front row, and a dragon from Element Fire breathing smoke over the crowd.",
-     "The sunset one is the same parade with the lights on, and it's worth seeing twice. During the holidays the Elemental Holiday Parade takes its place."]},
-  {id:"holiday-parade",kind:"parade",name:"Elemental Holiday Parade",font:"Mountains of Christmas:700",park:"lands",area:"earth",land:"Element Earth",where:"The Great North to the White House, around the fountain plaza",
+  {id:"elements",kind:"parade",name:"Parade of the Elements",font:"Cinzel:700",park:"lands",area:"earth",land:"Element Earth",where:"Liberty Square, through Element Water, to Element Fire",
+   fills:true,times:[{slot:"sunset",t:"sunset+.6"}],len:25,col:"#1f7a5c",draw:.2,holds:8500,when:"Every night around sunset, unless a seasonal parade has the spot",
+   desc:["The park's nightly parade, and a little of every land rolls by in it: a walking forest from Element Earth, a clipper ship that really sprays the front row, and a dragon from Element Fire breathing smoke over the crowd.",
+     "It leaves Liberty Square around sunset, follows the water around the park and finishes in Element Fire, so the lights come on while it's still going. When a seasonal parade has the evening, like the Elemental Holiday Parade, it takes the night off. On Horror Nights it finishes in Element Water instead, since Element Fire closes early."]},
+  {id:"holiday-parade",kind:"parade",name:"Elemental Holiday Parade",font:"Mountains of Christmas:700",park:"lands",area:"earth",land:"Element Earth",where:"Liberty Square, through Element Water, to Element Fire",
    season:"holidays",slot:["day","sunset"],times:[{t:15},{t:"sunset+.6"}],len:30,col:"#b3202c",draw:.24,holds:10500,when:"Twice a day, mid-November to early January",
-   desc:["Floats from every land, giant balloons, marching toy soldiers and a full brass band. It starts in the Great North and circles the fountain plaza on its way to the White House.",
-     "Santa rides on the last float. When he gets to the White House lawn, it starts to snow on Liberty Square.",
-     "Go to the one after sundown if you can. Every float is covered in lights, the street lamps go dim, and Santa lights the big tree at the end. People save spots about 30 minutes ahead, and the fountain plaza has the most room."]},
+   desc:["Floats from every land, giant balloons, marching toy soldiers and a full brass band. It starts in Liberty Square, curves around through Element Water and finishes in Element Fire.",
+     "Santa rides on the last float, and it snows on Liberty Square as he heads out.",
+     "Go to the one after sundown if you can. Every float is covered in lights, the street lamps go dim, and Santa lights the big tree by the White House before he leaves. People save spots about 30 minutes ahead, and there's more room along the water than in Liberty Square."]},
   {id:"carnaval",kind:"parade",name:"Carnaval de Fiesta Plaza",font:"Chango",park:"lands",area:"earth",land:"America · Fiesta Plaza",where:"Fiesta Plaza, around the fountain plaza and back",
    season:"carnaval",slot:["sunset"],days:[5,6,0],busy:7.4,times:[{t:"sunset+.6"}],len:40,col:"#0f8a6d",draw:.24,holds:9500,when:"Friday to Sunday nights, early February to Easter",
    desc:["Fiesta Plaza has trumpets and dancers most of the day, all year. Carnaval is what happens when they take over the whole park.",
@@ -92,10 +92,6 @@ D.events=[
    days:[5,6,0],busy:6,times:[{t:13},{t:17}],len:20,col:"#12414f",draw:.09,holds:2600,when:"Friday to Sunday, and any busy day",
    desc:["A rival crew sails in to take the bay, and the Captain isn't having it. Expect cannon fire, sword fights up in the rigging, a high dive off the mast and one very big splash.",
      "The best view is from the boardwalk rail. The front stretch gets wet."]},
-  {id:"lumberjack",kind:"event",name:"The Lumberjack Games",font:"Rye",park:"lands",area:"earth",land:"Tundra Forest",where:"The chopping yard, Tundra Forest",
-   days:[5,6,0],busy:6,times:[{t:12},{t:16}],len:20,col:"#7a4a22",draw:.07,holds:1800,when:"Friday to Sunday, and any busy day",
-   desc:["Jack takes on three challengers in log rolling, speed climbing and axe throwing, with half the crowd cheering for each side.",
-     "He usually wins. A few kids get pulled up to call the final score, and Jack takes it very well when they cheat."]},
   {id:"firewalk",kind:"event",name:"The Ashfall Firewalk",font:"Cinzel:700",park:"lands",area:"fire",land:"Ashfall City",where:"Main street, Ashfall City",
    days:[4,5,6,0],busy:6,notHorror:true,times:[{t:"sunset+1.4",min:0}],len:15,gap:.5,col:"#8a1f12",draw:.09,holds:2400,when:"After dark Thursday to Sunday, and any busy night",
    desc:["The streetlights in Ashfall City go out one by one, and a line of fire dancers comes down the middle of the road with blazing staffs, whips and wings.",
