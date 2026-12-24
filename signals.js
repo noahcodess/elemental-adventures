@@ -3,7 +3,7 @@
    rows: [day, flying in the last 7 days against a year earlier (TSA), average posted wait at Orlando's big parks (Queue-Times.com), readings that day]
    outlook: published travel forecasts. a and b are dates, f is how much busier than last year they expect. */
 window.EA_SIGNALS={
-  at:"2026-12-23T20:30:20Z",
+  at:"2026-12-24T18:07:02Z",
   outlook:[{a:20261218,b:20270105,f:1.02,name:"Holiday travel",text:"Orlando's airport expects about 2% more people than last year"}],
   rows:[
     ["2026-11-09", 0.9907],
@@ -50,6 +50,7 @@ window.EA_SIGNALS={
     ["2026-12-20", 0.9678],
     ["2026-12-21", 0.9748],
     ["2026-12-22", 0.9871],
-    ["2026-12-23", null, 32.8, 1]
+    ["2026-12-23", 1.0025, 31.59, 9],
+    ["2026-12-24", null, 21.89, 7]
   ]
 };

@@ -235,20 +235,27 @@ function crowdColor(s){return s<3.8?"var(--w1)":s<5.2?"var(--w2)":s<6.6?"var(--w
 /* ── 4 PARK HOURS ─────────────────────────────────────────────────── */
 function horrorNight(y,m,d){const dow=dowOf(y,m,d),key=y*10000+m*100+d,start=y*10000+900+nthDow(y,9,5,1),end=y*10000+1101;
   if(key<start||key>end)return false;if(key>=y*10000+1023)return true;if(m===10)return dow>=3||dow===0;return dow>=4||dow===0}
-/* Jacksonville hours: Elemental Lands has 8 AM early entry, opens at 9 and closes at 10 PM Friday to Sunday,
-   9 PM the rest of the week (midnight on New Year's Eve). Elemental BETA always opens at 9 with no early entry
-   and closes at 9 PM, or 8 PM through the winter (a late-November day to a mid-March day, different each year).
-   A handful of holidays and busy days a year (6 to 9) it stays open until 10 PM. */
+/* Jacksonville hours. Most days don't change: Elemental Lands has 8 AM early entry, opens at 9 and closes at 10 PM Friday to
+   Sunday and 9 PM the rest of the week. Elemental BETA opens at 9 with no early entry and closes at 9 PM, or 8 PM in winter
+   (a late-November day to a mid-March day, different each year).
+   Busy days stretch it, the way Orlando's parks do, using the crowd plan made weeks ahead (never the live numbers, so posted
+   hours don't move): Lands stays open to 10 PM on busy weekdays, and opens an hour earlier and closes at 11 PM on the few
+   biggest days of the year. BETA gets an extra hour on busy winter days and 10 PM on the busiest days. New Year's Eve is the
+   one midnight close, for both parks. Elements Unite never starts later than 10 PM, however late the park is open. */
+const SHOW_LATEST=22;
+function jaxHours(id,y,m,d){const p=crowdPlan(y,m,d).score,dow=dowOf(y,m,d),nye=m===12&&d===31,lands=id==="lands";
+  const usual=lands?(dow===5||dow===6||dow===0?22:21):betaWinter(y,m,d)?20:21;
+  let close=usual,open=9;
+  if(nye)close=24;
+  else if(lands){if(p>=9.3)close=23;else if(p>=6.7)close=22}
+  else if(p>=8.1)close=22;else if(p>=6.4)close=21;
+  if(lands&&p>=9.3&&!nye)open=8;
+  close=Math.max(usual,close);
+  return {open,close,usual,note:nye?"nye":close>usual&&close>=22?"late":!lands&&close===20?"winter":null,early:open<9}}
 function betaWinter(y,m,d){const k=keyOf({y,m,d});
   if(m>=11){const R=rng("betawinter|"+y),st=y*10000+1100+18+Math.floor(R()*10);return k>=st}
   if(m<=3){const R=rng("betaspring|"+y),en=y*10000+300+10+Math.floor(R()*10);return k<en}
   return false}
-const betaLateCache={};
-function betaLateNights(y){if(betaLateCache[y])return betaLateCache[y];const R=rng("betalate|"+y),days=[];
-  for(let m=1;m<=12;m++){const n=new Date(Date.UTC(y,m,0)).getUTCDate();for(let d=1;d<=n;d++){const cr=planOf(y,m,d);days.push({k:keyOf({y,m,d}),s:cr.score+R()*.6})}}
-  days.sort((a,b)=>b.s-a.s);const pool=days.slice(0,22),n=6+Math.floor(R()*4),pick=new Set();
-  while(pick.size<n&&pool.length)pick.add(pool.splice(Math.floor(R()*pool.length),1)[0].k);
-  return betaLateCache[y]=pick}
 /* Weather closures, from real data only (no invented storms):
    • Announced closures in data.js (closures: [{date, closed | closeAt | openAt, why}]) for anything Elemental has
      announced, like a hurricane schedule posted a day or two ahead.
@@ -276,11 +283,11 @@ function resortShutAt(c,h){const cl=closureFor(c.y,c.m,c.d);if(!cl||!cl.all)retu
 function hoursFor(park,y,m,d){
   const dow=dowOf(y,m,d),c=crowdFor(y,m,d).score;
   let close=(dow===5||dow===6||dow===0)?22:21,note=null;
-  if(JAX&&park.id==="beta"){close=betaWinter(y,m,d)?20:21;if(betaLateNights(y).has(keyOf({y,m,d}))){close=22;note="late"}else if(close===20)note="winter"}
-  else if(JAX){if(m===12&&d===31)close=24}
+  const J=JAX?jaxHours(park.id,y,m,d):null;
+  if(J){close=J.close;note=J.note}
   else{if(c>=9.5)close+=1;if(m===12&&d===31)close=24}
   const doy=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),dst=keyOf({y,m,d})>=y*10000+300+nthDow(y,3,0,2)&&keyOf({y,m,d})<y*10000+1100+nthDow(y,11,0,1);
-  const H={ee:park.earlyEntry?8:null,open:9,close,note,horror:JAX&&park.id==="lands"&&horrorNight(y,m,d),doy,dst},cl=JAX?closureFor(y,m,d):null;
+  const H={ee:park.earlyEntry?(J?J.open-1:8):null,open:J?J.open:9,close,usual:J?J.usual:close,note,horror:JAX&&park.id==="lands"&&horrorNight(y,m,d),doy,dst},cl=JAX?closureFor(y,m,d):null;
   if(cl){H.why=cl.why;H.closure=cl.kind;
     if(cl.closed){H.closed=true;H.ee=null;H.open=9;H.close=9}
     else if(cl.closeAt!=null){if(cl.closeAt<H.close){H.close=Math.max(H.open,cl.closeAt);H.early=true}}
@@ -693,15 +700,16 @@ function rawShowDay(sh,c){
   if(R()<sh.darkP)return showCache[ck]={dark:sh.dark,perf:[]};
   if(hours.closed)return showCache[ck]={dark:hours.why||"Closed today",perf:[]};
   if(sh.stages)return showCache[ck]=stagedDay(sh,c,hours,R);
-  // The nightly spectacular starts the second the park closes (it's always dark by then in Jacksonville), in all
+  // The nightly spectacular starts the second the park closes, or at 10 PM when the park is open later than that, in all
   // three viewing zones at once. The only show allowed past the hour-before-close rule. Canceled for lightning,
   // heavy rain or strong wind, called 30 minutes ahead.
-  if(sh.nightly){const di=dayIndex(c),t=hours.close,w=wxDay(di)[Math.min(95,slotOf(t))];
+  if(sh.nightly){const di=dayIndex(c),t=JAX?Math.min(SHOW_LATEST,hours.close):hours.close,w=wxDay(di)[Math.min(95,slotOf(t))];
     const p={t,delay:0,reason:null,reveal:null};if(hours.early){p.cancel=true;p.reveal=Math.max(0,t-3);p.cancelWhy=hours.why}   // the park closes early: no closing show tonight
     else if(w&&(w.lt||w.rain>=3||w.gust>=28)){p.cancel=true;p.reveal=t-.5;p.cancelWhy=w.lt?"Lightning in the area":w.rain>=3?"Heavy rain":"Strong winds"}
     return showCache[ck]={dark:null,perf:[p]}}
   const tier=cr.score<4?0:cr.score<7.5?1:cr.score<9?2:3;let n=sh.counts[tier];
   if(cr.score>=9.6&&cr.hol&&R()<.3)n=sh.counts[4];
+  if(JAX&&hours.close>22&&!hours.closed)n+=hours.close-22;   // open late: room for another show or two
   // first show: never during early entry; most start 10:15 to 10:30, earlier on busy days, later on quiet ones
   const opts=[[10.5,10.75,11],[10.25,10.5,10.5],[10.25,10.25,10.5],[10,10,10.25]][tier];
   let first=Math.max(sh.first,opts[Math.floor(R()*3)]);
@@ -741,6 +749,65 @@ function showDay(sh,c){
   if(!base.perf.some(p=>p.reveal!=null))return base;
   return Object.assign({},base,{perf:base.perf.filter(p=>!(p.cancel&&known(p))).map(p=>known(p)?p:Object.assign({},p,{delay:0,reason:null,cancel:false})),canceled:base.perf.filter(p=>p.cancel&&known(p))});
 }
+/* ── 8b ENTERTAINMENT (Jacksonville) ──────────────────────────────────
+   Parades and limited-time events by season, and character meet and greets. Data lives in entertainment.js.
+   Seasons follow the real Orlando calendar: the holidays run from the Saturday 12 days before Thanksgiving to the first Sunday
+   after New Year's Day, Carnaval from the first Saturday of February to the day before Easter. */
+function seasonSpan(id,y){const T=nthDow(y,11,4,4),E=easter(y),M=nthDow(y,5,1,-1),k=o=>keyOf(o);
+  if(id==="holidays"){const s=shift(y,11,T,-12);let d=2;while(dowOf(y+1,1,d)!==0)d++;return [[k(s),k({y:y+1,m:1,d})]]}
+  if(id==="carnaval")return [[k({y,m:2,d:nthDow(y,2,6,1)}),k(shift(y,E.m,E.d,-1))]];
+  if(id==="halloween")return [[k({y,m:10,d:nthDow(y,10,5,1)}),k({y,m:10,d:31})]];
+  if(id==="stars")return [[k(shift(y,5,M,-2)),k({y,m:5,d:M})],[k({y,m:7,d:2}),k({y,m:7,d:5})]];
+  if(id==="nye")return [[k({y,m:12,d:31}),k({y,m:12,d:31})]];return []}
+function inSeason(id,o){const k=keyOf(o);return [o.y-1,o.y].some(y=>seasonSpan(id,y).some(x=>k>=x[0]&&k<=x[1]))}
+function eventRuns(e,o){ // does it run on this date?
+  const dow=dowOf(o.y,o.m,o.d),p=crowdPlan(o.y,o.m,o.d).score;
+  if(!inSeason(e.season,o))return !!(e.alsoBusy&&p>=e.alsoBusy);
+  if(e.days==="weekend")return dow===5||dow===6||dow===0||(e.season==="halloween"&&o.d>=24)||(e.season==="carnaval"&&p>=7.4);
+  return true}
+const eventCache={};
+function eventsRaw(o){const key=keyOf(o),di=dayIndex(o),ck=key+"|"+(liveActive(di)?LIVE.version:"s");if(eventCache[key]&&eventCache[key].ck===ck)return eventCache[key].v;const W=wxDay(di),out=[];
+  const stadiumParade=STAD&&stadiumDay(o).some(e=>/parade/i.test(e.name));   // the stadium has its own parade tonight: the park's goes out in the afternoon
+  (D.events||[]).filter(e=>eventRuns(e,o)).forEach(e=>{const H=hoursFor(RES.parks.find(p=>p.id===e.park),o.y,o.m,o.d);if(H.closed)return;
+    let ts=[e.t==="sunset"?Math.round((sunsetOf(H)+.2)*4)/4:e.t];
+    if(e.kind==="parade"&&e.park==="lands"&&stadiumParade)ts=[15];
+    else if(e.extra&&crowdPlan(o.y,o.m,o.d).score>=8)ts.unshift(e.extra);
+    ts.forEach(t=>{const p={e,t,delay:0,len:e.len/60,reveal:null};
+      // rain, lightning or strong wind on the route: hold it up to an hour, and call it off if it doesn't clear
+      const bad=a=>{for(let s=slotOf(a);s<=slotOf(a+p.len-.01);s++){const w=W[s];if(w&&(w.lt||w.rain>=2||w.gust>=35))return w.lt?"Lightning in the area":w.rain>=2?"Heavy rain":"Strong winds"}return null};
+      const why=bad(t);if(why){p.why=why;p.reveal=t-.5;const d=[.5,1].find(x=>!bad(t+x)&&t+x+p.len<=H.close-.25);if(d&&e.kind!=="party")p.delay=d*60;else p.cancel=true}
+      if(!p.cancel&&t+p.delay/60+p.len>H.close+.01){p.cancel=true;p.why=H.why||"The park closes early";p.reveal=Math.max(0,t-3)}
+      if(H.gap&&t<H.gap[1]&&t+p.len>H.gap[0]){p.cancel=true;p.why=H.why;p.reveal=H.gap[0]-.25}
+      out.push(p)})});
+  out.sort((a,b)=>a.t-b.t);eventCache[key]={ck,v:out};return out}
+// What a guest would see right now: weather holds only show up about 30 minutes ahead
+function eventsDay(c,park){return eventsRaw(c).filter(p=>!park||p.e.park===park).map(p=>{const known=p.reveal==null||c.h>=p.reveal,q=known?p:Object.assign({},p,{delay:0,cancel:false,why:null}),s=q.t+q.delay/60;
+  return Object.assign({},q,{start:s,st:q.cancel?"off":c.h<s?(q.delay?"late":"soon"):c.h<s+q.len?"now":"done"})})}
+function eventNextDate(e,c){for(let i=dayIndex(c)+1;i<dayIndex(c)+400;i++){const o=fromIndex(i);if(eventRuns(e,o))return o}return null}
+/* Characters. On a normal day most come out for a few visits. In the holiday season, and on the busiest days, performers keep
+   trading off so they're out nearly all day. */
+function meetFull(o){const p=crowdPlan(o.y,o.m,o.d);return inSeason("holidays",o)||p.score>=7.5||(p.hol&&p.score>=6.5)}
+function robotDown(di){for(let k=di-5;k<=di;k++){if(rnd("fathom|"+k)<.011){const back=k+2+Math.floor(rnd("fathomlen|"+k)*4);if(back>di)return {from:k,back}}}return null}
+const meetCache={};
+function meetDay(m,c){const ck=m.id+"|"+keyOf(c);if(meetCache[ck])return meetCache[ck];const H=hoursFor(RES.parks.find(p=>p.id===m.park),c.y,c.m,c.d),full=meetFull(c)||!!(m.fullSeason&&inSeason(m.fullSeason,c)),R=rng("meet|"+ck),P=full?m.full:m.norm,sv=v=>meetCache[ck]=v;
+  if(H.closed)return {off:true,why:H.why||"Closed today",sets:[]};
+  if(m.robot){const x=robotDown(dayIndex(c));if(x)return sv({off:true,why:"In for repairs",back:x.back,sets:[]})}
+  if(!full&&m.norm.sets&&R()<.012)return sv({off:true,why:"Not out today",sets:[]});
+  const at=x=>x==="ee"?(H.ee||H.open):x==="close"?H.close:typeof x==="string"?H.close-Number(x.split("-")[1]):x;let sets;
+  if(P.span){const a=Math.max(at(P.span[0]),H.ee&&m.virtual?H.ee:H.open),b=Math.min(H.close,at(P.span[1]));sets=[[a,b]];
+    if(P.gaps){const g=Math.round((13+R()*2)*4)/4;sets=[[a,g],[g+.75,b]]}}
+  else{const n=P.sets[0]+Math.floor(R()*(P.sets[1]-P.sets[0]+1)),first=10.25+Math.floor(R()*3)/4,last=Math.min(H.close-1.5,n<3?17.5:20)-P.len;sets=[];
+    for(let i=0;i<n;i++){const a=Math.round((first+(n>1?(last-first)*i/(n-1):R()*4)+(i&&i<n-1?(R()-.5)*.5:0))*4)/4;sets.push([a,a+P.len])}}
+  if(H.gap)sets=sets.flatMap(x=>x[1]<=H.gap[0]||x[0]>=H.gap[1]?[x]:[[x[0],H.gap[0]],[H.gap[1],x[1]]].filter(q=>q[1]-q[0]>.4));
+  if(m.inParade)eventsRaw(c).filter(p=>p.e.id===m.inParade&&!p.cancel).forEach(p=>{const a=Math.floor((p.t+p.delay/60)*4-1)/4,b=Math.ceil((p.t+p.delay/60+p.len)*4+1)/4;sets=sets.flatMap(x=>x[1]<=a||x[0]>=b?[x]:[[x[0],a],[b,x[1]]].filter(q=>q[1]-q[0]>.4))});   // he can't be in two places at once
+  const v={sets:sets.filter(x=>x[1]-x[0]>=.4),full,allDay:!!P.span};return H.closure||H.gap?v:sv(v)}
+function meetNow(m,c){const day=meetDay(m,c),h=c.h;if(day.off)return {st:"off",label:day.why,day};
+  const cur=day.sets.find(x=>h>=x[0]&&h<x[1]),nx=day.sets.find(x=>h<x[0]);
+  if(!cur)return {st:nx?"soon":"done",label:nx?"Next at "+fmtShort(nx[0]):"Done for today",day,next:nx};
+  if(m.outdoor){const w=wxDay(dayIndex(c)),s=slotOf(h),b=[w[Math.max(0,s-1)],w[s]].find(x=>x&&(x.lt||x.rain>=2));if(b)return {st:"hold",label:b.lt?"Inside for lightning":"Inside for the rain",day,until:cur[1]}}
+  const x=crowdFor(c.y,c.m,c.d).score,cf=x<=5?.45+.55*(x-1)/4:x<=8?1+.4*(x-5)/3:1.4+.4*(x-8)/2,tod=h<10?.6:h<11?.8:h<16.5?1:h<19?.85:.65,rain=m.indoor&&(wxDay(dayIndex(c))[slotOf(h)]||{}).rain>=1?1.25:1;
+  const warm=Math.min(1,.45+(h-cur[0])*1.1),v=m.base*cf*tod*rain*warm*(.9+.2*rnd(m.id+c.key+Math.floor(h*4))),wait=Math.min(m.cap,Math.max(m.virtual?0:5,Math.round(v/5)*5));
+  return {st:"open",wait,until:cur[1],label:"Until "+fmtShort(cur[1]%24),day}}
 /* Seating: doors open 15 minutes before a show (30 for Icebound's arena). How fast it fills depends on
    how many guests are in the park at showtime and how much of the crowd wants this show. A packed
    house fills in about 5 minutes, never faster than 3; on quiet days some shows never fill. */
@@ -1182,6 +1249,7 @@ function popDay(di){
   const wx=wxDay(di),parks=RES.parks,P={};parks.forEach(p=>{const hours=hoursFor(p,o.y,o.m,o.d);const g=parkDay(p,c0);P[p.id]={p,hours,day:hours.closed?0:Math.min(g.limit,seIn(p)+Math.round(g.day*(hours.closure==='hurricane'?(hours.early?.6:.7):1)))}});   // a hurricane day keeps a lot of people away; a closed day keeps everyone at the hotels
   // on a packed day people come expecting long lines: they put up with more and give up on rides less
   const EXPECT=Math.max(.9,Math.min(1.35,1+.07*(cr.score-5))),ALTDAY=Math.max(.75,Math.min(1.15,1-.06*(cr.score-5)));
+  const NYE=o.m===12&&o.d===31;
   const CH=D.celestialPark&&JAX?celestialHours(c0):null;   // Celestial Park's hours today
   const rides=D.rides.filter(r=>P[r.park]),NR=rides.length,rideIdx={};rides.forEach((r,i)=>rideIdx[r.id]=i);
   // what each ride is doing, slot by slot (same rules the app shows: hours, early entry, breakdowns, weather)
@@ -1201,6 +1269,8 @@ function popDay(di){
   const shows=[];D.shows.filter(sh=>P[sh.park]).forEach(sh=>{const sd=showDay(sh,Object.assign({},c0,{h:99}));if(sd.dark)return;
     sd.perf.forEach(p=>shows.push({sh,park:sh.park,area:sh.area,start:p.t+p.delay/60,doors:p.t+p.delay/60-(sh.doors||15)/60,len:sh.length/60,seats:sh.seats,taken:0,want:0,fill:null,nightly:!!sh.nightly,key:sh.id+"|"+p.t}));
     (sd.canceled||[]).forEach(p=>{if(sh.nightly)shows.push({sh,park:sh.park,canceled:true,start:p.t,key:sh.id+"|"+p.t})})});
+  const PAR={};eventsRaw(o).forEach(p=>{if(!p.cancel)(PAR[p.e.park]=PAR[p.e.park]||[]).push({s:p.t+p.delay/60,e:p.t+p.delay/60+p.len,draw:p.e.draw,party:p.e.kind==="party"})});   // parades and street parties today
+  const MT={};parks.forEach(p=>{const L=(D.meets||[]).filter(m=>m.park===p.id).map(m=>meetDay(m,c0).sets);MT[p.id]=Array.from({length:120},(_,s)=>L.reduce((a,q)=>a+(q.some(x=>s/4>=x[0]&&s/4<x[1])?1:0),0))});   // how many characters are out, slot by slot
   const fw=shows.find(x=>x.nightly&&!x.canceled),fwCancel=shows.find(x=>x.nightly&&x.canceled);
   // how many people
   const SE=seToday;
@@ -1235,12 +1305,12 @@ function popDay(di){
       a.leave=Math.min(ph.close,a.arr+Math.max(local?1.5:2.5,pr.stay[0]+g*pr.stay[1])+(a.arr<ph.open-.1?1.25:0));   // rope droppers came for a full day
       if(a.ee&&R()<.3)a.leave-=1*R();                                   // some early risers fade earlier
       // a lot of people make a full day of it: about half of families with kids are still there at night
-      if(!local&&R()<pr.night*(tk==="beta"?.5:1))a.leave=Math.max(a.leave,ph.close-.25-R()*R()*2.5);   // BETA has no closing show to stay for
+      if(!local&&R()<(NYE?Math.min(.8,pr.night*1.9):pr.night)*(tk==="beta"&&!NYE?.5:1))a.leave=Math.max(a.leave,ph.close-.25-R()*R()*2.5);   // BETA has no closing show to stay for
       if(rainyDay>12&&R()<.25)a.leave-=1.5;if(coldDay&&R()<.2)a.leave-=1;
       a.lunch=pr.lunch[0]-1+R()*(pr.lunch[1]-pr.lunch[0]+1.25);a.dinner=pr.dinner[0]+R()*(pr.dinner[1]-pr.dinner[0]);
       if(a.hotel!=null&&R()<pr.brk*(wx[56]&&wx[56].temp>=88?1.3:1)*(tk!=="beta"?1:hotels[a.hotel].id==="gearline"?1.2:.25)){a.brk=13+R()*2;a.brkLen=1.75+R()*1.25}   // a few go back to rest mid-day; BETA is a 20-minute bus from most hotels, so mostly Gearline guests
-      a.fw=fw&&tk==="lands"&&R()<pr.fw*(a.leave>=ph.close-1.5?1:a.leave>=ph.close-3.5?.75:.4);   // the closing show keeps a lot of people later than they planned
-      if(a.fw){a.leave=Math.max(a.leave,ph.close);const z=pick(FW_ZONES,x=>x.draw);a.fwZ=FW_ZONES.indexOf(z);a.fwEarly=z.early[0]+R()*(z.early[1]-z.early[0])}
+      a.fw=fw&&tk==="lands"&&R()<pr.fw*(a.leave>=fw.start-1.5?1:a.leave>=fw.start-3.5?.75:.4);   // the closing show keeps a lot of people later than they planned
+      if(a.fw){a.leave=Math.max(a.leave,fw.start);const z=pick(FW_ZONES,x=>x.draw);a.fwZ=FW_ZONES.indexOf(z);a.fwEarly=z.early[0]+R()*(z.early[1]-z.early[0])}
       a.offLunch=a.hotel==null&&!local&&R()<.05;                          // a drive into downtown DeLand for lunch
       a.hop=!local&&R()<.09;
       a.harbor=R()<pr.harbor;a.tol=pr.tol*(.75+R()*.5)*EXPECT}
@@ -1296,7 +1366,7 @@ function popDay(di){
     for(let i=n;i<cap;i++){const a=mk("stadium");a.hotel=null;a.trip=0;a.arr=SE.t-g*Math.pow(R(),1.1)+(R()<.08?.35:0);a.stEnd=(R()<.09?end-.6*R():end)+.04+R()*(.2+.5*big);a.post=R()<.09;A.push(a)}}
   // ride lines
   const Q=rides.map(()=>[]),carry=new Float64Array(NR),wait=rides.map(()=>new Array(96).fill(null)),served=new Float64Array(NR),down=new Int16Array(NR),upFor=new Int16Array(NR);
-  const where={},WK=["lands","beta","harbor","hotel","pool","transit","offsite","queue","ride","show","eat","walk","fireworks","launch","reserve","hEat","hShop","ropedrop","chill","eatL","walkL","walkB","pshop","shopL","shopB","celestial","celEat","celGrill","stadium"];
+  const where={},WK=["lands","beta","harbor","hotel","pool","transit","offsite","queue","ride","show","parade","meet","eat","walk","fireworks","launch","reserve","hEat","hShop","ropedrop","chill","eatL","walkL","walkB","pshop","shopL","shopB","celestial","celEat","celGrill","stadium"];
   const series={};WK.forEach(k=>series[k]=new Array(NSLOT).fill(0));const parkIn={lands:new Array(NSLOT).fill(0),beta:new Array(NSLOT).fill(0)};
   const posted=new Float64Array(NR),zoneS=[0,1,2].map(()=>new Array(NSLOT).fill(0));
   const areaOf=r=>r.area,profRide=PROFILES.map(pr=>rides.map(r=>Math.pow((pr.thr*(r.thr||2)+pr.fam*(r.fam||3))/5,1.6)));
@@ -1387,9 +1457,10 @@ function popDay(di){
         a.leave=t;exitPark(a,t);a.next="gone";continue}
       if(t<gate-.01){a.act="ropedrop";a.rd=1;a.until=Math.min(gate,t+.25);continue}   // waiting at the rope for the gates to open
       // still here at the end of the night? most people stay for the closing show, wherever they are
-      if(fw&&a.park==="lands"&&!a.fw&&!a.fwAsked&&t>=fw.start-1.5&&a.leave>=fw.start-.25){a.fwAsked=1;if(R()<.35+pr.fw*.55){a.fw=true;
-        const near=FW_ZONES.findIndex(z=>z.id===a.area);a.fwZ=near>=0&&R()<.55?near:FW_ZONES.indexOf(pick(FW_ZONES,x=>x.draw));a.fwEarly=.1+R()*.5;a.leave=Math.max(a.leave,ph.close)}}
-      if(a.fw&&fw&&a.park==="lands"&&t>=fw.start-a.fwEarly&&t<fw.start+fw.len){a.act="fireworks";a.area=FW_ZONES[a.fwZ].id;a.until=fw.start+fw.len;a.leave=Math.min(a.leave,fw.start+fw.len);continue}
+      if(fw&&a.park==="lands"&&!a.fw&&!a.fwDone&&!a.fwAsked&&t>=fw.start-1.5&&a.leave>=fw.start-.25){a.fwAsked=1;if(R()<.35+pr.fw*.55){a.fw=true;
+        const near=FW_ZONES.findIndex(z=>z.id===a.area);a.fwZ=near>=0&&R()<.55?near:FW_ZONES.indexOf(pick(FW_ZONES,x=>x.draw));a.fwEarly=.1+R()*.5;a.leave=Math.max(a.leave,fw.start)}}
+      if(a.fw&&fw&&a.park==="lands"&&t>=fw.start-a.fwEarly&&t<fw.start+fw.len){a.act="fireworks";a.area=FW_ZONES[a.fwZ].id;a.until=fw.start+fw.len;const E=a.until;
+        a.leave=ph.close>E+.25&&R()<(NYE?.72:.4)?(NYE?ph.close:ph.close-R()*R()*(ph.close-E)):Math.min(a.leave,E);a.fwDone=1;a.fw=false;continue}   // when the park is open after the show, some head home and plenty stay for shorter lines
       if(t>=ph.close-.02){if(!a.out){a.out=1;const big=a.park==="lands";a.act=big&&R()<.3?"shop":"walk";a.until=t+(big?.08+.8*Math.pow(R(),1.7):.04+.3*Math.pow(R(),1.5));continue}exitPark(a,t);continue}   // closing: a slow walk to the gates, photos and the exit shops; security sweeps the park behind them
       if(t>=a.leave&&!(a.fw&&fw&&t<fw.start+fw.len)){exitPark(a,t);continue}
       if(raining){   // rain can send people home at any hour; the later it is and the harder it rains, the more give up
@@ -1400,6 +1471,10 @@ function popDay(di){
       /* Rain sends people inside to eat. Close to a mealtime most people move the meal up and sit down somewhere
          indoors to wait it out; even far from a meal some duck in for coffee or dessert. Thunder makes it more likely.
          Families and older guests do it most; thrill-seekers and teens keep riding the indoor rides. */
+      // a parade is about to come by: people off the rides drift over to watch, families most of all. A street party keeps them until midnight
+      {const L=PAR[a.park];if(L)for(const p of L){if(t<p.s-.5||t>=p.e-.12||(a.pr||0)===p.s)continue;const hit=p.draw*(p.party?.9:.95)*(pr.id==="family"?1.35:pr.id==="thrill"?.45:pr.id==="teens"?.75:1);
+        if(R()<hit){if(!p.party)a.pr=p.s;a.act="parade";a.until=p.party?Math.min(p.e,Math.max(t,p.s)+.5+R()*.75):p.e+.03+R()*.08}else if(!p.party)a.pr=p.s;break}
+        if(a.act==="parade"&&a.until>t)continue}
       const rainy=raining&&t>=10&&!a.offLunch,hard=w.lt||w.rain>=3?1.35:w.rain===2?1.15:1,rf=hard*(RAINEAT[pr.id]||1);
       if(rainy){
         if(!(a.ate&1)&&t>=a.lunch-1.25&&t<a.lunch){if(R()<(.18+.24*(1-(a.lunch-t)/1.25))*rf){a.ate|=1;a.act="eat";a.until=t+(R()<.2?.2+R()*.1:.55+R()*.4);continue}}
@@ -1453,6 +1528,7 @@ function popDay(di){
         if(t-(a.snackAt||0)>2.5)opts.push(["snack",(t>=14&&t<17.5?2:1)*(hot?1.3:1)]);
         opts.push(["shop",.8*(t>=15?1.35:1)*(pr.id==="family"||pr.id==="couple"?1.2:1)]);
         opts.push(["explore",1]);
+        {const n=MT[a.park][Math.min(119,Math.floor(t*4))];if(n)opts.push(["meet",.045*n*(pr.id==="family"?1.6:pr.id==="thrill"?.3:1)])}
         let sx=null;for(const x of shows){if(x.canceled||x.nightly||x.park!==a.park||a.seen[x.sh.id])continue;if(t>=x.doors-.75&&t<x.start-.03&&x.taken<x.seats/W){sx=x;break}}
         if(sx)opts.push(["show",1.3*pr.show*20*sx.sh.draw]);
         if(a.hotel!=null&&!a.altBrk&&!a.brk&&t>=12.5&&t<17.5)opts.push(["break",.45*bad*(a.park!=="beta"?1:hotels[a.hotel].id==="gearline"?1.2:.2)]);
@@ -1460,6 +1536,7 @@ function popDay(di){
         if(a.hotel==null&&t>=15&&!a.fw)opts.push(["leave",.3*bad*bad]);
         let tw=0;for(const o of opts)tw+=o[1];let x=R()*tw,pick="explore";for(const o of opts){x-=o[1];if(x<=0){pick=o[0];break}}
         if(pick==="snack"){a.snackAt=t;a.act="eat";a.until=t+.15+R()*.15;continue}
+        if(pick==="meet"){a.act="meet";a.until=t+.2+R()*.4;continue}
         if(pick==="shop"){a.act="shop";a.until=t+.2+R()*.3;continue}
         if(pick==="show"){a.seen[sx.sh.id]=1;sx.taken++;if(sx.fill==null&&sx.taken>=sx.seats/W)sx.fill=t;a.act="show";a.until=sx.start+sx.len+.05;continue}
         if(pick==="break"){a.altBrk=1;a.brkDone=1;a.loc="transit";a.until=t+a.trip;a.next="hotel";a.brkBack=t+a.trip+1.5+R()*1.5;a.leave=Math.max(a.leave,ph.close-.25-R()*.75);continue}   // rest up, come back at night
@@ -1470,7 +1547,7 @@ function popDay(di){
       const i=ids[k],r=rides[i],walk=a.area===r.area?.04:.12+R()*.08;a.area=r.area;a.act="queue";a.rd=0;a.joinAt=t+walk;Q[i].push(a);a.until=t+walk}
     // 3) count where everyone is on the tick
     if(tick&&Math.round(t*4)===S){for(let z=0;z<3;z++)zoneS[z][S]=0;for(const a of A){if(a.act==="fireworks"&&a.loc==="lands"&&a.fwZ!=null)zoneS[a.fwZ][S]+=W;if(a.loc==="away"&&a.hotel!=null&&a.tk!=="harbor"){series.hotel[S]+=W;continue}if(a.loc==="away"||a.loc==="gone")continue;const k=a.loc==="lands"||a.loc==="beta"?a.loc:a.loc;
-        if(k==="lands"||k==="beta"){series[k][S]+=W;parkIn[k][S]+=W;const ak=a.act==="queue"?"queue":a.act==="ride"?"ride":a.act==="show"?"show":a.act==="eat"?"eat":a.act==="fireworks"?"fireworks":a.act==="ropedrop"?"ropedrop":a.act==="chill"?"chill":a.act==="shop"?"pshop":"walk";series[ak][S]+=W;if(ak==="pshop")series[k==="lands"?"shopL":"shopB"][S]+=W;if(k==="lands"){if(ak==="eat")series.eatL[S]+=W;else if(ak==="walk")series.walkL[S]+=W}else if(ak==="walk")series.walkB[S]+=W}
+        if(k==="lands"||k==="beta"){series[k][S]+=W;parkIn[k][S]+=W;const ak=a.act==="queue"?"queue":a.act==="ride"?"ride":a.act==="show"?"show":a.act==="eat"?"eat":a.act==="fireworks"?"fireworks":a.act==="ropedrop"?"ropedrop":a.act==="chill"?"chill":a.act==="parade"?"parade":a.act==="meet"?"meet":a.act==="shop"?"pshop":"walk";series[ak][S]+=W;if(ak==="pshop")series[k==="lands"?"shopL":"shopB"][S]+=W;if(k==="lands"){if(ak==="eat")series.eatL[S]+=W;else if(ak==="walk")series.walkL[S]+=W}else if(ak==="walk")series.walkB[S]+=W}
         else if(k==="hotel"){series.hotel[S]+=W;if(a.act==="pool")series.pool[S]+=W}
         else if(k==="harbor"){series.harbor[S]+=W;if(a.act==="launch")series.launch[S]+=W;else if(a.act==="eat")series.hEat[S]+=W;else if(a.act==="shop")series.hShop[S]+=W}
         else if(k==="reserve")series.reserve[S]+=W
@@ -1511,7 +1588,7 @@ return {TUNING,RES,C,
   wxDay,simDay,wxNow,condOf,wxBlock,wxReopen,alertsFor,alertsAt,alertBlock,feedAlerts,wxSource,feedLive,feedRows,feedError,LIVE,
   weatherDay,retention,guests,celestialHours,celestialNow,CEL_CAP,celVenueHours,celQuiet,celBusy,daySummary,seasonOf,sunsetOf,harborGuests,harborHours,venueOpen,venueClose,harborNight,harborCloseOf,shopBusy,shopLoad,dinePeople,dineLevel,refurbOf,harborNow,HARBOR_CAP,rooms,newMult,hypeMult,ageDays,
   severeFor,maintFor,delaysFor,downIds,
-  STAD,stadiumCap,stadiumDay,stadiumOff,stadiumCrew,stadiumStatus,stadiumNow,diningStatus,hotelOccupancy,theatersAt,closureFor,resortShutAt,frozenSlots,harborOpenOf,showDay,rawShowDay,perfState,seating,seatState,waitAt,statusOf,opStatus,parkOf,popDay,popDay24,popAt,popNow,rphNow,POP_ON};
+  STAD,stadiumCap,stadiumDay,stadiumOff,stadiumCrew,stadiumStatus,stadiumNow,diningStatus,hotelOccupancy,theatersAt,closureFor,resortShutAt,frozenSlots,harborOpenOf,showDay,rawShowDay,eventsDay,eventNextDate,inSeason,meetDay,meetNow,meetFull,perfState,seating,seatState,waitAt,statusOf,opStatus,parkOf,popDay,popDay24,popAt,popNow,rphNow,POP_ON};
 }
 window.EA_CORE=makeCore("jacksonville",D0);
 if(window.EA_SIGNALS)window.EA_CORE.feedSignals(window.EA_SIGNALS,false);   // saved real-world numbers (signals.js); the website adds the live ones on top

@@ -489,9 +489,9 @@ shows: [
         spots: ["The plaza under the Ember Grand Hotel", "Anywhere along the city's main streets", "The Ignition Labs overlook"] }
     ],
     desc: [
-      "Every night the moment the park closes, three shows start at the exact same second: Lights Over America at the White House, Tidelight on the Big Lagoon and Ashfall Ablaze in Ashfall City. They've run together since late 2024, once all three elements were open.",
+      "Every night at closing time, and never later than 10 PM even when the park is open past that, three shows start at the exact same second: Lights Over America at the White House, Tidelight on the Big Lagoon and Ashfall Ablaze in Ashfall City. They've run together since late 2024, once all three elements were open.",
       "Each one has its own music and effects, but they share the same sky: from any of the three you can see the other two's fireworks going up in the distance. Every zone has plenty of good spots, so wherever you end up you'll see the show.",
-      "About 30 to 50 minutes before closing, people leave the lines to grab a spot, so rides get quieter right before close. The show is canceled for lightning, heavy rain or strong wind at showtime, called about 30 minutes before."
+      "About 30 to 50 minutes before the show, people leave the lines to grab a spot, so rides get quieter. The show is canceled for lightning, heavy rain or strong wind at showtime, called about 30 minutes before."
     ] },
   { id: "firestarters", img: "images/firestarters.jpg", name: "Firestarters", font: "Bungee", park: "lands", area: "fire", land: "Ashfall City",
     type: "Live fire talent show", length: 30, seats: 750, draw: .022, doors: 15, opened: "Late 2024", first: 10.5, gap: 45, counts: [7, 8, 9, 10, 11],
