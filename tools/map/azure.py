@@ -2,9 +2,9 @@
 from props import *
 import numpy as np
 def tropics():
-    M("azroof","#4a9197",.55,.16,.3,.45,"seam",.72,spec=.4); M("azroofd","#38757b",.55,.16,.3,.45,"seam",.72,spec=.4); M("azroofy","#4a9197",.55,.16,.3,.45,"row",.72,spec=.4); M("cap","#5aa3a6",.5,.08); M("lime","#f6ead3",.88,.06,.25,.25); M("lime2","#e8d9bd",.9,.1,.25,.3); M("deckw","#f3ece0",.85,.06,.3,.2)
-    M("teak","#a06a3c",.75,.18,1,.35); M("teakl","#c08a55",.75,.16,1,.35,"row",1.2); M("linen","#d9c6a6",.95,.06,.6,.15); M("linen2","#eadcc3",.95,.05,.6,.15); M("lattice","#8a6a48",.7,.2,1.4,.5); M("poolb","#2fb6d8",.08,.16,.4,.12,spec=.8); M("poolm","#46c6de",.08,.14,.5,.12,spec=.8); M("pools","#8fe2ea",.1,.1,.6,.1,spec=.7); M("glassr","#bfe6ee",.05,.08,.2,0,spec=1); M("warmw","#ffd489",.3,.12,.3,0,emit=.3); M("darkw","#3c5560",.08,.2,.3,0,spec=.9); M("sandm","#efdcb4",.95,.08,.4,.3); M("thatchl","#cdb27c",.98,.2,1.2,.8,"seam",1.4)
-GF,FH=4.8,3.6
+    M("azroof","#4a9197",.55,.16,.3,.45,"seam",.72,spec=.4); M("azroofd","#38757b",.55,.16,.3,.45,"seam",.72,spec=.4); M("azroofy","#4a9197",.55,.16,.3,.45,"row",.72,spec=.4); M("cap","#5aa3a6",.5,.08); M("lime","#fbf5e8",.8,.04,.25,.15); M("lime2","#f1e8d6",.85,.06,.25,.2); M("deckw","#f3ece0",.85,.06,.3,.2)
+    M("teak","#a06a3c",.75,.18,1,.35); M("teakl","#c08a55",.75,.16,1,.35,"row",1.2); M("linen","#d9c6a6",.95,.06,.6,.15); M("linen2","#eadcc3",.95,.05,.6,.15); M("lattice","#8a6a48",.7,.2,1.4,.5); M("poolb","#2fb6d8",.08,.16,.4,.12,spec=.8); M("poolm","#46c6de",.08,.14,.5,.12,spec=.8); M("pools","#8fe2ea",.1,.1,.6,.1,spec=.7); M("glassr","#bfe6ee",.05,.08,.2,0,spec=1); M("warmw","#ffd489",.3,.12,.3,0,emit=.3); M("darkw","#4f8fa6",.05,.2,.3,0,spec=1); M("glassa","#7cc7d8",.04,.16,.3,0,spec=1); M("glassh","#a4dfe8",.04,.12,.3,0,spec=1); M("glasst","#a9e3ea",.05,.1,.3,0,spec=1); M("green1","#7fae4c",1,.25,.8,.8); M("green2","#9cc463",1,.2,.8,.8); M("deckt","#bd8850",.75,.14,1,.35,"row",1.1); M("whiter","#fdfcf7",.5,.04,.3,.1); M("sandm","#efdcb4",.95,.08,.4,.3); M("thatchl","#cdb27c",.98,.2,1.2,.8,"seam",1.4)
+GF,FH=5.2,3.9
 def hiproof(b,cx,cy,w,d,z,rise,o=2.2):
     """a wide hip roof with ridge caps; front and back slopes have seams running down, sides too"""
     a,c=w/2+o,d/2+o; m=min(a,c); r=[(cx-a+m,cy-c+m),(cx+a-m,cy-c+m),(cx+a-m,cy+c-m),(cx-a+m,cy+c-m)]; e=b.rect(2*a,2*c,cx,cy); b.prism(e,z-.35,z+.1,"trim","trim"); b.prism(b.rect(2*a-.3,2*c-.3,cx,cy),z+.1,z+.3,"azroofd","azroofd")
@@ -12,31 +12,38 @@ def hiproof(b,cx,cy,w,d,z,rise,o=2.2):
     for p,q in ((e[0],r[0]),(e[1],r[1]),(e[2],r[2]),(e[3],r[3])): stick(b,(p[0],p[1],z+.38),(q[0],q[1],z+rise+.1),.2,"cap",5)
     A,B_=((r[0],r[1]) if a>c else (r[0],r[3])); stick(b,(A[0],A[1],z+rise+.1),(B_[0],B_[1],z+rise+.1),.26,"cap",5)
 def front(b,cx,y,w,fl,R,lat=None,rail=True):
-    """balconies on the side you can see: stone columns, slabs, glass rails, warm rooms behind"""
-    n=max(2,round(w/4.6)); bw=w/n; top=GF+FH*(fl-1)
+    """floor to ceiling glass right at the face of the building, thin white slab lines, slim white mullions, a few sliding timber screens"""
+    n=max(2,round(w/4.4)); bw=w/n; top=GF+FH*(fl-1)
     for f in range(fl):
-        z0=0 if f==0 else GF+FH*(f-1); z1=GF+FH*f
-        b.box(w,2.2,z1-.75,z1,"lime","lime2",cx=cx,cy=y+1.1)
+        z0=0 if f==0 else GF+FH*(f-1); z1=GF+FH*f; b.box(w+.7,.8,z1-.3,z1+.12,"whiter","whiter",cx=cx,cy=y+.15)
         for i in range(n):
-            x=cx-w/2+bw*(i+.5)
-            if lat and i in lat and f: b.box(bw*.7,.4,z0+.3,z1-.7,"lattice",cx=x,cy=y+.3); continue
-            m="warmw" if R.random()<(.75 if f==0 else .42) else "darkw"; b.face([(x-bw*.4,y+2,z0+.1),(x+bw*.4,y+2,z0+.1),(x+bw*.4,y+2,z1-.6),(x-bw*.4,y+2,z1-.6)],m); None
-            if rail and f: b.face([(x-bw*.42,y+.1,z0+.05),(x+bw*.42,y+.1,z0+.05),(x+bw*.42,y+.1,z0+1.05),(x-bw*.42,y+.1,z0+1.05)],"glassr"); None
-    for i in range(n+1): x=cx-w/2+bw*i; x=max(cx-w/2+.5,min(cx+w/2-.5,x)); b.box(1.5 if i in(0,n) else 1.05,1.1,0,top,"lime","lime",cx=x,cy=y+.4)
+            x=cx-w/2+bw*(i+.5); k=(i*3+f*5)%7; m="warmw" if R.random()<(.4 if f==0 else .13) else ("glassa" if k%3 else "glassh" if k else "darkw"); b.face([(x-bw*.5,y-.05,z0+.1),(x+bw*.5,y-.05,z0+.1),(x+bw*.5,y-.05,z1-.3),(x-bw*.5,y-.05,z1-.3)],m)
+            b.box(.2,.3,z0,z1-.2,"whiter",cx=x-bw*.5,cy=y-.1); b.box(.09,.2,z0,z1-.2,"whiter",cx=x,cy=y-.1)
+            if f and (i*5+f*3)%9==0: b.box(bw*.46,.2,z0+.12,z1-.32,"teakl","teak",cx=x-bw*.24,cy=y-.25)
+    for s_ in (-1,1): b.box(.8,.9,0,top,"lime","lime",cx=cx+s_*(w/2-.1),cy=y-.05)
+def lantern(b,cx,cy,w,d,z,h=1.7,axis="x"):
+    """a long glass skylight with white ribs"""
+    b.box(w+.5,d+.5,z-.4,z+.2,"whiter","whiter",cx=cx,cy=cy); vault(b,w,d,z+.2,h,"glasst","glassa",cx,cy,axis,8,0,"whiter",3); L=w if axis=="x" else d
+    for i in range(int(L/2.6)+1):
+        u=-L/2+i*2.6; S=(d if axis=="x" else w)/2; tube(b,[((cx+u,cy-S*math.cos(k*.3927),z+.25+h*math.sin(k*.3927)) if axis=="x" else (cx-S*math.cos(k*.3927),cy+u,z+.25+h*math.sin(k*.3927))) for k in range(9)],.13,"whiter",4,False)
+def flatroof(b,cx,cy,w,d,z,o=.8,R=random.Random(4),deck=True,sky=True):
+    """a modern flat roof: thin white slab with a timber underside, planting, a sun deck and a skylight"""
+    W,D=w+2*o,d+2*o; slab(b,rrect(W-.7,D-.7,1.6,cx,cy),z-.35,.4,"teak"); slab(b,rrect(W,D,1.8,cx,cy),z+.05,.55,"whiter"); b.prism(rrect(W-1.8,D-1.8,1.2,cx,cy),z+.6,z+.66,"whiter","lime2"); long=W>D; L,S=(W,D) if long else (D,W); f=lambda u,v,l,s_:dict(w=l,d=s_,cx=cx+u,cy=cy+v) if long else dict(w=s_,d=l,cx=cx+v,cy=cy+u)
+    def bx(u,v,l,s_,z0,z1,m,t): k=f(u,v,l,s_); b.box(k["w"],k["d"],z0,z1,m,t,cx=k["cx"],cy=k["cy"])
+    if sky: k=f(0,S*.16,L*.62,S*.26); lantern(b,k["cx"],k["cy"],k["w"],k["d"],z+.7,1.5,"x" if long else "y")
+    for q in (-1,1): bx(q*(L/2-2.6),0,2.6,S-4.4,z+.6,z+1.05,"whiter","green1")
+    if deck: bx(0,-S*.27,L*.56,S*.24,z+.6,z+.8,"teak","deckt"); [bx(-L*.22+i*L*.147,-S*.27,1.9,1.1,z+.8,z+1.2,"linen2","linen2") for i in range(4)]
+    else: bx(0,-S*.27,L*.56,S*.24,z+.6,z+1.0,"whiter","green2")
 def hblock(b,cx,cy,w,d,fl,kind,R):
-    top=GF+FH*(fl-1); b.box(w-.2,d-2.2,0,top,"lime","lime2",cx=cx,cy=cy+1.1); front(b,cx,cy-d/2,w,fl,R,lat={"hip":(0,),"tower":(0,),"grand":()}.get(kind))
-    if kind=="hip": hiproof(b,cx,cy,w,d,top+.4,min(w,d)*.2,1.7)
-    elif kind=="tower":
-        hiproof(b,cx,cy,w,d,top+.4,4.2,2.6); b.box(w*.5,d*.42,top+2.6,top+6.6,"lime","lime2",cx=cx,cy=cy); b.wins(b.rect(w*.5,d*.42,cx,cy),top+3.6,top+6.2,1,2.2,"warmw","trim",.75,.8); hiproof(b,cx,cy,w*.5,d*.42,top+6.8,3,1.8)
-    elif kind.startswith("clere"):   # lower wing: a terrace with planters in front, rooms set back under a long low roof
-        NS=kind.endswith("N"); b.rim(b.rect(w,d,cx,cy),top,.5,.5,"trim"); fr=b.rect(w-.4,d-.4,cx,cy)
-        if NS: W2,D2,X2,Y2=w-7,d,cx+2.4,cy
-        else: W2,D2,X2,Y2=w,d-6.4,cx,cy+2.4
-        b.box(W2,D2,top,top+2.9,"lime","lime2",cx=X2,cy=Y2); b.wins(b.rect(W2,D2,X2,Y2),top+.3,top+2.6,1,3,"warmw","trim",.78,.8,only=[0]); hiproof(b,X2,Y2,W2-1.4,D2-1,top+3.2,min(W2,D2)*.17,1.6)
-        if NS: [b.box(1.2,3.2,top,top+.8,"deckw","hedge",cx=cx-w/2+1.3,cy=cy-d/2+3.2+i*6.4) for i in range(int(d/6.4))]
-        else: [b.box(3.2,1.2,top,top+.8,"deckw","hedge",cx=cx-w/2+3+i*6.6,cy=cy-d/2+1.3) for i in range(int(w/6.6))]; b.face([(cx-w/2,cy-d/2+.05,top+.05),(cx+w/2,cy-d/2+.05,top+.05),(cx+w/2,cy-d/2+.05,top+1.15),(cx-w/2,cy-d/2+.05,top+1.15)],"glassr")
-    elif kind=="grand":   # open-air lobby: two stacked roofs on big stone columns
-        hiproof(b,cx,cy,w,d,top+.4,4.4,3); b.box(w*.52,d*.5,top+3,top+6.4,"lime","lime2",cx=cx,cy=cy); b.wins(b.rect(w*.52,d*.5,cx,cy),top+3.6,top+6,1,2.4,"warmw","trim",.8,.8); hiproof(b,cx,cy,w*.52,d*.5,top+6.6,3.6,2.2); b.cyl(.3,top+10,top+12.4,"gold",cx=cx,cy=cy,n=6)
+    top=GF+FH*(fl-1); b.box(w-.2,d-.2,0,top,"lime","lime2",cx=cx,cy=cy+.1); front(b,cx,cy-d/2,w,fl,R)
+    if kind=="hip":
+        r_=min(w,d)*.14; hiproof(b,cx,cy,w,d,top+.4,r_,.7); lx=w>=d; L=abs(w-d)+min(w,d)*.56; lantern(b,cx,cy,*((L,7.4) if lx else (7.4,L)),top+r_-.5,2.3,"x" if lx else "y")
+    elif kind=="tower":   # roof bar with a small pool, under a glass pavilion
+        flatroof(b,cx,cy,w,d,top+.4,.9,R,False,False); b.box(w*.44,d*.5,top+1,top+5.4,"whiter","lime2",cx=cx-w*.08,cy=cy+d*.12); b.wins(b.rect(w*.44,d*.5,cx-w*.08,cy+d*.12),top+1.2,top+5.2,1,2.4,"glassa","whiter",.94,.94); hiproof(b,cx-w*.08,cy+d*.12,w*.44,d*.5,top+5.6,2.6,2.2); lantern(b,cx-w*.08,cy+d*.12,6,3,top+7.9,1.2)
+        b.box(w*.6,4.6,top+1,top+1.5,"whiter","deckt",cx=cx-2,cy=cy-d*.32); b.box(w*.4,3,top+1.5,top+1.56,"poolm","poolm",cx=cx-2,cy=cy-d*.32); b.box(w*.24,d*.6,top+1,top+1.2,"teak","deckt",cx=cx+w*.35,cy=cy+1); [b.box(2.6,2.6,top+3.4,top+3.6,"teak","linen2",cx=cx+w*.35,cy=cy-6+i*5.4) for i in range(3)]; [b.box(.2,.2,top+1,top+3.4,"teak",cx=cx+w*.35+a*1.1,cy=cy-6+i*5.4+c*1.1) for i in range(3) for a in (-1,1) for c in (-1,1)]
+    elif kind.startswith("clere"): flatroof(b,cx,cy,w,d,top+.4,.8,R)
+    elif kind=="grand":   # the lobby: a glass hall under a wide roof, open to the breeze
+        hiproof(b,cx,cy,w,d,top+.4,3.6,1); b.box(w*.62,d*.6,top+2,top+5.4,"whiter","lime2",cx=cx,cy=cy); b.wins(b.rect(w*.62,d*.6,cx,cy),top+2.4,top+5.2,1,2.2,"glassa","whiter",.94,.94); slab(b,rrect(w*.62+4,d*.6+4,2,cx,cy),top+5.4,.5,"whiter"); lantern(b,cx,cy,w*.5,d*.42,top+6,3.4)
 def low(b,cx,cy,w,d,h=4.6,o=1.8,R=None,open_=False,rise=None):
     """a one story pavilion under a teal hip roof"""
     if open_: [b.box(.9,.9,0,h,"lime","lime",cx=cx+sx*(w/2-.6),cy=cy+sy*(d/2-.6)) for sx in (-1,-.33,.33,1) for sy in (-1,1)]; b.box(w-2,d-2,0,.3,"deckw","teakl",cx=cx,cy=cy); b.box(w*.5,2,.3,1.4,"teak","lime2",cx=cx,cy=cy+d*.18)

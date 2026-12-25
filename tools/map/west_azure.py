@@ -5,7 +5,7 @@ b.done("azure"); b=B()
 low(b,-298,-38-0,0.1,0.1) if False else None
 b.box(22,18,5.4,5.9,"teak","teakl",cx=-317,cy=-40); hiproof(b,-317,-40,20,16,5.9,3.4,1.8); [b.box(1.2,1.2,0,5.4,"lime","lime",cx=x,cy=y) for x in (-326.4,-307.6) for y in (-33,-47)]; solid.append(sbox(-328,31,-306,49)); solid.append(sbox(-310,14,-268,62))
 # spa: three quiet pavilions around a still pool
-for n,x,y,w,d,fl,kind in spa: low(b,x,-y,w,d); solid.append(S0(x,y,w+3,d+3))
+for n,x,y,w,d,fl,kind in spa: low(b,x,-y,w,d); lantern(b,x,-y,*((w*.55,4.4) if w>d else (4.4,d*.42)),4.9+min(w,d)*.24-1.2,1.9,"x" if w>d else "y"); solid.append(S0(x,y,w+3,d+3))
 block(b,sbox(-333.4,124,-326.6,145),0,.35,"deckw","deckw"); plate(b,sbox(-332.6,124.8,-327.4,144.2),.4,"poolm"); solid.append(sbox(-334,123,-326,146))
 # verandas along the garden side of the right wing, lobby bar, and the open pavilion by the pool
 for y in (46,102,156): low(b,-90.6,-y,6,18,3.6,1,rise=1.6); solid.append(sbox(-94.4,y-10,-87.4,y+10))
@@ -42,12 +42,31 @@ for k in range(3):
 solid.append(sbox(-368,-30,-350,-18)); [b.box(9,.8,.1,.55,"teak","teakl",cx=-359+s*5.2,cy=16-i*2.6) for i in range(3) for s in (-1,1)]
 # boat dock and two restaurants over the water
 def pierA(poly,z): block(b,poly,z-.6,z,"teak","teakl"); a,b_,c,d=poly.bounds; [b.cyl(.35,WL,z+.8,"teak","deckw",cx=x,cy=-y,n=7) for x in np.arange(a+.4,c,5) for y in (b_+.3,d-.3)]
-DZ=-2.2; plate(b,sbox(-201,-46,-195,-34),lambda x,y:DZ*max(0,min(1,(-34-y)/10)),"teakl"); pierA(unary_union([sbox(-201,-68,-195,-44.6),sbox(-216,-70,-180,-63)]),DZ)
-b.T=move(0,0,DZ); hiproof(b,-198,66.6,26,5,3.6,1.8,1.2); [b.box(.5,.5,0,3.6,"lime","teak",cx=-198+x,cy=66.6+s*2) for x in (-12,-4,4,12) for s in (-1,1)]; b.T=None
+# the boat dock is on the far right now, past the end of the beach
+DZ=-2.2; plate(b,sbox(-25,-46,-19,-33),lambda x,y:DZ*max(0,min(1,(-33-y)/11)),"teakl"); DK=unary_union([sbox(-25,-68,-19,-45),sbox(-45,-71,1,-62.5)]); pierA(DK,DZ); solid.append(sbox(-27,-46,-17,-33))
+b.T=move(0,0,DZ); flatroof(b,-22,67,32,6,4.0,1.2,R,False,True); [b.box(.45,.45,0,3.8,"whiter","teak",cx=-22+x,cy=67+s*2.4) for x in (-15,-7.5,7.5,15) for s in (-1,1)]; [b.box(4.6,.8,.45,.7,"teak","teakl",cx=-22+x,cy=69) for x in (-11,11)]; [b.box(.12,.12,0,1.1,"whiter",cx=-22+x,cy=64.2) for x in np.arange(-15,15.1,2.5) if abs(x)>3]
+b.cyl(.16,0,7,"whiter",cx=2,cy=63.4,n=6); b.box(3.4,.25,5,7,"azroof","azroof",cx=.4,cy=63.2); b.T=None
 for x in (-284,-116):
-    pierA(sbox(x-15,-62,x+15,-44),-1.6); plate(b,sbox(x-2.4,-46,x+2.4,-32),lambda X,Y:-1.6*max(0,min(1,(-32-Y)/12)),"teakl"); b.T=move(0,0,-1.6); b.box(20,9,0,4,"lime","lime2",cx=x,cy=54); b.wins(b.rect(20,9,x,54),.4,3.4,1,2.6,"warmw","trim",.8,.85); hiproof(b,x,54,20,9,4.2,2.8,1.8); b.T=None
+    pierA(sbox(x-15,-62,x+15,-44),-1.6); plate(b,sbox(x-2.4,-46,x+2.4,-32),lambda X,Y:-1.6*max(0,min(1,(-32-Y)/12)),"teakl"); b.T=move(0,0,-1.6); b.box(20,9,0,4,"lime","lime2",cx=x,cy=54); b.wins(b.rect(20,9,x,54),.3,3.7,1,2.4,"glassa","whiter",.94,.94); hiproof(b,x,54,20,9,4.2,2.2,2); lantern(b,x,54,11,2.6,6.2,1.1); b.T=None
 b.done("azparts")
 for x in (-284,-116): [put(UA[i%2],x-12+i*4.8,-46.4,.9,0,-1.6) for i in range(6) if abs(i*4.8-12)>2]
+# the swimming beach: two lines of floats and marker posts keep the boats out
+b=B(); SW2=SWIM.parallel_offset(3.4,"left"); SW2=SW2 if SW2.centroid.y>SWIM.centroid.y else SWIM.parallel_offset(3.4,"right"); inw=lambda p:water.buffer(-1).contains(p)
+for ln,st,rr in ((SWIM,3.4,.95),(SW2,2.2,.5)):
+    P=[ln.interpolate(k*st) for k in range(int(ln.length/st)+1)]; P=[p for p in P if inw(p)]
+    for k,p in enumerate(P): ball(b,p.x,-p.y,WL+.25,rr,rr,rr,(("orange" if k%2 else "whiter") if rr>.6 else ("red" if k%3==0 else "whiter")),9,6)
+    for p,q_ in zip(P,P[1:]):
+        if p.distance(q_)<st*1.6: stick(b,(p.x,-p.y,WL+.2),(q_.x,-q_.y,WL+.2),.13,"whiter",4)
+for k in range(1,10):
+    p=SWIM.interpolate(k*SWIM.length/10)
+    if inw(p): b.cyl(.35,WL-1,WL+4.4,"whiter","orange",cx=p.x,cy=-p.y,n=8); b.box(1.9,.2,WL+2.6,WL+4.2,"orange","orange",cx=p.x,cy=-p.y-.3); b.box(1.1,.1,WL+3,WL+3.8,"whiter","whiter",cx=p.x,cy=-p.y-.45); b.cyl(.9,WL,WL+.5,"orange","whiter",cx=p.x,cy=-p.y,n=10)
+for x in (-304,-240,-160,-98):   # lifeguard chairs
+    z=zat(x,-45); [stick(b,(x+u,45+v,z),(x+u*.6,45+v*.6,z+3),.12,"whiter",4) for u in (-1.1,1.1) for v in (-1,1)]; b.box(1.9,1.7,z+3,z+3.25,"whiter","teakl",cx=x,cy=45); b.box(1.9,.2,z+3.25,z+4.4,"red","red",cx=x,cy=44.2); b.box(2.6,2.4,z+5.4,z+5.6,"red","orange",cx=x,cy=45); [stick(b,(x+u,45+v,z+3),(x+u,45+v,z+5.4),.08,"whiter",4) for u in (-.9,.9) for v in (-.8,.8)]
+RF=random.Random(12)
+for k in range(46):   # people floating on rings and rafts
+    x,y=RF.uniform(-320,-74),RF.uniform(-74,-52); p=Point(x,y)
+    if inw(p.buffer(1.6)) and all(abs(x-c)>17 for c in (-284,-116)) and y>-71 and SW2.distance(p)>2.4: c_=RF.choice(("yellow","pink","teal","orange","whiter","red")); ring(b,x,-y,WL+.2,.85,.32,c_,n=12,m=6) if k%3 else b.box(1.1,2.3,WL,WL+.35,c_,"whiter",cx=x,cy=-y)
+b.done("swim")
 # furniture: loungers in soft rows around the pools, sunshades, thatch umbrellas on the sand
 hs=prep(unary_union(solid+polys(gard))); PO=[]
 for Q,off in ((APOOL,3.6),(UPOOL,3.2)):
@@ -63,9 +82,9 @@ for i in range(int(e.length/2.1)):
     if i%9<6 and terr.buffer(-1.6).contains(p): put(LG,p.x,p.y,.9,0,TZ)
     elif i%9==7 and terr.buffer(-1.6).contains(p): put(PB,p.x,p.y,1,0,TZ)
 bp=beach.buffer(-2.2)
-for i,x in enumerate(np.arange(-324,-54,8.6)):
+for i,x in enumerate(np.arange(-318,-70,8.6)):
     for y in (-41,-34.6,-28.2):
-        if bp.contains(Point(x,y)) and not any(abs(x-c)<(4.4 if c==-198 else 4) for c in (-198,-284,-116)): put(TH,x+(y>-30 or y<-40)*3.4,y,.95,0,zat(x,y)); [put(LG,x+(y>-30 or y<-40)*3.4+s*1.6,y+1.2,.85,math.pi,zat(x,y)) for s in (-1,1)]
+        if bp.contains(Point(x,y)) and not any(abs(x-c)<4 for c in (-284,-116)): put(TH,x+(y>-30 or y<-40)*3.4,y,.95,0,zat(x,y)); [put(LG,x+(y>-30 or y<-40)*3.4+s*1.6,y+1.2,.85,math.pi,zat(x,y)) for s in (-1,1)]
 fnt(-345,40,4.2,0,False)
 for x in (-352,-338): turnshelter(x,62.6,10,0)
 turnshelter(-352,16.4,9,180); bus(-352,57,0,"teal")

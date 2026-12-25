@@ -36,7 +36,7 @@ b.box(9,8,4.4,5,"iron","glassb",cx=-174,cy=396.5); b.rim(b.rect(9,8,-174,396.5),
 TRUSS=[((-107,-252),(-72,-262),4.4,8.2),((-20,-382),(12,-368),10,8),((-20,-237),(-18,-215),7.4,4.6),((46,-240),(46,-215),7.4,4.6),((-66,-211),(-27,-203),2,5)]
 for p,q_,za,zb in TRUSS: truss(b,p,q_,za,3.6,z2=zb)
 crane(b,-94,232,0); solid.append(sbox(-97,-235,-91,-229)); engine(b,-136,218.6,0,0); solid.append(sbox(-145,-222,-127,-215)); [b.box(1.8,1.8,0,1.7,"timb2","brass",cx=x,cy=-y) or solid.append(Point(x,y).buffer(1.6)) for x,y in ((-86,-229),(-84,-226.6),(-87.4,-225.8),(-107,-286),(-105,-283.6))]
-wheel(b,-75,341.4,3.2,9.4,3.6); wheel(b,-30,226.4,1.6,6.6,3); b.done("machinery"); PF.done("puffs").pass_index=1
+wheel(b,-30,226.4,1.6,6.6,3); b.done("machinery"); PF.done("puffs").pass_index=1
 b=B(); FL=B()
 def fall(x,y,w,z0,z1,d=2.4):
     n=9
@@ -48,15 +48,15 @@ def fall(x,y,w,z0,z1,d=2.4):
 def bank(x,ya,yb): z=water.intersection(LineString([(x,ya),(x,yb)])); return z.bounds[1]
 FALLS=[(-37,bank(-37,-372,-330)-1.6,8,WL,9.2),(30,bank(30,-250,-215)-1.6,9,WL,7.2),(-8,bank(-8,-250,-215)-1.6,7,WL,7.2)]
 for a in FALLS: fall(*a)
-STEPS=[(-64,-359.6,11,11,WL+1.1,0,0),(-116,-141.6,22,9,WL+1.6,0,0),(-54,-253,10,12,WL+1.1,7,0),(22,-157,13,10,0,4,0),(54,-157,13,10,0,4,0)]
+STEPS=[(-64,-359.6,11,11,WL+1.1,0,0),(-116,-141.6,22,9,WL+1.6,0,0),(22,-157,13,10,0,4,0),(54,-157,13,10,0,4,0)]
 for a in STEPS: stairs(b,*a)
-block(b,sbox(-70,-349.4,-57.6,-345),WL-.5,WL+1.1,"iron","timb2"); block(b,sbox(-61,-242,-47,-238),WL-.5,WL+1.1,"iron","timb2")
+None
 rocks=[]
 for p,h in PLAT:
     for e in [z.buffer(-.4).exterior for z in polys(p)]:
         for i in range(int(e.length/2.1)):
             q_=e.interpolate(i*2.1+R.uniform(-.8,.8)); s=R.uniform(1.1,2.4)
-            if canal.buffer(.2).contains(q_) or wingP.buffer(1).contains(q_) or any(Point(x,y).distance(q_)<(wd/2+2.6) for x,y,wd in [(22,-155,13),(54,-155,13),(-54,-250,12),(-54,-240,12)]+[(f_[0],f_[1],f_[2]) for f_ in FALLS]): continue
+            if canal.buffer(.2).contains(q_) or wingP.buffer(1).contains(q_) or any(Point(x,y).distance(q_)<(wd/2+2.6) for x,y,wd in [(22,-155,13),(54,-155,13)]+[(f_[0],f_[1],f_[2]) for f_ in FALLS]): continue
             bb=B(q_.x,q_.y,R.uniform(0,90),zat(q_.x,q_.y)-1.6); bb.cyl(s,-2,s*.9+R.uniform(0,.8),"cliff" if i%3 else "cliff2","cliff2",n=6,r1=s*.62); bb.done(); rocks.append(q_.buffer(s))
 e=max(polys(canal),key=lambda z:z.area).buffer(1.4).exterior
 for i in range(int(e.length/2.6)):
@@ -68,16 +68,27 @@ b.done("stairs"); FL.done("falls").pass_index=1
 b=B(); [block(b,water.buffer(2.2).difference(water).intersection(z),WL,.15,"brickd","stand") for z in (quay.buffer(5),sbox(-164,-146,-56,-122))]
 def pier(poly,z,step=5,dk="timb2",post="iron"):
     block(b,poly,z-.7,z,post,dk); a,b_,c,d=poly.bounds; [b.cyl(.35,WL,z+.9,post,"brass" if post=="iron" else "deckw",cx=x,cy=-y,n=7) for x in np.arange(a+.4,c,step) for y in (b_+.3,d-.3)]
-pier(sbox(-107,-280,-101,-254),-2.8); pier(unary_union([sbox(-124,-134,-108,-129),sbox(-119,-132,-113,-112),sbox(-128,-114,-90,-107)]),-2.4)
-def stop(x,y,z,w=9,d=3.4,c="cop"):
-    """a little boat stop: curved copper roof, bench and a round sign with a boat on it"""
-    n=8; zf=lambda u:z+3.4+.8*math.sin(u*3.1416)
-    for i in range(n): xa,xb=x-w/2+w*i/n,x-w/2+w*(i+1)/n; b.face([(xa,-y-d/2,zf(i/n)),(xb,-y-d/2,zf((i+1)/n)),(xb,-y+d/2,zf((i+1)/n)),(xa,-y+d/2,zf(i/n))],c if i%3 else "brass",True)
-    [b.cyl(.16,z,z+3.4,"iron",cx=x+sx*(w/2-.4),cy=-y+sy*(d/2-.4),n=6) for sx in (-1,1) for sy in (-1,1)]; b.box(w*.5,.6,z+.5,z+.75,"timb2","timb2",cx=x,cy=-y+d/2-.8)
-    b.cyl(.14,z,z+5.4,"iron",cx=x+w/2+1.4,cy=-y,n=6); b.T=move(x+w/2+1.4,-y-.3,z+6,0,0,90); b.cyl(1.25,-.1,.15,"brass","navy",n=20); b.box(1.3,.35,.15,.25,"white",cy=-.35); b.face([(-.05,-.1,.25),(.6,-.1,.25),(-.05,.75,.25)],"white"); b.T=None
-stop(-64,-347.4,WL+1.1,8,3); stop(-104,-271,-2.8,5,4.4); stop(-55.4,-240.2,WL+1.1,7,2.8); stop(-109,-110.6,-2.4,20,4.4)
+def bigstop(x,y,z,w,d,side=1,bays=5):
+    """a proper boat landing: curved glass and copper roof on brass ribs, clock, benches, ropes for the line, lamps and a big sign"""
+    zf=lambda u:z+4.2+2.1*max(0,math.sin(max(0,min(1,u))*3.1415))**.8; n=12
+    for i in range(n):
+        a,c=i/n,(i+1)/n; ya,yc=-y-d/2+d*a,-y-d/2+d*c
+        for k in range(bays*2): xa,xc=x-w/2+w*k/(bays*2),x-w/2+w*(k+1)/(bays*2); b.face([(xa,ya,zf(a)),(xc,ya,zf(a)),(xc,yc,zf(c)),(xa,yc,zf(c))],"cop" if k in (0,bays*2-1) or i in (0,n-1) else "glassb",True)
+    for k in range(bays+1):
+        X=x-w/2+w*k/bays; tube(b,[(X,-y-d/2+d*i/12,zf(i/12)+.08) for i in range(13)],.2,"brass",5,False); [b.cyl(.2,z,z+4.3,"iron",cx=X,cy=-y+s*(d/2-.15),n=7) or b.cyl(.36,z,z+.7,"brass","brass",cx=X,cy=-y+s*(d/2-.15),n=8) for s in (-1,1)]
+    [stick(b,(x-w/2-.3,-y+s*d/2,z+4.25),(x+w/2+.3,-y+s*d/2,z+4.25),.26,"brass",6) for s in (-1,1)]; stick(b,(x-w/2-.3,-y,z+6.4),(x+w/2+.3,-y,z+6.4),.24,"iron",6)
+    for k in range(bays): b.box(w/bays*.62,.7,z+.45,z+.72,"timb2","timb2",cx=x-w/2+w*(k+.5)/bays,cy=-y+d/2-1); b.box(w/bays*.62,.15,z+.72,z+1.4,"iron","iron",cx=x-w/2+w*(k+.5)/bays,cy=-y+d/2-.6)
+    for r_ in range(2): [b.cyl(.09,z,z+1.05,"brass",cx=x-w*.36+k*w*.12,cy=-y-d*.1+r_*1.5,n=5) for k in range(7)]; stick(b,(x-w*.36,-y-d*.1+r_*1.5,z+1),(x+w*.36,-y-d*.1+r_*1.5,z+1),.06,"cop",4)
+    b.cyl(.2,z,z+7.6,"iron",cx=x,cy=-y-d/2-.5,n=7); b.T=move(x,-y-d/2-.9,z+7.4,0,0,90); b.cyl(1.5,-.1,.25,"brass","white",n=24); b.box(.2,1.1,.25,.35,"iron",cy=.5); b.box(.8,.2,.25,.35,"iron",cx=.35); b.T=None; gear(b,x,-y-d/2-.5,z+7.4,2.1,"gears",16,.35)
+    X=x+side*(w/2+2); b.cyl(.17,z,z+6.4,"iron",cx=X,cy=-y,n=6); b.T=move(X,-y-.3,z+7,0,0,90); b.cyl(1.7,-.1,.15,"brass","navy",n=24); b.box(1.8,.45,.15,.25,"white",cy=-.5); b.face([(-.05,-.15,.25),(.85,-.15,.25),(-.05,1.05,.25)],"white"); b.T=None
+def quaylamps(poly,z,step=6):
+    e=poly.buffer(-.5).exterior
+    for k in range(int(e.length/step)): p=e.interpolate(k*step); b.cyl(.13,z,z+3.6,"iron",cx=p.x,cy=-p.y,n=5); b.cyl(.42,z+3.6,z+4.4,"lampw","brass",cx=p.x,cy=-p.y,n=8)
+# only two stops now, both done properly: the lobby landing on the canal, and the grand dock on the lagoon
+LL_=sbox(-76,-350,-51,-342.4); pier(LL_,WL+1.1); bigstop(-64,-347,WL+1.1,18,5.4,1,5); quaylamps(LL_,WL+1.1,9)
+GD=unary_union([sbox(-124,-134,-108,-128.6),sbox(-120,-132,-112,-112),sbox(-138,-115,-94,-106)]); pier(GD,-2.4); bigstop(-116,-110.8,-2.4,30,6,1,7); quaylamps(GD,-2.4,8); [b.box(2.2,.9,-2.4,-1.5,"timb2","timb2",cx=x,cy=110) for x in (-134.6,-97.6)]
 b.done("docks")
-for a in ((-94.6,-268,90,1.2,"white","orange"),(-55,-345,-20,1.15,"white","teal"),(-58,-224,48,1.15,"white","red"),(-40.6,-158,92,1.3,"white","navy"),(6,-389,62,1.1,"white","red"),(-70,-101,4,1.4,"white","teal"),(-137,-105,176,1.2,"white","orange"),(96,-470,92,1,"white","red"),(99,-352,-86,1.15,"white","teal"),(100,-190,92,1,"white","navy"),(20,-104,184,1.2,"white","yellow"),(66,-231,4,.95,"white","green"),(-300,-84,8,1,"white","yellow"),(-250,-74,184,.9,"white","navy"),(-226,-60,2,1.35,"white","teal"),(-170,-60,178,1.35,"white","orange"),(60,-70,8,1.1,"white","navy")): boat(*a,z=WL)
+for a in ((-91,-272,92,1.15,"white","orange"),(-58,-338.6,-14,1.15,"white","teal"),(-58,-224,48,1.15,"white","red"),(-40.6,-158,92,1.3,"white","navy"),(6,-389,62,1.1,"white","red"),(-79,-107,2,1.4,"white","teal"),(-152,-107,178,1.3,"white","orange"),(96,-470,92,1,"white","red"),(99,-352,-86,1.15,"white","teal"),(100,-190,92,1,"white","navy"),(20,-104,184,1.2,"white","yellow"),(66,-231,4,.95,"white","green"),(-292,-95,8,1,"white","yellow"),(-226,-97,184,.95,"white","navy"),(-56,-64,2,1.35,"white","teal"),(12,-64,178,1.35,"white","orange"),(56,-84,8,1.1,"white","navy")): boat(*a,z=WL)
 # ───────── two real pools up on the terrace: a big cog and a long boiler pool, with slides into both
 b=B(); z=7
 def cog(cx,cy,rx,ry,n=14):

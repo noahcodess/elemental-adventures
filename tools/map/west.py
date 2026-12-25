@@ -23,23 +23,23 @@ def lay(q,cols,lines=None,rim="#b3a48f",**k):
 plats=[p for p,h in PLAT]; platu=unary_union(plats); dry=lambda q:q.difference(water.buffer(2.6)).difference(rd.buffer(.4)); B4=lambda *p:cv(*p,n=6)
 W=unary_union([wingP,hall]); S0=lambda x,y,w,d:sbox(x-w/2,y-d/2,x+w/2,y+d/2)
 # ═════════ ground: Ironworks
-arrive=dry(unary_union([IL.buffer(28.5),hall.buffer(5),sbox(-122,-392,-96,-362)]).difference(wingP.buffer(-1))); court=dry(sbox(-146.5,-290,-108,-191)).intersection(sbox(-146.5,-290,-104,-191)); quay=dry(cv((-116,-290),(-104,-292),(-99,-284),(-80,-248),(-58,-222),(-50,-196),(-64,-191.5),(-104,-191.5),(-116,-240)))
+arrive=dry(unary_union([IL.buffer(28.5),hall.buffer(5),sbox(-122,-392,-96,-362),cv((-104,-390),(-84,-381),(-62,-379),(-48,-376),(-47,-364),(-56,-360.5),(-72,-360.5),(-84,-364),(-98,-366))]).difference(wingP.buffer(-1))); court=dry(sbox(-146.5,-290,-108,-191)).intersection(sbox(-146.5,-290,-104,-191)); quay=dry(cv((-116,-290),(-104,-292),(-99,-284),(-80,-248),(-58,-222),(-50,-196),(-64,-191.5),(-104,-191.5),(-116,-240)))
 deckE=east.buffer(-3).difference(water.buffer(3)); deckS=south.buffer(-2.6); front_=dry(cv((-150,-172),(-100,-170),(-58,-172),(-56,-141),(-96,-139),(-140,-132),(-164,-140)))
-walkI=unary_union([LineString([(BV+12.5,-498.4),(-130,-498.4)]).buffer(1.6),LineString([(-114,-498.4),(-34,-498.4)]).buffer(1.6),LineString([(-190.5,-496),(-190.5,-254)]).buffer(1.8),LineString([(-190.5,-236),(-190.5,-150)]).buffer(1.8),sc((-190.5,-150),(-176,-140),(-156,-137)).buffer(1.8),LineString([(-190,-398),(-170,-398)]).buffer(3),LineString([(-113.6,-342),(-113.6,-292)]).buffer(1.6),LineString([(-46,-498),(-46,-470),(-41,-462)]).buffer(1.8),sc((74,-402),(80.5,-350),(78.5,-290),(77,-244)).buffer(1.2)]).difference(water.buffer(2)).difference(rd)
+walkI=unary_union([LineString([(BV+12.5,-498.4),(-130,-498.4)]).buffer(1.6),LineString([(-114,-498.4),(-34,-498.4)]).buffer(1.6),LineString([(-190.5,-496),(-190.5,-259)]).buffer(1.8),LineString([(-190.5,-243),(-190.5,-150)]).buffer(1.8),sc((-190.5,-150),(-176,-140),(-156,-137)).buffer(1.8),LineString([(-190,-398),(-170,-398)]).buffer(3),LineString([(-113.6,-342),(-113.6,-292)]).buffer(1.6),LineString([(-46,-498),(-46,-470),(-41,-462)]).buffer(1.8),sc((74,-402),(80.5,-350),(78.5,-290),(77,-244)).buffer(1.2)]).difference(water.buffer(2)).difference(rd)
 # ═════════ ground: Azure Palms
 azpave=unary_union([S0(x,y,w,d) for _,x,y,w,d,*_r in AZ]); bar_S=16
 infL=INF.buffer(5.2,cap_style=1).intersection(INF.buffer(40,single_sided=True).union(INF.buffer(-40,single_sided=True)))
 infN=INF.parallel_offset(4.6,"left"); infS=INF.parallel_offset(5.4,"right"); infN=infN if infN.centroid.y<INF.centroid.y else infS; infS=INF.parallel_offset(5.4,"right") if infN.equals(INF.parallel_offset(4.6,"left")) else INF.parallel_offset(5.4,"left")
 poolN=infN.buffer(4.3); poolS=infS.buffer(5); terr=unary_union([INF.buffer(13),infS.buffer(12)]).buffer(4).buffer(-4)
 deckP=unary_union([APOOL.buffer(6.4),UPOOL.buffer(5),cv((-262,26),(-240,22),(-130,24),(-92,34),(-92,40),(-130,36),(-240,33),(-262,38))]).buffer(5).buffer(-5)
-pathsA=unary_union([sc((-268,44),(-262,60),(-262,84),(-255,100)).buffer(2.4),sc((-250,118),(-252,134),(-240,140)).buffer(2.2),sc((-108,70),(-96,76),(-86,74)).buffer(2.4),sc((-126,90),(-117,110),(-119,134)).buffer(2.4),sc((-166,98),(-174,116),(-180,132)).buffer(2.2),sc((-100,34),(-92,56),(-90,96),(-92,136),(-98,146)).buffer(2.2),sc((-270,60),(-292,74),(-306,96),(-306,120)).buffer(2.2),sc((-306,120),(-300,142),(-292,152)).buffer(2.2),
- sc((-340,-20),(-300,-17),(-240,-15),(-180,-15),(-110,-16),(-52,-17)).buffer(2.6),LineString([(-198,-16),(-198,-42)]).buffer(2.6),LineString([(-306,-16),(-306,12)]).buffer(2.4),LineString([(-56,66),(-34,66)]).buffer(2.2),sc((-52,-17),(-50,20),(-51,66),(-50,120),(-52,182)).buffer(1.8),sc((-322,58),(-330,78),(-330,94)).buffer(2.2)]).difference(rd.buffer(.4))
+pathsA=unary_union([sc((-268,44),(-262,60),(-262,84),(-255,100)).buffer(2.4),sc((-250,118),(-251,126),(-246,134)).buffer(2.2),sc((-108,70),(-96,76),(-86,74)).buffer(2.4),sc((-126,90),(-117,110),(-119,134)).buffer(2.4),sc((-166,98),(-174,116),(-180,132)).buffer(2.2),sc((-100,34),(-92,56),(-90,96),(-93,128),(-110,139)).buffer(2.2),sc((-270,60),(-292,74),(-306,96),(-306,120)).buffer(2.2),sc((-306,120),(-298,133),(-272,139)).buffer(2.2),
+ sc((-340,-20),(-300,-17),(-240,-15),(-180,-15),(-110,-16),(-52,-17)).buffer(2.6),LineString([(-198,-16),(-198,-34)]).buffer(2.6),sc((-52,-17),(-40,-24),(-26,-29),(-22,-42)).buffer(2.6),sc((-24,-30),(-10,-17),(6,-6)).buffer(2.2),LineString([(-306,-16),(-306,12)]).buffer(2.4),sc((-52,-17),(-50,20),(-51,66),(-50,120),(-52,182)).buffer(1.8),sc((-322,58),(-330,78),(-330,94)).buffer(2.2)]+[q.buffer(2.5) for q in JW]).difference(rd.buffer(.4)); linkL=sbox(95.5,57.4,130,62.6)
 arrA=unary_union([AL.buffer(27),sbox(-335,14,-300,62)]).buffer(6).buffer(-6).difference(rd.buffer(.4)); spaP=cv((-362,92),(-300,90),(-300,146),(-330,150),(-362,146)); stage=cv((-374,-36),(-346,-36),(-344,-8),(-372,-6)); gz=Point(-106,118).buffer(9)
 walkA=unary_union([LineString([(BV+12.5,181.8),(20,181.8)]).buffer(1.6),LineString([(BV+13.6,-330),(BV+13.6,30)]).buffer(1.6),LineString([(BV+13.6,50),(BV+13.6,182)]).buffer(1.6),LineString([(BV+13.6,-496),(BV+13.6,-346)]).buffer(1.6),LineString([(BV+13.6,198),(BV+13.6,300)]).buffer(1.6)]).difference(rd.buffer(.2))
 for blob in (water.buffer(9),arrive.buffer(9),front_.buffer(8),W.buffer(9),platu.buffer(4),azpave.buffer(12),deckP.buffer(14),terr.buffer(9),arrA.buffer(8)): g.tint(blob,"#6a9440",.35,3)
 rockz=unary_union([p.buffer(1.4).difference(p.buffer(-2.6)) for p in plats]+[water.buffer(3.2).difference(water).intersection(canal.buffer(8))]).difference(rd.buffer(1)); g.lay(rockz,("#6d5c4b","#8c7965","#a8947d"),(5,1.6),edge=.25,shadow=.4)
 lay(walkI,("#c3b7a4","#d5cab8"),bond(2.4,1.2,40)); lay(walkA,("#d3cab8","#e4dccb"),bond(2.4,1.2,40)); lay(arrive,("#a3664a","#b87a5b","#c98d6d"),slant(2,54)); lay(court,("#8c8378","#a19788","#b3a998"),bond(3,1.5,64)); lay(quay,("#9a7450","#b08a62","#c09b73"),boards()); lay(front_,("#c9b99c","#dccdb2","#e8dbc3"),bond(3.4,1.7,44)); lay(deckE,("#c7a383","#d8b797","#e4c8aa"),slant(2.6,40)); lay(deckS,("#9d6a4e","#b27f60","#c49374"),bond(2.6,1.3,58))
-WS=("#ddd0b8","#eae0cc","#f3ebda"); beach=beach.difference(water.buffer(-1)); g.lay(beach,("#e2c994","#edd9ab","#f5e6c2"),(16,3),edge=.05,shadow=0); lay(pathsA,WS,grid(1.8,34),rim="#c9bb9f"); lay(arrA,("#cdbb9c","#ddccaf","#e8dac0"),slant(2.8,40),rim="#bfae90"); lay(spaP,WS,grid(2.6,34),rim="#c9bb9f"); lay(stage,("#b98a5a","#c99c6c"),boards(1.2,70),rim="#8a6238"); lay(deckP,WS,grid(2.6,30),rim="#cabda2"); lay(gz,WS,grid(2,34),rim="#c9bb9f")
+WS=("#ddd0b8","#eae0cc","#f3ebda"); beach=beach.difference(water.buffer(-1)); g.lay(beach,("#e2c994","#edd9ab","#f5e6c2"),(16,3),edge=.05,shadow=0); lay(pathsA,WS,grid(1.8,34),rim="#c9bb9f"); lay(arrA,("#cdbb9c","#ddccaf","#e8dac0"),slant(2.8,40),rim="#bfae90"); lay(spaP,WS,grid(2.6,34),rim="#c9bb9f"); lay(stage,("#b98a5a","#c99c6c"),boards(1.2,70),rim="#8a6238"); lay(deckP,WS,grid(2.6,30),rim="#cabda2"); lay(gz,WS,grid(2,34),rim="#c9bb9f"); lay(linkL,WS,grid(1.8,34),rim="#c9bb9f")
 def inlay(x,y,r,c1,c2,n=14,t=0):
     o=[]
     for i in range(n):
@@ -53,14 +53,15 @@ bedsA=[AL.buffer(8),B4((-374,-34),(-377,-22),(-374,-10),(-372,-22))]; bedsI=[q.d
 for q in bedsI: g.lay(q,("#6f9f45","#8bb95a"),edge=.2,rim="#6b4a35",shadow=.3)
 for q in bedsA: g.lay(q,("#5f9440","#7fb355"),edge=.2,rim="#efe6d2",shadow=.3)
 # the tropical garden fills everything between the wings, the pools and the paths
-bodyA=unary_union([sbox(-309,14,-50,172).difference(sbox(-400,60,-300,200)),cv((-306,120),(-290,96),(-262,90),(-80,90),(-60,120),(-60,176),(-300,178)),cv((-372,70),(-300,66),(-288,90),(-288,178),(-372,176)),cv((-376,-38),(-330,-20),(-306,-12),(-306,10),(-376,16)),sbox(-306,-14,-50,-7)])
+bodyA=unary_union([sbox(-309,14,-50,172).difference(sbox(-400,60,-300,200)),cv((-306,120),(-290,96),(-262,90),(-80,90),(-60,120),(-60,176),(-300,178)),cv((-372,70),(-300,66),(-288,90),(-288,178),(-372,176)),cv((-376,-38),(-330,-20),(-306,-12),(-306,10),(-376,16)),sbox(-306,-14,-50,-7),sbox(-372,152,-50,179),sbox(-74,-8,-55,24),sbox(JX0,-14,JX1,176),cv((-62,-22),(-50,-30),(-34,-38),(-30,-20),(-44,-12))])
+jung=unary_union([sbox(-372,157,-52,179),sbox(JX0,-14,JX1,176)])
 gard=bodyA.difference(unary_union([azpave.buffer(1),deckP,pathsA,terr,arrA.buffer(.5),spaP,stage,gz,rd.buffer(2),beach.buffer(1),walkA.buffer(.5)])).buffer(-.6)
 for q in polys(gard):
     if q.area>8: g.lay(q,("#4f8436","#669f45","#7fb455"),(9,3),edge=.18,rim="#efe6d2",shadow=.3)
 # ═════════ roads
 W_="#f1f1ec"; Y_="#edc95c"; g.lay(rd,("#6f7278","#7d8086"),(18,4),edge=.12,rim="#cfcabd"); g.lay(lotp,("#767a80","#868a8f"),(22,4),edge=.08,rim="#d6d3c8")
 for q in med: g.lay(q,("#6f9f45","#8bb95a"),edge=.2,rim="#e2dfd4",shadow=.2)
-jx=unary_union([sbox(BV-16,y-9,BV+17,y+9) for y in (-505,-338,40,190)]+[Point(-122,-505).buffer(9),Point(-284,-505).buffer(8),IL.buffer(21),AL.buffer(20),Point(-122,-444).buffer(4),Point(26,190).buffer(0.1),lotp.buffer(3)])
+jx=unary_union([sbox(BV-16,y-9,BV+17,y+9) for y in (-505,-338,40,190)]+[Point(-122,-505).buffer(9),Point(-279.5,-505).buffer(8),Point(70,190).buffer(.1),IL.buffer(21),AL.buffer(20),Point(-122,-444).buffer(4),Point(26,190).buffer(0.1),lotp.buffer(3)])
 def stripe(l,c,w,dash=None,cut=jx):
     q=l.difference(cut) if cut is not None else l
     for z in ([q] if q.geom_type=="LineString" else q.geoms):
@@ -73,11 +74,11 @@ def arrow(x,y,a,s=1.0):
     t=math.radians(a); u=(math.cos(t),math.sin(t)); n=(-u[1],u[0]); P=lambda f,k:(x+u[0]*f*s+n[0]*k*s,y+u[1]*f*s+n[1]*k*s); g.line([P(-2,0),P(1.2,0)],W_,.3*s); g.line([P(.7,-.85),P(2,0),P(.7,.85)],W_,.34*s)
 for y in range(-540,215,62):
     if all(abs(y-q)>16 for q in (-505,-338,40,190)): arrow(BV-8.8,y,90); arrow(BV-4.8,y,90); arrow(BV+4.8,y+8,-90); arrow(BV+8.8,y+8,-90)
-for a in ((-340,-502.5,0),(-230,-507.5,180),(-90,-502.5,0),(-70,-507.5,180),(-124.6,-486,90),(-119.4,-458,-90),(-139.6,-410,90),(-135.6,-380,90),(-104.4,-380,-90),(-108.4,-410,-90),(-124.4,-322,90),(-119.6,-316,-90),(-172,-242.6,180),(-168,-247.4,0),(-286.2,-484,90),(-281.8,-484,-90),(-381,-335.8,0),(-381,-340.2,180),(-383,42.6,0),(-383,37.4,180),(-346,56.6,0),(-340,23.4,180),(-318.4,42,-90),(-250,192.5,0),(-220,187.5,180),(-60,192.5,0),(-40,187.5,180)): arrow(*a)
+for a in ((-340,-502.5,0),(-230,-507.5,180),(-90,-502.5,0),(-70,-507.5,180),(-124.6,-486,90),(-119.4,-458,-90),(-139.6,-410,90),(-135.6,-380,90),(-104.4,-380,-90),(-108.4,-410,-90),(-124.4,-322,90),(-119.6,-316,-90),(-172,-248.6,180),(-168,-253.4,0),(-281.7,-480,90),(-277.3,-480,-90),(-374,-335.8,0),(-374,-340.2,180),(67.8,186,90),(72.2,186,-90),(-383,42.6,0),(-383,37.4,180),(-346,56.6,0),(-340,23.4,180),(-318.4,42,-90),(-250,192.5,0),(-220,187.5,180),(-60,192.5,0),(-40,187.5,180)): arrow(*a)
 def zebra(x,y,L,ax):   # ax: the way people walk
     for i in range(4): o=-1.45+i*.96; g.line([(x-L/2,y+o),(x+L/2,y+o)] if ax=="x" else [(x+o,y-L/2),(x+o,y+L/2)],W_,.5)
-for a in ((-122,-498.4,9.4,"x"),(-284,-498.4,8,"x"),(-190.5,-245,8.4,"y"),(-139,-351,7,"x"),(BV+13.6,-505,9,"y"),(BV+13.6,-338,8,"y"),(BV+13.6,40,9.4,"y"),(BV+13.6,190,9,"y"),(-122,-296,0.1,"x")): zebra(*a) if a[2]>1 else None
-for a in ([(BV+12,-510),(BV+12,-505)],[(BV+12,-342),(BV+12,-338)],[(BV+12,35),(BV+12,40)],[(BV+12,185),(BV+12,190)],[(-122,-500),(-117,-500)],[(-284,-500.4),(-280,-500.4)]): g.line(a,W_,.5)
+for a in ((-122,-498.4,9.4,"x"),(-279.5,-498.4,8,"x"),(-190.5,-251,8.4,"y"),(-139,-351,7,"x"),(BV+13.6,-505,9,"y"),(BV+13.6,-338,8,"y"),(BV+13.6,40,9.4,"y"),(BV+13.6,190,9,"y"),(-122,-296,0.1,"x")): zebra(*a) if a[2]>1 else None
+for a in ([(BV+12,-510),(BV+12,-505)],[(BV+12,-342),(BV+12,-338)],[(BV+12,35),(BV+12,40)],[(BV+12,185),(BV+12,190)],[(-122,-500),(-117,-500)],[(-279.5,-500.4),(-275.5,-500.4)]): g.line(a,W_,.5)
 def word(t,x,y,h,rot=0):
     s=h*g.k/22; (w,hh),_b=cv2.getTextSize(t,cv2.FONT_HERSHEY_DUPLEX,s,2); q=int(max(w,hh)*.6)+8; m=np.zeros((2*q,2*q),np.uint8); cv2.putText(m,t,(q-w//2,q+hh//2),cv2.FONT_HERSHEY_DUPLEX,s,255,max(1,int(g.k*.28)),cv2.LINE_AA); m=cv2.warpAffine(m,cv2.getRotationMatrix2D((q,q),rot,1),(2*q,2*q)); X,Y=int((x-g.o[0])*g.k),int((y-g.o[1])*g.k); v=g.im[Y-q:Y+q,X-q:X+q]; a=(m/np.float32(255))[...,None]; v[:]=v*(1-a)+np.array([241,241,236],np.float32)*a
 word("BUS",-139.8,-428,2.2,90); word("PICKUP",-104.2,-424,2.2,-90); word("BUS",-331,56.4,2.2); word("PICKUP",-355,23.4,2.2)
@@ -101,7 +102,7 @@ def lot(l,mids,blue):
             if y+12<d: [g.line([(m-1.1+i*1.1,y+5.6),(m-1.1+i*1.1,y+11.8)],W_,.5) for i in range(3)]
         if y+12<d: [arrow(x,y+8.7,0 if int((y-b)/17.6)%2 else 180,.8) for x in range(int(a)+16,int(c)-10,34) if all(abs(x-m)>5 for m in mids)]
         y+=17.6
-lot(lotW,(-284,),lambda x,y,s:x>-222 and -404<y<-366); lot(lotN,(19,),lambda x,y,s:x<-8 and y>-478); lot(lotA,(27,),lambda x,y,s:x<-10 and 48<y<84)
+lot(lotW,(-279.5,),lambda x,y,s:x>-231 and -404<y<-366); lot(lotN,(19,),lambda x,y,s:x<-8 and y>-478); lot(lotA,(40,),lambda x,y,s:x<12 and 48<y<84)
 g.water(water,wall="#8a7a58",wallh=0,deep=24); g.save("/tmp/gw"); print("ground",round(time.process_time())); g._im=None; del g.wet
 # ═════════ ground in 3D
 bpy.ops.wm.read_factory_settings(use_empty=True); basics(); more(); metals(); tropics()

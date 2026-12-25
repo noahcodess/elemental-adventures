@@ -20,7 +20,7 @@ canal=unary_union([c1.buffer(7.6),c2.buffer(6.4),Point(-92,-265).buffer(13)]); w
 # ── raised ground at Ironworks
 east=cv((26,-409),(50,-418),(78,-406),(80,-350),(78,-290),(77,-250),(70,-236),(20,-233),(-20,-233),(-46,-240),(-70,-272),(-76,-300),(-68,-320),(-40,-337),(-8,-349),(10,-376),(18,-396)).difference(water.buffer(1.5))
 south=cv((-24,-212),(20,-213),(66,-212),(75,-196),(73,-158),(20,-154),(-20,-156),(-30,-184)).difference(water.buffer(1.5)); crag=cv((-40,-426),(-20,-440),(2,-434),(-4,-412),(-12,-384),(-24,-360),(-44,-354),(-47,-372),(-41,-400)).difference(water.buffer(1.5))
-PLAT=[(east,7),(south,4),(crag,9)]; CUTS=[sbox(-70,-360,-58,-342),sbox(-128,-142,-104,-128),sbox(-60,-254,-48,-238)]
+PLAT=[(east,7),(south,4),(crag,9)]; CUTS=[sbox(-70,-360,-58,-349),sbox(-76,-350.4,-50,-340),sbox(-128,-142,-104,-128)]
 # ── Ironworks: one continuous building
 ZB,ZT,WW=7,28,17
 IP=[(-160,-388),(-160,-474),(-50,-474),(-50,-404),(66,-404),(66,-262),(8,-262),(8,-182),(-156,-182),(-156,-300),(-28,-300),(-28,-404)]
@@ -28,21 +28,23 @@ wingL=fil(IP,18,14); wingP=unary_union([wingL.buffer(WW/2,16)]); hall=unary_unio
 J1=wingL.project(Point(66,-338)); J2=wingL.project(Point(-68,-182))
 # ── roads. One boulevard on the west; each resort gets its own straight drive, a one way loop with a bus curb and a pickup curb, and parking
 BV=-400; bvW=LineString([(BV-6.8,-760),(BV-6.8,330)]); bvE=LineString([(BV+6.8,-760),(BV+6.8,330)])
-ironway=LineString([(BV,-505),(-28,-505)]); entry=LineString([(-122,-505),(-122,-440)]); IL=LineString([(-122,-430),(-122,-364)]); iisl=IL.buffer(10.5); iloop=IL.buffer(20).difference(iisl); exit_=fil([(-122,-350),(-122,-245),(-190,-245)],16)
-lotW=sbox(-372,-472,-196,-203); lotN=sbox(-30,-551,68,-459); lw1=LineString([(-284,-505),(-284,-470)]); lw2=LineString([(BV,-338),(-370,-338)])
-palmsway=LineString([(BV,40),(-370,40)]); AL=LineString([(-354,40),(-335,40)]); aisl=AL.buffer(10); aloop=AL.buffer(19).difference(aisl); palmsdr=fil([(BV,190),(26,190),(26,164)],12); lotA=sbox(-34,-2,88,166)
-roads2=[(ironway,10),(entry,10.5),(exit_,9.5),(lw1,9),(lw2,9),(palmsway,10.5),(palmsdr,10)]
+ironway=LineString([(BV,-505),(-28,-505)]); entry=LineString([(-122,-505),(-122,-440)]); IL=LineString([(-122,-430),(-122,-364)]); iisl=IL.buffer(10.5); iloop=IL.buffer(20).difference(iisl); exit_=fil([(-122,-350),(-122,-251),(-206,-251)],16)
+lotW=sbox(-354,-452,-205,-239); lotN=sbox(-30,-551,68,-459); lw1=LineString([(-279.5,-505),(-279.5,-450)]); lw2=LineString([(BV,-338),(-352,-338)])
+palmsway=LineString([(BV,40),(-370,40)]); AL=LineString([(-354,40),(-335,40)]); aisl=AL.buffer(10); aloop=AL.buffer(19).difference(aisl); palmsdr=fil([(BV,190),(26,190),(26,164)],12); lotA=sbox(-12,-2,92,166); lunc=LineString([(70,165),(70,314)])   # the shared lot also connects down to Lunar Dunes
+roads2=[(ironway,10),(entry,10.5),(exit_,9.5),(lw1,9),(lw2,9),(palmsway,10.5),(palmsdr,10),(lunc,9)]
 raw=unary_union([bvW.buffer(4.4),bvE.buffer(4.4),iloop,aloop]+[l.buffer(w/2) for l,w in roads2]+[sbox(BV-8,y-6,BV+8,y+6) for y in (-505,-338,40,190)])
 lots=[lotW,lotN,lotA]; lotp=unary_union([x.buffer(1.5) for x in lots]); med=[sbox(BV-2.4,a,BV+2.4,b).buffer(-1.8).buffer(1.8) for a,b in ((-760,-516),(-494,-347),(-329,30),(50,180),(200,330))]
 rd=unary_union([raw,lotp]).buffer(7).buffer(-7).difference(lotp).difference(unary_union([iisl,aisl]+med)); 
 # ── Azure Palms: blocks as (center x, center y, width, depth, floors, kind)
-AZ=[("lobby",-289,38,40,44,3,"grand"),("w0",-286,5,34,30,4,"hip"),("w1",-248,4,42,21,3,"clere"),("p1",-217,6,20,27,4,"hip"),("w2",-186,4,42,21,3,"clere"),("p2",-155,6,20,27,4,"hip"),("t1",-131,7,28,29,5,"hip"),("t2",-96,9,42,35,6,"tower"),("r1",-72,42,30,34,5,"hip"),("r2",-72,73,24,28,4,"clereN"),("r3",-71,102,32,32,5,"hip"),("r4",-72,132,24,28,4,"clereN"),("r5",-71,158,32,24,4,"hip")]
+AZ=[("lobby",-289,38,40,44,4,"grand"),("w0",-286,5,34,30,4,"hip"),("w1",-248,4,42,21,4,"clere"),("p1",-217,6,20,27,5,"hip"),("w2",-186,4,42,21,4,"clere"),("p2",-155,6,20,27,5,"hip"),("t1",-131,7,28,29,6,"hip"),("t2",-96,9,42,35,7,"tower"),("r1",-72,42,30,34,5,"hip"),("r2",-72,73,24,28,4,"clereN"),("r3",-71,102,32,32,5,"hip"),("r4",-72,132,24,28,4,"clereN"),("r5",-71,158,32,24,4,"hip")]
 azB=unary_union([sbox(x-w/2,y-d/2,x+w/2,y+d/2) for _,x,y,w,d,*_r in AZ])
 sx=lambda x:-252+(x+250)*1.27
 APOOL=cv(*[(sx(a),b) for a,b in ((-250,62),(-240,46),(-214,41),(-192,50),(-174,43),(-150,47),(-137,62),(-140,82),(-158,93),(-178,86),(-192,92),(-206,105),(-232,102),(-248,86))]); AISL=[(-208,69,8.6),(-150,66,7.6),(-181,75,4.6)]
 UPOOL=cv((-262,104),(-252,98),(-243,104),(-243,114),(-253,119),(-262,114))
-INF=sc((-290,167),(-260,155),(-222,146),(-182,142),(-142,144),(-120,149),(-107,156)); spa=[("spa1",-330,104,46,22,1,"hip"),("spa2",-344,134,20,20,1,"hip"),("spa3",-316,134,20,20,1,"hip")]
-beach=cv((-336,-58),(-300,-54),(-250,-52),(-190,-54),(-120,-52),(-50,-54),(-47,-24),(-120,-22),(-190,-24),(-250,-23),(-300,-25),(-332,-30))
+INF=LineString([(-260,138),(-190,138),(-124,138)]); spa=[("spa1",-330,104,46,22,1,"hip"),("spa2",-344,134,20,20,1,"hip"),("spa3",-316,134,20,20,1,"hip")]
+beach=cv((-326,-58),(-300,-54),(-250,-52),(-190,-54),(-120,-52),(-84,-54),(-72,-38),(-80,-24),(-120,-22),(-190,-24),(-250,-23),(-300,-25),(-322,-32))
+SWIM=sc((-330,-50),(-324,-68),(-296,-78),(-198,-81),(-112,-79),(-78,-72),(-64,-48))   # the rope that keeps boats away from the beach
+JX0,JX1=-48.6,-15.5; JW=[sc((-52,14),(-42,10),(-30,17),(-13,13)),sc((-52,68),(-43,73),(-28,64),(-13,68)),sc((-52,132),(-40,127),(-28,135),(-13,131))]   # three paths through the jungle, from the parking lot to the resort
 if __name__=="__main__":
     import cv2
     k=2.2; x0,y0,x1,y1=VIEW; im=np.full((int((y1-y0)*k),int((x1-x0)*k),3),(120,190,130),np.uint8); f=lambda c:((np.array(c)-(x0,y0))*k).astype(np.int32)

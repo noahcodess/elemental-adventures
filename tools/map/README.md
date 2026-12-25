@@ -6,10 +6,12 @@ Each piece is modeled in Blender, rendered from above with a slight lean, then g
     K=6 python3 harbor.py 3000 28 final      # width, samples, output name (writes final.exr and final.json)
     K=6 STRIPS=5 python3 west.py 3545 24 wfinal   # Ironworks and Azure Palms together, same 6.4655 pixels per meter, in strips to save memory
     python3 strips.py wfinal                 # joins the strips into wfinal.png
+    K=6 STRIPS=4 python3 lunar.py 3349 18 lfinal    # Lunar Dunes Resort and the main road (then strips.py)
+    K=6 STRIPS=2 python3 eastlot.py 1591 18 efinal  # the big Harbor parking lot (then strips.py)
     python3 ink.py final.exr final.png
     python3 base.py                          # the flat sketch of the whole resort (base.svg). shot.mjs turns it into base.png
 
-Put the finished pictures in one folder as `harbor.png`, `harbor.json`, `west.png` and `base.png`, then:
+Put the finished pictures in one folder as `harbor.png`, `harbor.json`, `west.png`, `lunar.png`, `eastlot.png` and `base.png`, then:
 
     python3 pins.py <that folder> ../..      # joins the pieces, blurs the sketch around them, cuts the tiles in images/map, writes maps.js with every pin
 
@@ -21,6 +23,8 @@ Every piece uses the sketch board's own coordinates, so a new one only needs its
 - `places.py`: one design for every restaurant, shop and hotel. `lineup.py` renders them all side by side.
 - `kit3.py`, `kit4.py`: walls, roofs, windows, ships, trees, boats. `paint.py`: the ground and water (`paint2.py` is a faster version for new pieces).
 - `BORDER=x0,y0,x1,y1` renders only that part; `ink.py patch.exr out.png full.exr` lays it over the full picture.
+- `lunar.py`: Lunar Dunes. `lunar_plan.py` is its floor plan (run it to see the room count); `dunes.py` has the wings, pods, domes, fan palms and dry garden plants. `common_*.py` are the pieces every new scene shares.
+- `eastlot.py`: the Harbor parking lot.
 - `base.py`: every place in the resort, from the sketch board.
 
 1 unit is 1 meter. The ground keeps the sketch's x and y, and anything tall moves up the page by 0.6745 times its height. No real logos are drawn: names come from the pins.
