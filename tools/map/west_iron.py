@@ -88,7 +88,7 @@ def quaylamps(poly,z,step=6):
 LL_=sbox(-76,-350,-51,-342.4); pier(LL_,WL+1.1); bigstop(-64,-347,WL+1.1,18,5.4,1,5); quaylamps(LL_,WL+1.1,9)
 GD=unary_union([sbox(-124,-134,-108,-128.6),sbox(-120,-132,-112,-112),sbox(-138,-115,-94,-106)]); pier(GD,-2.4); bigstop(-116,-110.8,-2.4,30,6,1,7); quaylamps(GD,-2.4,8); [b.box(2.2,.9,-2.4,-1.5,"timb2","timb2",cx=x,cy=110) for x in (-134.6,-97.6)]
 b.done("docks")
-for a in ((-91,-272,92,1.15,"white","orange"),(-58,-338.6,-14,1.15,"white","teal"),(-58,-224,48,1.15,"white","red"),(-40.6,-158,92,1.3,"white","navy"),(6,-389,62,1.1,"white","red"),(-79,-107,2,1.4,"white","teal"),(-152,-107,178,1.3,"white","orange"),(96,-470,92,1,"white","red"),(99,-352,-86,1.15,"white","teal"),(100,-190,92,1,"white","navy"),(20,-104,184,1.2,"white","yellow"),(66,-231,4,.95,"white","green"),(-292,-95,8,1,"white","yellow"),(-226,-97,184,.95,"white","navy"),(-56,-64,2,1.35,"white","teal"),(12,-64,178,1.35,"white","orange"),(56,-84,8,1.1,"white","navy")): boat(*a,z=WL)
+for a in ((-91,-272,92,1.15,"white","orange"),(-58,-338.6,-14,1.15,"white","teal"),(-58,-224,48,1.15,"white","red"),(-40.6,-158,92,1.3,"white","navy"),(6,-389,62,1.1,"white","red"),(-79,-107,2,1.4,"white","teal"),(-152,-107,178,1.3,"white","orange"),(96,-470,92,1,"white","red"),(99,-352,-86,1.15,"white","teal"),(100,-190,92,1,"white","navy"),(20,-104,184,1.2,"white","yellow"),(66,-231,4,.95,"white","green"),(-292,-95,8,1,"white","yellow"),(-226,-97,184,.95,"white","navy"),(-45,-75.6,2,1.3,"white","teal"),(-22,-75.6,178,1.3,"white","orange"),(56,-94,8,1.1,"white","navy")): boat(*a,z=WL)
 # ───────── two real pools up on the terrace: a big cog and a long boiler pool, with slides into both
 b=B(); z=7
 def cog(cx,cy,rx,ry,n=14):

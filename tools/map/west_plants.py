@@ -2,7 +2,7 @@
 TR=[tree(i) for i in range(5)]; PM=[palm(i) for i in range(5)]; SH=[shrub(i) for i in range(4)]; FN=[fern(i) for i in range(4)]; FLW=[shrub(20+i,("palm1",)+c) for i,c in enumerate((("red","orange"),("yellow","orange"),("red","white"),("purple","pinkl"),("pink","white")))]; CR=[car(c) for c in ("white","navy","red","metal","dark","roofw","teal")]
 bridges=unary_union([LineString([p,q_]).buffer(2.4) for p,q_,*_z in TRUSS]+[sbox(x-w_/2-1,y,x+w_/2+1,y+rn+3) for x,y,w_,rn,*_z in STEPS]+[sbox(x-w_/2-2,y-5,x+w_/2+2,y+4) for x,y,w_,*_z in FALLS]+[sbox(-49,-31,-46,-28)])
 S=unary_union([q_.buffer(0) for q_ in solid]+rocks); hardz=unary_union([p.buffer(1.4).difference(p.buffer(-2.2)) for p in plats]); paved=unary_union([arrive,court,quay,deckE,deckS,front_,deckP,arrA,spaP,stage,gz,terr,beach]); med_=unary_union(med)
-pg,pw,pr,ps_,wkq,pbr,pcl=prep(S),prep(water.buffer(1.6)),prep(unary_union([rd,lotp])),prep(paved),prep(unary_union([walkI,walkA,pathsA,linkL])),prep(bridges),prep(hardz)
+pg,pw,pr,ps_,wkq,pbr,pcl=prep(S),prep(water.buffer(1.6)),prep(unary_union([rd,lotp,sbox(-8,-46,140,186)])),prep(paved),prep(unary_union([walkI,walkA,pathsA,linkL])),prep(bridges),prep(hardz)
 GH={}
 def far(x,y,d):
     a,c=int(x//8),int(y//8)
@@ -64,12 +64,12 @@ for q_ in (arrive,court,front_,quay,arrA,spaP):
 for l,o_,s_ in [(l,d_*s_,s_) for l,d_ in ((ironway,10.4),(exit_,8.6),(palmsdr,10.6),(entry,9.6)) for s_ in (-1,1)]: along(l,10,PM if (l is palmsdr or s_>0) else TR,.84,1.6,4.6,off=o_,d=7)
 along(LineString([(BV-15.6,-640),(BV-15.6,300)]),12,PM,1,1.6,4.8,jit=.5,d=8); along(LineString([(BV+17.6,-640),(BV+17.6,300)]),12,PM,1,1.4,4.6,jit=.4,d=8)
 for q_ in JW: along(q_,2.2,FLW,.8,.9,1.4,off=3.6,jit=.1,d=1.2,pave=False); along(q_,2.2,FLW,.8,.9,1.4,off=-3.6,jit=.1,d=1.2,pave=False)
-for l in lots: along(l.buffer(3.4).exterior,1.8,SH,1.05,1.3,1.5,jit=.1,d=1.3); along(l.buffer(6.4).exterior,11,TR if l is not lotA else PM,.82,2,5,jit=.4,d=8)
+for l in lots: along(l.buffer(3.4).exterior,1.8,SH,1.05,1.3,1.5,jit=.1,d=1.3); along(l.buffer(6.4).exterior,11,TR ,.82,2,5,jit=.4,d=8)
 along(river.buffer(5).exterior,9,PM,.9,1.5,5,jit=1.4,d=6); along(river.buffer(3.8).exterior,2.6,SH,1.15,1.4,1.7,jit=.9,d=1.7); along(lagoon.buffer(3.8).exterior.difference(beach.buffer(7)),3,SH,1.1,1.4,1.7,jit=.7,d=1.7); along(lagoon.buffer(7).exterior.difference(beach.buffer(7)),10,PM,.95,1.5,4.6,jit=1.6,d=7)
 for i,x in enumerate(np.arange(-312,-78,17)): add(PM,x+4,-25.4+(i%2)*1.2,R.uniform(.85,1.05),7,None) if all(abs(x+4-c)>5 for c in (-284,-116)) else None
 for _ in range(16000):   # open ground: woods at the edges, groves with grass between them near the hotels
     x,y=R.uniform(-448,136),R.uniform(-632,258); v=math.sin(x*.035+1.3)*math.cos(y*.041+.6)+.55*math.sin(x*.09+y*.07); woods=x<-416 or (-196<y<-128 and x<-196) or x>90 or y>200 or y<-516 or (x>-34 and y<-6); trop=y>-60
-    if (y>-62 and x>97) or y>203: continue   # kept clear: the Lunar Dunes picture takes over here
+    if (y>-62 and x>-13) or y>196: continue   # kept clear: the Lunar Dunes picture takes over here
     if (v>.34 or woods and v>-.55) and can(x,y,4.2,4.8) and far(x,y,6.8): add(TR if R.random()<(.5 if trop else .84) else PM,x,y,R.uniform(.8,1.15),R.uniform(6,7.3))
     elif R.random()<.05 and can(x,y,4.2,4.8) and far(x,y,12): add(PM if trop else TR,x,y,R.uniform(.75,1.05),8)
 b=B(); LP={}
@@ -81,7 +81,7 @@ for q_ in JW: [lamp(p.x,p.y+3.1*(-1)**k,1) for k,p in enumerate([q_.interpolate(
 for x,y in ((-104,-226),(-101,-206),(-95,-204),(-89,-205),(-83,-204),(-79,-212),(-74,-216),(-72,-224),(-100,-240),(-40,-284),(-24,-256),(26,-262),(30,-250),(44,-252),(50,-246),(62,-256),(66,-262),(28,-182),(24,-190),(56,-172),(64,-188),(-130,-150),(-108,-150),(-70,-153),(-12,-330),(-14,-344),(10,-388),(56,-392)):
     if can(x,y,.3,1.8,False): put(UM[R.randrange(3)],x,y,.95,R.uniform(0,.7),zat(x,y))
 for x,y in ((-352,110),(-308,132),(-308,140),(-352,146),(-230,28),(-206,27),(-190,28),(-174,27),(-160,28),(-100,36),(-106,38)):
-    if can(x,y,.3,1.8,False): put(UA[R.randrange(2)],x,y,1,R.uniform(0,.7),0)
+    if can(x,y,.3,1.8,False): put(UA[R.randrange(4)],x,y,1,R.uniform(0,.7),0)
 b.done("lamps")
 for x,y,bl in STALL:
     if R.random()<(.4 if bl else (.74 if not(x<-196 and y>-280) else .45)): put(R.choice(CR),x,y,1,0 if R.random()<.5 else math.pi)

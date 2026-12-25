@@ -23,7 +23,7 @@ Every piece uses the sketch board's own coordinates, so a new one only needs its
 - `places.py`: one design for every restaurant, shop and hotel. `lineup.py` renders them all side by side.
 - `kit3.py`, `kit4.py`: walls, roofs, windows, ships, trees, boats. `paint.py`: the ground and water (`paint2.py` is a faster version for new pieces).
 - `BORDER=x0,y0,x1,y1` renders only that part; `ink.py patch.exr out.png full.exr` lays it over the full picture.
-- `lunar.py`: Lunar Dunes. `lunar_plan.py` is its floor plan (run it to see the room count); `dunes.py` has the wings, pods, domes, fan palms and dry garden plants. `common_*.py` are the pieces every new scene shares.
+- `lunar.py`: Lunar Dunes. `lunar_plan.py` is its floor plan (run it to see the room count); `dunes.py` has the paired buildings, lobby shells, fan palms and dry garden plants. `common_*.py` are the pieces every new scene shares.
 - `eastlot.py`: the Harbor parking lot.
 - `base.py`: every place in the resort, from the sketch board.
 

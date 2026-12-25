@@ -30,21 +30,22 @@ J1=wingL.project(Point(66,-338)); J2=wingL.project(Point(-68,-182))
 BV=-400; bvW=LineString([(BV-6.8,-760),(BV-6.8,330)]); bvE=LineString([(BV+6.8,-760),(BV+6.8,330)])
 ironway=LineString([(BV,-505),(-28,-505)]); entry=LineString([(-122,-505),(-122,-440)]); IL=LineString([(-122,-430),(-122,-364)]); iisl=IL.buffer(10.5); iloop=IL.buffer(20).difference(iisl); exit_=fil([(-122,-350),(-122,-251),(-206,-251)],16)
 lotW=sbox(-354,-452,-205,-239); lotN=sbox(-30,-551,68,-459); lw1=LineString([(-279.5,-505),(-279.5,-450)]); lw2=LineString([(BV,-338),(-352,-338)])
-palmsway=LineString([(BV,40),(-370,40)]); AL=LineString([(-354,40),(-335,40)]); aisl=AL.buffer(10); aloop=AL.buffer(19).difference(aisl); palmsdr=fil([(BV,190),(26,190),(26,164)],12); lotA=sbox(-12,-2,92,166); lunc=LineString([(70,165),(70,314)])   # the shared lot also connects down to Lunar Dunes
-roads2=[(ironway,10),(entry,10.5),(exit_,9.5),(lw1,9),(lw2,9),(palmsway,10.5),(palmsdr,10),(lunc,9)]
+palmsway=LineString([(BV,40),(-370,40)]); AL=LineString([(-354,40),(-335,40)]); aisl=AL.buffer(10); aloop=AL.buffer(19).difference(aisl); palmsdr=fil([(BV,190),(26,190),(26,164)],12); GAR=sbox(3,8,93,166); lunc=LineString([(70,165),(70,310)]); lotS=sbox(-128,217.5,56,290); lotc=LineString([(-60,190),(-60,219)]); GW=LineString([(-5.5,-14),(-5.5,184)])   # the garage shared with Lunar Dunes, its road south, the lot below the infinity pool, and the walk between the jungle and the garage
+roads2=[(ironway,10),(entry,10.5),(exit_,9.5),(lw1,9),(lw2,9),(palmsway,10.5),(palmsdr,10),(lotc,8.5)]
 raw=unary_union([bvW.buffer(4.4),bvE.buffer(4.4),iloop,aloop]+[l.buffer(w/2) for l,w in roads2]+[sbox(BV-8,y-6,BV+8,y+6) for y in (-505,-338,40,190)])
-lots=[lotW,lotN,lotA]; lotp=unary_union([x.buffer(1.5) for x in lots]); med=[sbox(BV-2.4,a,BV+2.4,b).buffer(-1.8).buffer(1.8) for a,b in ((-760,-516),(-494,-347),(-329,30),(50,180),(200,330))]
+lots=[lotW,lotN]; lotp=unary_union([x.buffer(1.5) for x in lots]); med=[sbox(BV-2.4,a,BV+2.4,b).buffer(-1.8).buffer(1.8) for a,b in ((-760,-516),(-494,-347),(-329,30),(50,180),(200,330))]
 rd=unary_union([raw,lotp]).buffer(7).buffer(-7).difference(lotp).difference(unary_union([iisl,aisl]+med)); 
 # ── Azure Palms: blocks as (center x, center y, width, depth, floors, kind)
-AZ=[("lobby",-289,38,40,44,4,"grand"),("w0",-286,5,34,30,4,"hip"),("w1",-248,4,42,21,4,"clere"),("p1",-217,6,20,27,5,"hip"),("w2",-186,4,42,21,4,"clere"),("p2",-155,6,20,27,5,"hip"),("t1",-131,7,28,29,6,"hip"),("t2",-96,9,42,35,7,"tower"),("r1",-72,42,30,34,5,"hip"),("r2",-72,73,24,28,4,"clereN"),("r3",-71,102,32,32,5,"hip"),("r4",-72,132,24,28,4,"clereN"),("r5",-71,158,32,24,4,"hip")]
+AZ=[("lobby",-289,38,40,44,4,"grand"),("w0",-286,5,34,30,5,"dorm"),("w1",-248,4,42,24,5,"long"),("p1",-217,6,20,27,6,"cup"),("w2",-186,4,42,24,5,"long"),("p2",-155,6,20,27,6,"cup"),("t1",-131,7,28,29,7,"dorm"),("t2",-96,9,42,35,8,"tower"),("r1",-72,42,30,34,6,"dorm"),("r2",-72,73,24,28,5,"longN"),("r3",-71,102,32,32,6,"cup"),("r4",-72,132,24,28,5,"longN"),("r5",-71,158,32,24,5,"dorm"),
+ ("l1",-302,78,32,30,5,"dorm"),("l2",-302,106,24,26,5,"longN"),("l3",-301,132,32,28,6,"cup"),("l4",-302,157,27,22,5,"dorm")]
 azB=unary_union([sbox(x-w/2,y-d/2,x+w/2,y+d/2) for _,x,y,w,d,*_r in AZ])
 sx=lambda x:-252+(x+250)*1.27
 APOOL=cv(*[(sx(a),b) for a,b in ((-250,62),(-240,46),(-214,41),(-192,50),(-174,43),(-150,47),(-137,62),(-140,82),(-158,93),(-178,86),(-192,92),(-206,105),(-232,102),(-248,86))]); AISL=[(-208,69,8.6),(-150,66,7.6),(-181,75,4.6)]
 UPOOL=cv((-262,104),(-252,98),(-243,104),(-243,114),(-253,119),(-262,114))
-INF=LineString([(-260,138),(-190,138),(-124,138)]); spa=[("spa1",-330,104,46,22,1,"hip"),("spa2",-344,134,20,20,1,"hip"),("spa3",-316,134,20,20,1,"hip")]
+INF=LineString([(-260,138),(-190,138),(-124,138)]); spa=[("spa1",-349,103,40,18,1,"hip"),("spa2",-361,131,17,20,1,"hip"),("spa3",-337,131,17,20,1,"hip")]
 beach=cv((-326,-58),(-300,-54),(-250,-52),(-190,-54),(-120,-52),(-84,-54),(-72,-38),(-80,-24),(-120,-22),(-190,-24),(-250,-23),(-300,-25),(-322,-32))
 SWIM=sc((-330,-50),(-324,-68),(-296,-78),(-198,-81),(-112,-79),(-78,-72),(-64,-48))   # the rope that keeps boats away from the beach
-JX0,JX1=-48.6,-15.5; JW=[sc((-52,14),(-42,10),(-30,17),(-13,13)),sc((-52,68),(-43,73),(-28,64),(-13,68)),sc((-52,132),(-40,127),(-28,135),(-13,131))]   # three paths through the jungle, from the parking lot to the resort
+JX0,JX1=-48.6,-15.5; JW=[sc((-52,14),(-42,10),(-30,17),(-6,13)),sc((-52,68),(-43,73),(-28,64),(-6,68)),sc((-52,132),(-40,127),(-28,135),(-6,131))]   # three paths through the jungle, from the parking lot to the resort
 if __name__=="__main__":
     import cv2
     k=2.2; x0,y0,x1,y1=VIEW; im=np.full((int((y1-y0)*k),int((x1-x0)*k),3),(120,190,130),np.uint8); f=lambda c:((np.array(c)-(x0,y0))*k).astype(np.int32)
