@@ -1115,14 +1115,14 @@ section .sh button{color:var(--sc2,var(--brand))}
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></section>
 
-<script src="data.js?v=e87faf716d"></script>
-<script src="beta-dining.js?v=e87faf716d"></script>
-<script src="entertainment.js?v=e87faf716d"></script>
-<script src="stadium.js?v=e87faf716d"></script>
-<script src="signals.js?v=e87faf716d"></script>
-<script src="engine.js?v=e87faf716d"></script>
-<script src="config.js?v=e87faf716d"></script>
-<script src="live.js?v=e87faf716d"></script>
+<script src="data.js?v=3a93f5a159"></script>
+<script src="beta-dining.js?v=3a93f5a159"></script>
+<script src="entertainment.js?v=3a93f5a159"></script>
+<script src="stadium.js?v=3a93f5a159"></script>
+<script src="signals.js?v=3a93f5a159"></script>
+<script src="engine.js?v=3a93f5a159"></script>
+<script src="config.js?v=3a93f5a159"></script>
+<script src="live.js?v=3a93f5a159"></script>
 <script>
 {
 "use strict";
@@ -1859,7 +1859,7 @@ function launchCard(c){const L=D.harbor.launchZone;if(!L||!Core.popDay)return ""
   return '<button class="lzcard press" data-act="lz"><span class="lz-t"><b style="'+fontCss(L.font)+'">'+esc(L.name)+'</b><small>Indoor adventure park · opened '+esc(L.opened)+'</small>'+(z.open?busyMeter(z.level):'')+'</span><span class="lz-s">'+right+'</span></button>'}
 function sheetHL(c){const H=D.harbor,HS=H.show,times=harborShowTimes(c),hh=Core.harborHours(c);
   return '<div class="banner"><span class="art">'+harborScene()+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div>'+
-    '<div class="sb gut"><div class="sland"><span class="dot" style="background:#c9a227"></span>Elemental Harbor · The lagoon</div><div class="stitle"><h2>'+esc(HS.name)+'</h2></div><div class="desc"><p>'+esc(HS.text)+' Each show runs about '+HS.length+' minutes, and you can watch from anywhere along the boardwalk, the docks or the clipper ship.</p></div>'+
+    '<div class="sb gut"><div class="sland"><span class="dot" style="background:#c9a227"></span>Elemental Harbor · The lagoon</div><div class="stitle"><h2>'+esc(HS.name)+'</h2></div><div class="desc"><p>'+esc(HS.text)+' Each show runs about '+HS.length+' minutes, and you can watch from anywhere along the boardwalk or the docks.</p></div>'+
     '<h3 class="affh">Tonight</h3><div class="stimes">'+times.map(t=>'<span class="'+(t+HS.length/60<c.h?'past':'')+'">'+fmtShort(t)+'</span>').join("")+'</div>'+
     '<div class="tiles">'+tile("Length",HS.length+" min")+tile("Shows","Every 30 minutes after sunset")+'</div></div>'}
 function sheetLZ(c){const L=D.harbor.launchZone,z=lzNow(c);

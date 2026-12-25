@@ -35,10 +35,17 @@ class Ground:
         if rim:
             e=cv2.morphologyEx(m,cv2.MORPH_GRADIENT,np.ones((max(3,int(s.k*.7)),)*2,np.uint8)); e=(e/np.float32(255))[...,None]; rc=np.array([int(rim[i:i+2],16) for i in (1,3,5)],np.float32); s.im=s.im*(1-e)+rc*e
         s.wet=np.where(m>127,0,s.wet)
-    def water(s,g,wall="#b7a37d",wallh=2.2,cols=("#74d0d4","#36a2cc","#2279b4","#1b5b98"),deep=26,sand=True):
+    def waves(s,c,m,d):
+        lt=np.zeros((s.H,s.W),np.uint8); dk=np.zeros_like(lt); n=int((m>0).sum()/(s.k*s.k)/9); X=s.r.integers(0,s.W,n*4); Y=s.r.integers(0,s.H,n*4); q=0
+        for x,y in zip(X,Y):
+            if m[y,x]<128 or d[y,x]<1.2: continue
+            w=s.r.uniform(1.6,4.2)*s.k; h=w*s.r.uniform(.1,.2); t=np.linspace(0,1,9); a=np.stack([x+(t-.5)*w,y-np.sin(t*3.1416)*h+np.sin(t*9)*h*.25],1); cv2.polylines(lt if q%3 else dk,[(a*16).astype(np.int32)],False,int(s.r.uniform(110,255)),max(1,int(s.k*s.r.uniform(.12,.3))),cv2.LINE_AA,4); q+=1
+            if q>=n: break
+        sh=np.clip(1.25-d/30,.45,1.1)[...,None]; a=(lt/np.float32(255))[...,None]*.42*sh; b=(dk/np.float32(255))[...,None]*.3; c=c*(1-b)+np.array([20,70,130],np.float32)*b; return c*(1-a)+np.array([190,236,246],np.float32)*a
+    def water(s,g,wall="#b7a37d",wallh=2.2,cols=("#86dcd6","#45b4cf","#2388bd","#1c6aa8"),deep=26,sand=True):
         m=s.mask(g); a=(m/np.float32(255))[...,None].astype(np.float32)
         if sand: b=np.clip(cv2.GaussianBlur(cv2.dilate(m,np.ones((int(s.k*2.2),)*2,np.uint8)),(0,0),s.k*.6)/np.float32(255),0,1)[...,None]*.85; s.im=s.im*(1-b)+s.ramp(s.noise((8,2),(.6,.4)),("#c9b27e","#e2d0a0"))*b
-        d=cv2.distanceTransform((m>127).astype(np.uint8),cv2.DIST_L2,5)/s.k; n=s.noise((26,8,3),(.5,.3,.2)); t=np.clip((d/deep)**.62+(n-.5)*.34,0,1); c=s.ramp(t,cols); c*=(.93+.14*s.noise((3.2,1.2),(.5,.5)))[...,None]
+        d=cv2.distanceTransform((m>127).astype(np.uint8),cv2.DIST_L2,5)/s.k; n=s.noise((26,8,3),(.5,.3,.2)); t=np.clip((d/deep)**.62+(n-.5)*.26,0,1); c=s.ramp(t,cols); c*=(.95+.1*s.noise((11,5),(.6,.4)))[...,None]; c=s.waves(c,m,d)
         fo=np.exp(-((d-.5)/.55)**2)[...,None]*.55; c=c*(1-fo)+np.array([226,244,244],np.float32)*fo; s.im=s.im*(1-a)+c*a
         if wallh:   # the bank you can see on the far side, because of the lean
             q=int(wallh*s.k); up=np.roll(m,q,0); up[:q]=0; w=((m>127)&(up<128)); wc=s.ramp(s.noise((5,1.5),(.6,.4)),(wall,wall)); yy=np.arange(s.H)[:,None]; s.im=np.where(w[...,None],wc*(.72+.2*s.fine[...,None]),s.im); sh=cv2.GaussianBlur((w*255).astype(np.uint8),(0,0),s.k*.9)/np.float32(255); s.im*=1-.35*(np.roll(sh,int(s.k*1.4),0)*(m>127)*(~w))[...,None]

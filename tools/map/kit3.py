@@ -32,11 +32,14 @@ class B:
     def rect(s,w,d,cx=0,cy=0): return [(cx-w/2,cy-d/2),(cx+w/2,cy-d/2),(cx+w/2,cy+d/2),(cx-w/2,cy+d/2)]
     def box(s,w,d,z0,z1,side,top=None,cx=0,cy=0): s.prism(s.rect(w,d,cx,cy),z0,z1,side,top or side)
     def rim(s,p,z,t,h,mat):
-        n=len(p)
+        n=len(p); V=[Vector(q) for q in p]; area=sum(V[i].x*V[(i+1)%n].y-V[(i+1)%n].x*V[i].y for i in range(n)); g=1 if area>0 else -1; O=[];I=[]
         for i in range(n):
-            a,b=Vector(p[i]),Vector(p[(i+1)%n]); u=(b-a); L=u.length
-            if L<1e-4: continue
-            u/=L; o=Vector((u.y,-u.x)); q=[a+o*t*.35-u*t*.35,b+o*t*.35+u*t*.35,b-o*t*.65+u*t*.0,a-o*t*.65]; s.prism([tuple(v) for v in q],z,z+h,mat,mat)
+            u=(V[i]-V[i-1]); w=(V[(i+1)%n]-V[i]); 
+            if u.length<1e-5 or w.length<1e-5: u=w=(V[(i+1)%n]-V[i-1])
+            u.normalize(); w.normalize(); n1=Vector((u.y,-u.x))*g; n2=Vector((w.y,-w.x))*g; m=(n1+n2)/max(.35,1+n1.dot(n2)); O.append(V[i]+m*t*.35); I.append(V[i]-m*t*.65)
+        for i in range(n):
+            j=(i+1)%n; F=lambda A,B_,za,zb:[(A.x,A.y,za),(B_.x,B_.y,za),(B_.x,B_.y,zb),(A.x,A.y,zb)]
+            s.face(F(O[i],O[j],z,z+h),mat); s.face(F(I[j],I[i],z,z+h),mat); s.face([(O[i].x,O[i].y,z+h),(O[j].x,O[j].y,z+h),(I[j].x,I[j].y,z+h),(I[i].x,I[i].y,z+h)],mat)
     def wins(s,p,z0,z1,rows,step,mat="glass",frame="trim",fill=.55,hh=.58,only=None,sill=False):
         n=len(p)
         for i in range(n):
@@ -89,7 +92,7 @@ class B:
         me.polygons.foreach_set("material_index",s.m); me.polygons.foreach_set("use_smooth",s.sm); me.update()
         if hide: return me
         o=bpy.data.objects.new(name,me); o.location=s.at; o.rotation_euler[2]=math.radians(s.rot); bpy.context.scene.collection.objects.link(o); return o
-def put(me,x,y,s=1,rot=0,z=0,tilt=0): o=bpy.data.objects.new("i",me); o.location=(x,-y,z); o.scale=(s,s,s); o.rotation_euler=(tilt,0,rot); bpy.context.scene.collection.objects.link(o); return o
+def put(me,x,y,s=1,rot=0,z=0,tilt=0,ix=0): o=bpy.data.objects.new("i",me); o.pass_index=ix; o.location=(x,-y,z); o.scale=(s,s,s); o.rotation_euler=(tilt,0,rot); bpy.context.scene.collection.objects.link(o); return o
 def basics():
     M("trim","#e9e4d8",.7,.06); M("white","#f4f2ec",.6,.05); M("dark","#33363d",.7,.1); M("metal","#b9bfc4",.45,.1,spec=.5); M("roof","#a3a5a4",.95,.24,.22,.5); M("roof2","#8d9092",.95,.24,.22,.5); M("roofw","#d3d2cb",.9,.16,.25,.4)
     M("glass","#39617f",.12,.2,.3,0,spec=.9); M("glassw","#ffd98f",.3,.1,.3,0,emit=.35); M("glasst","#6fc3cf",.1,.15,.3,0,spec=.9)
