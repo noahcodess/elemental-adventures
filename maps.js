@@ -1,7 +1,7 @@
 /* The resort map: one big picture cut into tiles, and where its pins go (0 to 1 across and down).
    Made by tools/map/pins.py after a render. Pin: [type, id, priority, x, y]. dine, shop and hotel ids match data.js. */
 window.EA_MAPS = {
-  resort: { name: "Elemental Jacksonville Resort", tiles: "images/map/", small: "images/map/small.webp", thumb: "images/map/thumb.webp", v: "0b4a86e3", tile: 1024, w: 4948, h: 3116, start: [0.69685, 0.65361],
+  resort: { name: "Elemental Jacksonville Resort", tiles: "images/map/0b4a86e3/", small: "images/map/0b4a86e3/small.webp", thumb: "images/map/0b4a86e3/thumb.webp", tile: 1024, w: 4948, h: 3116, start: [0.69685, 0.65361],
     places: [["Elemental Harbor", 0.69685, 0.66398], ["The Mariner", 0.57663, 0.26974], ["Ironworks Factory", 0.18462, 0.47724]],
     pins: [
       ["dine", "starbucks", 1, 0.64589, 0.45846],

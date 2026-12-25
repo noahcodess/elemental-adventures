@@ -8,13 +8,14 @@ im={n:cv2.imread(f"{SRC}/{n}.png") for n,_,_ in PIECES}; X0=min(x for _,x,_ in P
 W=max(px(x,y)[0]+im[n].shape[1] for n,x,y in PIECES); H=max(px(x,y)[1]+im[n].shape[0] for n,x,y in PIECES); full=np.zeros((H,W,3),np.uint8)
 hx=px(110,-560)[0]; full[:,hx:hx+im["harbor"].shape[1]]=im["harbor"]; iw=im["ironworks"]; ov=iw.shape[1]-hx; a=np.clip(np.linspace(1.15,-.15,ov),0,1).astype(np.float32)[None,:,None]
 seam=(iw[:,hx:]*a+full[:,hx:hx+ov]*(1-a)).astype(np.uint8); full[:,:hx]=iw[:,:hx]; full[:,hx:hx+ov]=seam
-out=f"{REPO}/images/map"; shutil.rmtree(out,ignore_errors=True); T=1024; n=0
+ver=hashlib.sha1(full[::7,::7].tobytes()).hexdigest()[:8]; shutil.rmtree(f"{REPO}/images/map",ignore_errors=True); out=f"{REPO}/images/map/{ver}"   # a new folder for every version, so nobody sees old tiles next to new ones
+T=1024; n=0
 for z in (0,1):
     os.makedirs(f"{out}/{z}"); m=full if z==0 else cv2.resize(full,(W//2,H//2),interpolation=cv2.INTER_AREA)
     for y in range(0,m.shape[0],T):
         for x in range(0,m.shape[1],T): cv2.imwrite(f"{out}/{z}/{x//T}_{y//T}.webp",cv2.copyMakeBorder(m[y:y+T+2,x:x+T+2],0,max(0,2-max(0,m.shape[0]-y-T)) if y+T+2>m.shape[0] else 0,0,max(0,2-max(0,m.shape[1]-x-T)) if x+T+2>m.shape[1] else 0,cv2.BORDER_REPLICATE),[cv2.IMWRITE_WEBP_QUALITY,83]); n+=1
 cv2.imwrite(f"{out}/small.webp",cv2.resize(full,(W//5,H//5),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_WEBP_QUALITY,66]); h=full[int(H*.42):int(H*.42)+1150,hx+700:hx+2250]; cv2.imwrite(f"{out}/thumb.webp",cv2.resize(h,(320,round(320*h.shape[0]/h.shape[1])),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_WEBP_QUALITY,72])
-cv2.imwrite(f"{SRC}/seam.jpg",full[600:2400,hx-500:hx+500]); cv2.imwrite(f"{SRC}/Elemental Resort Map.png",full); ver=hashlib.sha1(full[::7,::7].tobytes()).hexdigest()[:8]
+cv2.imwrite(f"{SRC}/seam.jpg",full[600:2400,hx-500:hx+500]); cv2.imwrite(f"{SRC}/Elemental Resort Map.png",full)
 f=lambda x,y,z=0:[round((x-X0)*S/W,5),round((y-z*.6745-Y0)*S/H,5)]
 P=json.load(open(f"{SRC}/harbor.json"))["pos"]; A=lambda k,z,dx=0,dy=0:f(P[k][0]+dx,P[k][1]+dy,z)
 # type, id, how early it wins a spot when pins are crowded (1 first), position
@@ -38,4 +39,4 @@ spots={"gate":["Harbor Entrance","in","The glass pavilion everyone comes in thro
 "iw-quay":["The Dockyard","flag","The timber courtyard along the canal, with an old crane, a steam engine and tables by the water.",IW],"iw-skyway":["The Skyway","flag","A glass walkway high above the canal. It leaves from the lobby, crosses over the top of one wing and comes down by elevator at another.",IW]}
 q=lambda o:json.dumps(o,ensure_ascii=False)
 places=[[HB]+f(342,-240),["The Mariner"]+f(250,-430),["Ironworks Factory"]+f(-50,-330)]
-open(f"{REPO}/maps.js","w").write('/* The resort map: one big picture cut into tiles, and where its pins go (0 to 1 across and down).\n   Made by tools/map/pins.py after a render. Pin: [type, id, priority, x, y]. dine, shop and hotel ids match data.js. */\nwindow.EA_MAPS = {\n  resort: { name: "Elemental Jacksonville Resort", tiles: "images/map/", small: "images/map/small.webp", thumb: "images/map/thumb.webp", v: "'+ver+f'", tile: {T}, w: {W}, h: {H}, start: '+q(f(342,-245))+",\n    places: "+q(places)+",\n    pins: [\n      "+",\n      ".join(q(p) for p in pins)+"\n    ],\n    spots: {\n      "+",\n      ".join(q(k)+": "+q(v) for k,v in spots.items())+"\n    } }\n};\n"); print(n,"tiles",len(pins),"pins",W,H)
+open(f"{REPO}/maps.js","w").write('/* The resort map: one big picture cut into tiles, and where its pins go (0 to 1 across and down).\n   Made by tools/map/pins.py after a render. Pin: [type, id, priority, x, y]. dine, shop and hotel ids match data.js. */\nwindow.EA_MAPS = {\n  resort: { name: "Elemental Jacksonville Resort", tiles: "images/map/'+ver+'/", small: "images/map/'+ver+'/small.webp", thumb: "images/map/'+ver+f'/thumb.webp", tile: {T}, w: {W}, h: {H}, start: '+q(f(342,-245))+",\n    places: "+q(places)+",\n    pins: [\n      "+",\n      ".join(q(p) for p in pins)+"\n    ],\n    spots: {\n      "+",\n      ".join(q(k)+": "+q(v) for k,v in spots.items())+"\n    } }\n};\n"); print(n,"tiles",len(pins),"pins",W,H)

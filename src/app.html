@@ -1520,7 +1520,7 @@ function mapMount(view){
   const TS=M.tile,have=new Map(),DPR=Math.min(3,window.devicePixelRatio||1);let tkey="";
   function tiles(){const z=MP.s*DPR>.56?0:1,q=TS*(z?2:1),nx=Math.ceil(M.w/q),ny=Math.ceil(M.h/q),pad=.35*q,x0=Math.max(0,Math.floor((-MP.x/MP.s-pad)/q)),y0=Math.max(0,Math.floor((-MP.y/MP.s-pad)/q)),x1=Math.min(nx-1,Math.floor(((W-MP.x)/MP.s+pad)/q)),y1=Math.min(ny-1,Math.floor(((H-MP.y)/MP.s+pad)/q)),k=[z,x0,y0,x1,y1].join();
     if(k===tkey)return;tkey=k;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const id=z+"/"+x+"_"+y;let t=have.get(id);if(t){have.delete(id);have.set(id,t);continue}
-      t=new Image();t.alt="";t.draggable=false;t.decoding="async";t.onload=()=>t.classList.add("ok");t.style.cssText="left:"+x*q+"px;top:"+y*q+"px;width:"+(Math.min(q,M.w-x*q)+(z?4:2))+"px;height:"+(Math.min(q,M.h-y*q)+(z?4:2))+"px;z-index:"+(z?1:2);t.src=M.tiles+id+".webp?"+M.v;lay.appendChild(t);have.set(id,t)}
+      t=new Image();t.alt="";t.draggable=false;t.decoding="async";t.onload=()=>t.classList.add("ok");t.style.cssText="left:"+x*q+"px;top:"+y*q+"px;width:"+(Math.min(q,M.w-x*q)+(z?4:2))+"px;height:"+(Math.min(q,M.h-y*q)+(z?4:2))+"px;z-index:"+(z?1:2);t.src=M.tiles+id+".webp";lay.appendChild(t);have.set(id,t)}
     for(const [id,t] of have){if(have.size<=26)break;const [a,b]=id.split("/"),[x,y]=b.split("_").map(Number);if(+a!==z||x<x0||x>x1||y<y0||y>y1){t.remove();have.delete(id)}}}
   let W=el.clientWidth,H=el.clientHeight,laid=0,raf=0,anim=0;
   const min=()=>Math.max(W/M.w,H/M.h),MAX=1.15,clampS=s=>Math.max(min(),Math.min(Math.max(MAX,min()),s));
