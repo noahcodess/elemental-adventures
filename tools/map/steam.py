@@ -7,10 +7,16 @@ def metals():
     M("brass","#d2a03c",.35,.14,.5,.12,metal=.35,spec=.7); M("cop","#c0703f",.48,.2,.22,.25,metal=.25,spec=.6); M("cop2","#a85c3a",.5,.22,.22,.25,metal=.25,spec=.6); M("patina","#4c9c8c",.6,.24,.2,.3); M("gun","#4a5560",.5,.18,.25,.25,metal=.2,spec=.6); M("gears","#8d6a3a",.5,.2,.5,.2,metal=.3,spec=.5)
     M("cliff","#8c7a68",1,.34,.28,1.3); M("cliff2","#a08d78",1,.3,.3,1.2); M("puff","#f4f4f1",.95,.06); M("fall","#dff6fb",.35,.05); M("timb2","#8a5f3c",.85,.2,.9,.4,"row",.9); M("lampw","#ffcf7a",.3,.06,1,0,emit=1.1); M("winw","#f4cf86",.3,.16,.3,0,emit=.25); M("wind","#35505f",.1,.2,.3,0,spec=.9)
 def edge_pts(P,step):
-    e=P.exterior; e=LineString(e.coords) ; n=max(3,int(e.length/step)); o=[]
-    for i in range(n): p=e.interpolate((i+.5)*e.length/n); q=e.interpolate(((i+.5)*e.length/n+.15)%e.length); o.append((p.x,-p.y,q.x-p.x,-(q.y-p.y)))
-    ccw=P.exterior.is_ccw   # plan y is flipped in 3D
-    return [(x,y,dx/(math.hypot(dx,dy) or 1),dy/(math.hypot(dx,dy) or 1)) if not ccw else (x,y,-dx/(math.hypot(dx,dy) or 1),-dy/(math.hypot(dx,dy) or 1)) for x,y,dx,dy in o]
+    """points along every wall, holes too; the open side is always on the right of the direction given"""
+    from shapely.prepared import prep
+    o=[]; pp=prep(P)
+    for e in [P.exterior]+list(P.interiors):
+        e=LineString(e.coords); n=max(3,int(e.length/step))
+        for i in range(n):
+            p=e.interpolate((i+.5)*e.length/n); q=e.interpolate(((i+.5)*e.length/n+.15)%e.length); dx,dy=q.x-p.x,-(q.y-p.y); l=math.hypot(dx,dy) or 1; dx/=l; dy/=l
+            if pp.contains(Point(p.x+dy*.4,p.y+dx*.4)): dx,dy=-dx,-dy
+            o.append((p.x,-p.y,dx,dy))
+    return o
 def wall_at(b,x,y,ux,uy,w,z0,z1,mat,off):
     """a flat panel on a wall; (ux,uy) runs along the wall with the outside on its right"""
     ox,oy=uy*off,-ux*off; l=(x-ux*w/2+ox,y-uy*w/2+oy); r=(x+ux*w/2+ox,y+uy*w/2+oy); b.face([(*l,z0),(*r,z0),(*r,z1),(*l,z1)],mat)
@@ -39,6 +45,19 @@ def vault_roof(b,L,w,z,h,mat,rib,every=6.4,step=1.0,n=12):
         tube(b,[(p.x-dy*r*math.cos(3.14159*j/n),-(p.y+dx*r*math.cos(3.14159*j/n)),z+.12+h*max(0,math.sin(3.14159*j/n))**.72) for j in range(n+1)],.24,rib,5,False)
 def np_range(a,b,s):
     while a<b: yield a; a+=s
+def vault_part(b,L,s0,s1,w,z,h,mat,rib,cap0,cap1,every=6.4,step=1.0,n=12):
+    """one stretch of boiler roof along a longer wing; cap0/cap1 close an end with a dome"""
+    r=w/2; T=L.length; a=s0-(r if cap0 else 0); e=s1+(r if cap1 else 0); N=int((e-a)/step)+1; rings=[]
+    def frame(s):
+        t=max(0,min(T,s)); u=max(0,min(T-.4,t-.2)); p=L.interpolate(t); q0,q1=L.interpolate(u),L.interpolate(u+.4); dx,dy=q1.x-q0.x,q1.y-q0.y; l=math.hypot(dx,dy) or 1; return p.x+dx/l*(s-t),p.y+dy/l*(s-t),dx/l,dy/l
+    for i in range(N+1):
+        s=a+(e-a)*i/N; cx,cy,dx,dy=frame(s); d=max(0,s0-s if cap0 else 0,s-s1 if cap1 else 0); k=math.sqrt(max(0,1-(d/r)**2)); rings.append([(cx-dy*r*k*math.cos(3.14159*j/n),-(cy+dx*r*k*math.cos(3.14159*j/n)),z+h*k*max(0,math.sin(3.14159*j/n))**.72) for j in range(n+1)])
+    for i in range(N):
+        for j in range(n): b.face([rings[i][j],rings[i][j+1],rings[i+1][j+1],rings[i+1][j]],mat,True)
+    def hoop(s,rad,out,m):
+        cx,cy,dx,dy=frame(s); q=r+out; tube(b,[(cx-dy*q*math.cos(3.14159*j/n),-(cy+dx*q*math.cos(3.14159*j/n)),z+.12+(h+out)*max(0,math.sin(3.14159*j/n))**.72) for j in range(n+1)],rad,m,7,False)
+    for s in np_range(s0+3,s1-2,every): hoop(s,.24,0,rib)
+    return hoop
 def skylight(b,L,z,mat="winw"):
     P=L.buffer(1.5); block(b,P,z-1,z+.9,"iron","iron"); block(b,P.buffer(-.35),z+.9,z+1.25,"brass",mat)
     for t in np_range(1.6,L.length,2.4): p=L.interpolate(t); q=L.interpolate(t+.2); a=math.degrees(math.atan2(-(q.y-p.y),q.x-p.x)); b.T=move(p.x,-p.y,z,a); b.box(.3,3,1,1.45,"iron"); b.T=None

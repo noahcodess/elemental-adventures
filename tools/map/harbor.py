@@ -5,7 +5,7 @@ from shapely.ops import unary_union
 from shapely.prepared import prep
 from props import *; import props, places
 from paint import Ground
-PX=int(sys.argv[1]) if len(sys.argv)>1 else 1100; SPP=int(sys.argv[2]) if len(sys.argv)>2 else 12; OUT=sys.argv[3] if len(sys.argv)>3 else "h3"
+PX=int(sys.argv[1]) if len(sys.argv)>1 else 1100; SPP=int(sys.argv[2]) if len(sys.argv)>2 else 12; OUT=sys.argv[3] if len(sys.argv)>3 else "/home/claude/work/map3d/h3"
 VIEW=(110,-560,574,-78); G0=(94,-640,594,-40); R=random.Random(5); K=float(os.environ.get("K","5")); WL=-4.2
 sc=lambda *p:LineString(curve(list(p),False)); C=(342,-206); PC=Polygon
 def pol(a,r): t=math.radians(a); return C[0]+r*math.sin(t),C[1]-r*math.cos(t)          # a: degrees clockwise from straight up
@@ -63,7 +63,9 @@ beds=[B4((317,-309),(328,-310),(328,-274),(318,-272)),B4((356,-310),(367,-309),(
 beds+=[B4((307,-352),(313,-352),(313,-366),(307,-362)),B4((371,-350),(377,-352),(384,-364),(396,-372),(386,-376),(373,-372))]
 hbeds=[B4((194,-446),(210,-444),(204,-452),(200,-470),(193,-466)),B4((192,-484),(200,-486),(204,-498),(216,-506),(208,-510),(196,-502)),B4((232,-509),(262,-512),(286,-509),(262,-506.4)),B4((305,-446),(318,-442),(322,-452),(308,-456)),B4((304,-474),(309,-470),(309,-494),(303,-496)),B4((323,-498),(332,-492),(334,-476),(329,-476)),B4((196,-399),(206,-402),(204,-394),(195,-388)),B4((268,-402),(286,-400),(284,-396),(268,-398))]
 for q in beds+hbeds: g.lay(q,("#6f9f45","#8bb95a"),edge=.2,rim="#efe9db",shadow=.3)
-g.lay(rd,("#6f7278","#7d8086"),(18,4),edge=.2,rim="#d6d3c8"); g.lay(lotp,("#767a80","#868a8f"),(22,4),edge=.12,rim="#d6d3c8")
+RDP=rd.buffer(5).buffer(-5).difference(rd).intersection(sbox(296,-440,572,-364)); RDP=[p for p in RDP.geoms if p.area>.3 and Point(329,-392).distance(p.centroid)>4]   # smooth corners where roads meet; the grass between the roundabout and the curb lane stays
+RDP=unary_union([rd]+RDP+[unary_union([way.buffer(4.4),wayh.buffer(4),circ_]).buffer(12).buffer(-12).intersection(Point(315,-399).buffer(10)).difference(Point(HC).buffer(6.2))]).buffer(.02)   # and the road flares into the roundabout
+g.lay(RDP,("#6f7278","#7d8086"),(18,4),edge=.2,rim="#d6d3c8"); g.lay(lotp,("#767a80","#868a8f"),(22,4),edge=.12,rim="#d6d3c8")
 g.lay(Point(HC).buffer(5.6),("#7fae4c","#97c05e"),edge=.2,rim="#efe9db"); g.lay(island,("#74a546","#8dbb5a"),edge=.15,rim="#d9d6cb",shadow=.3); g.lay(sbox(346,-416.4,350,-394.6),("#cfcdc4","#dedcd3"),edge=.2,rim="#aeaca2")
 # paint on the road
 W_="#f1f1ec"; Y_="#edc95c"

@@ -65,13 +65,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #app[data-tab=map] .bar .row{max-width:calc(760px - 2*max(4.5vw,16px));margin:0 auto}
 @media(max-width:760px){#app[data-tab=map] .bar .row{max-width:none}}
 #app[data-tab=map] #view{padding:0}
-.mapw{position:relative;overflow:hidden;height:calc(100vh - 57px - env(safe-area-inset-top,0px));height:calc(100dvh - 57px - env(safe-area-inset-top,0px));background:#2274c0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;overscroll-behavior:none}
+.mapw{position:relative;overflow:hidden;height:calc(100vh - 57px - env(safe-area-inset-top,0px));height:calc(100dvh - 57px - env(safe-area-inset-top,0px));background:#6f9b49;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;overscroll-behavior:none}
 .mapw.drag{cursor:grabbing}
 .mapw:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
-.mapl{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;background:0 0/100% 100% no-repeat}
-.mapl img{position:absolute;display:block;max-width:none;opacity:0;transition:opacity .25s;pointer-events:none}
-.mapl img.ok{opacity:1}
-.mapl::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:4%;background:linear-gradient(transparent,#2274c0 88%);z-index:3}
+.mapc{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .mapw::before{content:"";position:absolute;left:0;right:0;top:0;height:128px;z-index:5;pointer-events:none;background:linear-gradient(rgba(5,14,32,.36),rgba(5,14,32,.26) 45%,transparent)}
 .mpins{position:absolute;left:0;top:0;will-change:transform}
 .mp{position:absolute;left:0;top:0;width:0;height:0;color:#fff;--mc:#0b63f6}
@@ -107,7 +104,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .spot-h{display:grid;grid-template-columns:64px minmax(0,1fr) 38px;gap:16px;align-items:center;padding-top:28px}
 .spot-h h2{margin:0;font-size:24px;line-height:1.15}.spot-h small{color:var(--muted);font-weight:600}
 .spot-h .xbtn{position:static;background:var(--bg2);color:var(--ink)}
-@media(prefers-reduced-motion:reduce){.mp i,.mp i svg,.mp em,.mp b,.mapl img{transition:none}}
+@media(prefers-reduced-motion:reduce){.mp i,.mp i svg,.mp em,.mp b{transition:none}}
 
 /* Home */
 .hero{position:relative;overflow:hidden;background:var(--deep);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:64px}
@@ -1165,15 +1162,15 @@ section .sh button{color:var(--sc2,var(--brand))}
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></section>
 
-<script src="data.js?v=d4c9e54ce1"></script>
-<script src="beta-dining.js?v=d4c9e54ce1"></script>
-<script src="entertainment.js?v=d4c9e54ce1"></script>
-<script src="stadium.js?v=d4c9e54ce1"></script>
-<script src="maps.js?v=d4c9e54ce1"></script>
-<script src="signals.js?v=d4c9e54ce1"></script>
-<script src="engine.js?v=d4c9e54ce1"></script>
-<script src="config.js?v=d4c9e54ce1"></script>
-<script src="live.js?v=d4c9e54ce1"></script>
+<script src="data.js?v=08e41ea9fb"></script>
+<script src="beta-dining.js?v=08e41ea9fb"></script>
+<script src="entertainment.js?v=08e41ea9fb"></script>
+<script src="stadium.js?v=08e41ea9fb"></script>
+<script src="maps.js?v=08e41ea9fb"></script>
+<script src="signals.js?v=08e41ea9fb"></script>
+<script src="engine.js?v=08e41ea9fb"></script>
+<script src="config.js?v=08e41ea9fb"></script>
+<script src="live.js?v=08e41ea9fb"></script>
 <script>
 {
 "use strict";
@@ -1517,7 +1514,7 @@ const MTYPES=[["all","All","#0e8f84"],["dine","Dining","#e2570c"],["shop","Shops
 const mapName=(M,p)=>p[0]==="dine"?(D.dining.find(r=>r.id===p[1])||{}).name:p[0]==="shop"?(D.shops.find(r=>r.id===p[1])||{}).name:p[0]==="hotel"?(D.hotels.find(r=>r.id===p[1])||{}).name:p[1]==="lz"?D.harbor.launchZone.name:p[1]==="hlights"?D.harbor.show.name:M.spots[p[1]][0];
 const mapIcon=(M,p)=>MI(MICO[M.spots[p[1]]?M.spots[p[1]][1]:p[0]]||MICO.fun);
 function mapView(){const M=MAPS.resort;
-  return '<div class="mapw" id="mapw" tabindex="0" role="application" aria-label="Map of '+esc(M.name)+'. Drag to move, pinch or scroll to zoom."><div class="mapl" style="width:'+M.w+'px;height:'+M.h+'px;background-image:url('+M.small+')"></div><div class="mpins">'+
+  return '<div class="mapw" id="mapw" tabindex="0" role="application" aria-label="Map of '+esc(M.name)+'. Drag to move, pinch or scroll to zoom."><canvas class="mapc"></canvas><div class="mpins">'+
     M.pins.map((p,i)=>{const n=esc(mapName(M,p)||""),at=p[0]==="fun"?'data-act="'+p[1]+'"':p[0]==="wc"?'data-spot="'+p[1]+'"':'data-'+p[0]+'="'+p[1]+'"';return '<button class="mp" data-i="'+i+'" '+at+' aria-label="'+n+'" style="--mc:'+mapCol(p[0])+'"><em><i>'+mapIcon(M,p)+'</i></em><b>'+n+'</b></button>'}).join("")+'</div>'+
     '<div class="mtop"><div class="mchips">'+MTYPES.map(t=>'<button class="mchip'+(t[0]==="all"?' all on':'')+'" data-mtype="'+t[0]+'" style="--mc:'+t[2]+'">'+(t[0]==="all"?'':'<i>'+MI(MICO[t[0]==="spot"?"bus":t[0]])+'</i>')+t[1]+'</button>').join("")+'</div></div>'+
     '<div class="mzoom"><button data-mz="1" aria-label="Zoom in">'+MI(MICO.x)+'</button><button data-mz="-1" aria-label="Zoom out">'+MI('<path d="M5 12h14"/>')+'</button></div></div>'}
@@ -1526,37 +1523,46 @@ function sheetSpot(id){const M=MAPS.resort,x=M.spots[id],p=M.pins.find(p=>p[1]==
 const MP={s:0,x:0,y:0,f:"all"};let mapFilter=()=>{};
 function mapMount(view){
   const el=view.querySelector("#mapw");if(!el||el._on)return;el._on=1;
-  const M=MAPS.resort,lay=el.querySelector(".mapl"),pinsEl=el.querySelector(".mpins"),pins=[...el.querySelectorAll(".mp")],quiet=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const M=MAPS.resort,cv=el.querySelector(".mapc"),g=cv.getContext("2d"),pinsEl=el.querySelector(".mpins"),pins=[...el.querySelectorAll(".mp")],quiet=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cx=document.createElement("canvas").getContext("2d");cx.font='700 12.5px "Instrument Sans",system-ui,sans-serif';const lw=pins.map(p=>cx.measureText(p.querySelector("b").textContent).width+8);
-  /* The picture comes in square tiles at two sizes. Only the ones on screen are loaded, at the size this zoom needs */
-  const TS=M.tile,have=new Map(),DPR=Math.min(3,window.devicePixelRatio||1);let tkey="";
-  function tiles(){const z=MP.s*DPR>.56?0:1,q=TS*(z?2:1),nx=Math.ceil(M.w/q),ny=Math.ceil(M.h/q),pad=.35*q,x0=Math.max(0,Math.floor((-MP.x/MP.s-pad)/q)),y0=Math.max(0,Math.floor((-MP.y/MP.s-pad)/q)),x1=Math.min(nx-1,Math.floor(((W-MP.x)/MP.s+pad)/q)),y1=Math.min(ny-1,Math.floor(((H-MP.y)/MP.s+pad)/q)),k=[z,x0,y0,x1,y1].join();
-    if(k===tkey)return;tkey=k;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const id=z+"/"+x+"_"+y;let t=have.get(id);if(t){have.delete(id);have.set(id,t);continue}
-      t=new Image();t.alt="";t.draggable=false;t.decoding="async";t.onload=()=>t.classList.add("ok");t.style.cssText="left:"+x*q+"px;top:"+y*q+"px;width:"+(Math.min(q,M.w-x*q)+(z?4:2))+"px;height:"+(Math.min(q,M.h-y*q)+(z?4:2))+"px;z-index:"+(z?1:2);t.src=M.tiles+id+".webp";lay.appendChild(t);have.set(id,t)}
-    for(const [id,t] of have){if(have.size<=26)break;const [a,b]=id.split("/"),[x,y]=b.split("_").map(Number);if(+a!==z||x<x0||x>x1||y<y0||y>y1){t.remove();have.delete(id)}}}
   let W=el.clientWidth,H=el.clientHeight,laid=0,raf=0,anim=0;
-  const min=()=>Math.max(W/M.w,H/M.h),MAX=1.15,clampS=s=>Math.max(min(),Math.min(Math.max(MAX,min()),s));
-  const clamp=()=>{MP.s=clampS(MP.s);MP.x=Math.min(0,Math.max(W-M.w*MP.s,MP.x));MP.y=Math.min(0,Math.max(H-84-M.h*MP.s,MP.y))};
+  /* The whole resort sits underneath, blurred. Finished places are laid on top in square tiles at three sizes; only the ones on screen are loaded, at the size this zoom needs */
+  const PPM=M.ppm,TS=M.tile,have=new Map(),listed=M.tiles.map(l=>new Set(l)),base=new Image();let DPR=1;
+  const fit=()=>{DPR=Math.min(W>900?2:3,window.devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR)};
+  const get=(z,x,y)=>{const id=z+"/"+x+"_"+y;let t=have.get(id);if(t){have.delete(id);have.set(id,t);return t}if(!listed[z].has(x+"_"+y))return null;
+    t={im:new Image(),ok:0,z,x,y};t.im.src=M.dir+id+".webp";(t.im.decode?t.im.decode():new Promise((r,j)=>{t.im.onload=r;t.im.onerror=j})).then(()=>{t.ok=performance.now();go_()},()=>{have.delete(id)});have.set(id,t);
+    if(have.size>64)for(const [k,v] of have){if(have.size<=52)break;if(v.z<2)have.delete(k)}return t};
+  base.onload=()=>go_();base.src=M.base;
+  function paint(){const s=MP.s*DPR,ox=MP.x*DPR,oy=MP.y*DPR,X=ox+M.ox*s,Y=oy+M.oy*s;g.setTransform(1,0,0,1,0,0);g.fillStyle=M.bg;g.fillRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
+    if(base.complete&&base.naturalWidth)g.drawImage(base,ox,oy,M.w*s,M.h*s);
+    const want=s>.56?0:s>.28?1:2,now=performance.now();let more=false;
+    for(let z=2;z>=want;z--){const q=TS<<z,x0=Math.max(0,Math.floor(-X/s/q)),y0=Math.max(0,Math.floor(-Y/s/q)),x1=Math.min(Math.ceil(M.fw/q)-1,Math.floor((cv.width-X)/s/q)),y1=Math.min(Math.ceil(M.fh/q)-1,Math.floor((cv.height-Y)/s/q));
+      for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const t=z===want||z===2?get(z,x,y):have.get(z+"/"+x+"_"+y);if(!t||!t.ok)continue;const a=quiet||z===2?1:Math.min(1,(now-t.ok)/220);if(a<1){more=true;g.globalAlpha=a}
+        const l=Math.round(X+x*q*s),u=Math.round(Y+y*q*s),r=Math.round(X+Math.min(M.fw,(x+1)*q)*s),b=Math.round(Y+Math.min(M.fh,(y+1)*q)*s),k=1<<z,sw=Math.min(TS,(M.fw-x*q)/k),sh=Math.min(TS,(M.fh-y*q)/k);g.drawImage(t.im,0,0,Math.min(sw,t.im.naturalWidth),Math.min(sh,t.im.naturalHeight),l,u,r-l,b-u);g.globalAlpha=1}}
+    if(more)go_()}
+  fit();
+  const min=()=>Math.min(W/M.w,H/M.h),MAX=1.15,clampS=s=>Math.max(min(),Math.min(MAX,s)),ax=(p,v,m)=>m<=v?(v-m)/2:Math.min(0,Math.max(v-m,p));
+  const clamp=()=>{MP.s=clampS(MP.s);MP.x=ax(MP.x,W,M.w*MP.s);MP.y=ax(MP.y,H,M.h*MP.s)};
   const centre=(fx,fy)=>{MP.x=W/2-fx*M.w*MP.s;MP.y=H/2-fy*M.h*MP.s};
-  /* Pins: the important ones get a badge first; whatever would overlap folds into a dot until you zoom in. Names wait for a close zoom */
-  function layout(){laid=MP.s;const s=MP.s,near=s>=MAX*.74,put=[],hit=r=>put.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]),P=M.pins.map((p,i)=>({i,p,x:p[3]*M.w*s,y:p[4]*M.h*s,on:MP.f==="all"||MP.f===p[0]})).sort((a,b)=>a.p[2]-b.p[2]||a.i-b.i),full=[];
-    P.forEach(o=>{const e=pins[o.i],was=e.classList.contains("dot"),g=was?2.5:-2.5;e.classList.toggle("off",!o.on);e.style.transform="translate("+o.x.toFixed(1)+"px,"+o.y.toFixed(1)+"px)";if(!o.on)return;const r=[o.x-18-g,o.y-44-g,o.x+18+g,o.y-1+g];o.dot=hit(r);if(o.dot!==was)e.classList.toggle("dot",o.dot);if(!o.dot){put.push([o.x-18,o.y-44,o.x+18,o.y-1]);full.push(o)}});
+  /* Pins: the important ones get a badge first; whatever would overlap folds into a dot until you zoom in. From far away everything is a dot, and the dots keep shrinking. Names wait for a close zoom */
+  function layout(){laid=MP.s;const s=MP.s,ppm=s*PPM,far=ppm<.95,k=ppm>=1.4?1:Math.max(.3,Math.pow(ppm/1.4,.5)),near=s>=MAX*.74,put=[],hit=r=>put.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]),P=M.pins.map((p,i)=>({i,p,x:p[3]*M.w*s,y:p[4]*M.h*s,on:MP.f==="all"||MP.f===p[0]})).sort((a,b)=>a.p[2]-b.p[2]||a.i-b.i),full=[];
+    P.forEach(o=>{const e=pins[o.i],was=e.classList.contains("dot"),g=was?2.5:-2.5;e.classList.toggle("off",!o.on);e.style.transform="translate("+o.x.toFixed(1)+"px,"+o.y.toFixed(1)+"px)"+(k<1?" scale("+k.toFixed(3)+")":"");if(!o.on)return;const r=[o.x-18-g,o.y-44-g,o.x+18+g,o.y-1+g];o.dot=far||hit(r);if(o.dot!==was)e.classList.toggle("dot",o.dot);if(!o.dot){put.push([o.x-18,o.y-44,o.x+18,o.y-1]);full.push(o)}});
     full.forEach(o=>{const w=lw[o.i]/2,r=[o.x-w,o.y+1,o.x+w,o.y+20],ok=near&&!hit(r);pins[o.i].classList.toggle("lb",ok);if(ok)put.push(r)});P.forEach(o=>{if(o.dot||!o.on)pins[o.i].classList.remove("lb")})}
   /* The name at the top follows whichever place is in the middle of the screen */
-  function area(){const cx=(W/2-MP.x)/MP.s/M.w,cy=(H/2-MP.y)/MP.s/M.h;let b=null,bd=9;M.places.forEach(p=>{const d=Math.hypot((cx-p[1])*M.w,(cy-p[2])*M.h)/M.w;if(d<bd){bd=d;b=p[0]}});if(b!==MP.area){MP.area=b;const e=$("#bs");if(e&&top().s==="map"){e.textContent=b;S.barKey="Resort Map|"+b;replay(e,"sw")}}}
+  function area(){const cx=(W/2-MP.x)/MP.s,cy=(H/2-MP.y)/MP.s;let b="Elemental Jacksonville",bd=230*PPM;if(MP.s*PPM>.55)M.places.forEach(p=>{const d=Math.hypot(cx-p[1]*M.w,cy-p[2]*M.h);if(d<bd){bd=d;b=p[0]}});if(b!==MP.area){MP.area=b;const e=$("#bs");if(e&&top().s==="map"){e.textContent=b;S.barKey="Resort Map|"+b;replay(e,"sw")}}}
   /* Tapping a pin: it squashes under your finger, springs back, and the profile comes up just after */
   let busy=0;function tapPin(e){if(busy)return;const go=()=>{busy=0;e.classList.remove("hot");e.click()};e.classList.add("hot");
     if(quiet||!e.animate){go();return}const K=[[.78,0],[1.34,.2],[.86,.42],[1.1,.62],[.97,.8],[1,1]].map(k=>({transform:"scale("+(k[0]>1?2-k[0]*.98:2-k[0]).toFixed(3)+","+k[0]+")",offset:k[1],easing:"ease-out"}));
-    e.querySelector("em").animate(K,{duration:560});busy=setTimeout(go,330)}
-  function draw(){raf=0;clamp();lay.style.transform="translate("+MP.x+"px,"+MP.y+"px) scale("+MP.s+")";pinsEl.style.transform="translate("+MP.x+"px,"+MP.y+"px)";if(laid!==MP.s)layout();tiles();area()}
+    e.querySelector("em").animate(K,{duration:480});busy=setTimeout(go,150)}
+  function draw(){raf=0;clamp();paint();pinsEl.style.transform="translate("+MP.x+"px,"+MP.y+"px)";if(laid!==MP.s)layout();area()}
   const go_=()=>{if(!raf)raf=requestAnimationFrame(draw)},stop=()=>{if(anim)cancelAnimationFrame(anim);anim=0};
   const zoomAt=(k,px,py)=>{const s=clampS(MP.s*k),r=s/MP.s;MP.x=px-(px-MP.x)*r;MP.y=py-(py-MP.y)*r;MP.s=s};
   function glide(s1,fx,fy,px,py){stop();s1=clampS(s1);const s0=MP.s,sx=MP.x+fx*M.w*s0,sy=MP.y+fy*M.h*s0,t0=performance.now(),T=quiet?1:380;const step=t=>{const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);MP.s=s0*Math.pow(s1/s0,e);const ax=sx+(px-sx)*e,ay=sy+(py-sy)*e;MP.x=ax-fx*M.w*MP.s;MP.y=ay-fy*M.h*MP.s;draw();anim=k<1&&el.isConnected?requestAnimationFrame(step):0};anim=requestAnimationFrame(step)}
   const zoomBtn=(k,px,py)=>glide(MP.s*k,(px-MP.x)/(M.w*MP.s),(py-MP.y)/(M.h*MP.s),px,py);
   mapFilter=t=>{MP.f=t;el.querySelectorAll(".mchip").forEach(b=>{const on=b.dataset.mtype===t;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);if(on){const r=b.parentNode;r.scrollTo({left:b.offsetLeft-(r.clientWidth-b.offsetWidth)/2,behavior:quiet?"auto":"smooth"})}});layout()};
-  if(!MP.s){MP.s=min()*(W<600?1.12:1);centre(M.start[0],M.start[1])}
+  if(!MP.s){const ph=W<760;MP.s=ph?.283:clampS(W/M.fw);const c=ph?M.start:M.wide;centre(c[0],c[1])}
   mapFilter(MP.f);draw();
-  new ResizeObserver(()=>{if(!el.isConnected||!el.clientWidth)return;const fx=(W/2-MP.x)/(M.w*MP.s),fy=(H/2-MP.y)/(M.h*MP.s);W=el.clientWidth;H=el.clientHeight;MP.s=clampS(MP.s);centre(fx,fy);draw()}).observe(el);
+  new ResizeObserver(()=>{if(!el.isConnected||!el.clientWidth)return;const fx=(W/2-MP.x)/(M.w*MP.s),fy=(H/2-MP.y)/(M.h*MP.s);W=el.clientWidth;H=el.clientHeight;fit();MP.s=clampS(MP.s);centre(fx,fy);draw()}).observe(el);
   /* Fingers and mouse */
   const pt=new Map(),down=e=>el.querySelectorAll(".mp.dn").forEach(x=>x.classList.remove("dn"));let moved=false,glid=false,speed=0,trail=[],lastTap=0,tapAt=null;const at=e=>{const r=el.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},ui=e=>e.target.closest(".mtop,.mzoom");
   el.addEventListener("pointerdown",e=>{if(ui(e)||e.button>0)return;if(!pt.size)glid=!!anim&&speed>.15;stop();if(!pt.size){moved=false;const q=e.target.closest(".mp");if(q&&!glid)q.classList.add("dn")}pt.set(e.pointerId,at(e));if(pt.size>1){moved=true;down();pt.forEach((_,id)=>{try{el.setPointerCapture(id)}catch(_){}})}trail=[];tapAt=at(e)});
@@ -1572,7 +1578,7 @@ function mapMount(view){
   el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
   el.addEventListener("click",e=>{const z=e.target.closest("[data-mz]");if(z){zoomBtn(+z.dataset.mz>0?1.7:1/1.7,W/2,H/2);return}
     const p=e.target.closest(".mp");if(!ui(e)&&(moved||(p&&e.isTrusted&&e.detail>0))){e.stopPropagation();e.preventDefault();return}   // pins open on finger-up (a browser can swallow the click after a fast flick), so the click itself is skipped
-    if(p&&p.classList.contains("dot")&&MP.s<MAX*.97){e.stopPropagation();const q=M.pins[+p.dataset.i];glide(MP.s*2,q[3],q[4],W/2,H/2)}},true);
+    if(p&&p.classList.contains("dot")&&MP.s<MAX*.97){e.stopPropagation();const q=M.pins[+p.dataset.i];glide(Math.max(MP.s*2,1.7/PPM),q[3],q[4],W/2,H/2)}},true);
   el.addEventListener("wheel",e=>{if(ui(e)&&!e.ctrlKey)return;e.preventDefault();stop();const [x,y]=at(e),d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?200:1);zoomAt(Math.exp(-Math.max(-90,Math.min(90,d))*(e.ctrlKey?.011:.0026)),x,y);go_()},{passive:false});
   el.addEventListener("keydown",e=>{if(e.target!==el)return;const k=e.key,m={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[k];if(m){stop();MP.x+=m[0];MP.y+=m[1];go_()}else if(k==="+"||k==="=")zoomBtn(1.5,W/2,H/2);else if(k==="-")zoomBtn(1/1.5,W/2,H/2);else return;e.preventDefault()});
   el.addEventListener("focusin",e=>{const p=e.target.closest(".mp");el.scrollLeft=el.scrollTop=0;if(!p||!p.matches(":focus-visible"))return;const q=M.pins[+p.dataset.i],x=MP.x+q[3]*M.w*MP.s,y=MP.y+q[4]*M.h*MP.s;if(x<30||y<110||x>W-30||y>H-110)glide(MP.s,q[3],q[4],W/2,H/2)});
