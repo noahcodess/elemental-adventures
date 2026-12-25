@@ -1,5 +1,6 @@
 """Every real place at Elemental Harbor, one design each. Local x runs along the front, the front faces -y."""
 from kit4 import *
+from shapely.geometry import Polygon
 R=random.Random(12)
 def body(b,w,d,h,wall,roof="roof",rim="trim",rows=2,step=3,glass="glass",cx=0,cy=0,z=0,ac=0,front=None,fill=.55):
     p=b.rect(w,d,cx,cy); b.flat(p,z,z+h,wall,roof,rim=rim)
@@ -15,24 +16,52 @@ def parasol(b,x,y,z,c1,c2="white",s=1):
 def planter(b,x,y,w,d,z=0): b.box(w,d,z,z+.8,"white","hedge",cx=x,cy=y)
 # ── the way in
 def gate(b):
-    b.box(50,24,0,2,"paver","paver"); steps(b,30,9,2,6,"paver",y0=-12); steps(b,36,22,2.6,11,"paver",y0=11,sgn=1); [b.box(1.2,22,0,3,"white","neonc",cx=s*18.6,cy=22) for s in (-1,1)]; b.box(.5,20,1.4,3.4,"steel","steel",cx=0,cy=22)
-    for s in (-1,1): [b.box(5,3.4,0,1.4+k*.0,"white","hedge",cx=s*(19.6),cy=-14-k*4) for k in range(2)]; [b.box(4,7,0,1.6,"white","hedge",cx=s*22.4,cy=17+k*9) for k in range(2)]
-    # glass hall
-    p=rrect(34,17,4,-5,0); b.prism(p,2,12,"glassb","roofw"); b.wins(p,2.2,11.8,3,2.3,"glassb","white",.9,.92)
-    for x in range(-21,12,4): 
-        for s in (-1,1): stick(b,(x,s*8.7,2),(x+1.4,s*11.6,13.4),.28,"steel"); 
-    n=22; W=44
-    zf=lambda t:13.2+2.6*math.sin(t*3.1416*2.0+.3)+1.2*math.sin(t*3.1416)
+    b.box(52,24,0,2,"paver","paver"); steps(b,32,9,2,6,"paver",y0=-12); steps(b,38,22,2.6,11,"paver",y0=11,sgn=1)
+    for s in (-1,1): b.box(3.4,8,0,1.5,"white","hedge",cx=s*18.4,cy=-16.4); b.box(1.2,22,0,3,"white","steel",cx=s*19.6,cy=22); b.box(4,20,0,1.6,"white","hedge",cx=s*23,cy=22)
+    b.box(.4,20,1.4,3.4,"steel","steel",cx=0,cy=22)
+    p=rrect(46,18,4,0,0); b.prism(p,2,13,"glassb","roofw"); b.wins(p,2.2,12.8,3,2.3,"glassb","white",.9,.92); [b.box(44,17,2.1+k*3.6,2.3+k*3.6,"steel","steel") for k in (1,2)]
+    for x in range(-22,23,4):
+        for s in (-1,1): stick(b,(x,s*9.2,2),(x+1.4,s*12,14.2),.28,"steel")
+    n=30; W=58; zf=lambda t:14.4+2.4*math.sin(t*3.1416*2.4+.2)+1.4*math.sin(t*3.1416)
     for i in range(n):   # one long rolling roof, like a swell
-        x0,x1=-27+W*i/n,-27+W*(i+1)/n; z0,z1=zf(i/n),zf((i+1)/n)
-        for y0,y1,m in ((-13,-4.4,"steel"),(-4.4,4.4,"glassb" if i%2 else "glasst"),(4.4,13,"steel")): b.face([(x0,y0,z0+.5),(x1,y0,z1+.5),(x1,y1,z1+.5),(x0,y1,z0+.5)],m,True)
-        for y,s in ((-13,1),(13,-1)): q=[(x0,y,z0-.3),(x1,y,z1-.3),(x1,y,z1+.5),(x0,y,z0+.5)]; b.face(q if s>0 else q[::-1],"neonc" if i%1==0 and y<0 else "white")
-    # offices and the rooftop bar on the right
-    q=rrect(16,20,3,16,0); b.prism(q,2,11.4,"glassd","deck"); b.wins(q,2.4,11.2,3,2.2,"glassb","white",.82,.6); b.rim(q,11.4,.4,1.1,"glassb"); b.box(8,1.6,11.4,12.6,"wood","black",cx=17,cy=7.4); b.box(9,3,14.4,14.8,"white","slat",cx=17,cy=7); [stick(b,(17+s*4,6,11.4),(17+s*4,6,14.4),.15,"steel") for s in (-1,1)]
-    for x,y,c in ((12,-6,"teal"),(17,-7,"orange"),(21,-5,"teal"),(12,-.6,"orange"),(20.6,.6,"teal"),(16.4,-1.6,"orange")): parasol(b,x,y,11.4,c)
-    b.box(7,1.2,11.4,12,"white","hedge",cx=10.6,cy=5); sign(b,17,9.6,2.6,"navy",-9.1,cx=-5)
-    # security lanes under a canopy on the parking side
-    for x in (-19,-12,-5,2,9): b.box(3,5,2,4.4,"white","steel",cx=x,cy=10.6)
+        x0,x1=-W/2+W*i/n,-W/2+W*(i+1)/n; z0,z1=zf(i/n),zf((i+1)/n)
+        for y0,y1,m in ((-13,-4.6,"steel"),(-4.6,4.6,"glassb" if i%2 else "glasst"),(4.6,13,"steel")): b.face([(x0,y0,z0+.5),(x1,y0,z1+.5),(x1,y1,z1+.5),(x0,y1,z0+.5)],m,True)
+        for y,s in ((-13,1),(13,-1)): q=[(x0,y,z0-.4),(x1,y,z1-.4),(x1,y,z1+.5),(x0,y,z0+.5)]; b.face(q if s>0 else q[::-1],"white")
+        if i%3==0 and 0<i<n: tube(b,[(x0,-13,z0+.62),(x0,13,z0+.62)],.16,"white",4)
+    hook(b,0,-3,14.6)
+    for x in (-15,-7.5,0,7.5,15): b.box(3.4,4,2,4.4,"white","steel",cx=x,cy=10.6)
+def hook(b,x,y,z,S=1.3,Z=1.72):
+    """the giant harbor hook: a flat sign shaped like a crane hook, navy frame with LED panels inside (off in the daytime)"""
+    from shapely.geometry import Point as P_, LineString as L_
+    from shapely.ops import unary_union as U_
+    from props import block, plate
+    P=[(0,18),(0,16),(.3,14.2),(2.6,12.4),(5.2,10.2),(6.2,7.2),(5,4),(1.9,2.1),(-1.9,2.1),(-5,4),(-6.3,7),(-6.1,10.6)]; Q=[]
+    for i in range(len(P)-1):
+        g=lambda k:P[max(0,min(len(P)-1,k))]
+        for t in (0,.2,.4,.6,.8): Q.append(tuple(.5*(2*g(i)[a]+(g(i+1)[a]-g(i-1)[a])*t+(2*g(i-1)[a]-5*g(i)[a]+4*g(i+1)[a]-g(i+2)[a])*t*t+(3*g(i)[a]-g(i-1)[a]-3*g(i+1)[a]+g(i+2)[a])*t**3) for a in range(2)))
+    Q.append(P[-1]); m=len(Q)
+    def shape(k): 
+        W=[max(.12,(1.35+1.35*max(0,math.sin(3.1416*(i/m-.12)/.9))**1.2)*(1 if i<m*.8 else max(0,1-((i/m-.8)/.2)**1.3))-k) for i in range(m)]; a=U_([U_([P_(u).buffer(r),P_(v).buffer(s)]).convex_hull for u,v,r,s in zip(Q,Q[1:],W,W[1:])]+[P_(0,21.4).buffer(4-k).difference(P_(0,21.4).buffer(1.7+k))]); return Polygon([(px*S,-pz*Z) for px,pz in a.exterior.coords],[[(px*S,-pz*Z) for px,pz in h.coords] for h in a.interiors]).simplify(.05)
+    b.box(13*S,5,z-1.8,z+1.4,"white","steel",cx=x,cy=y); [stick(b,(x+s*5*S,y+3,z),(x+s*1.5*S,y+1.4,z+17*Z),.3*S,"steel") for s in (-1,1)]
+    b.T=move(x,y,z+.6,0,0,90); block(b,shape(0),-1.1,1.1,"navy","navy"); block(b,shape(.62),1.1,1.35,"ledoff","ledoff")
+    for q in range(-9,10): 
+        for r_ in range(0,46):
+            c=P_(q*.95*S,-r_*1.02)
+            if shape_in(shape,c): b.box(.42,.42,1.35,1.42,"ledon",cx=c.x,cy=-c.y)
+    b.T=None
+_SH={}
+def shape_in(f,c):
+    if "s" not in _SH: _SH["s"]=f(.62).buffer(-.35)
+    return _SH["s"].contains(c)
+def glasslink(b,w,d): b.box(w,d,0,8,"glassb","glassb"); b.wins(b.rect(w,d),.3,7.8,2,2.2,"glassb","white",.9,.92); b.rim(b.rect(w,d),8,.5,.5,"white"); [b.box(.3,d,8,8.4,"white",cx=-w/2+i*w/4) for i in range(1,4)]
+def restroom(b):
+    b.flat(b.rect(9,9),0,4.8,"whitet","roofw",rim="tinteal",t=1,h=1); b.box(9.2,.5,3.5,4.7,"tinteal",cy=-4.6)
+    for s,c in ((-1,"navy"),(1,"navy")): b.box(1.9,.3,0,3,"dark",cx=s*2.6,cy=-4.55); b.box(1.3,.3,3.7,4.5,"white",cx=s*2.6,cy=-4.9)
+    b.cyl(1.9,5.8,6.2,"navy","navy",n=20); [b.cyl(.34,6.2,6.35,"white","white",cx=s*.7,cy=.75,n=10) for s in (-1,1)]; [b.box(.62,1.25,6.2,6.35,"white","white",cx=s*.7,cy=-.35) for s in (-1,1)]; b.box(.12,2.4,6.2,6.35,"white","white"); b.ac(-2.8,2.6,4.8,1.6,1.4,.9); b.ac(2.8,2.6,4.8,1.6,1.4,.9)
+def ferry(b):   # the boat terminal roof out on the pier
+    n=14; zf=lambda t:4.6+1.1*math.sin(t*6.283)
+    for i in range(n): x0,x1=-14+28*i/n,-14+28*(i+1)/n; b.face([(x0,-3.4,zf(i/n)),(x1,-3.4,zf((i+1)/n)),(x1,3.4,zf((i+1)/n)),(x0,3.4,zf(i/n))],"steel" if i%4 else "tinteal",True); b.face([(x0,-3.4,zf(i/n)-.4),(x1,-3.4,zf((i+1)/n)-.4),(x1,-3.4,zf((i+1)/n)),(x0,-3.4,zf(i/n))],"white")
+    [b.cyl(.2,0,4.4,"steel",cx=x,cy=y,n=6) for x in (-12,-4,4,12) for y in (-2.6,2.6)]; [b.box(5,.7,.5,.8,"wood","wood",cx=x) for x in (-8,8)]; b.box(2.6,1.6,0,2.4,"white","tinteal")
 # ── Harbor Gate
 def coffee(b):
     body(b,15,14,6.4,"brown","roof2",rows=1,step=2.6,glass="glassw",front="glassd"); b.box(16.6,15.6,6.4,7,"sbux","sbux"); b.box(8,7,7,9.2,"slat","roof2",cx=2,cy=2.4); b.box(5,4,7,7.5,"white","hedge",cx=-4.4,cy=-3); sign(b,7,4.7,1.5,"sbux",-7.3); [parasol(b,x,-9.6,0,"sbux") for x in (-5.6,0,5.6)]; b.ac(4,3,9.2)
@@ -184,20 +213,23 @@ def oyster(b): body(b,18,13,5.6,"whitet","tin",rows=1,step=2.4,glass="glasst",cy
 def chart(b): pass
 # ── the hotel: a slim resort tower with the lines of a ship
 def mariner(b):
-    def plan(L,W,k=1.0,n=26): 
-        r=[]; 
+    """a slim, brand new tower: white ribbons, blue glass, the outline of a bow, no old decking"""
+    def plan(L,W,n=30):
+        r=[]
         for i in range(n+1): t=i/n*2-1; r.append((L*t,W*max(0,1-abs(t)**(2.6 if t<0 else 1.9))**(.62 if t<0 else .95)))
         return [(x,-y) for x,y in r]+[(x,y) for x,y in r[::-1][1:-1]]
-    p=plan(38,12); b.prism(plan(41,16),0,6,"glassd","deck"); b.wins(plan(41,16),.4,5.6,1,2.8,"glassw","white",.8,.8); b.rim(plan(41,16),6,.4,1,"white"); z=6; F=15
+    q=plan(44,17); b.prism(q,0,6.4,"glassb","roofw"); b.wins(q,.3,6.2,1,3,"glassb","white",.9,.92); slab(b,plan(45.4,18.2),6.4,.8,"white","roofw"); z=7.2
+    for x,w in ((-30,9),(-14,12),(4,12),(21,9)): b.box(w,2,z,z+.7,"white","hedge",cx=x,cy=-14.6+abs(x)*.09)
+    F=13
     for i in range(F):
-        s=1+.0016*i*i*.6; q=plan(37*s,11.4+.05*i); b.prism(q,z,z+3.5,"white" if i>1 else "navy","deck"); b.wins(q,z+.5,z+3.2,1,2.5,"glass" if i%4 else "glassw","trim" if i>1 else "gold",.72,.8); slab(b,plan(38.2*s,12.4+.05*i),z+3.3,.35,"steel" if i>1 else "gold"); z+=3.65
-    q=plan(39*1.2,13.6); slab(b,q,z,.8,"white","deck"); b.rim(q,z+.8,.35,1.1,"glassb"); z+=.8
-    # top deck: Compass Rose at the bow, pool-free sun deck, and a funnel-shaped lift tower
-    b.cyl(8,z,z+4.4,"glassb","roofw",cx=21,n=30); b.wins(b.circ(8,22,21),z+.2,z+4.2,1,2,"glasst","white",.86,.86); b.cyl(9.2,z+4.4,z+5,"white","navy",cx=21,n=30); [b.face([(21+rr*math.cos(a-.2),rr*math.sin(a-.2),z+5.06) if False else (21,0,z+5.1),(21+2*math.cos(a-.6),2*math.sin(a-.6),z+5.1),(21+rr*math.cos(a),rr*math.sin(a),z+5.1),(21+2*math.cos(a+.6),2*math.sin(a+.6),z+5.1)],"gold") for i in range(8) for a in [i*.7854] for rr in [7.6 if i%2==0 else 5]]
-    [parasol(b,x,y,z,c) for x,y,c in ((33,-3,"navy"),(33,3,"teal"),(37,0,"navy"),(9,-7,"teal"),(9,7,"navy"),(5,-7,"navy"),(5,7,"teal"))]
-    b.box(21,10,z,z+4,"white","roofw",cx=-14); b.wins(b.rect(21,10,-14),z+.4,z+3.6,1,2.4,"glass","trim",.7,.7)
-    for k,(x,h) in enumerate(((-19,13),(-9,13))):
-        for i in range(6): c=b.circ(3.4,20,x-i*.5,0,2.6); d=b.circ(3.4,20,x-(i+1)*.5,0,2.6); zz=z+4+i*h/6; m="navy" if i==5 else "white" if i==3 else "red"; [b.face([(*c[j],zz),(*c[(j+1)%20],zz),(*d[(j+1)%20],zz+h/6),(*d[j],zz+h/6)],m,True) for j in range(20)]
-        b.face([(*c,z+4+h) for c in b.circ(3.4,20,x-3,0,2.6)],"dark")
-    b.cyl(.3,z,z+17,"white","white",cx=1,n=6); b.box(.3,8,z+11,z+11.4,"white",cx=1); b.box(.3,5,z+14,z+14.4,"white",cx=1); [b.ac(x,0,z,3,3,1.6) for x in (-29,-32)]
-    b.box(17,12,5,6,"white","roofw",cx=50); b.rim(b.rect(17,12,50),6,.5,.5,"gold"); [b.cyl(.5,0,5,"white","white",cx=50+sx*7,cy=sy*4.6,n=8) for sx in (-1,1) for sy in (-1,1)]
+        k=1+.0014*i*i; b.prism(plan(37*k,10.6),z,z+3.3,"glassd","roofw"); b.wins(plan(37*k,10.6),z+.2,z+3.2,1,2.6,"glassb" if (i*7)%5 else "glassw","steel",.86,.86); slab(b,plan(39*k,12.8+.5*math.sin(i*.62)),z+3.1,.75,"white","white"); z+=3.75
+    q=plan(46.6,14.2); slab(b,q,z,.9,"white","paver"); b.rim(q,z+.9,.3,1.2,"glassb"); z+=.9; tube(b,[(x*.995,y*.985,z-1.1) for x,y in plan(47,14.5)]+[(-46.8,0,z-1.1)],.24,"ledoff",5)
+    b.cyl(7.6,z,z+4.6,"glassb","roofw",cx=22,n=36); b.wins(b.circ(7.6,24,22),z+.2,z+4.4,1,2,"glassb","white",.9,.9); b.cyl(9,z+4.6,z+5.2,"white","navy",cx=22,n=36); [b.face([(22,0,z+5.3),(22+2*math.cos(a-.6),2*math.sin(a-.6),z+5.3),(22+rr*math.cos(a),rr*math.sin(a),z+5.3),(22+2*math.cos(a+.6),2*math.sin(a+.6),z+5.3)],"white" if i%2 else "tealg") for i in range(8) for a in [i*.7854] for rr in [7.4 if i%2==0 else 4.8]]
+    for x,y,c in ((34,-2.8,"teal"),(34,2.8,"navy"),(38.5,0,"teal")): parasol(b,x,y,z,c)
+    for x,w in ((6,9),(-34,8)): b.box(w,3,z,z+.9,"white","hedge",cx=x,cy=-7.4 if x>0 else -4.4); b.box(w,3,z,z+.9,"white","hedge",cx=x,cy=7.4 if x>0 else 4.4)
+    b.box(18,9,z,z+3.4,"white","roofw",cx=-17); [b.box(3.1,3.6,z+3.7,z+3.9,"navy","glassd",cx=-23.6+i*3.4,cy=s*2.1) for i in range(5) for s in (-1,1)]
+    # one clean white fin where an old liner would have a funnel
+    out=[(-9,0),(1.6,0),(-1.2,8.6),(-6.6,13)]; [b.face([(x-2,s*1.5*(1-v/20),z+v) for x,v in (out if s<0 else out[::-1])],"white") for s in (-1,1)]
+    for (x0,v0),(x1,v1) in zip(out,out[1:]+out[:1]): b.face([(x0-2,-1.5*(1-v0/20),z+v0),(x0-2,1.5*(1-v0/20),z+v0),(x1-2,1.5*(1-v1/20),z+v1),(x1-2,-1.5*(1-v1/20),z+v1)][::-1],"white")
+    b.face([(-9.6,-1.36,z+4.4),(-1.9,-1.36,z+4.4),(-2.7,-1.2,z+7),(-9.2,-1.2,z+7)],"tealg"); [b.ac(x,0,z,2.6,2.6,1.4) for x in (-38,)]
+    b.box(16,13,5.4,6.2,"white","glassb",cx=53); b.rim(b.rect(16,13,53),6.2,.8,.6,"white"); [b.box(.3,13,6.2,6.6,"white",cx=46+i*3.5) for i in range(5)]; [b.cyl(.4,0,5.4,"steel","steel",cx=53+sx*6.4,cy=sy*5,n=8) for sx in (-1,1) for sy in (-1,1)]

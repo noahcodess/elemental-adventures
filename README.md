@@ -13,6 +13,7 @@ The resort app for Elemental Adventures, a fictional theme park company: live wa
 | `engine.js` | **Elemental Core**: the simulation behind every number (calendar, weather, guests, delays, shows, waits). All tuning numbers are at the top. |
 | `data.js` | Rides, shows and hotels, with descriptions from the Notion lore. |
 | `entertainment.js` | Parades, limited-time events and character meet and greets for Jacksonville. Schedules are worked out in `engine.js` (section 8b). Pictures are `images/ent/<id>.svg`, drawn by `python3 tools/ent_art.py`. |
+| `maps.js` | The Map tab: the picture for each place and where its pins go. Written by `tools/map/pins.py` after a render, so don't edit positions by hand. |
 | `stadium.js` | The ESPN Stadium schedule. Change it with `node tools/stadium.mjs`; the every-3-weeks update follows `tools/STADIUM_ROUTINE.md`. |
 | `signals.js` | Saved real-world crowd numbers and published travel forecasts. The Claude app runs on this copy; the website adds live numbers on top. |
 | `live.js` + `config.js` | Pulls live weather and crowd numbers from Supabase every 5 minutes. |

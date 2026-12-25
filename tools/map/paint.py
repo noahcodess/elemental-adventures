@@ -16,7 +16,7 @@ class Ground:
     def mask(s,g):
         m=np.zeros((s.H,s.W),np.uint8); f=lambda c:((np.array(c)-s.o)*s.k*16).round().astype(np.int32)
         for p in ([g] if g.geom_type=="Polygon" else g.geoms):
-            if p.is_empty: continue
+            if p.is_empty or p.geom_type!="Polygon": continue
             t=np.zeros_like(m); cv2.fillPoly(t,[f(p.exterior.coords)],255,cv2.LINE_AA,4)
             for h in p.interiors: cv2.fillPoly(t,[f(h.coords)],0,cv2.LINE_AA,4)
             m=np.maximum(m,t)

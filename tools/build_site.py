@@ -11,8 +11,8 @@ body = "\n".join(l for l in body.splitlines() if not l.startswith("<link "))
 body = body.replace('<script src="engine.js"></script>', '<script src="engine.js"></script>\n<script src="config.js"></script>\n<script src="live.js"></script>', 1)
 # Cache-busting: every local script gets ?v=<hash of all scripts>, so a phone never pairs a new page with old scripts
 import hashlib
-ver = hashlib.sha1("".join(open(f, encoding="utf-8").read() for f in ["data.js", "beta-dining.js", "entertainment.js", "stadium.js", "signals.js", "engine.js", "config.js", "live.js"]).encode()).hexdigest()[:10]
-body = re.sub(r'<script src="(data|beta-dining|entertainment|stadium|signals|engine|config|live)\.js"></script>', lambda m: f'<script src="{m.group(1)}.js?v={ver}"></script>', body)
+ver = hashlib.sha1("".join(open(f, encoding="utf-8").read() for f in ["data.js", "beta-dining.js", "entertainment.js", "stadium.js", "maps.js", "signals.js", "engine.js", "config.js", "live.js"]).encode()).hexdigest()[:10]
+body = re.sub(r'<script src="(data|beta-dining|entertainment|stadium|maps|signals|engine|config|live)\.js"></script>', lambda m: f'<script src="{m.group(1)}.js?v={ver}"></script>', body)
 page = f"""<!doctype html>
 <html lang="en">
 <head>

@@ -50,6 +50,50 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes spLift{to{transform:translateY(-14px);opacity:0}}
 @keyframes spOut{to{opacity:0;visibility:hidden}}
 
+/* Map */
+#app[data-tab=map]{max-width:none;min-height:0;padding-bottom:0}
+#app[data-tab=map] .bar .row{max-width:calc(760px - 2*max(4.5vw,16px));margin:0 auto}
+@media(max-width:760px){#app[data-tab=map] .bar .row{max-width:none}}
+#app[data-tab=map] #view{padding:0}
+.mapw{position:relative;overflow:hidden;height:calc(100vh - 57px - env(safe-area-inset-top,0px));height:calc(100dvh - 57px - env(safe-area-inset-top,0px));background:#2274c0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;overscroll-behavior:none}
+.mapw.drag{cursor:grabbing}
+.mapw:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.mapl{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;background-size:100% 100%}
+.mapl img{display:block;width:100%;height:100%;max-width:none;opacity:0;transition:opacity .3s;pointer-events:none}
+.mapl img.ok{opacity:1}
+.mapl::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4%;background:linear-gradient(transparent,#2274c0)}
+.mpins{position:absolute;left:0;top:0;will-change:transform}
+.mp{position:absolute;left:0;top:0;width:0;height:0;color:#fff;--mc:#0b63f6}
+.mp i{position:absolute;left:-17px;top:-42px;width:34px;height:34px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--mc);border:2.5px solid #fff;box-shadow:0 3px 8px rgba(4,18,40,.42);display:grid;place-items:center;transition:transform .22s cubic-bezier(.2,.9,.25,1.2),opacity .16s}
+.mp i svg{width:17px;height:17px;transform:rotate(45deg)}
+.mp u{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--mc);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(4,18,40,.45);opacity:0;transform:scale(.3);transition:transform .2s,opacity .16s}
+.mp b{position:absolute;top:3px;left:0;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;line-height:1.2;font-weight:700;color:#0b1a2e;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,0 0 5px #fff,0 1px 2px #fff;opacity:0;transition:opacity .16s;pointer-events:none}
+.mp.lb b{opacity:1}
+.mp.dot i{opacity:0;transform:rotate(-45deg) scale(.2);pointer-events:none}.mp.dot u{opacity:1;transform:none}
+.mp.off{visibility:hidden}
+.mp:not(.dot){z-index:2}
+.mp:focus-visible{outline:none;z-index:5}.mp:focus-visible i,.mp:focus-visible u{outline:3px solid #0b1a2e;outline-offset:2px}
+@media(hover:hover){.mp:hover{z-index:4}.mp:not(.dot):hover i{transform:rotate(-45deg) scale(1.12)}.mp.dot:hover u{transform:scale(1.3)}.mp:hover b{opacity:1}}
+.mtop{position:absolute;left:0;right:0;top:0;padding-top:10px;display:grid;gap:8px;pointer-events:none;z-index:6}
+.mchips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px max(4.5vw,16px) 8px;pointer-events:auto;touch-action:pan-x}
+.mchips::-webkit-scrollbar{display:none}
+@media(min-width:760px){.mchips{justify-content:center}}
+.mchip{flex:none;display:flex;align-items:center;gap:6px;height:38px;padding:0 13px 0 5px;border-radius:999px;background:var(--card);color:var(--ink);font-size:14px;font-weight:650;box-shadow:0 2px 8px rgba(4,18,40,.28)}
+.mchip i{width:28px;height:28px;border-radius:50%;background:var(--mc);color:#fff;display:grid;place-items:center}.mchip i svg{width:15px;height:15px}
+.mchip.on{background:var(--mc);color:#fff}.mchip.on i{background:rgba(255,255,255,.24)}
+.mchip.all{padding:0 15px}
+.mzoom{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(96px + var(--safe-b));display:grid;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 10px rgba(4,18,40,.3);z-index:6}
+.mzoom button{width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}.mzoom button+button{border-top:1px solid var(--line)}
+.mzoom svg{width:20px;height:20px}.mzoom button:active{background:var(--bg2)}
+.mapcard{display:grid;grid-template-columns:84px minmax(0,1fr) 20px;gap:14px;align-items:center;width:100%;margin-top:14px;padding:10px 14px 10px 10px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-align:left}
+.mapcard img{width:84px;height:60px;object-fit:cover;object-position:50% 78%;border-radius:12px}
+.mapcard b{display:block}.mapcard small{color:var(--muted)}
+.spot-ic{width:64px;height:64px;border-radius:20px;background:var(--mc);color:#fff;display:grid;place-items:center}.spot-ic svg{width:32px;height:32px}
+.spot-h{display:grid;grid-template-columns:64px minmax(0,1fr) 38px;gap:16px;align-items:center;padding-top:28px}
+.spot-h h2{margin:0;font-size:24px;line-height:1.15}.spot-h small{color:var(--muted);font-weight:600}
+.spot-h .xbtn{position:static;background:var(--bg2);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.mp i,.mp u,.mp b,.mapl img{transition:none}}
+
 /* Home */
 .hero{position:relative;overflow:hidden;background:var(--deep);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:64px}
 .hero .in{max-width:760px;margin:0 auto;position:relative}
@@ -693,6 +737,7 @@ select{font:600 14px "Instrument Sans",sans-serif;height:38px;border-radius:12px
 #app,#hub{--acc:#0b63f6}
 #app[data-tab=parks],#hub[data-tab=parks]{--acc:#15a05a}
 #app[data-tab=waits],#hub[data-tab=waits]{--acc:#0b63f6}
+#app[data-tab=map],#hub[data-tab=map]{--acc:#0e8f84}
 #app[data-tab=shows],#hub[data-tab=shows]{--acc:#d6336c}
 #app[data-tab=dining],#hub[data-tab=dining]{--acc:#ea6a0c}
 #app[data-tab=harbor]{--acc:#b8860b}
@@ -1109,6 +1154,7 @@ section .sh button{color:var(--sc2,var(--brand))}
 <script src="beta-dining.js"></script>
 <script src="entertainment.js"></script>
 <script src="stadium.js"></script>
+<script src="maps.js"></script>
 <script src="signals.js"></script>
 <script src="engine.js"></script>
 <script>
@@ -1220,6 +1266,7 @@ function ringOff(c){return (144.5*(1-ringLeft(c)/900)).toFixed(1)}
 function ringTxt(c){const l=ringLeft(c);return l>60?Math.ceil(l/60)+"m":l+"s"}
 /* ── Resort screens: a small stack of screens with a floating hub bar ── */
 const SCREENS={
+  map:{t:"Resort Map",sub:"Elemental Harbor"},
   hub:{t:"Jacksonville",sub:"DeLand, Florida"},
   parks:{t:"Theme Parks",sub:()=>RES.parks.find(p=>p.id===S.park).name},
   area:{t:p=>areaName(p),sub:p=>RES.parks.find(x=>x.id===p.park).name},
@@ -1244,10 +1291,11 @@ const SCREENS={
   crowds:{t:"Crowd Calendar"}
 };
 /* One bottom bar everywhere. Buttons never move; a highlight slides to the section you're in. */
-const NAV=["parks","waits","shows","dining"],NAV_LA=["universe","lawaits","lashows","laorbit"],
-  TAB={parks:"parks",area:"parks",waits:"waits",shows:"shows",dining:"dining",universe:"universe",laworld:"universe",lawaits:"lawaits",lashows:"lashows",laorbit:"laorbit"};
+const NAV=["map","waits","shows","dining"],NAV_LA=["universe","lawaits","lashows","laorbit"],
+  TAB={map:"map",waits:"waits",shows:"shows",dining:"dining",universe:"universe",laworld:"universe",lawaits:"lawaits",lashows:"lashows",laorbit:"laorbit"};
 const isLA=()=>S.stack[0]&&S.stack[0].s==="la";
 const NAVI={
+  map:["Map",'<path pathLength="1" d="M3 6.2 9 3.6l6 2.6 6-2.6v14.2l-6 2.6-6-2.6-6 2.6z"/><path pathLength="1" d="M9 3.6v14.2M15 6.2v14.2"/>'],
   parks:["Parks",'<path pathLength="1" d="M2 15.5c2.6 0 3.6-9.5 7-9.5s3.6 7.5 6.5 7.5S19 8 22 8"/><path pathLength="1" d="M5 20v-6M9 20V8M14.5 20v-5.5M19 20V10M2 20h20"/>'],
   waits:["Waits",'<circle pathLength="1" cx="12" cy="13" r="8"/><path class="hand" pathLength="1" d="M12 9v4l3 2"/><path pathLength="1" d="M9 2.5h6"/>'],
   shows:["Entertainment",'<path pathLength="1" d="M2 3h20M3 3.5q3 3.5 6 0q3 3.5 6 0q3 3.5 6 0"/><path pathLength="1" d="M3.5 6V21h4.5c-1.4-2.2-1.9-4.6-1.7-7 1.3-1.8 2.3-4 2.7-6.6"/><path pathLength="1" d="M20.5 6V21H16c1.4-2.2 1.9-4.6 1.7-7-1.3-1.8-2.3-4-2.7-6.6"/>'],
@@ -1326,14 +1374,15 @@ function renderResort(){
   const c=C(),scr=top(),key=JSON.stringify(scr)+(scr.s==="shows"||scr.s==="parks"?S.park:"")+(scr.s==="harbor"?S.hTab+S.hF:""),same=S.lastKey===key;
   if(app.dataset.mode!=="resort"){app.dataset.mode="resort";app.className="";app.innerHTML='<div id="bar"></div><div id="view" class="gut"></div>';S.barKey=S.wxKey=S.lastKey=null}
   updateBar(c);
-  const V={hub:hubView,parks:parksView,area:areaView,waits:waitsView,shows:showsView,dining:diningView,hotels:hotelsView,crowds:crowdView,harbor:harborView,celestial:celestialView,stadium:stadiumView,la:laView,laworld:laWorldView,universe:universeView,lawaits:laWaitsView,lahotels:laHotelsView,lashows:laShowsView,laorbit:laOrbitView,lastellar:stellarView,ladining:ladiningView,lashops:lashopsView,lacrowds:lacrowdsView}[scr.s]||hubView;
+  const V={hub:hubView,map:mapView,parks:parksView,area:areaView,waits:waitsView,shows:showsView,dining:diningView,hotels:hotelsView,crowds:crowdView,harbor:harborView,celestial:celestialView,stadium:stadiumView,la:laView,laworld:laWorldView,universe:universeView,lawaits:laWaitsView,lahotels:laHotelsView,lashows:laShowsView,laorbit:laOrbitView,lastellar:stellarView,ladining:ladiningView,lashops:lashopsView,lacrowds:lacrowdsView}[scr.s]||hubView;
   const view=$("#view"),y=window.scrollY,html=isLA()&&!LAC?'<div class="empty" style="padding-top:40px"><b>Elemental L.A. is still loading.</b><br>Your browser kept part of an older version. <button class="linkrow press" style="margin-top:14px" onclick="location.reload()"><b>Refresh the app</b></button></div>':V(c,scr);
   if(html!==view._h){const xs=same?[...view.querySelectorAll(".rail,.scroller,.wtags")].map(r=>r.scrollLeft):[];view.innerHTML=html;view._h=html;view.querySelectorAll(".rail,.scroller,.wtags").forEach((r,i)=>{if(xs[i])r.scrollLeft=xs[i]})}
+  if(scr.s==="map")mapMount(view);
   view.querySelectorAll(".tscroll").forEach(r=>{const n=r.querySelector(".next,.now");if(n&&!r._s){r.scrollLeft=Math.max(0,n.offsetLeft-r.offsetLeft-8);r._s=1}});
   const wt=view.querySelector(".wtag.on"),wr=wt&&wt.parentNode;if(wr){const x=wt.offsetLeft-wr.offsetLeft;if(x<wr.scrollLeft||x+wt.offsetWidth>wr.scrollLeft+wr.clientWidth-24)wr.scrollTo({left:x-8,behavior:same?"smooth":"auto"})}
   if(!same&&S.navDir){view.className="gut";void view.offsetWidth;view.classList.add(S.navDir==="b"?"in-b":S.navDir==="u"?"in-u":"in-f")}
   else if(same)window.scrollTo(0,y);
-  S.navDir=null;S.lastKey=key;const tb=TAB[scr.s]||(scr.s==="harbor"?"harbor":scr.s==="celestial"?"celestial":scr.s==="stadium"?"stadium":scr.s==="hub"?"home":isLA()?"la":"none");app.dataset.tab=tb;hub.dataset.tab=tb;
+  S.navDir=null;S.lastKey=key;const tb=TAB[scr.s]||(scr.s==="parks"||scr.s==="area"?"parks":scr.s==="harbor"?"harbor":scr.s==="celestial"?"celestial":scr.s==="stadium"?"stadium":scr.s==="hub"?"home":isLA()?"la":"none");app.dataset.tab=tb;hub.dataset.tab=tb;
   renderHub();syncAnims(app);tweenNumbers();if(scr.s==="stadium")tick(true);
 }
 function parkStatus(park,c){const h=hoursFor(park,c.y,c.m,c.d);
@@ -1428,6 +1477,65 @@ function parksView(c){
       return '<span class="a2stats" style="grid-template-columns:repeat('+st.length+',minmax(0,1fr))">'+st.map(v=>'<span><b class="num">'+v[0]+'</b>'+(v[0]===1?v[1]:v[2])+'</span>').join("")+'</span>'})()+'</button>'}).join("")+'</div>';
   D.comingSoon.filter(z=>z.park===park.id).forEach(z=>out+='<div class="soon"><b>'+esc(z.name)+'</b> · opening '+esc(z.when)+'<br>'+esc(z.text)+'</div>');
   return out;
+}
+/* ── Resort map: one picture you can drag and zoom, with a pin on everything. Pins open the same profiles as the rest of the app ── */
+const MAPS=window.EA_MAPS||{},MI=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+const MICO={dine:'<path d="M7 3v7a2.5 2.5 0 0 0 5 0V3M9.5 12.5V21M17.5 3c-2 2-2.8 5-2.8 8.5h2.8V21"/>',shop:'<path d="M4.5 8h15l-1.2 12.5H5.7z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/>',fun:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.7l-5.5 3 1.2-6.1L3.2 9.4l6.1-.8z"/>',hotel:'<path d="M3 5v14M3 15h18v4M21 15v-2.5a3.5 3.5 0 0 0-3.5-3.5H10v6"/><circle cx="6.6" cy="11" r="1.7"/>',
+  bus:'<rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11h16M7.5 17v2.5M16.5 17v2.5M8 14h.01M16 14h.01"/>',car:'<path d="M4 16v-3.5l2-5.5h12l2 5.5V16zM5 16v2.5M19 16v2.5M4.5 12h15"/>',boat:'<path d="M3 14h18l-2.5 5.5h-13zM12 14V4l6 7h-6"/>',park:'<path d="M8.5 20V4.5h4.7a4.6 4.6 0 0 1 0 9.2H8.5"/>',wc:'<circle cx="7.5" cy="4.6" r="1.6"/><circle cx="16.5" cy="4.6" r="1.6"/><path d="M12 3v18M7.5 8.5v11.5M5 9v5h5V9zM16.5 8.5 14 15h5zM16.5 15v5"/>',
+  in:'<path d="M13 4h6v16h-6M4 12h10M10.5 8l4 4-4 4"/>',seat:'<path d="M3 20h18M3 20v-5h6v-5h6V5h6v15"/>',pool:'<path d="M3 18.5c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0M3 14c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0M8 11V5.5a2 2 0 0 1 4 0M16 11V5.5a2 2 0 0 1 4 0"/>',light:'<path d="M9 21 10.5 9h3L15 21zM10 9V5.5h4V9M4 5l3 1.5M20 5l-3 1.5M4 10l3-1M20 10l-3-1"/>',x:'<path d="M12 5v14M5 12h14"/>'};
+const MTYPES=[["all","All","#0e8f84"],["dine","Dining","#e2570c"],["shop","Shops","#0b63f6"],["fun","Attractions","#8b2fc9"],["hotel","Hotels","#0e8f84"],["spot","Getting around","#334a66"],["wc","Restrooms","#0a7ea4"]],mapCol=t=>(MTYPES.find(x=>x[0]===t)||MTYPES[0])[2];
+const mapName=(M,p)=>p[0]==="dine"?(D.dining.find(r=>r.id===p[1])||{}).name:p[0]==="shop"?(D.shops.find(r=>r.id===p[1])||{}).name:p[0]==="hotel"?(D.hotels.find(r=>r.id===p[1])||{}).name:p[1]==="lz"?D.harbor.launchZone.name:p[1]==="hlights"?D.harbor.show.name:M.spots[p[1]][0];
+const mapIcon=(M,p)=>MI(MICO[M.spots[p[1]]?M.spots[p[1]][1]:p[0]]||MICO.fun);
+function mapView(){const M=MAPS.harbor;
+  return '<div class="mapw" id="mapw" tabindex="0" role="application" aria-label="Map of '+esc(M.name)+'. Drag to move, pinch or scroll to zoom."><div class="mapl" style="width:'+M.w+'px;height:'+M.h+'px;background-image:url('+M.small+')"><img src="'+M.img+'" alt="" draggable="false" decoding="async"></div><div class="mpins">'+
+    M.pins.map((p,i)=>{const n=esc(mapName(M,p)||""),at=p[0]==="fun"?'data-act="'+p[1]+'"':p[0]==="wc"?'data-spot="'+p[1]+'"':'data-'+p[0]+'="'+p[1]+'"';return '<button class="mp" data-i="'+i+'" '+at+' aria-label="'+n+'" style="--mc:'+mapCol(p[0])+'"><u></u><i>'+mapIcon(M,p)+'</i><b>'+n+'</b></button>'}).join("")+'</div>'+
+    '<div class="mtop"><div class="mchips">'+MTYPES.map(t=>'<button class="mchip'+(t[0]==="all"?' all on':'')+'" data-mtype="'+t[0]+'" style="--mc:'+t[2]+'">'+(t[0]==="all"?'':'<i>'+MI(MICO[t[0]==="spot"?"bus":t[0]])+'</i>')+t[1]+'</button>').join("")+'</div></div>'+
+    '<div class="mzoom"><button data-mz="1" aria-label="Zoom in">'+MI(MICO.x)+'</button><button data-mz="-1" aria-label="Zoom out">'+MI('<path d="M5 12h14"/>')+'</button></div></div>'}
+function sheetSpot(id){const M=MAPS.harbor,x=M.spots[id],p=M.pins.find(p=>p[1]===id);
+  return '<div class="sb gut" style="--mc:'+mapCol(p[0])+'"><span class="grab" style="background:var(--line2)"></span><div class="spot-h"><span class="spot-ic">'+MI(MICO[x[1]])+'</span><span><small>'+esc(M.name)+'</small><h2>'+esc(x[0])+'</h2></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="desc"><p>'+esc(x[2])+'</p></div></div>'}
+const MP={s:0,x:0,y:0,f:"all"};let mapFilter=()=>{};
+function mapMount(view){
+  const el=view.querySelector("#mapw");if(!el||el._on)return;el._on=1;
+  const M=MAPS.harbor,lay=el.querySelector(".mapl"),pinsEl=el.querySelector(".mpins"),img=lay.querySelector("img"),pins=[...el.querySelectorAll(".mp")],quiet=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cx=document.createElement("canvas").getContext("2d");cx.font='700 12.5px "Instrument Sans",system-ui,sans-serif';const lw=pins.map(p=>cx.measureText(p.querySelector("b").textContent).width+8);
+  if(img.complete&&img.naturalWidth)img.classList.add("ok");else img.onload=()=>img.classList.add("ok");
+  let W=el.clientWidth,H=el.clientHeight,laid=0,raf=0,anim=0;
+  const min=()=>Math.max(W/M.w,H/M.h),MAX=1.5,clampS=s=>Math.max(min(),Math.min(Math.max(MAX,min()),s));
+  const clamp=()=>{MP.s=clampS(MP.s);MP.x=Math.min(0,Math.max(W-M.w*MP.s,MP.x));MP.y=Math.min(0,Math.max(H-84-M.h*MP.s,MP.y))};
+  const centre=(fx,fy)=>{MP.x=W/2-fx*M.w*MP.s;MP.y=H/2-fy*M.h*MP.s};
+  /* Pins: the important ones get a badge first; whatever would overlap waits as a dot until you zoom in. Names show when there's room */
+  function layout(){laid=MP.s;const s=MP.s,put=[],hit=r=>put.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]),P=M.pins.map((p,i)=>({i,p,x:p[3]*M.w*s,y:p[4]*M.h*s,on:MP.f==="all"||MP.f===p[0]})).sort((a,b)=>a.p[2]-b.p[2]||a.i-b.i),full=[];
+    P.forEach(o=>{const e=pins[o.i];e.classList.toggle("off",!o.on);e.style.transform="translate("+o.x.toFixed(1)+"px,"+o.y.toFixed(1)+"px)";if(!o.on)return;const r=[o.x-18,o.y-43,o.x+18,o.y-2];o.dot=hit(r);e.classList.toggle("dot",o.dot);if(!o.dot){put.push(r);full.push(o)}});
+    full.forEach(o=>{const w=lw[o.i]/2,r=[o.x-w,o.y+1,o.x+w,o.y+19],ok=!hit(r);pins[o.i].classList.toggle("lb",ok);if(ok)put.push(r)});P.forEach(o=>{if(o.dot)pins[o.i].classList.remove("lb")})}
+  function draw(){raf=0;clamp();lay.style.transform="translate("+MP.x+"px,"+MP.y+"px) scale("+MP.s+")";pinsEl.style.transform="translate("+MP.x+"px,"+MP.y+"px)";if(laid!==MP.s)layout()}
+  const go_=()=>{if(!raf)raf=requestAnimationFrame(draw)},stop=()=>{if(anim)cancelAnimationFrame(anim);anim=0};
+  const zoomAt=(k,px,py)=>{const s=clampS(MP.s*k),r=s/MP.s;MP.x=px-(px-MP.x)*r;MP.y=py-(py-MP.y)*r;MP.s=s};
+  function glide(s1,fx,fy,px,py){stop();s1=clampS(s1);const s0=MP.s,sx=MP.x+fx*M.w*s0,sy=MP.y+fy*M.h*s0,t0=performance.now(),T=quiet?1:380;const step=t=>{const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);MP.s=s0*Math.pow(s1/s0,e);const ax=sx+(px-sx)*e,ay=sy+(py-sy)*e;MP.x=ax-fx*M.w*MP.s;MP.y=ay-fy*M.h*MP.s;draw();anim=k<1&&el.isConnected?requestAnimationFrame(step):0};anim=requestAnimationFrame(step)}
+  const zoomBtn=(k,px,py)=>glide(MP.s*k,(px-MP.x)/(M.w*MP.s),(py-MP.y)/(M.h*MP.s),px,py);
+  mapFilter=t=>{MP.f=t;el.querySelectorAll(".mchip").forEach(b=>{const on=b.dataset.mtype===t;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);if(on){const r=b.parentNode;r.scrollTo({left:b.offsetLeft-(r.clientWidth-b.offsetWidth)/2,behavior:quiet?"auto":"smooth"})}});layout()};
+  if(!MP.s){MP.s=min()*(W<600?1.12:1);centre(M.start[0],M.start[1])}
+  mapFilter(MP.f);draw();
+  new ResizeObserver(()=>{if(!el.isConnected||!el.clientWidth)return;const fx=(W/2-MP.x)/(M.w*MP.s),fy=(H/2-MP.y)/(M.h*MP.s);W=el.clientWidth;H=el.clientHeight;MP.s=clampS(MP.s);centre(fx,fy);draw()}).observe(el);
+  /* Fingers and mouse */
+  const pt=new Map();let moved=false,glid=false,speed=0,trail=[],lastTap=0,tapAt=null;const at=e=>{const r=el.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},ui=e=>e.target.closest(".mtop,.mzoom");
+  el.addEventListener("pointerdown",e=>{if(ui(e)||e.button>0)return;if(!pt.size)glid=!!anim&&speed>.15;stop();if(!pt.size)moved=false;pt.set(e.pointerId,at(e));if(pt.size>1){moved=true;pt.forEach((_,id)=>{try{el.setPointerCapture(id)}catch(_){}})}trail=[];tapAt=at(e)});
+  el.addEventListener("pointermove",e=>{const o=pt.get(e.pointerId);if(!o)return;const n=at(e);
+    if(pt.size===1){if(!moved){if(Math.hypot(n[0]-o[0],n[1]-o[1])<7)return;moved=true;el.classList.add("drag");try{el.setPointerCapture(e.pointerId)}catch(_){}}MP.x+=n[0]-o[0];MP.y+=n[1]-o[1];trail.push([performance.now(),n[0],n[1]]);if(trail.length>6)trail.shift()}
+    else if(pt.size===2){const q=[...pt].find(x=>x[0]!==e.pointerId)[1],d0=Math.hypot(o[0]-q[0],o[1]-q[1])||1,d1=Math.hypot(n[0]-q[0],n[1]-q[1])||1,m0=[(o[0]+q[0])/2,(o[1]+q[1])/2],m1=[(n[0]+q[0])/2,(n[1]+q[1])/2];MP.x+=m1[0]-m0[0];MP.y+=m1[1]-m0[1];zoomAt(d1/d0,m1[0],m1[1])}
+    pt.set(e.pointerId,n);go_()});
+  const up=e=>{if(!pt.delete(e.pointerId))return;if(pt.size){trail=[];return}el.classList.remove("drag");if(e.type==="pointercancel")return;
+    if(moved){setTimeout(()=>moved=false,60);const a=trail[0],b=trail[trail.length-1],now=performance.now();if(a&&b&&b[0]>a[0]&&now-b[0]<60&&!quiet){let vx=(b[1]-a[1])/(b[0]-a[0]),vy=(b[2]-a[2])/(b[0]-a[0]),t0=now;if(Math.hypot(vx,vy)>.12){const step=t=>{const dt=Math.min(40,Math.max(0,t-t0));t0=t;MP.x+=vx*dt;MP.y+=vy*dt;const X=MP.x,Y=MP.y,k=Math.exp(-dt/300);draw();vx=X===MP.x?vx*k:0;vy=Y===MP.y?vy*k:0;speed=Math.hypot(vx,vy);anim=Math.hypot(vx,vy)>.02&&el.isConnected?requestAnimationFrame(step):0};anim=requestAnimationFrame(step)}}return}
+    const hitPin=e.target.closest(".mp");if(hitPin){if(!glid)hitPin.click();return}const [x,y]=tapAt,now=performance.now();
+    let best=null,bd=22;M.pins.forEach((p,i)=>{if(pins[i].classList.contains("off"))return;const d=Math.hypot(MP.x+p[3]*M.w*MP.s-x,MP.y+p[4]*M.h*MP.s-y);if(d<bd){bd=d;best=pins[i]}});if(best){best.click();return}
+    if(now-lastTap<320){lastTap=0;zoomBtn(2,x,y)}else lastTap=now};
+  el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+  el.addEventListener("click",e=>{const z=e.target.closest("[data-mz]");if(z){zoomBtn(+z.dataset.mz>0?1.7:1/1.7,W/2,H/2);return}
+    const p=e.target.closest(".mp");if(!ui(e)&&(moved||(p&&e.isTrusted&&e.detail>0))){e.stopPropagation();e.preventDefault();return}   // pins open on finger-up (a browser can swallow the click after a fast flick), so the click itself is skipped
+    if(p&&p.classList.contains("dot")&&MP.s<MAX*.97){e.stopPropagation();const q=M.pins[+p.dataset.i];glide(MP.s*2,q[3],q[4],W/2,H/2)}},true);
+  el.addEventListener("wheel",e=>{if(ui(e)&&!e.ctrlKey)return;e.preventDefault();stop();const [x,y]=at(e),d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?200:1);zoomAt(Math.exp(-Math.max(-90,Math.min(90,d))*(e.ctrlKey?.011:.0026)),x,y);go_()},{passive:false});
+  el.addEventListener("keydown",e=>{if(e.target!==el)return;const k=e.key,m={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[k];if(m){stop();MP.x+=m[0];MP.y+=m[1];go_()}else if(k==="+"||k==="=")zoomBtn(1.5,W/2,H/2);else if(k==="-")zoomBtn(1/1.5,W/2,H/2);else return;e.preventDefault()});
+  el.addEventListener("focusin",e=>{const p=e.target.closest(".mp");el.scrollLeft=el.scrollTop=0;if(!p||!p.matches(":focus-visible"))return;const q=M.pins[+p.dataset.i],x=MP.x+q[3]*M.w*MP.s,y=MP.y+q[4]*M.h*MP.s;if(x<30||y<110||x>W-30||y>H-110)glide(MP.s,q[3],q[4],W/2,H/2)});
+  ["gesturestart","gesturechange"].forEach(g=>el.addEventListener(g,e=>e.preventDefault()));
 }
 // The next week of park hours. Most days are the same, so only the unusual ones are marked
 function hoursWeek(park,c){const d0=dayIndex(c),t=h=>h>=24?"midnight":fmtShort(h);let any=false;const rows=Array.from({length:8},(_,i)=>{const o=Core.fromIndex(d0+i),h=hoursFor(park,o.y,o.m,o.d),x=h.closed?"Closed":fmtShort(h.open)+' to '+t(h.close),tag=h.closed?"":h.note==="nye"?"New Year’s Eve":h.open<9?"Opens early, open late":h.note==="late"?"Open late":"";if(tag)any=true;
@@ -1847,7 +1955,7 @@ function launchCard(c){const L=D.harbor.launchZone;if(!L||!Core.popDay)return ""
   return '<button class="lzcard press" data-act="lz"><span class="lz-t"><b style="'+fontCss(L.font)+'">'+esc(L.name)+'</b><small>Indoor adventure park · opened '+esc(L.opened)+'</small>'+(z.open?busyMeter(z.level):'')+'</span><span class="lz-s">'+right+'</span></button>'}
 function sheetHL(c){const H=D.harbor,HS=H.show,times=harborShowTimes(c),hh=Core.harborHours(c);
   return '<div class="banner"><span class="art">'+harborScene()+'</span><span class="grab"></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div>'+
-    '<div class="sb gut"><div class="sland"><span class="dot" style="background:#c9a227"></span>Elemental Harbor · The lagoon</div><div class="stitle"><h2>'+esc(HS.name)+'</h2></div><div class="desc"><p>'+esc(HS.text)+' Each show runs about '+HS.length+' minutes, and you can watch from anywhere along the boardwalk or the docks.</p></div>'+
+    '<div class="sb gut"><div class="sland"><span class="dot" style="background:#c9a227"></span>Elemental Harbor · The lagoon</div><div class="stitle"><h2>'+esc(HS.name)+'</h2></div><div class="desc"><p>'+esc(HS.text)+' Each show runs about '+HS.length+' minutes, and the timber stands around the lagoon are free and first come, first served.</p></div>'+
     '<h3 class="affh">Tonight</h3><div class="stimes">'+times.map(t=>'<span class="'+(t+HS.length/60<c.h?'past':'')+'">'+fmtShort(t)+'</span>').join("")+'</div>'+
     '<div class="tiles">'+tile("Length",HS.length+" min")+tile("Shows","Every 30 minutes after sunset")+'</div></div>'}
 function sheetLZ(c){const L=D.harbor.launchZone,z=lzNow(c);
@@ -1958,6 +2066,7 @@ function harborView(c){
     qt('data-act="hlights"',"lights","harbor",HS.name,nx!=null?(nx<=c.h?'On now · every 30 min':'Next '+fmtShort(nx)+' · every 30 min'):'Every 30 min after sunset',null)+
     (MS?qt('data-dine="mainsail"',"club","bar",MS.name,msd.st==="closed"?'Opens '+fmtShort(MS.open):'Nightclub · until '+fmtShort(msd.close>=24?msd.close-24:msd.close),msd.st==="closed"?null:Core.dineLevel(MS,c)):'')+
     qt('data-hotel="mariner"',"mariner","hotel","The Mariner","The Harbor's own hotel",null)+'</div>';
+  out+='<button class="mapcard press" data-to="map"><img src="'+MAPS.harbor.small+'" alt="" loading="lazy"><span><b>See it on the map</b><small>Every restaurant, shop and restroom</small></span>'+I.next+'</button>';
   out+='<details class="hb-more"><summary><span>About the Harbor</span>'+I.next+'</summary><p>'+esc(H.about)+' '+esc(H.where)+'.</p></details>';
   out+='<div class="rope"></div><div class="seg hb-tabs'+(tab==="shop"?" r":"")+'"><span class="pill"></span><button data-htab="eat" class="'+(tab==="eat"?"on":"")+'">Eat & Drink</button><button data-htab="shop" class="'+(tab==="shop"?"on":"")+'">Shops</button></div>';
   if(tab==="eat"){const list=D.dining.filter(r=>r.park==="harbor"),cats=[["all","All"],["table","Restaurants"],["quick","Quick bites"],["bar","Bars"]];
@@ -2380,7 +2489,7 @@ function banner(x,kind){
 }
 function fillSheet(){
   if(!S.sheet)return;const c=C(),[t,id]=S.sheet,top=sheet.scrollTop;let h="";
-  if(t==="pop")h=sheetPop(c);else if(t==="lz")h=sheetLZ(c);else if(t==="hlights")h=sheetHL(c);else if(t==="ride")h=sheetRide(D.rides.find(r=>r.id===id),c);else if(t==="show")h=sheetShow(D.shows.find(s=>s.id===id),c);else if(t==="meet")h=sheetMeet(D.meets.find(m=>m.id===id),c);else if(t==="ent")h=sheetEnt(D.events.find(e=>e.id===id),c);else if(t==="hotel")h=sheetHotel(D.hotels.find(x=>x.id===id));else if(t==="la-soon")h=sheetLA();else if(t==="dine")h=sheetDine(D.dining.find(x=>x.id===id),c);else if(t==="dist")h=sheetDist(D.districts.find(x=>x.id===id),c);else if(t==="shop")h=sheetShop(D.shops.concat(D.parkShops||[]).find(x=>x.id===id),c);else if(t==="la-ride")h=sheetLARide(laRide(id));else if(t==="la-wx")h=sheetLAWx();else if(t==="la-show")h=sheetLAShow(laShowList().find(x=>x.id===id));else if(t==="la-hotel")h=sheetLAHotel(D.la.hotels.find(x=>x.id===id));else if(t==="la-dine")h=sheetLADine(laDine(id));else if(t==="la-shop")h=sheetLAShop(D.la.shops.find(x=>x.id===id));else if(t==="event")h=sheetEvent(STAD.events.find(x=>x.id===id),c);else if(t==="wx")h=sheetWx(c);else h=sheetDubai();
+  if(t==="pop")h=sheetPop(c);else if(t==="lz")h=sheetLZ(c);else if(t==="hlights")h=sheetHL(c);else if(t==="spot")h=sheetSpot(id);else if(t==="ride")h=sheetRide(D.rides.find(r=>r.id===id),c);else if(t==="show")h=sheetShow(D.shows.find(s=>s.id===id),c);else if(t==="meet")h=sheetMeet(D.meets.find(m=>m.id===id),c);else if(t==="ent")h=sheetEnt(D.events.find(e=>e.id===id),c);else if(t==="hotel")h=sheetHotel(D.hotels.find(x=>x.id===id));else if(t==="la-soon")h=sheetLA();else if(t==="dine")h=sheetDine(D.dining.find(x=>x.id===id),c);else if(t==="dist")h=sheetDist(D.districts.find(x=>x.id===id),c);else if(t==="shop")h=sheetShop(D.shops.concat(D.parkShops||[]).find(x=>x.id===id),c);else if(t==="la-ride")h=sheetLARide(laRide(id));else if(t==="la-wx")h=sheetLAWx();else if(t==="la-show")h=sheetLAShow(laShowList().find(x=>x.id===id));else if(t==="la-hotel")h=sheetLAHotel(D.la.hotels.find(x=>x.id===id));else if(t==="la-dine")h=sheetLADine(laDine(id));else if(t==="la-shop")h=sheetLAShop(D.la.shops.find(x=>x.id===id));else if(t==="event")h=sheetEvent(STAD.events.find(x=>x.id===id),c);else if(t==="wx")h=sheetWx(c);else h=sheetDubai();
   if(h!==sheet._h){const ss=sheet.querySelector(".sscroll"),keep=ss?ss.scrollTop:null;sheet.innerHTML=h;sheet._h=h;syncAnims(sheet);const n2=sheet.querySelector(".sscroll");if(n2){if(keep!=null)n2.scrollTop=keep;else{const r=[...n2.children].find(x=>!x.classList.contains("past"));if(r)n2.scrollTop=r.offsetTop-n2.offsetTop-4}}}sheet.scrollTop=top;tick(true);
 }
 function openSheet(t,id){S.sheet=[t,id];sheet._h=null;fillSheet();sheet.scrollTop=0;requestAnimationFrame(()=>{sheet.classList.add("on");scrim.classList.add("on")});document.body.style.overflow="hidden"}
@@ -2411,7 +2520,7 @@ function tick(only){
 
 /* ── Events ── */
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-meet],[data-ent],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-live],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-latag],[data-lash],[data-ladine],[data-lashop],[data-ladtag],[data-dtag],[data-dplace],[data-to-celestial],[data-to-stadium],[data-ev],[data-std],[data-atab],[data-ljump],[data-oline],[data-to-harbor],[data-htab],[data-hf],[data-shop]");if(!t)return;
+  const t=e.target.closest("[data-go],[data-act],[data-to],[data-back],[data-park-open],[data-area-open],[data-park],[data-area],[data-ride],[data-show],[data-meet],[data-ent],[data-hotel],[data-dine],[data-dist],[data-dkind],[data-fav],[data-cal],[data-day],[data-live],[data-mj],[data-wtag],[data-law],[data-lar],[data-lah],[data-latag],[data-lash],[data-ladine],[data-lashop],[data-ladtag],[data-dtag],[data-dplace],[data-to-celestial],[data-to-stadium],[data-ev],[data-std],[data-atab],[data-ljump],[data-oline],[data-to-harbor],[data-htab],[data-hf],[data-shop],[data-spot],[data-mtype]");if(!t)return;
   const d=t.dataset;
   if(d.back){if(S.sheet)closeSheet();back();return}
   if(d.to==="laweather"){openSheet("la-wx");return}
@@ -2427,6 +2536,8 @@ document.addEventListener("click",e=>{
   if(d.htab){if(d.htab===S.hTab)return;S.hTab=d.htab;S.hF="all";const sg=t.closest(".seg");if(sg){sg.classList.toggle("r",d.htab==="shop");sg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t));setTimeout(render,230)}else render();return}
   if(d.hf){S.hF=d.hf;render();return}
   if(d.shop){openSheet("shop",d.shop);return}
+  if(d.spot){openSheet("spot",d.spot);return}
+  if(d.mtype){mapFilter(d.mtype);return}
   if(d.mj!=null){const el=sheet.querySelector("#mg"+d.mj);if(el)sheet.scrollTo({top:el.getBoundingClientRect().top-sheet.getBoundingClientRect().top+sheet.scrollTop-8,behavior:"smooth"});return}
   if(d.dine){openSheet("dine",d.dine);return}
   if(d.dist){openSheet("dist",d.dist);return}
