@@ -4,9 +4,16 @@ Each piece is modeled in Blender, rendered from above with a slight lean, then g
 `pip install bpy shapely opencv-python OpenEXR`, then in this folder:
 
     K=6 python3 harbor.py 3000 28 final      # width, samples, output name (writes final.exr and final.json)
-    python3 ink.py final.exr final.png       # then save as images/map/harbor.webp (and a 480 px harbor-small.webp)
-    python3 pins.py final.json ../../maps.js # puts every pin on its building in the app
+    K=6 python3 iron.py 2000 28 ifinal       # Ironworks Factory Resort, at the same 6.4655 pixels per meter
+    python3 ink.py final.exr final.png
 
+Put the finished pictures in one folder as `harbor.png`, `harbor.json`, `ironworks.png`, `ironworks.json`, then:
+
+    python3 pins.py <that folder> ../..      # joins the pieces, cuts the tiles in images/map, writes maps.js with every pin
+
+Every piece uses the sketch board's own coordinates, so a new one only needs its left and top edge added to `PIECES` in `pins.py`. Pieces meet in open water and fade over a few meters.
+
+- `iron.py`: Ironworks. `iron_plan.py` is its floor plan (wings, canals, roads, raised ground); `steam.py` has the wings, gears, pipes, elevators and bridges.
 - `harbor.py`: Elemental Harbor and The Mariner. It lists any building that overlaps another one, the water, the stands or a road; neighbors that share a wall show small numbers, which is fine.
 - `props.py`: ship, boats, buses, shelters and other things used in more than one piece.
 - `places.py`: one design for every restaurant, shop and hotel. `lineup.py` renders them all side by side.

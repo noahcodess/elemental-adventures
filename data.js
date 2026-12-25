@@ -528,6 +528,7 @@ hotels: [
     perk: "Direct transportation to Elemental Lands",
     desc: [
       "Ironworks Factory Resort is an industrial-themed moderate hotel inspired by large-scale manufacturing facilities, mechanical engineering, and early industrial architecture. The hotel features exposed steel structures, oversized pipes, smokestacks, moving machinery effects, warm lighting packages, and factory-inspired environmental storytelling throughout the property.",
+      "It's full steampunk, and it isn't one building: long, smooth wings with rounded corners wind around each other like spaghetti, all attached, up and over rocky ground with canals running through it. You drive in under the hotel, the buses have their own lane under a wing, and boats pass right beneath it. With so many levels there are steps, glass elevators and footbridges everywhere.",
       "The resort became especially popular among longtime guests due to its strong environmental atmosphere and direct transportation connectivity to Elemental Lands. Ironworks Factory Resort remains one of the most recognizable original resort hotels still operating at Elemental Jacksonville Resort."
     ] },
   { id: "stonegate", name: "Omni Stonegate Resort", font: "Cormorant SC:700", tier: "Moderate", rooms: "About 750", opened: "Early 2020",
@@ -937,7 +938,7 @@ shops: [
   { id: "itsugar", cap: 260, name: "IT’SUGAR", font: "Chewy", col: "#e91e63", cat: "Beauty & Sweets", desc: "Three floors of candy, giant gummies and sweets." }
 ],
 harbor: {
-  opened: "2025", where: "Just south of Elemental Lands, right outside the parking lot",
+  opened: "2025", where: "Just north of Elemental Lands, across the lagoon from Element Water",
   about: "Elemental Harbor is the resort's CityWalk: a brand new, futuristic take on a classic harbor. You come in through a glass pavilion with a giant LED hook on the roof, and the whole circle opens up in front of you: dock-style stands stepping down to the water, a working lighthouse, and a full-size tall ship in the lagoon that changes colors during the Harbor Lights show. Boats from the other resorts tie up beside the lighthouse, and buses and rideshares stop right outside the entrance. The ship is just for show, so nobody goes on board. It's free to visit, no park ticket needed. Nothing opens before 11 AM. It closes at 1 AM on quieter nights, 2 AM on busy ones and 3 AM on a few huge nights a year, like New Year's Eve and the Fourth of July. When it gets close to its limit of about 12,000 people, security holds new arrivals at the gates. After sunset there's a light show over the lagoon every 30 minutes until midnight.",
   show: { name: "Harbor Lights", length: 12, text: "Fountains, lights and music across the lagoon, every 30 minutes after sunset." },
   // Elemental's own LED trampoline park, added in mid-2026 to give the Harbor more to do and take pressure off the parks
