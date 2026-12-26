@@ -8,10 +8,13 @@ Each piece is modeled in Blender, rendered from above with a slight lean, then g
     python3 strips.py wfinal                 # joins the strips into wfinal.png
     K=6 STRIPS=4 python3 lunar.py 3349 18 lfinal    # Lunar Dunes Resort and the main road (then strips.py)
     K=6 STRIPS=2 python3 eastlot.py 1591 18 efinal  # the big Harbor parking lot (then strips.py)
+    python3 espn_tex.py                      # draws the banners and signs for the Sports Resort into tex/
+    K=6 STRIPS=8 python3 espn.py 5082 18 espnf      # ESPN Stadium and the Sports Resort (then strips.py)
+    PART=meadow K=6 STRIPS=6 python3 espn.py 4539 18 meadf   # the drive out to them (then strips.py)
     python3 ink.py final.exr final.png
     python3 base.py                          # the flat sketch of the whole resort (base.svg). shot.mjs turns it into base.png
 
-Put the finished pictures in one folder as `harbor.png`, `harbor.json`, `west.png`, `lunar.png`, `eastlot.png` and `base.png`, then:
+Put the finished pictures in one folder as `harbor.png`, `harbor.json`, `west.png`, `lunar.png`, `eastlot.png`, `espn.png`, `meadow.png` and `base.png`, then:
 
     python3 pins.py <that folder> ../..      # joins the pieces, blurs the sketch around them, cuts the tiles in images/map, writes maps.js with every pin
 
@@ -24,6 +27,7 @@ Every piece uses the sketch board's own coordinates, so a new one only needs its
 - `kit3.py`, `kit4.py`: walls, roofs, windows, ships, trees, boats. `paint.py`: the ground and water (`paint2.py` is a faster version for new pieces).
 - `BORDER=x0,y0,x1,y1` renders only that part; `ink.py patch.exr out.png full.exr` lays it over the full picture.
 - `lunar.py`: Lunar Dunes. `lunar_plan.py` is its floor plan (run it to see the room count); `dunes.py` has the paired buildings, lobby shells, fan palms and dry garden plants. `common_*.py` are the pieces every new scene shares.
+- `espn.py`: the Sports Resort, ESPN Stadium, their parking and the drive. `espn_plan.py` is the plan (run it for spaces, rooms and drive time; the campus has its own x, add `DX` for the sketch board); `arena.py` has the stadium, hotel tower, sky bridge and globe.
 - `eastlot.py`: the Harbor parking lot.
 - `base.py`: every place in the resort, from the sketch board.
 

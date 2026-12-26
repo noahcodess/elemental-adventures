@@ -1499,11 +1499,11 @@ const MICO={
   light:'<g transform="translate(-1.13 -2.22) scale(1.094)"><path d="M9 21 10.5 9h3L15 21zM10 9V5.5h4V9M4 5l3 1.5M20 5l-3 1.5M4 10l3-1M20 10l-3-1"/></g>',
   x:'<path d="M12 5v14M5 12h14"/>'};
 const MTYPES=[["all","All","#0e8f84"],["dine","Dining","#e2570c"],["shop","Shops","#0b63f6"],["fun","Attractions","#8b2fc9"],["hotel","Hotels","#0e8f84"],["spot","Getting around","#334a66"],["wc","Restrooms","#0a7ea4"]],mapCol=t=>(MTYPES.find(x=>x[0]===t)||MTYPES[0])[2];
-const mapName=(M,p)=>p[0]==="dine"?(D.dining.find(r=>r.id===p[1])||{}).name:p[0]==="shop"?(D.shops.find(r=>r.id===p[1])||{}).name:p[0]==="hotel"?(D.hotels.find(r=>r.id===p[1])||{}).name:p[1]==="lz"?D.harbor.launchZone.name:p[1]==="hlights"?D.harbor.show.name:M.spots[p[1]][0];
+const mapName=(M,p)=>p[0]==="dine"?(D.dining.find(r=>r.id===p[1])||{}).name:p[0]==="shop"?(D.shops.find(r=>r.id===p[1])||{}).name:p[0]==="hotel"?(D.hotels.find(r=>r.id===p[1])||{}).name:p[1]==="stadium"?"ESPN Stadium":p[1]==="lz"?D.harbor.launchZone.name:p[1]==="hlights"?D.harbor.show.name:M.spots[p[1]][0];
 const mapIcon=(M,p)=>MI(MICO[M.spots[p[1]]?M.spots[p[1]][1]:p[0]]||MICO.fun);
 function mapView(){const M=MAPS.resort;
   return '<div class="mapw" id="mapw" tabindex="0" role="application" aria-label="Map of '+esc(M.name)+'. Drag to move, pinch or scroll to zoom."><canvas class="mapc"></canvas><div class="mpins">'+
-    M.pins.map((p,i)=>{const n=esc(mapName(M,p)||""),at=p[0]==="fun"?'data-act="'+p[1]+'"':p[0]==="wc"?'data-spot="'+p[1]+'"':'data-'+p[0]+'="'+p[1]+'"';return '<button class="mp" data-i="'+i+'" '+at+' aria-label="'+n+'" style="--mc:'+mapCol(p[0])+'"><em><i>'+mapIcon(M,p)+'</i></em><b>'+n+'</b></button>'}).join("")+'</div>'+
+    M.pins.map((p,i)=>{const n=esc(mapName(M,p)||""),at=p[1]==="stadium"?'data-to-stadium="1"':p[0]==="fun"?'data-act="'+p[1]+'"':p[0]==="wc"?'data-spot="'+p[1]+'"':'data-'+p[0]+'="'+p[1]+'"';return '<button class="mp" data-i="'+i+'" '+at+' aria-label="'+n+'" style="--mc:'+mapCol(p[0])+'"><em><i>'+mapIcon(M,p)+'</i></em><b>'+n+'</b></button>'}).join("")+'</div>'+
     '<div class="mtop"><div class="mchips">'+MTYPES.map(t=>'<button class="mchip'+(t[0]==="all"?' all on':'')+'" data-mtype="'+t[0]+'" style="--mc:'+t[2]+'">'+(t[0]==="all"?'':'<i>'+MI(MICO[t[0]==="spot"?"bus":t[0]])+'</i>')+t[1]+'</button>').join("")+'</div></div>'+
     '<div class="mzoom"><button data-mz="1" aria-label="Zoom in">'+MI(MICO.x)+'</button><button data-mz="-1" aria-label="Zoom out">'+MI('<path d="M5 12h14"/>')+'</button></div></div>'}
 function sheetSpot(id){const M=MAPS.resort,x=M.spots[id],p=M.pins.find(p=>p[1]===id);
@@ -1548,7 +1548,7 @@ function mapMount(view){
   function glide(s1,fx,fy,px,py){stop();s1=clampS(s1);const s0=MP.s,sx=MP.x+fx*M.w*s0,sy=MP.y+fy*M.h*s0,t0=performance.now(),T=quiet?1:380;const step=t=>{const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);MP.s=s0*Math.pow(s1/s0,e);const ax=sx+(px-sx)*e,ay=sy+(py-sy)*e;MP.x=ax-fx*M.w*MP.s;MP.y=ay-fy*M.h*MP.s;draw();anim=k<1&&el.isConnected?requestAnimationFrame(step):0};anim=requestAnimationFrame(step)}
   const zoomBtn=(k,px,py)=>glide(MP.s*k,(px-MP.x)/(M.w*MP.s),(py-MP.y)/(M.h*MP.s),px,py);
   mapFilter=t=>{MP.f=t;el.querySelectorAll(".mchip").forEach(b=>{const on=b.dataset.mtype===t;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);if(on){const r=b.parentNode;r.scrollTo({left:b.offsetLeft-(r.clientWidth-b.offsetWidth)/2,behavior:quiet?"auto":"smooth"})}});layout()};
-  if(!MP.s){const ph=W<760;MP.s=ph?.283:clampS(W/M.fw);const c=ph?M.start:M.wide;centre(c[0],c[1])}
+  if(!MP.s){const ph=W<760;MP.s=ph?.283:clampS(W/(M.wideW||M.fw));const c=ph?M.start:M.wide;centre(c[0],c[1])}
   mapFilter(MP.f);draw();
   new ResizeObserver(()=>{if(!el.isConnected||!el.clientWidth)return;const fx=(W/2-MP.x)/(M.w*MP.s),fy=(H/2-MP.y)/(M.h*MP.s);W=el.clientWidth;H=el.clientHeight;fit();MP.s=clampS(MP.s);centre(fx,fy);draw()}).observe(el);
   /* Fingers and mouse */

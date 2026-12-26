@@ -3,7 +3,7 @@ from shapely.geometry import Polygon, LineString, Point, box as sbox, MultiPoint
 from shapely.ops import unary_union
 from shapely.prepared import prep
 from kit import *
-X0,Y0,X1,Y1=-760,-820,2600,1960
+X0,Y0,X1,Y1=-1620,-820,2600,1960
 S=Scene(); R=random.Random(11)
 def ext(S,pts,h,wall,top,base=0,zz=0,rows=0,wc="#fff2c4",e=""):
     pg=Polygon(pts); up=[(a,b-h) for a,b in pts]; hull=MultiPoint(pts+up).convex_hull; y=max(b for a,b in pts)
@@ -29,9 +29,9 @@ def sm(p): # polygon for the smoothed outline
 water=unary_union([sm(LAG),sm(RIV1),sm(RIV2),sm(LAKE)])
 # ───────────── roads
 ROADS=[([(-900,-640),(2740,-640)],26),([(444,-640),(444,-500)],11),([(-400,-640),(-400,245),(-385,285),(-345,300),(-10,300),(12,308),(20,330),(20,660),(40,680),(1300,680),(1325,672),(1330,650),(1330,330),(1338,308),(1360,300),(1790,300),(1812,292),(1820,270),(1820,-640)],26),
- ([(1349,300),(1349,32)],11),([(1330,569),(1238,569)],11),([(-600,610),(20,610)],30),([(328,680),(328,1096)],28),
+ ([(1349,300),(1349,32)],11),([(1330,569),(1238,569)],11),([(328,680),(328,1096)],28),
  ([(1560,850),(1560,1000),(1548,1020),(1310,1020),(1295,1035),(1295,1420),(1310,1435),(2070,1435),(2085,1450),(2085,1800)],24),
- ([(-600,1130),(-300,1128),(0,1120),(330,1096),(620,1076),(900,1040),(1160,980),(1400,896),(1640,770),(1900,640),(2160,545),(2440,480)],46)]
+ ([(-1640,1330),(-1300,1322),(-980,1290),(-700,1210),(-480,1150),(-280,1128),(0,1120),(330,1096),(620,1076),(900,1040),(1160,980),(1400,896),(1640,770),(1900,640),(2160,545),(2440,480)],46)]
 rl=[(LineString(p),w) for p,w in ROADS]; roads=unary_union([l.buffer(w/2) for l,w in rl])
 # ───────────── places from the sketch (x, y, w, d)
 B=(-390,-149)
@@ -40,10 +40,10 @@ PL=dict(harbor=(187,-313,270,144),mariner=(187,-469,146,134),iron=(-123,-335,196
 LOTS=[(1104,543,138,51),(488,-323,386,153),(350,-469,80,134),(-28,-458,101,98),(-86,-4,118,236),(52,451,240,210),(350,699,284,241),(40,699,266,241),(1206,104,137,51),(1355,36,86,118),(1712+B[0],1380+B[1],256,180),(1882+B[0],1214+B[1],86,136)]
 # ───────────── ground
 S.ground(RC(X0,Y0,X1-X0,Y1-Y0,"#7ba94e"))
-for _ in range(420): x,y=R.uniform(X0,X1),R.uniform(Y0,Y1); S.ground(EL(x,y,R.uniform(18,60),R.uniform(10,34),R.choice(["#86c464","#74b255","#8dca6a"]),'opacity=".55"'))
+for _ in range(560): x,y=R.uniform(X0,X1),R.uniform(Y0,Y1); S.ground(EL(x,y,R.uniform(18,60),R.uniform(10,34),R.choice(["#86c464","#74b255","#8dca6a"]),'opacity=".55"'))
 lawn=lambda pts,c="#a3d977":S.ground(D(smooth(pts),c))
-lawn([(-590,320),(-430,322),(-150,328),(0,350),(5,480),(0,590),(-300,592),(-590,590)]); lawn([(-590,632),(-300,634),(10,632),(12,700),(-200,730),(-590,716)])
-for k in range(-580,20,30): S.ground(P([(k,592),(k+12,592),(k+4,560),(k-8,560)],"#b4e488",'opacity=".5"'))
+
+
 lawn([(320,-6),(700,-14),(1100,-4),(1108,300),(1100,640),(700,652),(330,644),(326,300)],"#b9dd8a")
 for l,w in rl:
     c=" ".join(f(v) for xy in l.coords for v in xy); d="M"+f(l.coords[0][0])+" "+f(l.coords[0][1])+"L"+" ".join(f(a)+" "+f(b) for a,b in l.coords[1:])
@@ -61,7 +61,7 @@ for l,w in rl: S.ground(L(dr(l,w),"#878d9b",w))
 for l,w in rl:
     if w>40: S.ground(L(dr(l,w),"#a3d977",5)+L(dr(l,w),"#ffd75e",1,'')); [S.ground(L("M"+"L".join(f(a)+" "+f(b) for a,b in l.parallel_offset(o,s).coords),"#ffffff",1.2,'stroke-dasharray="9 9" opacity=".9"')) for o,s in ((12,"left"),(12,"right"))]
     elif w>12: S.ground(L(dr(l,w),"#ffffff",1.1,'stroke-dasharray="8 8" opacity=".9"'))
-S.ground(RC(-596,607.4,600,5.2,"#a3d977",2.6))
+
 for i,(x,y,w,h) in enumerate(LOTS): parking(S,x,y,w,h,i+1,.8,1 if w<200 else .95)
 paved=[]
 def plaza(pts,c="#ead9b4"): S.ground(D(smooth(pts),shade(c,-.12),'transform="translate(0 2)"')+D(smooth(pts),c)); paved.append(Polygon(pts))
@@ -168,30 +168,6 @@ for row,(yy,n) in enumerate(((102,3),(146,3),(190,3),(232,3))):
         box(S,x+12+i*74,y+yy,60,22,20,("#d9693f","#7a6ad0","#3f9fb0","#d9693f")[row],"#f4efe8",(2,9),"flat",wc="#8fb4c8",units=1)
 S.ground(D(smooth([(x+94,y+150),(x+116,y+142),(x+140,y+152),(x+144,y+186),(x+118,y+200),(x+92,y+188)]),"#ffffff",'stroke="#ffffff" stroke-width="4"')+D(smooth([(x+94,y+150),(x+116,y+142),(x+140,y+152),(x+144,y+186),(x+118,y+200),(x+92,y+188)]),"#35bfe0")); cyl(S,x+118,y+174,6,3,"#e9b888","#c78a58",cone=12)
 for a,b2 in ((6,80),(226,84),(4,136),(228,140),(6,184),(228,190),(6,228),(230,232),(84,140),(150,140),(84,206),(152,206),(78,96),(154,98)): use(S,"pm",x+a,y+b2,.8)
-# ───────────── ESPN Stadium and its hotel
-x,y,w,d=PL["stad"]; cx,cy=x+100,y+52
-plaza([(x-24,y-16),(cx,y-34),(x+w+22,y-14),(x+w+28,y+60),(x+w+10,y+d+14),(cx,y+d+22),(x-14,y+d+14),(x-32,y+60)],"#dfe2e8")
-def oval(a,q,yy,c,e=""): return EL(cx,cy+yy,a,q,c,e)
-o=EL(cx+22,cy+12,106,60,"#1d3b3a",'opacity=".2"')+oval(102,60,0,"#3a4356")
-o+="".join(RC(cx+math.cos(t)*102-1.3,cy+math.sin(t)*60-36,2.6,37,"#d9343c") for t in [math.pi*(i+.5)/22 for i in range(22)])+"".join(RC(cx+math.cos(t)*102+1.6,cy+math.sin(t)*60-9-k*9,5,5.6,"#d7f0fa",.6) for t in [math.pi*(i+.5)/22 for i in range(21)] for k in range(3))
-o+=oval(104,61,-37,"#f2f4f7")+oval(97,55.5,-36,"#c8323a")+oval(84,46.5,-32,"#e9ecf1")+oval(80,43.6,-31,"#30405f")+oval(66,34.6,-26,"#e9ecf1")+oval(62,32,-25,"#c8323a")+oval(52,26,-21,"#4fae4a")
-o+="".join(P([(cx-44+i*11,cy-21-20),(cx-38.5+i*11,cy-21-20),(cx-38.5+i*11,cy-21+20),(cx-44+i*11,cy-21+20)],"#5fc058",'opacity=".8"') for i in range(8))+L(f"M{f(cx-44)} {f(cy-41)}h88v40h-88ZM{f(cx)} {f(cy-41)}v40","#ffffff",1)+oval(6,4.4,-21,"none",'stroke="#fff" stroke-width="1"')
-o+=RC(cx-22,cy-108,44,15,"#1b2233",2)+RC(cx-19.5,cy-105.6,39,10,"#4fb6ff",1)+L(f"M{f(cx-16)} {f(cy-93)}v7M{f(cx+16)} {f(cy-93)}v7","#1b2233",2)
-for k in (-1,1): o+=L(f"M{f(cx+k*92)} {f(cy-34)}v-34","#ffffff",3)+RC(cx+k*92-7,cy-74,14,7,"#fff7cf",1.4)
-S.add(cy+60,o)
-x,y,w,d=PL["espn"]; plaza([(x-6,y+16),(x+100,y+4),(x+w+6,y+16),(x+w+4,y+d+8),(x+100,y+d+16),(x-4,y+d+8)],"#dfe2e8")
-q=[(x+14,y+16),(x+w-14,y+16),(x+w-8,y+36)]+[(x+100+92*math.cos(t),y+38+16*math.sin(t)) for t in [math.pi*i/12 for i in range(1,12)]]+[(x+8,y+36)]
-S.add(y+40,P([(a+26,b2+7) for a,b2 in q],"#1d3b3a",'opacity=".2"')); ext(S,q,56,"#e9edf3","#b9c2cf",rows=6,wc="#7fb4d2")
-S.add(y+56,"".join(L("M"+"L".join(f(a)+" "+f(b2-k) for a,b2 in q[2:]),"#e0303a",1.5) for k in (18.5,37.5,55))+"".join(RC(x+a,y+53-c,15,34,k,1.5) for a,c,k in ((38,46,"#2f6fc9"),(94,43.5,"#f0a02f"),(148,46,"#2fa35a")))+RC(x+86,y+42,28,12,"#c8323a",3))
-cyl(S,x+100,y+76,7,2,"#4fb6ff","#ffffff",dome=9); 
-for i,(a,c) in enumerate(((14,"#d9774a"),(60,"#3f7fc9"),(122,"#3f7fc9"),(164,"#d9774a"))): S.ground(RC(x+a,y-20,32,18,c,1)+RC(x+a+1.6,y-18.4,28.8,14.8,"none",0,'stroke="#fff" stroke-width=".9"')+L(f"M{f(x+a+16)} {f(y-18.4)}v14.8","#fff",.9))
-for i in range(19): use(S,"pm",-580+i*31,612,1.15); 
-for i in range(18): use(S,"pm",-566+i*31,588,.9); use(S,"pm",-566+i*31,636,.9)
-for i in range(46):
-    a,b2=R.uniform(-590,0),R.choice([R.uniform(330,352),R.uniform(645,705),R.uniform(440,580)])
-    if not(-560<a<-280 and 410<b2<600) and not(-360<a<-130 and b2<450): use(S,R.choice(["t0","t3","bu","t1"]),a,b2,.9)
-path(f"M-270 440Q-262 520 -290 560",9); path("M-240 446Q-180 520 -60 540T10 560",7); path("M-300 545Q-160 575 0 520",6); fountain(S,-150,500,20,6)
-for i in range(14): a=i/14*6.283; use(S,"bu",-150+math.cos(a)*29,500+math.sin(a)*23,1.1)
 # ───────────── Omni Stonegate
 x,y,w,d=PL["omni"]; plaza([(x-4,y+8),(x+70,y-6),(x+w+4,y+8),(x+w+2,y+d),(x+60,y+d+4),(x-6,y+d-4)],"#e3c9a1")
 box(S,x+8,y+14,122,26,42,"#c9a77c","#d9bd94",(4,15),"flat",wc="#5f93a8",units=3); box(S,x+8,y+40,28,38,26,"#b98f63","#cfae83",(2,3),"flat",wc="#5f93a8"); box(S,x+102,y+40,28,38,26,"#b98f63","#cfae83",(2,3),"flat",wc="#5f93a8")
@@ -298,7 +274,7 @@ for i in range(3):
 # boats
 for a,b2,s,c,fl in ((-20,-88,.62,"#2aa7a0",1),(360,-92,.62,"#e2574c",1),(620,-98,.55,"#ffb03c",-1),(1000,-90,.62,"#2aa7a0",-1),(1300,-96,.55,"#e2574c",1),(132,-330,.5,"#ffb03c",1)): boat(S,a,b2,s,top=c,flip=fl)
 # ───────────── the woods: fill everything that's left
-keep=unary_union([roads.buffer(9),water.buffer(10)]+[sbox(a-7,b2-6,a+c+7,b2+e+12) for a,b2,c,e in LOTS]+[q.buffer(9) for q in paved]+[sbox(-595,322,16,735),sbox(PL["harbor"][0]-10,-322,472,-140),sbox(-600,-600,-600,-600)])
+keep=unary_union([roads.buffer(9),water.buffer(10)]+[sbox(a-7,b2-6,a+c+7,b2+e+12) for a,b2,c,e in LOTS]+[q.buffer(9) for q in paved]+[sbox(PL["harbor"][0]-10,-322,472,-140),sbox(-600,-600,-600,-600)])
 kp=prep(keep); n=0; yy=Y0-10
 lots_front=[(a,b2,c,e) for a,b2,c,e in LOTS]
 while yy<Y1+26:
@@ -318,4 +294,4 @@ def title():
 font=base64.b64encode(open("node_modules/@fontsource/fredoka/files/fredoka-latin-600-normal.woff2","rb").read()).decode()
 def svg(vb,w,labels): 
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{" ".join(map(str,vb))}" width="{w}" height="{round(w*vb[3]/vb[2])}" style="display:block"><style>@font-face{{font-family:Fr;src:url(data:font/woff2;base64,{font})}}text{{font-family:Fr;font-weight:600}}</style><defs>{DEFS}</defs>{S.out()}{"".join(label(*l) for l in LABELS)+title() if labels else ""}</svg>'
-open("base.svg","w").write(svg((X0,Y0,X1-X0,Y1-Y0),2688,False)); print(len(S.out())//1000,"kB")
+open("base.svg","w").write(svg((X0,Y0,X1-X0,Y1-Y0),3376,False)); print(len(S.out())//1000,"kB")

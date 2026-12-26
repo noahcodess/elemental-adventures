@@ -545,11 +545,11 @@ hotels: [
       "It sits right across the river from Element Water and Element Fire: guests cross a footbridge and they're at the back entrance of both, though they have to walk through them to reach Element Earth. That's why most of its rope droppers hit Element Water first.",
       "It's a smaller, more grounded take on the celestial style Elemental later used at Omni's Celestia Grand in L.A., and Elemental has kept its gardens looking brand new since the day it opened."
     ] },
-  { id: "mariner", occAdj: -.03, name: "The Mariner", font: "Cinzel:700", tier: "Moderate", rooms: "About 1,200", opened: "Mid 2025",
+  { id: "mariner", occAdj: -.03, name: "The Mariner", font: "Cinzel:700", tier: "Moderate", rooms: "About 800", opened: "Mid 2025",
     perk: "Right on Elemental Harbor",
     desc: [
       "The Mariner is the Harbor's hotel: a tall, slim, modern tower of white balconies and blue glass with the curved lines of a ship, right next to the Harbor's entrance. It isn't a real ship, but brass railings, porthole windows and a lobby styled after a ship's grand atrium carry the theme all the way up to the rooms. Behind it there's a big lagoon pool with a swim-up bar, two water slides, a splash pad, hot tubs, cabanas, fire pits and a basketball court.",
-      "Opened alongside the Harbor in 2025, it has about 1,200 rooms, the Compass Rose Rooftop lounge on its top deck and the best views of the Harbor Lights fountain show. It's the go-to hotel for adults and night owls who want the Harbor's restaurants and late-night parties a short walk from bed."
+      "Opened alongside the Harbor in 2025, it has about 800 rooms, the Compass Rose Rooftop lounge on its top deck and the best views of the Harbor Lights fountain show. It's the go-to hotel for adults and night owls who want the Harbor's restaurants and late-night parties a short walk from bed."
     ] },
   { id: "lunar", occAdj: .03, name: "Lunar Dunes Resort", font: "Exo 2:700", tier: "Value", rooms: "About 3,500", opened: "Late 2023",
     perk: "Water taxis to the rear entrances of Element Water and Element Fire",
@@ -568,7 +568,8 @@ hotels: [
     perk: "Next to ESPN Stadium",
     desc: [
       "Elemental ESPN Sports Resort is a large value-category resort developed through a partnership with ESPN. Guest rooms and public areas feature themes, memorabilia, artwork, and displays inspired by athletes from a variety of professional sports, along with interactive recreation spaces and sports-themed dining venues.",
-      "Right next door is ESPN Stadium, a futuristic 50,000-seat venue connected to the hotel by a glass sky bridge. There’s something on most weekends: big games, monster trucks, parades, concerts, tournaments, and Field Day, Elemental’s own league. Hotel guests get 30% off event tickets."
+      "The front of the resort is one long row of things to play: basketball, tennis, pickleball, sand volleyball, batting cages, mini golf, a softball diamond and a skate park. Behind the hotel there’s a pool shaped like a football inside a running track.",
+      "Right next door is ESPN Stadium, a futuristic 50,000-seat venue connected to the hotel by a glass sky bridge. Its traffic has its own road and its own parking on the far side, so hotel guests never sit in it. There’s something on most weekends: big games, monster trucks, parades, concerts, tournaments, and Field Day, Elemental’s own league. Hotel guests get 30% off event tickets."
     ] }
 ],
 
@@ -941,7 +942,7 @@ shops: [
 ],
 harbor: {
   opened: "2025", where: "Just north of Elemental Lands, across the lagoon from Element Water",
-  about: "Elemental Harbor is the resort's CityWalk: a brand new, futuristic take on a classic harbor. You come in through a glass pavilion with a giant LED hook on the roof, and the whole circle opens up in front of you: dock-style stands stepping down to the water, a working lighthouse, and a full-size tall ship in the lagoon that changes colors during the Harbor Lights show. Boats from the other resorts tie up beside the lighthouse, and buses and rideshares stop right outside the entrance. The ship is just for show, so nobody goes on board. It's free to visit, no park ticket needed. Nothing opens before 11 AM. It closes at 1 AM on quieter nights, 2 AM on busy ones and 3 AM on a few huge nights a year, like New Year's Eve and the Fourth of July. When it gets close to its limit of about 12,000 people, security holds new arrivals at the gates. After sunset there's a light show over the lagoon every 30 minutes until midnight.",
+  about: "Elemental Harbor is the resort's CityWalk: a brand new, futuristic take on a classic harbor. You come in through a glass pavilion with a ship's anchor on the roof, and the whole circle opens up in front of you: dock-style stands stepping down to the water, a working lighthouse, and a full-size tall ship in the lagoon that changes colors during the Harbor Lights show. Boats from the other resorts tie up beside the lighthouse, and buses and rideshares stop right outside the entrance. The ship is just for show, so nobody goes on board. It's free to visit, no park ticket needed. Nothing opens before 11 AM. It closes at 1 AM on quieter nights, 2 AM on busy ones and 3 AM on a few huge nights a year, like New Year's Eve and the Fourth of July. When it gets close to its limit of about 12,000 people, security holds new arrivals at the gates. After sunset there's a light show over the lagoon every 30 minutes until midnight.",
   show: { name: "Harbor Lights", length: 12, text: "Fountains, lights and music across the lagoon, every 30 minutes after sunset." },
   // Elemental's own LED trampoline park, added in mid-2026 to give the Harbor more to do and take pressure off the parks
   // Elemental's own giant indoor adventure park, added in mid-2026 to give the Harbor more to do and take pressure off the parks

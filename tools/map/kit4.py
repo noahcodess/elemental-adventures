@@ -53,7 +53,7 @@ def rrect(w,d,r,cx=0,cy=0,n=5): return [(cx+sx*(w/2-r)+r*math.cos(a),cy+sy*(d/2-
 def steps(b,w,d,z,n,mat,cx=0,y0=0,sgn=-1):
     for i in range(n): b.box(w,d/n,0,z*(n-i)/n,mat,mat,cx=cx,cy=y0+sgn*(i+.5)*d/n)
 def more():
-    M("hookc","#e8622c",.4,.08,.4,.1,spec=.6); M("ledon","#e9fdff",.3,.03,.4,0,spec=.8); M("ledoff","#54bccb",.25,.06,.5,0,spec=.8); M("seat","#2b8f9c",.6,.1); M("seat2","#f1f2ee",.6,.06); M("seat3","#274b7a",.6,.1); M("stand","#d9d6cc",.9,.12,.3,.3)
+    M("anchor","#1f2329",.38,.12,.6,.3,spec=.7); M("anchorl","#343b45",.34,.14,.6,.3,spec=.8); M("hookc","#e8622c",.4,.08,.4,.1,spec=.6); M("ledon","#e9fdff",.3,.03,.4,0,spec=.8); M("ledoff","#54bccb",.25,.06,.5,0,spec=.8); M("seat","#2b8f9c",.6,.1); M("seat2","#f1f2ee",.6,.06); M("seat3","#274b7a",.6,.1); M("stand","#d9d6cc",.9,.12,.3,.3)
     for n,c in (("sprayc","#a8f1ff"),("sprayp","#ffb3e2"),("sprayy","#ffe58a"),("sprayv","#cdb4ff"),("sprayg","#b4f7c4"),("sprayw","#f2fdff")): M(n,c,.45,.03)
     M("steel","#e9edef",.45,.05,spec=.5); M("glassb","#8fd3e6",.06,.18,.12,0,spec=1); M("glassd","#24455c",.08,.25,.15,0,spec=1); M("neonc","#45e6f5",.4,0,1,0,emit=1.4); M("neonp","#b56bff",.4,0,1,0,emit=1.2); M("neono","#ff8d3a",.4,0,1,0,emit=1.3); M("ember","#ff6a1f",.5,.2,1,0,emit=2)
     M("paver","#cfd0ca",.9,.12,.3,.3); M("concrete","#b9b8b1",.95,.18,.25,.5); M("timber","#8a5a38",.85,.22,.9,.4,"row",.8); M("slat","#b88150",.8,.18,.9,.4,"seam",1.1); M("slate","#56616b",.85,.2,.5,.6,"seam",.7); M("tin","#8fa7ab",.55,.2,.4,.5,"seam",.55,spec=.5); M("tinred","#b0392f",.6,.18,.4,.5,"seam",.55); M("tinteal","#23a3a0",.6,.14,.4,.5,"seam",.55); M("rust","#96503a",.9,.34,.35,.5)

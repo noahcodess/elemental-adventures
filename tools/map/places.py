@@ -30,29 +30,17 @@ def gate(b):
         if i%3==0 and 0<i<n: tube(b,[(x0,-13,z0+.62),(x0,13,z0+.62)],.16,"white",4)
     hook(b,0,-3,14.6)
     for x in (-15,-7.5,0,7.5,15): b.box(3.4,4,2,4.4,"white","steel",cx=x,cy=10.6)
-def hook(b,x,y,z,S=1.3,Z=1.72):
-    """the giant harbor hook: a flat sign shaped like a crane hook, navy frame with LED panels inside (off in the daytime)"""
+def hook(b,x,y,z,H=20.5,up=1.42):
+    """the ship's anchor on the roof: ring, curved stock, shank, two arms with flukes. Black iron with a thin line of lights. H is how tall it looks on the map; up stretches it so it is not squashed by the slant"""
     from shapely.geometry import Point as P_, LineString as L_
     from shapely.ops import unary_union as U_
-    from props import block, plate
-    P=[(0,18),(0,16),(.3,14.2),(2.6,12.4),(5.2,10.2),(6.2,7.2),(5,4),(1.9,2.1),(-1.9,2.1),(-5,4),(-6.3,7),(-6.1,10.6)]; Q=[]
-    for i in range(len(P)-1):
-        g=lambda k:P[max(0,min(len(P)-1,k))]
-        for t in (0,.2,.4,.6,.8): Q.append(tuple(.5*(2*g(i)[a]+(g(i+1)[a]-g(i-1)[a])*t+(2*g(i-1)[a]-5*g(i)[a]+4*g(i+1)[a]-g(i+2)[a])*t*t+(3*g(i)[a]-g(i-1)[a]-3*g(i+1)[a]+g(i+2)[a])*t**3) for a in range(2)))
-    Q.append(P[-1]); m=len(Q)
-    def shape(k): 
-        W=[max(.12,(1.35+1.35*max(0,math.sin(3.1416*(i/m-.12)/.9))**1.2)*(1 if i<m*.8 else max(0,1-((i/m-.8)/.2)**1.3))-k) for i in range(m)]; a=U_([U_([P_(u).buffer(r),P_(v).buffer(s)]).convex_hull for u,v,r,s in zip(Q,Q[1:],W,W[1:])]+[P_(0,21.4).buffer(4-k).difference(P_(0,21.4).buffer(1.7+k))]); return Polygon([(px*S,-pz*Z) for px,pz in a.exterior.coords],[[(px*S,-pz*Z) for px,pz in h.coords] for h in a.interiors]).simplify(.05)
-    b.box(13*S,5,z-1.8,z+1.4,"white","steel",cx=x,cy=y); [stick(b,(x+s*5*S,y+3,z),(x+s*1.5*S,y+1.4,z+17*Z),.3*S,"steel") for s in (-1,1)]
-    b.T=move(x,y,z+.6,0,0,90); block(b,shape(0),-1.1,1.1,"navy","navy"); block(b,shape(.62),1.1,1.35,"ledoff","ledoff")
-    for q in range(-9,10): 
-        for r_ in range(0,46):
-            c=P_(q*.95*S,-r_*1.02)
-            if shape_in(shape,c): b.box(.42,.42,1.35,1.42,"ledon",cx=c.x,cy=-c.y)
-    b.T=None
-_SH={}
-def shape_in(f,c):
-    if "s" not in _SH: _SH["s"]=f(.62).buffer(-.35)
-    return _SH["s"].contains(c)
+    from props import block
+    fl=[(322,498),(346,575),(372,630),(412,672),(396,696),(330,690),(285,684),(256,716),(208,722),(200,704),(236,644),(258,566)]; mir=lambda q:[(1171-a,c) for a,c in q]
+    body=[(276,706),(312,784),(394,856),(520,918),(585.5,997),(651,918),(777,856),(859,784),(895,706),(842,694),(786,764),(706,782),(660,752),(636,712),(630,180),(541,180),(535,712),(511,752),(465,782),(385,764),(329,694)]
+    A=U_([Polygon(fl).buffer(8),Polygon(mir(fl)).buffer(8),Polygon(body),L_([(400,246),(480,274),(585.5,292),(691,274),(771,246)]).buffer(34),P_(585.5,104).buffer(86)]).buffer(-7).buffer(14).buffer(-7).difference(P_(585.5,104).buffer(46)); f=H/975
+    def shape(k): g=A.buffer(-k); g=max(g.geoms,key=lambda q:q.area) if hasattr(g,"geoms") else g; return Polygon([((a-585.5)*f,(c-997)*f*up) for a,c in g.exterior.coords],[[((a-585.5)*f,(c-997)*f*up) for a,c in h.coords] for h in g.interiors]).simplify(.03)
+    b.box(8,4,z-1.8,z+1.1,"white","steel",cx=x,cy=y); [stick(b,(x+s*5.4,y+2.6,z),(x+s*.9,y+1.2,z+15*up),.22,"steel") for s in (-1,1)]
+    b.T=move(x,y,z+.5,0,0,90); block(b,shape(0),-.9,.9,"anchor","anchor"); block(b,shape(9),.9,1.25,"ledoff","ledoff"); block(b,shape(14),1.0,1.55,"anchor","anchor"); block(b,shape(30),1.5,1.95,"anchorl","anchorl"); b.T=None
 def glasslink(b,w,d): b.box(w,d,0,8,"glassb","glassb"); b.wins(b.rect(w,d),.3,7.8,2,2.2,"glassb","white",.9,.92); b.rim(b.rect(w,d),8,.5,.5,"white"); [b.box(.3,d,8,8.4,"white",cx=-w/2+i*w/4) for i in range(1,4)]
 def restroom(b):
     b.flat(b.rect(9,9),0,4.8,"whitet","roofw",rim="tinteal",t=1,h=1); b.box(9.2,.5,3.5,4.7,"tinteal",cy=-4.6)
