@@ -8,16 +8,6 @@ def place(key,old,new,z=0,s=1,yaw=0,**kw):   # build one of the monuments, then 
     M4=Matrix.Translation((new[0],-new[1],z))@Matrix.Rotation(math.radians(yaw),4,"Z")@Matrix.Scale(s,4)@Matrix.Translation((-old[0],old[1],0))
     for o in set(bpy.data.objects)-n0: o.matrix_basis=M4@o.matrix_basis
 exec(BK["globe"])
-SV=(MOON,PAD,FLYER,LOCO,BULB,HELIX,SCOPE)
-place("moon",(686,615),MOON[:2],11.2,11/15,MOON=(686,615,15))
-place("rocket",(661,601),SV[1],10.0,.92,PAD=(661,601))
-place("flyer",(759.5,616),SV[2],12.4,1.2,0,FLYER=(759.5,616))
-place("loco",(800.5,631.4),(733.6,622.5),9.7,1.12,LOCO=(800.5,631.4))
-place("bulb",(759.5,600),SV[4],11.4,1.0,BULB=(759.5,600))
-for hx in SV[5]: place("helix",(711.5,596.5),hx,5.6,.72,HELIX=(711.5,596.5))
-place("scope",(712.6,617),(818,676.6),10.6,.86,SCOPE=(712.6,617))
-MOON,PAD,FLYER,LOCO,BULB,HELIX,SCOPE=SV
-exec(BK["store"]); solid.append(STORE.buffer(1.5))
 solid.append(Point(GLOBE[:2]).buffer(11))
 # ── helpers: one family of world's fair buildings, cream stone below, green iron and glass on top
 def archwin(b,x,yf,w,z0,zs,lit,frame="parw",bars="green9"):
@@ -35,37 +25,77 @@ def canopy_(b,x0,x1,yb,yf,z,m="green9",n=None):   # iron and glass porch roof
     with Fine(b): [b.box(.12,abs(yb-yf),z+.25,z+.4,m,m,cx=x0+(x1-x0)*k/(2*n),cy=(yb+yf)/2) for k in range(2*n+1)]
     [ (b.cyl(.15,0,z,m,cx=x0+.3+(x1-x0-.6)*k/n,cy=yf+.25,n=7),b.cyl(.3,0,.5,m,cx=x0+.3+(x1-x0-.6)*k/n,cy=yf+.25,n=8,r1=.18)) for k in range(n+1)]; b.box(x1-x0,.2,z-.35,z+.35,m,"gold2",cx=(x0+x1)/2,cy=yf+.1)
 def pavil(b,x,y,w,d,z,m="copg"): b.box(w,d,z,z+1.6,"parw","parw",cx=x,cy=y); b.wins(b.rect(w,d,x,y),z+.2,z+1.5,1,1.3,"winlit",None,.6,.8); b.hip(w,d,z+1.6,w*.32,m,cx=x,cy=y,o=.6,flat=.2); b.cyl(.09,z+1.6+w*.3,z+3.4+w*.3,"gold2",cx=x,cy=y,n=5); ball(b,x,y,z+3.5+w*.3,.26,.26,.26,"gold2",6,4)
-# ── Bright Idea Café, with the giant light bulb on its corner tower
-b,w,d=fair(CAFE,9.4,5,"parF",(2,),4.6,"deckw",("aw4","aw1")); [b.box(3.4,3.4,9.4,9.9,"woodd","grs",cx=x,cy=y) for x,y in ((9.5,8.5),(9.5,-6))]
-b.box(8.6,8.6,9.4,11.0,"par2","marbled",cx=BULB[0]-677,cy=620-BULB[1]); corn(b,b.rect(8.6,8.6,BULB[0]-677,620-BULB[1]),10.6,.7,.5,"parw"); b.box(22,.5,9.4,12.0,"parw","parw",cy=-d/2+.1); b.done("cafe"); letter("BRIGHT IDEA CAFÉ",677,-632.6-.35,9.75,1.75,0,"brown",d=.25)
+# ── the ring: every shop and café on the plaza is one long building that curves around it, copper green roofs over cream stone
+M("mosb","#1f6f86",.4,.1,.5,.1,spec=.6); M("mosg","#d8a63c",.35,.1,.5,.1,metal=.5,spec=.7)
 UBC=[umbrella("aw4","aw1"),umbrella("sgrn","aw1"),umbrella("aw0","aw1")]
-for x,y in ((681,619),(686,619),(681,624.5),(686,624.5),(675.4,625)): put(UBC[0],x,y,1.0,x,9.45)
-# ── Starbucks, in the same family: green iron, glass front, and the first airplane flying off the roof
-b,w,d=fair(COFFEE,9.6,5,"par2",(1,2,3),4.9,"whroof"); canopy_(b,-w/2+.6,w/2-.6,-d/2,-d/2-3.0,4.6); b.box(16.4,.5,9.6,12.4,"parw","parw",cy=-d/2+.1); vault(b,w-7,9,9.9,3.6,"glassv","glassv2",cx=0,cy=-1,axis="x",n=14,over=.2,ribs="green9",every=2); b.box(4,4,9.6,12.4,"marbled","marble",cx=0,cy=5.4) if False else None; [b.ac(x,9.4,9.6,2.4,1.6) for x in (-9,9)] if hasattr(b,"ac") else None; b.done("coffee"); letter("STARBUCKS",704,-632.6-.35,10.0,1.85,0,"sgrn",d=.25)
-# ── All Elements gets a glass porch for the crowds
-b=B(779,632.6); canopy_(b,-16,16,0,-3.4,4.8) if False else None
-# ── the two long wings: guest services and restrooms under the Moon, lockers and first aid under the Moon rocket
-for q,s in ((FLW,1),(FLE,-1)):
-    b,w,d=fair(q,9.0,4,"par0",(1,2),4.4,"whroof",("sgrn","aw1")); xi=s*w/2
-    for k in range(9): y=-d/2+3+k*(d-6)/8; b.cyl(.18,0,4.6,"green9",cx=xi+s*3.2,cy=y,n=7)
-    b.box(3.6,d-3,4.6,4.9,"green9","glassv2",cx=xi+s*1.7); [b.box(3.6,.14,4.9,5.05,"green9","green9",cx=xi+s*1.7,cy=-d/2+2+k*(d-4)/20) for k in range(21)]
-    for sy in (-1,1): b.box(w-2.2,8.4,9.0,9.8,"parw","copg",cy=sy*(d/2-5.4)); b.hip(w-2.2,8.4,9.8,2.7,"copg",cy=sy*(d/2-5.4),o=.5,flat=.3); pavil(b,0,sy*(d/2-5.4),3.2,3.2,11.8,"copg2") if not (s<0 and sy<0) else None
-    if s>0: b.cyl(12.0,9.0,11.0,"snav","snav",cy=0,n=56); ring(b,0,0,10.0,12.1,.2,"gold2",n=56,m=5); [ball(b,12.05*math.cos(a),12.05*math.sin(a),9.7+.5*(i%2),.16,.16,.16,"bulbs",5,4) for i,a in enumerate(np.arange(0,6.28,.18))]
-    else: b.box(13.4,13.4,9.0,10.0,"concrete","asph",cy=-4)
-    b.done("wing")
-# ── a balloon, the first way anyone ever flew
-x,y=653,641.5; b=B(x,y); cz=22; rb=5.2; prof=[(.9,-6.4),(1.9,-4.9),(3.6,-2.8),(4.9,-.6),(5.2,1.2),(4.7,3.0),(3.4,4.5),(1.6,5.4),(.05,5.7)]
-for (r0,z0),(r1,z1_) in zip(prof,prof[1:]):
-    for i in range(24): a0,a1=6.28318*i/24,6.28318*(i+1)/24; b.face([(r0*math.cos(a0),r0*math.sin(a0),cz+z0),(r0*math.cos(a1),r0*math.sin(a1),cz+z0),(r1*math.cos(a1),r1*math.sin(a1),cz+z1_),(r1*math.cos(a0),r1*math.sin(a0),cz+z1_)],"sgld" if -0.7<z0<1.3 and i%2==0 else ("snav" if i%4<2 else "ocean"),True)
-[ring(b,0,0,cz+z,r,.12,"gold2",n=30,m=4) for r,z in ((4.95,-.6),(4.75,3.0),(1.9,-4.9))]; b.cyl(1.0,cz-9.4,cz-8.2,"wood","woodd",n=14,r1=1.25); [stick(b,(1.1*math.cos(a),1.1*math.sin(a),cz-8.3),(1.5*math.cos(a),1.5*math.sin(a),cz-5.4),.05,"rope",4) for a in np.arange(0,6.2,.785)]; stick(b,(0,0,11),(0,0,cz-9.4),.07,"rope",4); b.done("balloon")
-# ── the iron bridge over the way in, with the steam locomotive crossing it
-bx,by=BRG; b=B(bx,by); L=34.5; b.box(L,6.4,8.9,9.7,"green9","coal"); [b.box(L,.35,8.3,10.1,"green9","copg2",cy=s*3.3) for s in (-1,1)]
+def ringside(s):   # s=-1 is the café side, s=1 the All Elements side
+    half=sbox(600,600,735,740) if s<0 else sbox(735,600,870,740); ex=RIN.exterior; q=LineString(ex.coords).intersection(half.difference(sbox(672.6,680,797.4,740)).difference(WAY)); from shapely.ops import linemerge
+    q=linemerge(q) if q.geom_type!="LineString" else q; q=max(getattr(q,"geoms",[q]),key=lambda z:z.length); c=list(q.coords); c=c if abs(c[0][0]-735)<abs(c[-1][0]-735) else c[::-1]; F=LineString(c); L=F.length; n=int(L/1.5); H=9.2
+    P,N,D=[],[],[]
+    for k in range(n+1):
+        t=L*k/n; p,a_,b_=F.interpolate(t),F.interpolate(max(0,t-.5)),F.interpolate(min(L,t+.5)); tx,ty=b_.x-a_.x,b_.y-a_.y; l=math.hypot(tx,ty); nx_,ny_=(-ty/l,tx/l); 
+        if RIN.contains(Point(p.x+nx_*2,p.y+ny_*2)): nx_,ny_=-nx_,-ny_          # outward, away from the plaza
+        ray=LineString([(p.x,p.y),(p.x+nx_*40,p.y+ny_*40)]).intersection(ROUT.exterior); r_=min([math.hypot(g_.x-p.x,g_.y-p.y) for g_ in getattr(ray,"geoms",[ray]) if g_.geom_type=="Point"] or [18]); P.append((p.x,p.y)); N.append((nx_,ny_)); D.append(min(r_,23.5))
+    a0=math.atan2(N[-1][1],N[-1][0]); a1=math.pi/2; m_=9     # the curve closes against the side of the gate hall
+    for i in range(1,m_+1):
+        a=a0+(a1-a0)*i/m_; ray=LineString([P[n],(P[n][0]+math.cos(a)*40,P[n][1]+math.sin(a)*40)]).intersection(ROUT.exterior); P.append(P[n]); N.append((math.cos(a),math.sin(a))); D.append(min(math.hypot(q_.x-P[n][0],q_.y-P[n][1]) for q_ in getattr(ray,"geoms",[ray])))
+    n0_=n; n+=m_
+    A=lambda k,f,z,o=0:(P[k][0]+N[k][0]*(D[k]*f+o),-(P[k][1]+N[k][1]*(D[k]*f+o)),z); b=B(); up=s<0
+    def strip(fa,fb,m,sm=False):   # one band that follows the whole curve
+        for k in range(n):
+            f=[fa(k),fa(k+1),fb(k+1),fb(k)]; b.face(f if up else f[::-1],m,sm)
+    strip(lambda k:A(k,0,0),lambda k:A(k,0,H),"par2"); strip(lambda k:A(k,1,H),lambda k:A(k,1,0),"par0"); strip(lambda k:A(k,0,0,-.35),lambda k:A(k,0,.9,-.35),"marbled")
+    for z0,z1,o in ((5.6,6.0,-.3),(H-.5,H-.05,-.45),(H-.05,H+.45,-.9)): strip(lambda k:A(k,0,z0,o),lambda k:A(k,0,z1,o),"parw"); strip(lambda k:A(k,0,z1,o),lambda k:A(k,0,z1,.3),"parw"); strip(lambda k:A(k,1,z1,-o),lambda k:A(k,1,z0,-o),"parw"); strip(lambda k:A(k,1,z1,-.3),lambda k:A(k,1,z1,-o),"parw")
+    strip(lambda k:A(k,0,H+.4,-.5),lambda k:A(k,0,H+3.4,2.7),"copg"); strip(lambda k:A(k,0,H+3.4,2.7),lambda k:A(k,0,H+3.75,3.0),"mosg"); strip(lambda k:A(k,0,H+3.75,3.0),lambda k:A(k,0,H+3.75,3.5),"mosg"); strip(lambda k:A(k,0,H+3.2,3.5),lambda k:A(k,1,H+3.2,-2.9),"whroof"); strip(lambda k:A(k,1,H+3.4,-2.6),lambda k:A(k,1,H+.4,.5),"copg"); strip(lambda k:A(k,1,H+3.6,-2.9),lambda k:A(k,1,H+3.4,-2.6),"copg2")
+    # the glass gallery that runs along the top of the roof
+    gw=3.1; ga=[(-gw*math.cos(t),H+4.2+2.5*math.sin(t)) for t in np.linspace(0,math.pi,11)]; ka,kb=5,n0_-4
+    for (u0,z0),(u1,z1) in zip(ga,ga[1:]):
+        for k in range(ka,kb): f=[A(k,.52,z0,u0),A(k+1,.52,z0,u0),A(k+1,.52,z1,u1),A(k,.52,z1,u1)]; b.face(f if up else f[::-1],"glassv" if z0<H+6 else "glassv2",True)
+    for u in (-gw-.1,gw+.1): [b.face([A(k,.52,H+3.2,u),A(k+1,.52,H+3.2,u),A(k+1,.52,H+4.3,u),A(k,.52,H+4.3,u)][::(1 if (u<0)==up else -1)],"green9") for k in range(ka,kb)]
+    for k in (ka,kb): b.face([A(k,.52,z,u) for u,z in ga],"glassv"); b.face([A(k,.52,z,u) for u,z in ga][::-1],"glassv")
+    for k in (0,n): pr=[A(k,0,0),A(k,0,H+.4,-.5),A(k,0,H+3.4,2.7),A(k,1,H+3.4,-2.6),A(k,1,H+.4,.5),A(k,1,0)]; b.face(pr,"par2"); b.face(pr[::-1],"par2")
+    for o0,o1 in ((4.3,5.5),): strip(lambda k:A(k,0,H+3.2,o0),lambda k:A(k,0,H+4.0,o0),"parw"); strip(lambda k:A(k,0,H+4.0,o0),lambda k:A(k,0,H+4.0,o1),"hedge"); strip(lambda k:A(k,0,H+4.0,o1),lambda k:A(k,0,H+3.2,o1),"parw"); strip(lambda k:A(k,1,H+3.2,-o1-.2),lambda k:A(k,1,H+4.0,-o1-.2),"parw"); strip(lambda k:A(k,1,H+4.0,-o1-.2),lambda k:A(k,1,H+4.0,-o0),"hedge"); strip(lambda k:A(k,1,H+4.0,-o0),lambda k:A(k,1,H+3.2,-o0),"parw")
+    b.done("ring"); b=B(); b.fine=True
+    [tube(b,[A(k,.52,z+.08,u*1.02) for u,z in ga],.14,"green9",5,False) for k in range(ka,kb+1,2)]; [tube(b,[A(k,.52,z+.06,u*1.02) for k in range(ka,kb+1)],.09,"green9",4,False) for u,z in ga[2:-2:2]]
+    [stick(b,A(k,0,H+.5,-.45),A(k,0,H+3.45,2.65),.08,"copg2",4) for k in range(0,n+1)]; [stick(b,A(k,1,H+.5,.45),A(k,1,H+3.45,-2.55),.08,"copg2",4) for k in range(0,n+1)]
+    b.done("ringribs")
+    # front bays: arched windows, stone piers, awnings and a green iron porch
+    b=B(); nb=round(L/4.5); zones=[(0,.27,None,"sgrn"),(.27,.70,("aw4","aw1"),"brown"),(.70,1,("sgrn","aw1"),"snav")] if s<0 else [(0,.72,None,"snav"),(.72,1,("aw3","aw1"),"snav")]
+    for j in range(nb):
+        t=L*(j+.5)/nb; k=min(n0_,int(round(t/L*n0_))); p=F.interpolate(t); nx_,ny_=N[min(k,n0_)]; yaw=math.degrees(math.atan2(-ny_,nx_))-90   # local +y points into the building
+        b.T=move(p.x,-p.y,0,yaw); zn=next(z for z in zones if z[0]<=(j+.5)/nb<z[1]+.001); dr=j%2==1; w=2.9; archwin(b,0,-.12,w,.2 if dr else 1.4,4.0,"winlit" if (dr or j%3==0) else "glassd"); b.box(2.0,.1,6.6,8.2,"winlit" if j%3==1 else "glassd","parw",cy=-.12); b.box(2.5,.12,6.35,6.6,"parw","parw",cy=-.14)
+        [b.box(.55,.5,0,H-.5,"parw","parw",cx=u,cy=-.25) for u in (-2.2,2.2)]; b.cyl(.5,6.1,6.1,"mosg") if False else None
+        if zn[2]: b.awning((-1.9,-.3),(1.9,-.3),5.5,2.1,.9,*zn[2])
+        else: b.box(4.6,3.0,4.7,4.9,"green9","glassv2",cy=-1.7); b.box(4.6,.22,4.3,5.0,"green9","gold2",cy=-3.15); [b.box(.12,3.0,4.9,5.05,"green9","green9",cx=u,cy=-1.7) for u in (-1.5,0,1.5)]
+        b.cyl(.15,0,4.5,"green9",cx=-2.25,cy=-3.1,n=7) if not zn[2] else None; b.T=None
+    b.done("bays")
+    return F,N,A,n0_
+def rotunda(x,y,r,h,big=False):   # a round copper-domed tower where two parts of the ring meet
+    b=B(x,y); b.cyl(r,0,h,"par2","whroof",n=36); b.cyl(r+.4,0,1,"marbled","marbled",n=36); [b.cyl(r+o,z,z+q,"parw","parw",n=36) for o,z,q in ((.35,5.6,.45),(.5,h-1,.45),(.95,h-.55,.75))]; m=round(r*2.3)
+    for i in range(m):
+        a=6.28318*(i+.5)/m; T=move(r*math.cos(a),r*math.sin(a),0,math.degrees(a)+90); b.T=T; win(b,0,0,1.5,1.35,3.0,"winlit" if i%3 else "glassd","parw",1,False); win(b,0,0,6.8,1.25,h-9.0,"winlit" if i%2 else "glassd","parw",0,False); b.T=move((r+.2)*math.cos(a+3.14159/m),(r+.2)*math.sin(a+3.14159/m),0,math.degrees(a)+90+180/m); b.box(.55,.45,1,h-1,"parw","parw"); b.T=None
+    b.cyl(r*.94,h+.2,h+1.7,"mosb","mosb",n=36); ring(b,0,0,h+1.7,r*.95,.2,"gold2",n=36,m=5); dr=r*.9
+    for j in range(9):
+        for i in range(32):
+            a0,a1=6.28318*i/32,6.28318*(i+1)/32; e0,e1=j/9*1.45,(j+1)/9*1.45; g_=lambda e,a:(dr*math.cos(e)**.9*math.cos(a),dr*math.cos(e)**.9*math.sin(a),h+1.7+dr*.98*math.sin(e)); b.face([g_(e0,a0),g_(e0,a1),g_(e1,a1),g_(e1,a0)],"copg" if (i//2)%2 else "copg2",True)
+    for i in range(16): a=6.28318*i/16; tube(b,[(dr*1.01*math.cos(e)**.9*math.cos(a),dr*1.01*math.cos(e)**.9*math.sin(a),h+1.75+dr*.98*math.sin(e)) for e in np.linspace(0,1.45,9)],.11,"gold2",4,False)
+    z=h+1.7+dr*.97; q=r*.26; b.cyl(q*1.25,z-.3,z+.3,"parw","parw",n=16); b.cyl(q,z+.3,z+2.2,"winlit","parw",n=12); b.cyl(q*1.2,z+2.2,z+2.6,"parw","parw",n=16); b.dome(q*1.05,z+2.6,q*.95,"copg2",n=16,k=4); b.cyl(.1,z+2.6+q*.9,z+5+q,"gold2",n=5); ball(b,0,0,z+4.2+q*.9,.42,.42,.42,"gold2",8,6); b.done("rotunda"); solid.append(Point(x,y).buffer(r+.8))
+SG=[]
 for s in (-1,1):
-    arc=[(-L/2+1+(L-2)*t,s*3.3,3.6+5.0*math.sin(math.pi*t)**.8) for t in np.linspace(0,1,25)]; tube(b,arc,.32,"green9",7); [stick(b,p,(p[0],p[1],8.4),.12,"green9",5) for p in arc[1:-1:2]]; [ball(b,p[0],s*3.5,8.0,.16,.16,.16,"bulbs",5,4) for p in arc]
-    with Fine(b): [stick(b,(-L/2+k*L/22,s*3.3,10.1),(-L/2+k*L/22,s*3.3,11.0),.06,"green9",4) for k in range(23)]; stick(b,(-L/2,s*3.3,11.0),(L/2,s*3.3,11.0),.09,"green9",4)
-    b.box(3.0,7.6,0,8.9,"par2","marbled",cx=s*(L/2-1.0)); corn(b,b.rect(3.0,7.6,s*(L/2-1.0),0),8.3,.6,.45,"parw")
-b.done("bridge"); solid+=[sbox(bx-L/2-.6,by-4,bx-L/2+2.6,by+4),sbox(bx+L/2-2.6,by-4,bx+L/2+.6,by+4)]; OVER=sbox(bx-L/2,by-9.5,bx+L/2,by+3.6)
-for hx,hy in HELIX: b=B(hx,hy); b.box(3.6,3.6,0,.8,"marbled","marbled"); b.box(2.8,2.8,.8,5.0,"par2","marble"); corn(b,b.rect(2.8,2.8),4.6,.6,.5,"parw"); b.done("pillar"); solid.append(Point(hx,hy).buffer(2.6))
+    F,N,A,n=ringside(s); rq=RINGB.intersection(sbox(600,600,735,740) if s<0 else sbox(735,600,870,740)); solid.append(rq.buffer(1.0)); L=F.length
+    for t,r,h in ((3.2,6.6,14.0),(L*.72,5.2,12.6),(L-3.4,6.4,13.4)): k=min(n,int(t/L*n)); p=F.interpolate(t); rotunda(p.x+N[k][0]*(r*.62),p.y+N[k][1]*(r*.62),r,h)
+    def sign(tx_,t,h_,m_,wd):   # a name board that stands on the edge of the roof and turns with the curve
+        k=min(n,int(t/L*n)); p=F.interpolate(t); yaw=math.degrees(math.atan2(-N[k][1],N[k][0]))-90; b=B(); b.T=move(p.x,-p.y,0,yaw); b.box(wd,.45,9.6,12.5,"parw","parw",cy=-.2); b.box(wd+.4,.55,12.4,12.75,"gold2","gold2",cy=-.2); b.box(wd*.4,.45,12.7,13.5,"parw","parw",cy=-.2); b.T=None; b.done("board"); letter(tx_,p.x-N[k][0]*.5,-(p.y-N[k][1]*.5),10.15,h_,math.radians(yaw),m_,d=.25)
+    if s<0: sign("STARBUCKS",L*.165,1.75,"sgrn",16); sign("BRIGHT IDEA CAFÉ",L*.375,1.6,"brown",19)
+    else: sign("ALL ELEMENTS",L*.22,1.9,"sgrn",20)
+# an open iron arch over the way to the fountain, with a gold sun in the middle
+b=B(735,624.5); 
+for y in (-1.4,1.4):
+    for rr,rz,q_ in ((14.6,9.4,.34),(13.4,8.0,.22)): tube(b,[(-rr*math.cos(t),y,2.6+rz*math.sin(t)) for t in np.linspace(0,math.pi,33)],q_,"green9",7)
+    for t in np.linspace(.12,3.02,25): stick(b,(-14.6*math.cos(t),y,2.6+9.4*math.sin(t)),(-13.4*math.cos(t),y,2.6+8.0*math.sin(t)),.12,"green9",5)
+    [ball(b,-14.1*math.cos(t),y*1.25,2.6+8.7*math.sin(t),.2,.2,.2,"bulbs",6,4) for t in np.linspace(.2,2.94,19)]; [(b.box(1.5,1.5,0,2.8,"par2","marble",cx=q*14.1,cy=y)) for q in (-1,1)]
+[stick(b,(-14.6*math.cos(t),-1.4,2.6+9.4*math.sin(t)),(-14.6*math.cos(t),1.4,2.6+9.4*math.sin(t)),.14,"green9",5) for t in np.linspace(.1,3.04,17)]
+b.T=move(0,-1.7,12.2,0,0,90); b.cyl(1.7,-.15,.3,"gold2","gold2",n=28); b.cyl(1.2,.3,.42,"bulbs","bulbs",n=24); [b.prism([(1.7*math.cos(a-.12),1.7*math.sin(a-.12)),(2.9*math.cos(a),2.9*math.sin(a)),(1.7*math.cos(a+.12),1.7*math.sin(a+.12))],-.05,.2,"gold2","gold2") for a in np.arange(0,6.28,.3927)]; b.T=None; b.done("arch"); solid+=[sbox(719.6,622,722.2,627),sbox(747.8,622,750.4,627)]
 # ── the gate hall: one long green roof over the ticket gates
 hx0,hy0,hx1,hy1=HALL.bounds; w,d=hx1-hx0,hy1-hy0; hx,hy=(hx0+hx1)/2,(hy0+hy1)/2; b=B(hx,hy); ZE=6.8
 for x in np.linspace(-w/2+1.2,w/2-1.2,19):

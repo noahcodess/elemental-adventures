@@ -16,13 +16,16 @@ def train(l,t0,n=3):   # one tram: three sections with bellows between them
         if i: x,y,a=along_(l,t0+i*9.0-4.5); b.T=move(x,-y,0,a); b.box(.9,2.2,.4,2.75,"sblk","sblk"); b.T=None
     b.done("tram"); TRAINS.append((t0-5,t0+(n-1)*9.0+5))
 TRAINS=[]; at=lambda x,y:TRL.project(Point(x,y)); tm,tl=at(641,597.4),at(664,217.7)
-train(TRL,tm-9,3); train(TRL,tl-9,3); train(TRL,at(862,600),3)
+train(TRL,tm-9,3); train(TRL,tl-9,3); train(TRL,at(862,600),3); train(TRL,at(388.6,330),3); train(TRL,at(1080,560),3)
 def shelter_(x,y,L,name,yn):   # iron and glass platform roof, with a name board; the platform is south of the track
     b=B(x,y); n=int(L/5.5)
     for k in range(n+1): u=-L/2+1+(L-2)*k/n; b.cyl(.26,.0,.7,"marble",cx=u,cy=-.4,n=8,r1=.18); b.cyl(.13,.7,3.9,"green9",cx=u,cy=-.4,n=7); [stick(b,(u,-.4,3.0),(u,-.4+s*1.6,3.85),.07,"green9",5) for s in (-1,1)]
     b.hip(L,4.6,3.9,1.2,"copg",cy=-.2,o=.3,flat=.34); [b.box(L*.86,.12,3.75,3.95,"gold2","gold2",cy=s*2.4) for s in (-1,1)]; [bench(b,-L/2+4+k*7.5,-1.2) for k in range(int((L-6)/7.5)+1)]
     b.box(L*.34,.3,4.7,6.3,"tgrnd","tgrnd",cy=-1.6); b.box(L*.35,.36,6.2,6.4,"gold2","gold2",cy=-1.6); b.done("station"); letter(name,x,-y-1.8,4.95,.86,0,"bulbs",d=.12); solid.append(sbox(x-L/2,y-1.5,x+L/2,y+2.6))
-shelter_(641,602.8,32,"MAIN ENTRANCE",0); shelter_(664.5,223.6,34,"LIBERTY SQUARE",0)
+shelter_(641,602.8,32,"MAIN ENTRANCE",0); shelter_(664.5,223.6,34,"LIBERTY SQUARE",0); shelter_(495,645.8,34,"TUNDRA FOREST",0)
+b=B(1075.2,378); 
+for u in np.linspace(-13,13,6): b.cyl(.26,0,.7,"marble",cx=.4,cy=u,n=8,r1=.18); b.cyl(.13,.7,3.9,"green9",cx=.4,cy=u,n=7)
+b.hip(4.6,30,3.9,1.2,"copg",o=.3,flat=.34); [b.box(.12,26,3.75,3.95,"gold2","gold2",cx=s*2.4) for s in (-1,1)]; b.box(9.6,.3,4.4,6.0,"tgrnd","tgrnd",cy=-15.2); b.box(9.9,.36,5.9,6.1,"gold2","gold2",cy=-15.2); b.done("station"); letter("WONDER GARDENS",1075.2,-378-15.45,4.7,.8,0,"bulbs",d=.12); solid.append(sbox(1072,362,1078.5,395))
 def gate_(x,y,yaw,arm=7.0,down=False):   # a striped arm on a post with two red lights
     b.T=move(x,-y,0,yaw); b.box(.7,.7,0,1.2,"sblk","sblk"); b.cyl(.12,1.2,3.6,"sigw",n=7); b.box(1.5,.14,2.9,3.3,"sblk","sblk"); [ball(b,k*.5,-.12,3.1,.2,.12,.2,"sigr",7,5) for k in (-1,1)]; T1=b.T; b.T=T1@move(0,.25,1.15,0,-4 if down else -58); n=8
     for k in range(n): b.box(arm/n,.16,-.13,.13,"sigr" if k%2 else "sigw","sigr" if k%2 else "sigw",cx=.4+arm/n*(k+.5))

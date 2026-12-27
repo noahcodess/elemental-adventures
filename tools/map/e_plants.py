@@ -7,23 +7,32 @@ def topi():
 def cypress(s):
     b=B(); QQ=random.Random(s); b.cyl(.2,0,.6,"bark",n=5); [b.cyl(1.05*(1-k/9)**.7*QQ.uniform(.92,1.08),.5+k*1.0,1.75+k*1.0,"hedge","leaf0",n=9,r1=.9*(1-(k+.6)/9.4)**.7) for k in range(8)]; return b.done("cy",True)
 BH=boxhedge(); TP=topi(); CY=[cypress(i) for i in range(3)]
-FIR=[fir(i) for i in range(7)]; MAP=[retint(t,'map') for t in TR[:4]]; PLN=[retint(t,'pln') for t in TR[:4]]; MAG=[retint(t,'mag') for t in TR[:3]]; ELM=[retint(t,'elm') for t in TR[:5]]; JAC=[retint(t,'jac') for t in TR[:3]]; BOU=[retint(s,'bou') for s in SHR]; LAV=[shrub(90+k,("lav","lav","leaf0")) for k in range(2)]; HYD=[shrub(94+k,("fl5","chb3","leaf0")) for k in range(2)]
+FIR=[fir(i) for i in range(7)]; MAP=[retint(t,'map') for t in TR[:4]]; PLN=[retint(t,'pln') for t in TR[:4]]; MAG=[retint(t,'mag') for t in TR[:3]]; ELM=[retint(t,'elm') for t in TR[:5]]; JAC=[retint(t,'jac') for t in TR[:3]]; ELD=[retint(t,"eld") for t in TR[:4]]; ELG=[retint(t,"elg") for t in TR[:5]]; BOU=[retint(s,'bou') for s in SHR]; LAV=[shrub(90+k,("lav","lav","leaf0")) for k in range(2)]; HYD=[shrub(94+k,("fl5","chb3","leaf0")) for k in range(2)]
 # what grows where: every land gets its own trees
 _wp=sorted([(p[1],p[0]) for p in WW.coords if p[1]>229]); _ep=sorted([(p[1],p[0]) for p in EW.coords if p[1]>229])
 rim_=lambda y:math.sqrt(max(0,79**2-(min(y,590)-512)**2))
 WX=lambda y:float(np.interp(y,[p[0] for p in _wp],[p[1] for p in _wp])) if y<474 else 735-rim_(y)
 EX=lambda y:float(np.interp(y,[p[0] for p in _ep],[p[1] for p in _ep])) if y<474 else 735+rim_(y)
+TRIN_=prep(PC(TRL.coords).buffer(9))
 def zone(x,y):
-    if y>586: return "front"
-    if y<206: return "north" if x<612 else ("dc" if x<858 else "fiesta")
-    if x<WX(y)-2: return "europe" if 252<y<446 else ("north" if y<=252 else "taiga")
+    if y>586 and not (x<612 and TRIN_.contains(Point(x,y))): return "front"
+    if y>586: return "taiga"
+    if y<206: return "north" if x<612 else ("dc" if x<858 else "south")
+    if x<WX(y)-2:
+        if y<=250 or (y<262 and x<480): return "north"
+        if x<470 and y<452: return "elder"
+        if y>398 and y<466 and x<580: return "elder"
+        return "europe" if y<446 else "taiga"
     if x<700 and y<306: return "north"
-    if x>EX(y)+2: return "fiesta" if y<300 else ("garden" if y<470 else "south")
+    if x>EX(y)+2: return ("fiesta" if y<322 else ("wonder" if y<468 else ("meadow" if x<1076 else "south"))) if x>EX(y)+13 else ("fiesta" if y<300 else ("garden" if y<470 else "south"))
     if x>770 and y<306: return "fiesta"
     return "dc"
-KINDS={"front":(TR*2+ELM,PM,.62),"dc":(ELM*3+TR+DK,CH*3+MAG,.60),"europe":(PLN*3+TR,PLN+ELM,.7),"north":(FIR,MAP,.68),"taiga":(FIR,FIR,.9),"fiesta":(TR*2+JAC,PM,.62),"garden":(TR*2+ELM,JAC+CH+MAG,.6),"south":(TR*2+DK,PM,.76)}
-SHZ={"front":SHR*2+FLS["fl1"]+FLS["fl2"],"dc":SHR*3+HYD*2+FLS["fl4"]+FLS["fl3"]+FLS["fl5"],"europe":SHR*2+LAV*4+FLS["fl1"]+FLS["fl3"],"north":SHR*4+FLS["fl4"],"taiga":SHR*4+FLS["fl3"],"fiesta":SHR*2+BOU*3+FLS["fl2"]+FLS["fl6"],"garden":SHR*2+FLS["fl0"]+FLS["fl1"]+FLS["fl6"]+FLS["fl2"],"south":SHR*4+BOU}
-def grow(x,y): z=zone(x,y); a,b_,p=KINDS[z]; cold=z in ("taiga","north"); add(a if R.random()<p else b_,x,y,R.uniform(.85,1.15),R.uniform(3.6,4.4) if cold else R.uniform(4.7,5.9))
+KINDS={"elder":(ELG*2+FIR*2,ELD,.72),"wonder":(CH+MAG,JAC+TR[:2]+YL,.6),"meadow":(TR*3+YL+DK,ELM,.7),"front":(TR*2+ELM,PM,.62),"dc":(ELM*3+TR+DK,CH*3+MAG,.60),"europe":(PLN*3+TR,PLN+ELM,.7),"north":(FIR,MAP,.68),"taiga":(FIR,FIR,.9),"fiesta":(TR*2+JAC,PM,.62),"garden":(TR*2+ELM,JAC+CH+MAG,.6),"south":(TR*2+DK,PM,.76)}
+SHZ={"elder":SHR*3+LAV*3+FLS["fl5"],"wonder":SHR+FLS["fl0"]+FLS["fl1"]+FLS["fl2"]+FLS["fl6"]+FLS["fl5"]+FLS["fl3"],"meadow":SHR*3+FLS["fl2"]+FLS["fl3"]+FLS["fl0"],"front":SHR*2+FLS["fl1"]+FLS["fl2"],"dc":SHR*3+HYD*2+FLS["fl4"]+FLS["fl3"]+FLS["fl5"],"europe":SHR*2+LAV*4+FLS["fl1"]+FLS["fl3"],"north":SHR*4+FLS["fl4"],"taiga":SHR*4+FLS["fl3"],"fiesta":SHR*2+BOU*3+FLS["fl2"]+FLS["fl6"],"garden":SHR*2+FLS["fl0"]+FLS["fl1"]+FLS["fl6"]+FLS["fl2"],"south":SHR*4+BOU}
+def grow(x,y):
+    z=zone(x,y); a,b_,p=KINDS[z]; cold=z in ("taiga","north"); add(a if R.random()<p else b_,x,y,R.uniform(.55,.78) if z=="wonder" else R.uniform(.72,1.0) if z=="elder" else R.uniform(.85,1.15),R.uniform(3.6,4.4) if cold else R.uniform(3.9,4.9) if z=="elder" else R.uniform(4.7,5.9))
+_tk=[LineString([(p[0],p[1]) for p in globals()[k]]).buffer(1.6) for k in ("Phg","Prr") if k in globals()]+([LineString([(p[0],p[1]) for p in Pcd if not inside(*p)]).buffer(1.6)] if "Pcd" in globals() else [])
+TRKF=prep(U([aff.translate(q,0,d) for q in _tk for d in (0,1.8,3.6,5.4,7.0)]+[aff.translate(q,0,d) for q in (lands2,tramw,river,lake) for d in (0,2,4,5.5)]+[Point(-9999,0).buffer(1)]))
 SQ=[q.buffer(.2) for q in solid]; pS=prep(U(SQ)); hard=U([paths,pst,paths_g,inP,SPL]); pH=prep(hard); pR=prep(roadband); GH={}; P1p=prep(P1.buffer(34)); P1n=prep(P1.buffer(14)); LOW=prep(U([slawn.buffer(3),sbox(680,386,790,412),sbox(672,404,798,436),Point(GLOBE[:2]).buffer(20),sbox(676,196,794,206)])); north_=lambda q:q
 front_=prep(U([aff.translate(q,0,5.5).union(q).convex_hull for q in SQ if q.area>60 and q.convex_hull.area<q.area*3]))   # ground right in front of a building: only low plants, so the front shows
 def far(x,y,d):
@@ -60,7 +69,7 @@ if "fount" in ONLY:
         a=(i+.5)*6.28318/32; dd=min(abs(math.atan2(math.sin(a+s),math.cos(a+s))) for s in STA)
         if dd>.075: x,y=FX+65.2*math.cos(a),FY+65.2*math.sin(a); put(PM[i%6] if math.sin(a)<.12 else TP,x,y,.9 if math.sin(a)<.12 else 1.25,a*3,-.1,ix=1); rem(x,y,3)
 # both sides of every main walkway: a clipped hedge, a ribbon of flowers, then the trees of that land
-ROWT={"dc":CH,"europe":PLN,"north":MAP,"taiga":FIR,"fiesta":JAC,"garden":CH+JAC,"south":TR,"front":PM}; RIB={"dc":("fl4","fl3"),"europe":None,"north":("fl4","fl2"),"taiga":("fl3","fl3"),"fiesta":("fl2","fl1"),"garden":("fl0","fl6"),"south":("fl2","fl0"),"front":("fl1","fl2")}
+ROWT={"elder":ELG,"wonder":CH+JAC,"meadow":TR,"dc":CH,"europe":PLN,"north":MAP,"taiga":FIR,"fiesta":JAC,"garden":CH+JAC,"south":TR,"front":PM}; RIB={"elder":None,"wonder":("fl0","fl6"),"meadow":("fl2","fl0"),"dc":("fl4","fl3"),"europe":None,"north":("fl4","fl2"),"taiga":("fl3","fl3"),"fiesta":("fl2","fl1"),"garden":("fl0","fl6"),"south":("fl2","fl0"),"front":("fl1","fl2")}
 for l in (WW,EW):
     for s in (-1,1):
         hedge(l,s*7.6)
@@ -128,19 +137,18 @@ if "paris" in ONLY:
     for a in range(18,163,9):
         x,y=CIR[0]+21.0*math.cos(math.radians(a)),CIR[1]+20.4*math.sin(math.radians(a))
         if can(x,y,.2,.4,True) and abs(x-CIR[0])>9: put(R.choice(FLS["fl4" if a%18 else "fl6"]),x,y,.75,a,0,ix=1)
-# the front of the park: palms in big planters with benches, topiary around the globe, café tables
+# the front of the park: a ring of palms in big planters with benches, topiary around the globe, café tables
 if "front" in ONLY:
-    b=B()
-    for x,y in [(735+s*u,v) for s in (-1,1) for u,v in ((33,644),(33,672),(50,644),(50,672),(62,658))]:
+    b=B(); GP=RIN.buffer(-13); 
+    for x,y in ((690,642),(690,668),(704,680.0),(780,642),(780,668),(766,680.0),(676,655),(794,655)):
         b.cyl(2.6,0,.75,"marble","soil2",cx=x,cy=-y,n=24); ring(b,x,-y,.75,2.5,.14,"marbled",n=24,m=5); put(PM[int(x)%6],x,y,.78,x,.6,ix=1); [put(R.choice(FLS[("fl1","fl2","fl3")[k%3]]),x+1.7*math.cos(k*.785),y+1.7*math.sin(k*.785),.72,k,.6,ix=1) for k in range(8)]; [bench(b,x+3.4*math.cos(a),-y+3.4*math.sin(a),math.degrees(a)+90) for a in (0,1.571,3.142,4.712)]
     b.done("planters")
     for a in range(10,370,20):
         t=math.radians(a); x,y=GLOBE[0]+17.4*math.cos(t),GLOBE[1]+17.4*math.sin(t)
         if can(x,y,.3,1.0,True) and abs(math.cos(t))>.42: put(TP,x,y,1.05,a,0,ix=1); rem(x,y,2.6)
     for x in (677,686,695,775,784,793): put(PM[int(x)%6],x,734.6,.85,x,0,ix=1)
-    UW=umbrella("sgrn","aw1")
-    for x,y in ((693,638.6),(698,640),(703,638.6),(708,640)): put(UW,x,y,.95,x,0)
-    for x,y in ((668.6,638.4),(673,640),(678,638.4),(683,640)): put(UBC[0],x,y,.95,x,0)
+    for x,y in ((704,633.4),(709,634.6),(714,633.4)): put(UBC[1],x,y,.95,x,0)
+    for x,y in ((672.4,640),(676.4,636),(681,633.2),(670.6,645)): put(UBC[0],x,y,.95,x,0)
 # palms and shrubs down the middle of the main road
 for t in np.arange(4,MR.length-4,10):
     p=MR.interpolate(t)
@@ -148,11 +156,25 @@ for t in np.arange(4,MR.length-4,10):
 for s in ("left","right"): along(MR.parallel_offset(13.4,s),0,1.8,SHR,1.05,1.3,1,.6)
 gard_=prep(garden.buffer(1.5))
 # everywhere else: the trees of that land, thick undergrowth, never open ground
-for _ in range(70000):
+from mathutils import noise as _mn
+nzp=lambda x,y:_mn.noise(Vector((x*.035,y*.035,9.1))); FARZ={"taiga":3.9,"north":3.9,"elder":4.1,"wonder":7.5,"meadow":6.2}
+for q_,kk in ((fiesta,("fl2","fl1","fl6")),(gnorth,("fl4","fl3")),(elane,None),(wonder,("fl0","fl2","fl3","fl6","fl5","fl1"))):   # ribbons of flowers along the new walkways
+    for g_ in getattr(q_.buffer(.95),"geoms",[q_.buffer(.95)]):
+        for l_ in [g_.exterior]+list(g_.interiors):
+            for t in np.arange(0,l_.length,1.15):
+                p=l_.interpolate(t)
+                if can(p.x,p.y,.6,.8) and far(p.x,p.y,1.0): add(LAV if kk is None else FLS[kk[int(t/5)%len(kk)]],p.x,p.y,.82,1.0)
+for g_ in getattr(trails.buffer(1.0),"geoms",[trails.buffer(1.0)]):
+    for l_ in [g_.exterior]+list(g_.interiors):
+        for t in np.arange(0,l_.length,2.1):
+            p=l_.interpolate(t+R.uniform(-.6,.6))
+            if can(p.x,p.y,.6,.8) and far(p.x,p.y,1.4): add(SHR+FLS["fl3"],p.x,p.y,R.uniform(.7,1.0),1.4)
+for _ in range(190000):
     x,y=R.uniform(G0[0]+4,G0[2]-4),R.uniform(G0[1]+4,G0[3]-4); p=Point(x,y)
-    if P1p.contains(p) and can(x,y,2.6,3.0) and far(x,y,3.9 if zone(x,y) in ("taiga","north") else 5.1) and not front_.contains(p) and not LOW.contains(p) and not gard_.contains(p): grow(x,y)
-for _ in range(90000):
-    x,y=R.uniform(456,912),R.uniform(120,745); p=Point(x,y)
+    if P1p.contains(p) and can(x,y,2.6,3.0) and not TRKF.contains(p) and far(x,y,FARZ.get(zone(x,y),5.1)) and (zone(x,y)!="meadow" or nzp(x,y)>-.04) and not front_.contains(p) and not LOW.contains(p) and not gard_.contains(p): grow(x,y)
+for _ in range(230000):
+    x,y=R.uniform(VIEW[0]-12,VIEW[2]+12),R.uniform(VIEW[1]-12,VIEW[3]); p=Point(x,y)
+    if zone(x,y)=="meadow" and nzp(x*2.2,y*2.2)<.12: continue
     if P1n.contains(p) and not slawn.contains(p) and not garden.contains(p) and can(x,y,.7,.9) and far(x,y,1.7): add(SHZ[zone(x,y)],x,y,R.uniform(.8,1.25),1.5)
 # lamps
 b=B(); LP=[]
@@ -161,6 +183,9 @@ def lamp_at(x,y,kind=0):
 for l in (WW,EW):
     for s in (-1,1): q=off(l,s*5.7); [lamp_at(*q.interpolate(t).coords[0],0) for t in np.arange(5,q.length,13)]
 [lamp_at(FX+66.9*math.cos(a),FY+66.9*math.sin(a),0) for a in np.arange(.1,6.3,.1963)]; [lamp_at(FX+78*math.cos(a),FY+78*math.sin(a),0) for a in np.arange(.0,6.3,.1963)]
+for q_,kd in ((fiesta,0),(gnorth,0),(wonder,0),(elane,2),(trails,2)):
+    for g_ in getattr(q_.buffer(.7),"geoms",[q_.buffer(.7)]):
+        for l_ in [g_.exterior]+list(g_.interiors): [lamp_at(*l_.interpolate(t).coords[0],kd) for t in np.arange(4,l_.length,15)]
 [lamp_at(x,206.2,1) for x in list(range(618,686,14))+list(range(786,856,14))]; [lamp_at(x,221.8,1) for x in list(range(690,722,14))+list(range(750,850,14))]; [lamp_at(x,y,1) for x in (727.0,743.0) for y in range(232,304,9)]
 for s in (-1,1): q=off(S1,s*8.0); [lamp_at(*q.interpolate(t).coords[0],2) for t in np.arange(4,q.length,12)]
 [lamp_at(x,y,2) for x,y in ((496,285),(512,274),(526,274),(556,285),(586,372),(632,372),(599,378),(619,378))]

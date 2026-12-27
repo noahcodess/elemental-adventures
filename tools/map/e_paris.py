@@ -36,7 +36,7 @@ block_(PC([(476,325.4),(503.4,325.4),(503.4,312),(492,306),(480,306),(476,310)])
 # the west end closes the street, with the dark stone arch that leads to Eldermore
 rowp(sc((470,334),(469.4,345),(471,357)),9.5,485,346,h=(11.5,13.4),uw=(9,12)); 
 # south side of the street, a floor lower so you can look down on the street, and big roofs behind it
-rowp(sc((576.6,361.6),(560,358.4),(546,357.2),(520,356.8),(486.4,356.8)),11,530,340,h=(8.0,9.0),uw=(9,13),floors=1,mh=3.4,rearw=False); block_(PC([(486.4,367.4),(546,367.8),(560,369),(577.4,372.4),(577.4,392),(560,396),(486.4,392)]),8.6,3.0,seed=5,rows=2)
+rowp(sc((576.6,361.6),(560,358.4),(546,357.2),(520,356.8),(496,356.8)),11,530,340,h=(8.0,9.0),uw=(9,13),floors=1,mh=3.4,rearw=False); block_(PC([(496,367.4),(546,367.8),(560,369),(577.4,372.4),(577.4,392),(560,396),(496,392)]),8.6,3.0,seed=5,rows=2)
 # the corner between the circus and the main walkway: Café Montmartre and its neighbors
 rowp(sc((647.0,353.0),(646.2,338),(640.4,321.5)),10.5,665,340,h=(12.6,14.4),uw=(9,12)); rowp(LineString([(646.6,354.4),(627,353.6)]),11,636,366,h=(12,13.6),uw=(8.5,11)); block_(PC([(626.6,343),(636.4,343),(634.4,323),(626.6,323)]),11.2,seed=8)
 # beside Flyin' Through Europe, along the walkway
@@ -75,12 +75,10 @@ def oldcar(x,y,yaw,m): b.T=move(x,-y,0,yaw); b.box(4.2,1.35,.45,1.15,m,m); b.box
 oldcar(558,348,-10,"sblk"); oldcar(628,361.6,-3,"sbur"); oldcar(532,349.6,2,"steal"); oldcar(497,344.4,-2,"sred")
 def metro(x,y,yaw=0):   # curling green iron arch over a stairway
     b.T=move(x,-y,0,yaw); b.box(3.2,5.4,0,.08,"sblk","sblk"); [b.box(3.0,.5,.08,.12+.0*k,"marbled","marbled",cy=-2.3+k*.9) for k in range(3)]; [b.box(.16,5.4,0,1.1,"green9","copg",cx=s*1.7) for s in (-1,1)]; b.box(3.5,.16,0,1.1,"green9","copg",cy=2.7); [tube(b,[(s*1.7,-2.6,0),(s*1.75,-2.6,2.2),(s*1.5,-2.75,3.2),(s*.9,-3.0,3.5)],[.14,.11,.09,.05],"copg",6) for s in (-1,1)]; [ball(b,s*.85,-3.05,3.3,.24,.24,.34,"neono",7,5) for s in (-1,1)]; b.box(2.6,.12,2.3,3.0,"sgld","sgld",cy=-2.6); b.T=None; solid.append(Point(x,y).buffer(3.2))
-metro(489,350.4,0)
+metro(499,350.4,0)
 for x,y,m1,m2 in ((577,356.4,"fl1","fl6"),(610,350.4,"fl4","fl3"),(541,341.8,"fl0","fl3")):   # flower carts
     b.box(3.0,1.5,.5,1.0,"sgrn","soil2",cx=x,cy=-y); [ball(b,x-1.2+.4*(k%7),-y-.5+.5*(k//7),1.25,.28,.28,.26,(m1,m2,"fl0","fl3")[k%4],6,4) for k in range(21)]; [ring(b,x+s,-y-.85,.5,.42,.07,"woodd",axis="y",n=14,m=4) for s in (-1,1)]; solid.append(Point(x,y).buffer(2.1))
 b.done("streetlife")
-# the dark stone arch to Eldermore, half hidden at the end of the street
-b=B(480,362.4); [b.box(2.0,2.4,0,6.4,"slate","slate",cx=s*3.2) for s in (-1,1)]; tube(b,[(-3.2*math.cos(t),0,6.0+2.4*math.sin(t)) for t in np.linspace(0,math.pi,13)],1.1,"slate",8); [ball(b,s*3.2,0,6.9,.4,.4,.5,"lamplit",7,5) for s in (-1,1)]; b.box(4.6,.3,.2,5.8,"glowp","glowp",cy=.5); b.done("portal"); solid+=[sbox(475,360.6,478.4,364.4),sbox(481.8,360.6,485,364.4)]
 # the garden pond, and strings of lights over the street
 b=B(519,282); b.cyl(5.4,0,.6,"marbled","marbled",n=36); b.cyl(4.9,.6,.64,"poolt","poolt",n=36); b.cyl(1.0,.6,1.6,"marble","marble",n=14,r1=.6); b.cyl(1.9,1.6,1.9,"marble","poolt",n=20); tube(b,[(0,0,1.9),(0,0,4.6)],[.25,.05],"jetw",6); b.done("pond"); solid.append(Point(519,282).buffer(5.8))
 b=B(); b.fine=True

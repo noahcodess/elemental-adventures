@@ -62,8 +62,11 @@ def earthmats():
     for i,c in enumerate(("#f2a3c4","#f8c3d8","#e07fa9","#fde0ea")): M(f"chb{i}",c,.75,.14,1.5,0,spec=.3)
     for i,c in enumerate(("#3f7a35","#4d8c3e","#33672f","#63a24a")): M(f"dkl{i}",c,.75,.2,1.5,0,spec=.3)
     for i,c in enumerate(("#a9bf3f","#c0d155","#8fa634","#d6e075")): M(f"yel{i}",c,.75,.16,1.5,0,spec=.3)
-    for pre,cs in (("fir",("#2f6048","#3b7356","#254d3b","#4d8a68")),("map",("#d9542b","#ea7a2e","#b83a24","#f2a03c")),("pln",("#8fae55","#a5c169","#7a9a47","#bcd480")),("mag",("#f6eef0","#fffafa","#e6d3da","#f9dfe8")),("elm",("#5f9440","#74aa4d","#4e8036","#88bd5c")),("jac",("#8d6fc4","#a78adb","#7457a8","#c0a8ea")),("bou",("#d8347f","#ee5a9c","#b32467","#f58dbb"))):
+    for pre,cs in (("fir",("#2f6048","#3b7356","#254d3b","#4d8a68")),("map",("#d9542b","#ea7a2e","#b83a24","#f2a03c")),("pln",("#8fae55","#a5c169","#7a9a47","#bcd480")),("mag",("#f6eef0","#fffafa","#e6d3da","#f9dfe8")),("elm",("#5f9440","#74aa4d","#4e8036","#88bd5c")),("eld",("#4a3f7d","#6350a0","#33456b","#7d62b8")),("elg",("#2b4a47","#36594f","#223a3c","#44695a")),("jac",("#8d6fc4","#a78adb","#7457a8","#c0a8ea")),("bou",("#d8347f","#ee5a9c","#b32467","#f58dbb"))):
         for i,c in enumerate(cs): M(f"{pre}{i}",c,.75,.16,1.5,0,spec=.3)
+    M("cgrn","#35b268",.4,.08,.3,.05,spec=.6); M("cwht","#ffffff",.5,.06,.3,.05,spec=.5); M("rust","#6e4632",.7,.2,.6,.25); M("rustd","#4b332a",.75,.2,.6,.25); M("cred","#d3342f",.45,.08,spec=.5)
+    for i,c in enumerate(("#e8413a","#f28a2c","#f6cf38","#4fae4a","#2f9bd0","#7a52c0")): M(f"rb{i}",c,.45,.07,.3,.05,spec=.5)
+    M("lakew","#2b86a6",.07,.2,.25,.1,spec=.95); M("lakes","#5db4c4",.1,.15,.3,.1,spec=.9); M("foam","#f3fbfd",.5,.04,1,0,emit=.25); M("logw","#8c5a33",.85,.2,.9,.4,"course",1.15); M("logd","#5d3b22",.85,.2,.9,.4); M("shing","#5a4636",.9,.2,.7,.5,"course",1.2); M("shingg","#3f5a45",.9,.2,.7,.5,"course",1.2); M("snow","#f5f9fc",.8,.05,.6,.3); M("rka","#7f827f",1,.3,.35,1.3); M("rkb","#6b6f6e",1,.3,.35,1.3); M("rkc","#98988f",1,.26,.35,1.2); M("moss","#6f8a4a",1,.3,.8,1.0)
     M("lav","#8a78c9",.8,.16,2,.2); M("heli","#24503a",.4,.08,spec=.6); M("asph","#53575d",.95,.12,.4,.3)
 # ── classical parts, in the current frame of b (local x along the front, front faces -y)
 def col(b,*a,**k):

@@ -1,0 +1,26 @@
+FIR=[fir(i) for i in range(7)]; MAP=[retint(t,'map') for t in TR[:4]]; PLN=[retint(t,'pln') for t in TR[:4]]; MAG=[retint(t,'mag') for t in TR[:3]]; ELM=[retint(t,'elm') for t in TR[:5]]; JAC=[retint(t,'jac') for t in TR[:3]]; ELD=[retint(t,"eld") for t in TR[:4]]; ELG=[retint(t,"elg") for t in TR[:5]]; BOU=[retint(s,'bou') for s in SHR]; LAV=[shrub(90+k,("lav","lav","leaf0")) for k in range(2)]; HYD=[shrub(94+k,("fl5","chb3","leaf0")) for k in range(2)]
+# what grows where: every land gets its own trees
+_wp=sorted([(p[1],p[0]) for p in WW.coords if p[1]>229]); _ep=sorted([(p[1],p[0]) for p in EW.coords if p[1]>229])
+rim_=lambda y:math.sqrt(max(0,79**2-(min(y,590)-512)**2))
+WX=lambda y:float(np.interp(y,[p[0] for p in _wp],[p[1] for p in _wp])) if y<474 else 735-rim_(y)
+EX=lambda y:float(np.interp(y,[p[0] for p in _ep],[p[1] for p in _ep])) if y<474 else 735+rim_(y)
+TRIN_=prep(PC(TRL.coords).buffer(9))
+def zone(x,y):
+    if y>586 and not (x<612 and TRIN_.contains(Point(x,y))): return "front"
+    if y>586: return "taiga"
+    if y<206: return "north" if x<612 else ("dc" if x<858 else "south")
+    if x<WX(y)-2:
+        if y<=250 or (y<262 and x<480): return "north"
+        if x<470 and y<452: return "elder"
+        if y>398 and y<466 and x<580: return "elder"
+        return "europe" if y<446 else "taiga"
+    if x<700 and y<306: return "north"
+    if x>EX(y)+2: return ("fiesta" if y<322 else ("wonder" if y<468 else ("meadow" if x<1076 else "south"))) if x>EX(y)+13 else ("fiesta" if y<300 else ("garden" if y<470 else "south"))
+    if x>770 and y<306: return "fiesta"
+    return "dc"
+KINDS={"elder":(ELG*2+FIR*2,ELD,.72),"wonder":(CH+MAG,JAC+TR[:2]+YL,.6),"meadow":(TR*3+YL+DK,ELM,.7),"front":(TR*2+ELM,PM,.62),"dc":(ELM*3+TR+DK,CH*3+MAG,.60),"europe":(PLN*3+TR,PLN+ELM,.7),"north":(FIR,MAP,.68),"taiga":(FIR,FIR,.9),"fiesta":(TR*2+JAC,PM,.62),"garden":(TR*2+ELM,JAC+CH+MAG,.6),"south":(TR*2+DK,PM,.76)}
+SHZ={"elder":SHR*3+LAV*3+FLS["fl5"],"wonder":SHR+FLS["fl0"]+FLS["fl1"]+FLS["fl2"]+FLS["fl6"]+FLS["fl5"]+FLS["fl3"],"meadow":SHR*3+FLS["fl2"]+FLS["fl3"]+FLS["fl0"],"front":SHR*2+FLS["fl1"]+FLS["fl2"],"dc":SHR*3+HYD*2+FLS["fl4"]+FLS["fl3"]+FLS["fl5"],"europe":SHR*2+LAV*4+FLS["fl1"]+FLS["fl3"],"north":SHR*4+FLS["fl4"],"taiga":SHR*4+FLS["fl3"],"fiesta":SHR*2+BOU*3+FLS["fl2"]+FLS["fl6"],"garden":SHR*2+FLS["fl0"]+FLS["fl1"]+FLS["fl6"]+FLS["fl2"],"south":SHR*4+BOU}
+def grow(x,y):
+    z=zone(x,y); a,b_,p=KINDS[z]; cold=z in ("taiga","north"); add(a if R.random()<p else b_,x,y,R.uniform(.55,.78) if z=="wonder" else R.uniform(.72,1.0) if z=="elder" else R.uniform(.85,1.15),R.uniform(3.6,4.4) if cold else R.uniform(3.9,4.9) if z=="elder" else R.uniform(4.7,5.9))
+_tk=[LineString([(p[0],p[1]) for p in globals()[k]]).buffer(1.6) for k in ("Phg","Prr") if k in globals()]+([LineString([(p[0],p[1]) for p in Pcd if not inside(*p)]).buffer(1.6)] if "Pcd" in globals() else [])
+TRKF=prep(U([aff.translate(q,0,d) for q in _tk for d in (0,1.8,3.6,5.4,7.0)]+[aff.translate(q,0,d) for q in (lands2,tramw,river,lake) for d in (0,2,4,5.5)]+[Point(-9999,0).buffer(1)]))
