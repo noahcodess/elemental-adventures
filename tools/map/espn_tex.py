@@ -37,7 +37,10 @@ def sign(name,W,H,lines,frame=True):
     for y,t,s,c in lines: text(d,(W/2,y),t,s,c)
     im.save(f"tex/{name}.png")
 def board():
-    im,d=bg(1400,400,(120,22,34),(206,38,45),2); text(d,(560,170),"FIELD DAY",190,WH); text(d,(560,310),"OPENING DAY  FEB 13",66,(255,214,120)); man(d,1180,226,330,"soc","9"); d.rectangle((0,0,1399,399),outline=BK,width=12); im.save("tex/board.png")
+    im,d=bg(1500,460,(120,22,34),(206,38,45),2); text(d,(560,180),"TOUCHDOWN",168,WH); text(d,(560,320),"BLAZE 21    RIPTIDE 17",78,(255,214,120)); cx,cy=1260,215
+    d.ellipse((cx-170,cy-100,cx+170,cy+100),fill=(196,104,52)); d.line([(cx-70,cy),(cx+70,cy)],fill=WH,width=14); [d.line([(cx+u,cy-26),(cx+u,cy+26)],fill=WH,width=11) for u in (-54,-27,0,27,54)]; [d.arc((cx+s*120-60,cy-110,cx+s*120+60,cy+110),70 if s<0 else 250-0,110 if s<0 else 290,fill=WH,width=10) for s in ()]
+    d.rectangle((0,410,1499,459),fill=(236,232,224)); text(d,(750,436),"ESPN STADIUM   4TH QUARTER   2:07",34,RED); d.rectangle((0,0,1499,459),outline=BK,width=10); im.save("tex/board.png")
+    sign("garage",1200,290,((102,"ESPN STADIUM",118,LR),(222,"GARAGE",96,WH)))
 if __name__=="__main__":
     import os; os.makedirs("tex",exist_ok=True); A,B_=((66,14,28),(200,34,42)),((20,24,48),(150,26,44)); tall(); [pair(i,*a) for i,a in enumerate((("fb","12",B_),("bb","5",A),("base","7",B_),("soc","9",A),("bb","21",A,-1),("fb","80",B_,-1)))]
     sign("roof",1200,470,((92,"ELEMENTAL",92,WH),(236,"ESPN",200,LR),(388,"SPORTS RESORT",92,WH))); sign("road",900,420,((78,"ELEMENTAL",76,WH),(208,"ESPN",170,LR),(346,"SPORTS RESORT",76,WH)),False); sign("stad",900,420,((90,"ESPN",120,LR),(212,"STADIUM",130,WH),(346,"EVENT PARKING",70,WH)),False); sign("play",1300,120,((62,"PLAY. STAY. BELONG.",86,WH),),False); im=Image.open("tex/play.png"); px=im.load()

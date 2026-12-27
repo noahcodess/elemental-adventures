@@ -568,8 +568,8 @@ hotels: [
     perk: "Next to ESPN Stadium",
     desc: [
       "Elemental ESPN Sports Resort is a large value-category resort developed through a partnership with ESPN. Guest rooms and public areas feature themes, memorabilia, artwork, and displays inspired by athletes from a variety of professional sports, along with interactive recreation spaces and sports-themed dining venues.",
-      "The front of the resort is one long row of things to play: basketball, tennis, pickleball, sand volleyball, batting cages, mini golf, a softball diamond and a skate park. Behind the hotel there’s a pool shaped like a football inside a running track.",
-      "Right next door is ESPN Stadium, a futuristic 50,000-seat venue connected to the hotel by a glass sky bridge. Its traffic has its own road and its own parking on the far side, so hotel guests never sit in it. There’s something on most weekends: big games, monster trucks, parades, concerts, tournaments, and Field Day, Elemental’s own league. Hotel guests get 30% off event tickets."
+      "Between the hotel and the stadium there’s a lot to play: basketball, tennis, pickleball, sand volleyball, batting cages, mini golf, a skate park, play lawns and a flag football field just for kids. Behind the hotel there’s a pool shaped like a football inside a running track.",
+      "Right next door is ESPN Stadium, a futuristic 50,000-seat venue. It’s a short walk from the hotel, on a private path lined with palms. Its traffic has its own road and its own parking on the far side, so hotel guests never sit in it. There’s something on most weekends: big games, monster trucks, parades, concerts, tournaments, and Field Day, Elemental’s own league. Hotel guests get 30% off event tickets."
     ] }
 ],
 

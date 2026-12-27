@@ -1,13 +1,14 @@
 """ESPN Stadium and the Sports Resort tower, built to match their renderings."""
 from azure import *; from steam import edge_pts, wall_at; from shapely.geometry import box as sbox
 import numpy as np, os
-from espn_plan import sup, SX, SY, SA, SB, HX, HL, HD, HY, HR, hm
+from espn_plan import sup, SX, SY, SA, SB, HX, HL, HD, HY, HR, hm, STAD, GARE, NLEV, TG
+CROWD=("#f4efe6","#2d3a5e","#e9b04a","#4d7fb0","#1f2129","#d9764a","#b9c4cc","#6b4a3a")
 def sports():
     M("ered","#cf2832",.45,.08,.3,.05,spec=.5); M("ereddk","#8e1a24",.55,.1); M("ledr","#ff4a42",.4,0,1,0,emit=1.0); M("ledw2","#ffffff",.4,0,1,0,emit=1.3); M("eblk","#1c1e25",.42,.1,.3,.05,spec=.5); M("eblk2","#2d3038",.55,.12,.3,.1); M("epanel","#25272f",.5,.1,.4,.1,"seam",.5)
     M("conc","#d8d5cd",.8,.08,.3,.15); M("concd","#bdb9b1",.85,.1,.3,.2); M("silv","#8c96a3",.42,.1,.2,.08,spec=.6); M("silvl","#b4bdc8",.42,.08,.2,.08,spec=.6); M("silvd","#5d6672",.45,.1,.3,.08,spec=.6); M("deckt","#b9a68c",.85,.1,.6,.3,"row",.9); M("roofk","#4a4d55",.8,.14,.3,.3)
     M("seatr","#c62d36",.6,.12,1.2,.1); M("seatr2","#a8222c",.6,.12,1.2,.1); M("seatn","#24324f",.6,.12,1.2,.1); M("seatw","#eceae4",.6,.08,1.2,.1); M("seatk","#33373f",.6,.12,1.2,.1); M("tread","#c9c6bf",.8,.08)
     M("wcream","#ffedc4",.3,.08,.5,0,emit=.32); M("wtan","#e2bd88",.3,.1,.5,0,emit=.2); M("wdk","#1d2230",.12,.2,.4,0,spec=1); M("wblue","#34506e",.08,.2,.4,0,spec=1); M("warmin","#ffd9a0",.4,.12,.5,0,emit=.35); M("glassc","#5f93ad",.06,.2,.2,0,spec=1); M("glasslt","#a9d4e2",.08,.12,.2,0,spec=1)
-    M("fcor","#e8474a",.5,.06); M("fred","#d8323c",.6,.1); M("fwhite","#f6f3ee",.6,.06); M("fyel","#f3c53d",.6,.08); M("turf","#4aa33c",.95,.08,.4,.2); M("trackr","#b4433a",.9,.1); M("soil","#5b4636",.95,.2)
+    [M(f"cr{i}",c,.7,.05,1.2,0) for i,c in enumerate(CROWD)]; M("fcor","#e8474a",.5,.06); M("fred","#d8323c",.6,.1); M("fwhite","#f6f3ee",.6,.06); M("fyel","#f3c53d",.6,.08); M("turf","#4aa33c",.95,.08,.4,.2); M("trackr","#b4433a",.9,.1); M("soil","#5b4636",.95,.2)
 _T={}
 def decal(name,p,em=.3):
     """a picture on four corners: bottom left, bottom right, top right, top left"""
@@ -36,6 +37,11 @@ def stadium():
             for i in range(N):
                 if skip and skip[i]: continue
                 m="tread" if i%8==0 else pat(i,r/rows); q(i,u,za,u,zb,m); q(i,u,zb,v,zb,m)
+                if i%8:   # the crowd: four people wide, most of them in red
+                    A,C,D_,E=(np.array(G.p(i,u+(v-u)*.12,zb+.5)),np.array(G.p(i+1,u+(v-u)*.12,zb+.5)),np.array(G.p(i+1,u+(v-u)*.86,zb+.85)),np.array(G.p(i,u+(v-u)*.86,zb+.85)))
+                    for k in range(4):
+                        if R.random()<.12: continue
+                        t0,t1=(k+.1)/4,(k+.9)/4; b.face([tuple(A+(C-A)*t0),tuple(A+(C-A)*t1),tuple(E+(D_-E)*t1),tuple(E+(D_-E)*t0)][::-1],"seatr" if R.random()<.36 else f"cr{R.randrange(8)}")
     for i in range(N): q(i,0,0,0,1.5,"ered" if i%8 else "eblk")
     mix=lambda a,c,p:a if R.random()>p else c
     low=lambda i,u:mix("seatr" if (i//8+int(u*3))%2 else "seatr2","seatw",.07) if u<.86 else "seatw"
@@ -87,17 +93,17 @@ def stadium():
         b.face([pr(i+1,-21.5,38.8),pr(i,-21.5,38.8),pr(i,-21.5,40.6),pr(i+1,-21.5,40.6)],"ledw2"); b.face([pr(i,-20.4,41.12),pr(i+1,-20.4,41.12),pr(i+1,-22,40.7),pr(i,-22,40.7)],"ledw2")
         b.face([pr(i+1,4.2,36.9),pr(i,4.2,36.9),pr(i,-21.5,38.8),pr(i+1,-21.5,38.8)],"silvd")
     # the small scoreboard at the closed end
-    b.box(56,2,22.4,38.4,"eblk","eblk",cy=88.4); [b.box(1,4,20,38,"eblk","eblk",cx=s*24,cy=90) for s in (-1,1)]
+    b.box(68,2,18.6,39.6,"eblk","eblk",cy=86.4); [b.box(1.2,5,16,39,"eblk","eblk",cx=s*28,cy=89) for s in (-1,1)]; b.box(68.6,2.2,39.4,40,"ledr","ledr",cy=86.4); b.box(68.6,2.2,18.4,18.9,"ledr","ledr",cy=86.4)
     # the big curved scoreboard around the open end. We see its back: a black wall that says ESPN STADIUM
     RR=150; cy=-98+RR; am=math.asin(50/RR); arc=lambda a,r,z:(r*math.sin(a),cy-r*math.cos(a),z); n=40; Z0,Z1=20,43
     for i in range(n):
         a0,a1=-am+2*am*i/n,-am+2*am*(i+1)/n; F_=lambda r,za,zb,m:b.face([arc(a0,r,za),arc(a1,r,za),arc(a1,r,zb),arc(a0,r,zb)],m); T_=lambda r1,r0,z,m:b.face([arc(a0,r1,z),arc(a1,r1,z),arc(a1,r0,z),arc(a0,r0,z)],m)
         F_(RR+2,Z0,Z1,"epanel" if i%5==0 else "eblk"); T_(RR+2,RR-1.6,Z1,"eblk2"); F_(RR+2.2,Z1-.1,Z1+.45,"ledr"); T_(RR+2.2,RR+1.6,Z1+.45,"ledr"); F_(RR+2.2,Z0,Z0+.5,"ledr"); b.face([arc(a1,RR-1.6,Z0),arc(a0,RR-1.6,Z0),arc(a0,RR-1.6,Z1),arc(a1,RR-1.6,Z1)],"ered")
     for s in (-1,1): b.box(1.2,5,14,43.4,"eblk2","ledr",cx=s*50,cy=-91)
-    T="ESPN STADIUM"; wd={"E":.72,"S":.76,"P":.76,"N":.86,"T":.72,"A":.88,"D":.84,"I":.36,"U":.82,"M":1.04," ":.5}; h=8.6; u=-sum(wd[c] for c in T)/2
+    T="ESPN STADIUM"; wd={"E":.72,"S":.76,"P":.76,"N":.86,"T":.72,"A":.88,"D":.84,"I":.36,"U":.82,"M":1.04," ":.5}; h=10; u=-sum(wd[c] for c in T)/2
     for c in T:
         m=u+wd[c]/2; u+=wd[c]; a=m*h*.98/RR
-        if c!=" ": X_,Y_,_=arc(a,RR+2.5,0); letter(c,SX+X_,-SY+Y_,30.6,h,a)
+        if c!=" ": X_,Y_,_=arc(a,RR+2.5,0); letter(c,SX+X_,-SY+Y_,29,h,a)
     # the entrance: pale towers, huge windows, red canopies over the doors
     y0=-131; b.box(98,34,0,24.5,"concd","deckt",cy=y0+18.5); [b.box(10,3.4,24.5,25.5,"eblk2","hedge",cx=cx,cy=-104.6) for cx in (-36,-12,12,36)]; [b.box(11,.3,24.5,25.6,"glasslt","glasslt",cx=cx,cy=-126) for cx in (-36.7,-17,17,36.7)]
     for i,cx in enumerate((-40,-31,-20,-6,6,20,31,40)): b.cyl(.09,24.5,27.2,"fwhite",cx=cx,cy=-115+(i%2)*4,n=5); [b.face([(cx+1.9*math.cos(a),-115+(i%2)*4+1.9*math.sin(a),26.8),(cx+1.9*math.cos(a+.785),-115+(i%2)*4+1.9*math.sin(a+.785),26.8),(cx,-115+(i%2)*4,27.6)],"ered" if k%2 else "fwhite") for k,a in enumerate([j*.785 for j in range(8)])]
@@ -110,10 +116,10 @@ def stadium():
             for k in range(6): z=8.2+k*2.55; m=("warmin","glassc","warmin","fred","glassc")[(i*3+k*2+int(cx))%5] if k<5 else "glassc"; X=cx-w/2+(i+.5)*st; b.face([(X-st*.43,yf-.06,z),(X+st*.43,yf-.06,z),(X+st*.43,yf-.06,z+2.3),(X-st*.43,yf-.06,z+2.3)],m)
         b.face([(cx-w/2,yf-.1,.2),(cx+w/2,yf-.1,.2),(cx+w/2,yf-.1,5.4),(cx-w/2,yf-.1,5.4)],"warmin"); [b.box(.25,.3,0,5.5,"fwhite",cx=cx-w/2+i*st,cy=yf-.2) for i in range(nx+1)]
         b.prism([(cx-w/2+.2,yf-6.2),(cx+w/2-.2,yf-6.2),(cx+w/2-.2,yf),(cx-w/2+.2,yf)],6,6.8,"ered","ered"); b.box(w-.4,.3,5.9,6.9,"ledr","ledr",cx=cx,cy=yf-6.4)
-    b.done("stadium"); flatsign("board",SX,SY-87.3,54,23,37.8,.5); flatsign("vert",SX-49,SY-y0+1.7,7.6,6,42,.12); flatsign("gate",SX,SY-y0+.1,15,24.6,28.4,.5)
+    b.done("stadium"); flatsign("board",SX,SY-85.35,66,19.2,39.2,.55); flatsign("vert",SX-49,SY-y0+1.7,7.6,6,42,.12); flatsign("gate",SX,SY-y0+.1,15,24.6,28.4,.5)
     b=B(SX,SY)   # the two side gates, white frames around red
-    for s in (-1,1):
-        i=min(range(K),key=lambda j:(pt[j].x-s*SA*.93)**2+(pt[j].y+62)**2); x_,y_=pt[i].x,pt[i].y; ux,uy=nrm[i]; b.T=move(x_+ux*5,y_+uy*5,0,math.degrees(math.atan2(uy,ux))+90); b.box(24,8,0,10,"fwhite","fwhite"); b.box(17,8.4,0,7.2,"ered","ered"); b.face([(-8,-4.4,.2),(8,-4.4,.2),(8,-4.4,6.6),(-8,-4.4,6.6)],"warmin"); [b.box(.3,.4,0,6.8,"eblk",cx=x,cy=-4.4) for x in range(-8,9,2)]; b.box(20,5,7.6,8.6,"ered","ered",cy=-5.6); b.box(24.2,.3,9.4,9.9,"ledr","ledr",cy=-4.1); b.T=None
+    for gx,gy in ((-SA*.93,-62),(SA*.93,-62),(88,42)):
+        i=min(range(K),key=lambda j:(pt[j].x-gx)**2+(pt[j].y-gy)**2); x_,y_=pt[i].x,pt[i].y; ux,uy=nrm[i]; b.T=move(x_+ux*5,y_+uy*5,0,math.degrees(math.atan2(uy,ux))+90); b.box(24,8,0,10,"fwhite","fwhite"); b.box(17,8.4,0,7.2,"ered","ered"); b.face([(-8,-4.4,.2),(8,-4.4,.2),(8,-4.4,6.6),(-8,-4.4,6.6)],"warmin"); [b.box(.3,.4,0,6.8,"eblk",cx=x,cy=-4.4) for x in range(-8,9,2)]; b.box(20,5,7.6,8.6,"ered","ered",cy=-5.6); b.box(24.2,.3,9.4,9.9,"ledr","ledr",cy=-4.1); b.T=None
     b.done("side gates")
 # ═════════ the hotel tower
 def hotel():
@@ -154,19 +160,39 @@ def hotel():
     b.box(38.6,.8,cz-.3,cz+3.4,"ered","ered",cx=cx,cy=Yf-.45); b.done("hotel"); flatsign("tall",HX+85.5,950.35,21.6,6,66.6,.3); flatsign("roof",HX+44,947.3,47,ZT-12.4,ZT+7.4,.45); flatsign("play",cx,-Yf+.9,38,cz-.2,cz+3.3,.35)
     for u,k in ((.13,5),(.20,4),(.33,3),(.40,2),(.51,1),(.58,0)):
         a,c=hf(u-.028,-.6),hf(u+.028,-.6); z0,z1=Z0+2,Z0+21.5; decal(f"p{k}",[(*a,z0),(*c,z0),(*c,z1),(*a,z1)],.3)
-def skybridge(P,z=13.4,w=5.4,h=4.4):
-    """a glass bridge held in a black and red truss; P runs from the hotel to the stadium in plan coordinates"""
-    b=B(); L=LineString(P); n=int(L.length/2.6); q=[L.interpolate(i/n*L.length) for i in range(n+1)]; nr=[]
-    for i in range(n+1): a,c=q[max(0,i-1)],q[min(n,i+1)]; d=math.hypot(c.x-a.x,c.y-a.y); nr.append(((c.y-a.y)/d,-(c.x-a.x)/d))
-    p=lambda i,s,zz:(q[i].x+nr[i][0]*s*w/2,-(q[i].y+nr[i][1]*s*w/2),zz)
-    for i in range(n):
-        m="glassb" if i%2 else "glasslt"
-        for s in (-1,1): f=[p(i,s,z),p(i+1,s,z),p(i+1,s,z+h),p(i,s,z+h)]; b.face(f if (p(i,s,z)[1]>p(i,-s,z)[1])==(p(i+1,s,z)[0]<p(i,s,z)[0]) else f[::-1],m); [tube(b,[p(i,s*1.04,zz),p(i+1,s*1.04,zz)],.26,"ledr",5,False) for zz in (z,z+h)]; tube(b,[p(i,s*1.05,z if i%2 else z+h),p(i+1,s*1.05,z+h if i%2 else z)],.13,"fwhite",5,False)
-        f=[p(i,-1,z+h),p(i+1,-1,z+h),p(i+1,1,z+h),p(i,1,z+h)]; b.face(f if (f[1][0]-f[0][0])*(f[2][1]-f[0][1])-(f[1][1]-f[0][1])*(f[2][0]-f[0][0])>0 else f[::-1],m); g=[p(i,-1,z-1),p(i,1,z-1),p(i+1,1,z-1),p(i+1,-1,z-1)]; b.face(g,"eblk"); tube(b,[p(i,-1,z+h+.05),p(i,1,z+h+.05)],.12,"fwhite",4,False)
-    for t in (.28,.72):
-        c=L.interpolate(t*L.length)
-        for s in (-1,1): stick(b,(c.x,-c.y,0),(c.x+s*2.6,-c.y+s*.6,z-.6),.7,"ered",7)
-    b.done("skybridge")
+def garage():
+    """the stadium garage: low and wide, curved to follow the stadium, with the same red blades. Returns places for cars on the roof"""
+    b=B(); H=3.2; T=NLEV*H; top=[]; cc=lambda o:LineString(STAD.buffer(o).exterior.coords)
+    for f in range(NLEV): block(b,GARE.buffer(-1.3),f*H,f*H+2.5,"dark","dark"); block(b,GARE.buffer(.35),f*H+2.45,f*H+3.2,"conc","concd")
+    block(b,GARE.buffer(.35).difference(GARE.buffer(-.4)),T,T+1.05,"eblk","eblk2"); block(b,GARE.buffer(.55).difference(GARE.buffer(.1)),T+1.0,T+1.3,"ledr","ledr")
+    for i,(x,y,ux,uy) in enumerate(edge_pts(GARE.buffer(.4),3.4)):   # blades all the way around, and dark panels between some of them
+        ox,oy=uy,-ux; w=.26; h=T+(1.9 if i%3 else 3.1); b.prism([(x-ux*w-ox*.4,y-uy*w-oy*.4),(x-ux*w+ox*1.5,y-uy*w+oy*1.5),(x+ux*w+ox*1.5,y+uy*w+oy*1.5),(x+ux*w-ox*.4,y+uy*w-oy*.4)],0,h,"ered","ered"); wall_at(b,x,y,ux,uy,.16,.4,h-.3,"ledr",1.56)
+        for f in range(NLEV): wall_at(b,x+ux*1.7,y+uy*1.7,ux,uy,2.7,f*H+.0,f*H+1.05,"epanel" if (i*5+f*3)%4 else "eblk2",.5)
+    in_=GARE.buffer(-5.5); mid=cc(55).intersection(GARE.buffer(-9)); hd=mid.buffer(1.7)   # a garden down the middle of the roof
+    block(b,hd,T,T+.9,"conc","hedge")
+    for o in (40.5,69.5):   # shades with solar panels, in two rows
+        l=cc(o).intersection(in_); l=max(l.geoms,key=lambda z:z.length) if hasattr(l,"geoms") else l; n=int(l.length/17); s_=l.length/n
+        for i in range(n):
+            q=LineString([l.interpolate(i*s_+1.2+k*(s_-2.4)/5).coords[0] for k in range(6)]); sh=q.buffer(5.2,cap_style=2); block(b,sh,T+3.3,T+3.6,"eblk","pvn"); block(b,sh.buffer(.25).difference(sh.buffer(-.25)),T+3.25,T+3.75,"ered","ered")
+            for k in (1,3,5,7,9): p,u=l.interpolate(i*s_+1.2+k*(s_-2.4)/10),l.interpolate(i*s_+1.4+k*(s_-2.4)/10); d=math.hypot(u.x-p.x,u.y-p.y); n_=(-(u.y-p.y)/d,(u.x-p.x)/d); b.face([(p.x+n_[0]*4.8-n_[1]*.12,-p.y-n_[1]*4.8-n_[0]*.12,T+3.66),(p.x+n_[0]*4.8+n_[1]*.12,-p.y-n_[1]*4.8+n_[0]*.12,T+3.66),(p.x-n_[0]*4.8+n_[1]*.12,-p.y+n_[1]*4.8+n_[0]*.12,T+3.66),(p.x-n_[0]*4.8-n_[1]*.12,-p.y+n_[1]*4.8-n_[0]*.12,T+3.66)],"fwhite")
+    for o in (49.6,60.4):
+        l=cc(o).intersection(in_); l=max(l.geoms,key=lambda z:z.length) if hasattr(l,"geoms") else l
+        for t in np.arange(3,l.length-3,2.95): p,u=l.interpolate(t),l.interpolate(t+.3); top.append((p.x,p.y,math.atan2(-(u.y-p.y),u.x-p.x)))
+    x0,y0,x1,y1=GARE.bounds
+    for x,y in ((x1-6,y1-6),(SX+112,SY-46)): b.box(6,6,0,T+4.6,"glassc","eblk",cx=x,cy=-y); b.box(6.6,6.6,T+4.4,T+5,"ered","ered",cx=x,cy=-y); [b.box(6.2,6.2,z,z+.3,"fwhite","fwhite",cx=x,cy=-y) for z in np.arange(3.2,T+4,3.2)]
+    b.done("garage"); w=x1-6-(SX+SA+31); flatsign("garage",SX+SA+31+w/2-3,y1+2.3,26,6.4,12.6,.5); flatsign("p1",SX+SA+31+w-6.6,y1+2.3,5.4,1.4,12.6,.3)
+    return top,T,mid
+def link(p,q,w=7,z=4.4):
+    """a covered walk from the garage to the gate"""
+    b=B(); l=LineString([p,q]); block(b,l.buffer(w/2,cap_style=2),z,z+.6,"ered","fred"); block(b,l.buffer(w/2+.15,cap_style=2).difference(l.buffer(w/2-.25,cap_style=2)),z+.1,z+.75,"ledr","ledr"); dx,dy=(q[0]-p[0])/l.length,(q[1]-p[1])/l.length
+    for t in np.arange(2,l.length,6): c=l.interpolate(t); [b.cyl(.2,0,z,"fwhite",cx=c.x-dy*s*(w/2-.5),cy=-(c.y+dx*s*(w/2-.5)),n=7) for s in (-1,1)]
+    b.done("link")
+def trophy(x,y):
+    """the trophy fountain: a gold football on a black stand, in a round pool"""
+    b=B(); b.cyl(9.4,0,1,"conc","fwhite",cx=x,cy=-y,n=48); b.cyl(8.5,1,1.05,"pool","pool",cx=x,cy=-y,n=48); ring(b,x,-y,1.02,9.4,.2,"ledr",n=48,m=5); b.cyl(3.6,1,2,"eblk","eblk2",cx=x,cy=-y,n=32); b.cyl(2.5,2,3.4,"eblk","gold",cx=x,cy=-y,n=32); b.cyl(1.3,3.4,8.2,"gold","gold",cx=x,cy=-y,n=24,r1=.55); ring(b,x,-y,3.4,2.5,.16,"gold",n=32,m=5)
+    b.T=move(x,-y,10.6,28,-24); ball(b,0,0,0,4.3,2.5,2.5,"gold",26,16); [ring(b,s*2.5,0,0,2.06,.13,"fwhite","x",24,5) for s in (-1,1)]; b.box(2.6,.18,2.46,2.62,"fwhite","fwhite"); [b.box(.16,.9,2.4,2.66,"fwhite","fwhite",cx=u) for u in (-1,-.5,0,.5,1)]; b.T=None
+    for i in range(18): a=i*.349; tube(b,[(x+(7.8-3.6*k/6)*math.cos(a),-y+(7.8-3.6*k/6)*math.sin(a),1.1+3.2*math.sin(k/6*3.1416)) for k in range(7)],.14,"sprayw",4,False)
+    b.done("trophy")
 def globe(x,y,r=8.5):
     """the glowing red globe fountain"""
     b=B(); b.cyl(12,0,1.2,"conc","fwhite",cx=x,cy=-y,n=44); b.cyl(11.2,1.2,1.25,"pool","pool",cx=x,cy=-y,n=44); b.cyl(5.4,1.2,2.6,"eblk","eblk2",cx=x,cy=-y,n=28); ring(b,x,-y,2.65,5.4,.22,"ledr",n=36,m=5); z=r+3.4
