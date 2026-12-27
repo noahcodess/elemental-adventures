@@ -5,7 +5,7 @@ SRC,REPO=sys.argv[1],sys.argv[2]; S=3000/464      # pixels per meter
 # The world is the whole resort. BASE is the flat sketch of it (base.py), which gets blurred; the finished pieces go on top and fade softly into the blur
 WX,WY,WW,WH=-1620,-820,4220,2780
 # piece: file, where its left and top edges are, in meters. Pieces overlap a little and fade into each other over grass, sand or open water
-PIECES=[("harbor",110,-560),("west",110-3493/S,-560),("lunar",-140,-104),("eastlot",506,-520),("espn",-1196,448),("meadow",-356,474),("hub",-432,197),("omni",1092,322)]
+PIECES=[("harbor",110,-560),("west",110-3493/S,-560),("lunar",-140,-104),("eastlot",506,-520),("espn",-1196,448),("meadow",-356,474),("hub",-432,197),("omni",1092,322),("earth",430,142)]
 im={n:cv2.imread(f"{SRC}/{n}.png") for n,_,_ in PIECES}; AT={n:(x,y) for n,x,y in PIECES}; X0=min(x for _,x,_ in PIECES); Y0=min(y for _,_,y in PIECES); px=lambda x,y:(round((x-X0)*S),round((y-Y0)*S))
 W=max(px(x,y)[0]+im[n].shape[1] for n,x,y in PIECES); H=max(px(x,y)[1]+im[n].shape[0] for n,x,y in PIECES); full=np.zeros((H,W,3),np.uint8); have=np.zeros((H,W),np.uint8)
 ramp=lambda v,a,b:np.clip((v-a)/(b-a),0,1)
@@ -31,6 +31,10 @@ def hubw(X,Y):
     old=np.maximum(ramp(X,-119.9,-119.3)*(1-ramp(Y,310.2,310.9)),np.maximum(ramp(X-s3(Y),-.6,.6)*(1-ramp(Y,340.2,341)),ramp(X,30.9,31.4)))   # where the older picture stays
     return (1-old)*ramp(Y,208.5,212.5)*(1-ramp(Y-(481+27*ramp(X,-400,-394)+16*ramp(X,-199,-192)-27*ramp(X,-1.5,1.5)),-.5,np.where(X>-1.5,.6,3)))
 lay("hub",hubw); lay("omni")
+# Element Earth, part 1: the middle of the park and Paris. Only this shape shows, the rest of the park stays blurred until it is built
+P1E=[[(640,148),(846,148),(866,196),(876,212),(876,345),(850,372),(848,560),(856,580),(874,600),(874,708),(608,708),(612,575),(626,490),(556,476),(540,452),(500,420),(440,375),(436,300),(470,262),(540,250),(560,222),(574,200),(640,182)]]
+(ex,ey),a=px(*AT["earth"]),im["earth"]; mk=np.zeros(a.shape[:2],np.uint8); [cv2.fillPoly(mk,[np.int32([((x-AT["earth"][0])*S,(y-AT["earth"][1])*S) for x,y in q])],255) for q in P1E]; mk=cv2.GaussianBlur(mk,(0,0),S*6); mk=((mk>127)*255).astype(np.uint8)
+v=full[ey:ey+a.shape[0],ex:ex+a.shape[1]]; v[mk>0]=a[mk>0]; have[ey:ey+a.shape[0],ex:ex+a.shape[1]]|=mk
 # the blurred surroundings, 0.4 pixels per meter. Just outside a finished piece its own colors carry on for a bit, so there is no line where it stops
 B=.4; bw,bh=round(WW*B),round(WH*B); sk=cv2.resize(cv2.imread(f"{SRC}/base.png"),(bw,bh),interpolation=cv2.INTER_AREA); sk=cv2.GaussianBlur(sk,(0,0),10).astype(np.float32)
 gr=np.clip((sk[...,1]-np.maximum(sk[...,0],sk[...,2]))/45,0,1)[...,None]; sk=sk*(1-gr)+(sk*.62+np.float32([66,146,108])*.38)*gr   # the sketch's greens, moved toward the finished woods
@@ -100,7 +104,15 @@ spots.update({"es-pool":["The Football Pool","pool","A big pool shaped like a fo
 OM="Omni Stonegate Resort"
 spots.update({"om-pool":["The Ravine Pool","pool","One long pool that winds between the stone walls like a river, with a little waterfall where it steps down, two hot tubs, and warm lights along the edges at night.",OM],"om-tram":["Element Earth Tram","bus","Trams run all day, one after another, to the front entrance of Element Earth. It only takes a few minutes.",OM],
 "om-bus":["Omni Stonegate Bus Stop","bus","Buses to the rest of the resort, on the entrance road.",OM],"om-pickup":["Omni Stonegate Pickup","car","Uber, Lyft, taxis and check-in, under the three stone arches.",OM],"om-lot":["Omni Stonegate Parking","park","Right across from the arrival circle, with about 520 spaces. Accessible ones are in the row closest to the hotel.",OM]})
+EE="Element Earth"
+pins+=[["ride","presidential-protection",1]+f(735,404,18),["ride","flyin-europe",1]+f(615,436,18),["show","le-cirque",1]+f(562,304,26),["dine","the-capitol",1]+f(735,232,14),["dine","founders-lemonade",3]+f(731.4,268.5,3),["dine","la-tour",1]+f(492,335,6),["dine","cafe-montmartre",1]+f(632,352,8),["shop","all-elements",1]+f(789,622,10),["shop","galerie-paris",2]+f(566,350,12),
+ ["meet","washington",2]+f(714,270.6,12),["meet","mr-america",3]+f(735,290,1),["meet","leonardo",2]+f(529,324,8),["spot","ee-gate",1]+f(735,641,14),["see","ee-moon",1]+f(686,612,9),["see","ee-seat",1]+f(735,574,0),["spot","ee-help",3]+f(692,647,3),["spot","ee-tram",1]+f(858,653.4,5),["wc","wc-ee",2]+f(778,647,3)]
+spots.update({"ee-gate":["Element Earth Entrance","in","The main gates, with the ticket building right in front. Inside, the whole plaza celebrates what people have done on Earth: a spinning globe, a steam train, the first airplane, a giant light bulb, a DNA spiral and a gold space telescope.",EE],
+"ee-moon":["The Moon Landing","rocket","A round piece of the Moon, craters and all, with the Apollo lander, the rover, two astronauts and the flag. The Moon rocket stands on its launch pad right behind it.",EE],
+"ee-seat":["The Fountain Terraces","seat","Five rows of green terraces that step down to the water all the way around the fountain, with eight sets of stairs. One of the best spots for Lights Over America, and always free.",EE],
+"ee-help":["Guest Services","help","On the left side of the gates. Tickets, accessibility help, lost and found, strollers and wheelchairs.",EE],
+"ee-tram":["Omni Stonegate Tram","bus","Trams to the Omni Stonegate Resort, all day long, right outside the gates.",EE],"wc-ee":["Restrooms","wc","On the right side of the gates, next to the lockers."]})
 q=lambda o:json.dumps(o,ensure_ascii=False)
-places=[[HB]+f(342,-240),["The Mariner"]+f(250,-430),["Ironworks Factory"]+f(-50,-330),["Azure Palms"]+f(-180,60),["Lunar Dunes"]+f(230,115),["Lunar Dunes"]+f(230,350),["ESPN Sports Resort"]+eh(-80,980),["ESPN Stadium"]+e(-352,860),["The Hub"]+f(-94,452),["Omni Stonegate"]+f(1214,470)]
+places=[[HB]+f(342,-240),["The Mariner"]+f(250,-430),["Ironworks Factory"]+f(-50,-330),["Azure Palms"]+f(-180,60),["Lunar Dunes"]+f(230,115),["Lunar Dunes"]+f(230,350),["ESPN Sports Resort"]+eh(-80,980),["ESPN Stadium"]+e(-352,860),["The Hub"]+f(-94,452),["Omni Stonegate"]+f(1214,470),["Element Earth"]+f(735,560),["Liberty Square"]+f(735,290),["1940s Paris"]+f(560,345)]
 D=f"images/map/{ver}/"; j=json.dumps
 open(f"{REPO}/maps.js","w").write('/* The resort map: the whole resort blurred (base), with the finished places on top cut into tiles at three sizes, and where the pins go (0 to 1 across and down).\n   Made by tools/map/pins.py after a render. Pin: [type, id, priority, x, y]. dine, shop and hotel ids match data.js. */\nwindow.EA_MAPS = {\n  resort: { name: "Elemental Jacksonville Resort", dir: '+j(D)+', base: '+j(D+"base.webp")+', thumb: '+j(D+"thumb.webp")+f', bg: "{bg}", tile: {T}, ppm: {S:.4f},\n    w: {round(WW*S)}, h: {round(WH*S)}, ox: {round((X0-WX)*S)}, oy: {round((Y0-WY)*S)}, fw: {W}, fh: {H},\n    tiles: '+j(tiles)+",\n    start: "+q(f(342,-245))+", wide: "+q(f(120,-60))+", wideW: 7644"+",\n    places: "+q(places)+",\n    pins: [\n      "+",\n      ".join(q(p) for p in pins)+"\n    ],\n    spots: {\n      "+",\n      ".join(q(k)+": "+q(v) for k,v in spots.items())+"\n    } }\n};\n"); print(n,"tiles",len(pins),"pins",W,H,bg)

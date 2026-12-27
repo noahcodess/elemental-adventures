@@ -1,11 +1,11 @@
 /* The resort map: the whole resort blurred (base), with the finished places on top cut into tiles at three sizes, and where the pins go (0 to 1 across and down).
    Made by tools/map/pins.py after a render. Pin: [type, id, priority, x, y]. dine, shop and hotel ids match data.js. */
 window.EA_MAPS = {
-  resort: { name: "Elemental Jacksonville Resort", dir: "images/map/693e980f/", base: "images/map/693e980f/base.webp", thumb: "images/map/693e980f/thumb.webp", bg: "#5c9a4e", tile: 1024, ppm: 6.4655,
+  resort: { name: "Elemental Jacksonville Resort", dir: "images/map/eb8c4d1b/", base: "images/map/eb8c4d1b/base.webp", thumb: "images/map/eb8c4d1b/thumb.webp", bg: "#5c9a4e", tile: 1024, ppm: 6.4655,
     w: 27284, h: 17974, ox: 2741, oy: 1681, fw: 16526, fh: 12187,
-    tiles: [["4_0", "5_0", "6_0", "7_0", "8_0", "9_0", "10_0", "11_0", "12_0", "4_1", "5_1", "6_1", "7_1", "8_1", "9_1", "10_1", "11_1", "12_1", "4_2", "5_2", "6_2", "7_2", "8_2", "9_2", "10_2", "11_2", "12_2", "4_3", "5_3", "6_3", "7_3", "8_3", "9_3", "10_3", "11_3", "12_3", "4_4", "5_4", "6_4", "7_4", "8_4", "9_4", "4_5", "5_5", "6_5", "7_5", "8_5", "9_5", "14_5", "15_5", "16_5", "0_6", "1_6", "2_6", "3_6", "4_6", "5_6", "6_6", "7_6", "8_6", "9_6", "14_6", "15_6", "16_6", "0_7", "1_7", "2_7", "3_7", "4_7", "5_7", "6_7", "7_7", "14_7", "15_7", "16_7", "0_8", "1_8", "2_8", "3_8", "4_8", "5_8", "6_8", "7_8", "0_9", "1_9", "2_9", "3_9", "4_9", "5_9", "6_9", "7_9", "0_10", "1_10", "2_10", "3_10", "4_10", "5_10", "6_10", "7_10", "0_11", "1_11", "2_11", "3_11", "4_11", "5_11", "6_11"], ["2_0", "3_0", "4_0", "5_0", "6_0", "2_1", "3_1", "4_1", "5_1", "6_1", "2_2", "3_2", "4_2", "7_2", "8_2", "0_3", "1_3", "2_3", "3_3", "4_3", "7_3", "8_3", "0_4", "1_4", "2_4", "3_4", "0_5", "1_5", "2_5", "3_5"], ["1_0", "2_0", "3_0", "0_1", "1_1", "2_1", "3_1", "4_1", "0_2", "1_2"]],
+    tiles: [["4_0", "5_0", "6_0", "7_0", "8_0", "9_0", "10_0", "11_0", "12_0", "4_1", "5_1", "6_1", "7_1", "8_1", "9_1", "10_1", "11_1", "12_1", "4_2", "5_2", "6_2", "7_2", "8_2", "9_2", "10_2", "11_2", "12_2", "4_3", "5_3", "6_3", "7_3", "8_3", "9_3", "10_3", "11_3", "12_3", "4_4", "5_4", "6_4", "7_4", "8_4", "9_4", "11_4", "12_4", "13_4", "4_5", "5_5", "6_5", "7_5", "8_5", "9_5", "10_5", "11_5", "12_5", "13_5", "14_5", "15_5", "16_5", "0_6", "1_6", "2_6", "3_6", "4_6", "5_6", "6_6", "7_6", "8_6", "9_6", "10_6", "11_6", "12_6", "14_6", "15_6", "16_6", "0_7", "1_7", "2_7", "3_7", "4_7", "5_7", "6_7", "7_7", "11_7", "12_7", "13_7", "14_7", "15_7", "16_7", "0_8", "1_8", "2_8", "3_8", "4_8", "5_8", "6_8", "7_8", "0_9", "1_9", "2_9", "3_9", "4_9", "5_9", "6_9", "7_9", "0_10", "1_10", "2_10", "3_10", "4_10", "5_10", "6_10", "7_10", "0_11", "1_11", "2_11", "3_11", "4_11", "5_11", "6_11"], ["2_0", "3_0", "4_0", "5_0", "6_0", "2_1", "3_1", "4_1", "5_1", "6_1", "2_2", "3_2", "4_2", "5_2", "6_2", "7_2", "8_2", "0_3", "1_3", "2_3", "3_3", "4_3", "5_3", "6_3", "7_3", "8_3", "0_4", "1_4", "2_4", "3_4", "0_5", "1_5", "2_5", "3_5"], ["1_0", "2_0", "3_0", "0_1", "1_1", "2_1", "3_1", "4_1", "0_2", "1_2"]],
     start: [0.46493, 0.20683], wide: [0.41232, 0.27338], wideW: 7644,
-    places: [["Elemental Harbor", 0.46493, 0.20863], ["The Mariner", 0.44313, 0.14029], ["Ironworks Factory", 0.37204, 0.17626], ["Azure Palms", 0.34123, 0.31655], ["Lunar Dunes", 0.43839, 0.33633], ["Lunar Dunes", 0.43839, 0.42086], ["ESPN Sports Resort", 0.27601, 0.64213], ["ESPN Stadium", 0.17773, 0.57122], ["The Hub", 0.36161, 0.45755], ["Omni Stonegate", 0.67156, 0.46403]],
+    places: [["Elemental Harbor", 0.46493, 0.20863], ["The Mariner", 0.44313, 0.14029], ["Ironworks Factory", 0.37204, 0.17626], ["Azure Palms", 0.34123, 0.31655], ["Lunar Dunes", 0.43839, 0.33633], ["Lunar Dunes", 0.43839, 0.42086], ["ESPN Sports Resort", 0.27601, 0.64213], ["ESPN Stadium", 0.17773, 0.57122], ["The Hub", 0.36161, 0.45755], ["Omni Stonegate", 0.67156, 0.46403], ["Element Earth", 0.55806, 0.4964], ["Liberty Square", 0.55806, 0.39928], ["1940s Paris", 0.51659, 0.41906]],
     pins: [
       ["dine", "starbucks", 1, 0.45569, 0.173],
       ["dine", "mcdonalds", 2, 0.47647, 0.17372],
@@ -114,7 +114,25 @@ window.EA_MAPS = {
       ["spot", "es-south", 1, 0.14976, 0.69532],
       ["spot", "es-bus2", 1, 0.19194, 0.65228],
       ["spot", "es-gar", 1, 0.21256, 0.53498],
-      ["spot", "es-lots", 1, 0.12796, 0.52302]
+      ["spot", "es-lots", 1, 0.12796, 0.52302],
+      ["ride", "presidential-protection", 1, 0.55806, 0.43592],
+      ["ride", "flyin-europe", 1, 0.52962, 0.44743],
+      ["show", "le-cirque", 1, 0.51706, 0.39801],
+      ["dine", "the-capitol", 1, 0.55806, 0.37502],
+      ["dine", "founders-lemonade", 3, 0.5572, 0.39082],
+      ["dine", "la-tour", 1, 0.50047, 0.41401],
+      ["dine", "cafe-montmartre", 1, 0.53365, 0.41964],
+      ["shop", "all-elements", 1, 0.57085, 0.51628],
+      ["shop", "galerie-paris", 2, 0.51801, 0.41795],
+      ["meet", "washington", 2, 0.55308, 0.38939],
+      ["meet", "mr-america", 3, 0.55806, 0.39904],
+      ["meet", "leonardo", 2, 0.50924, 0.40957],
+      ["spot", "ee-gate", 1, 0.55806, 0.52214],
+      ["see", "ee-moon", 1, 0.54645, 0.51292],
+      ["see", "ee-seat", 1, 0.55806, 0.50144],
+      ["spot", "ee-help", 3, 0.54787, 0.52697],
+      ["spot", "ee-tram", 1, 0.5872, 0.52879],
+      ["wc", "wc-ee", 2, 0.56825, 0.52697]
     ],
     spots: {
       "gate": ["Harbor Entrance", "in", "The glass pavilion everyone comes in through, with the ship’s anchor on the roof. Security is inside, the bus stop is right behind it, and the main walkway starts at the bottom of the steps."],
@@ -169,6 +187,12 @@ window.EA_MAPS = {
       "om-tram": ["Element Earth Tram", "bus", "Trams run all day, one after another, to the front entrance of Element Earth. It only takes a few minutes.", "Omni Stonegate Resort"],
       "om-bus": ["Omni Stonegate Bus Stop", "bus", "Buses to the rest of the resort, on the entrance road.", "Omni Stonegate Resort"],
       "om-pickup": ["Omni Stonegate Pickup", "car", "Uber, Lyft, taxis and check-in, under the three stone arches.", "Omni Stonegate Resort"],
-      "om-lot": ["Omni Stonegate Parking", "park", "Right across from the arrival circle, with about 520 spaces. Accessible ones are in the row closest to the hotel.", "Omni Stonegate Resort"]
+      "om-lot": ["Omni Stonegate Parking", "park", "Right across from the arrival circle, with about 520 spaces. Accessible ones are in the row closest to the hotel.", "Omni Stonegate Resort"],
+      "ee-gate": ["Element Earth Entrance", "in", "The main gates, with the ticket building right in front. Inside, the whole plaza celebrates what people have done on Earth: a spinning globe, a steam train, the first airplane, a giant light bulb, a DNA spiral and a gold space telescope.", "Element Earth"],
+      "ee-moon": ["The Moon Landing", "rocket", "A round piece of the Moon, craters and all, with the Apollo lander, the rover, two astronauts and the flag. The Moon rocket stands on its launch pad right behind it.", "Element Earth"],
+      "ee-seat": ["The Fountain Terraces", "seat", "Five rows of green terraces that step down to the water all the way around the fountain, with eight sets of stairs. One of the best spots for Lights Over America, and always free.", "Element Earth"],
+      "ee-help": ["Guest Services", "help", "On the left side of the gates. Tickets, accessibility help, lost and found, strollers and wheelchairs.", "Element Earth"],
+      "ee-tram": ["Omni Stonegate Tram", "bus", "Trams to the Omni Stonegate Resort, all day long, right outside the gates.", "Element Earth"],
+      "wc-ee": ["Restrooms", "wc", "On the right side of the gates, next to the lockers."]
     } }
 };
