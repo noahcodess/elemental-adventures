@@ -1,5 +1,5 @@
 # both sides of every main walkway: a clipped hedge, a ribbon of flowers, then the trees of that land
-ROWT={"elder":ELG,"wonder":CH+JAC,"meadow":TR,"dc":CH,"europe":PLN,"north":MAP,"taiga":FIR,"fiesta":JAC,"garden":CH+JAC,"south":TR,"front":PM}; RIB={"elder":None,"wonder":("fl0","fl6"),"meadow":("fl2","fl0"),"dc":("fl4","fl3"),"europe":None,"north":("fl4","fl2"),"taiga":("fl3","fl3"),"fiesta":("fl2","fl1"),"garden":("fl0","fl6"),"south":("fl2","fl0"),"front":("fl1","fl2")}
+ROWT={"elder":ELG+ELD,"wonder":CH+JAC,"meadow":TR,"dc":CH+PCH,"europe":PLN+LIN,"north":MAP+MPG+MPR+BIR,"taiga":FIR+PNE,"fiesta":JAC,"garden":CH+JAC,"south":TR,"front":PM}; RIB={"elder":None,"wonder":("fl0","fl6"),"meadow":("fl2","fl0"),"dc":("fl4","fl3"),"europe":None,"north":("fl4","fl2"),"taiga":("fl3","fl3"),"fiesta":("fl2","fl1"),"garden":("fl0","fl6"),"south":("fl2","fl0"),"front":("fl1","fl2")}
 for l in (WW,EW):
     for s in (-1,1):
         hedge(l,s*7.6)

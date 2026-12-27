@@ -44,26 +44,38 @@ pst=U([S1.buffer(9.4,cap_style=2),sbox(584,336,626,360),sbox(585,356,633,380),al
 paths_g=U([ell(519,282,9,7).difference(ell(519,282,5.4,4)),sbox(517,262,521,326),sbox(494,280,566,284),sbox(506,298,532,327)])   # gravel walks in the tower garden
 WLK=U([west,east]); links=links.difference(WLK); pst=pst.difference(WLK)
 PORT=(483,393)
-# ── Eldermore: a crooked lane behind the portal, a lantern square, the castle court, and Hagrid's station in the dark trees
-elane=U([sc((483,398),(482,410),(486,422),(498,431),(516,436),(540,439),(566,438)).buffer(4.6),ell(492,425,10,7.5),sbox(538,431,574,446).buffer(-2).buffer(2),sc((486,422),(476,426),(466,426)).buffer(3.4),sc((520,437),(523,448),(522,462),(521,478)).buffer(3.4)])
-CASTLE=sbox(538,401,574.4,428); HAGS=(458,425)
+# ── Eldermore: out of the tunnel, down one curved village street, into the castle court. The castle curves all the way around the east end, and its back gate opens to Tundra Forest
+ELS=sc((483,390),(483,400),(483,409),(488,422),(500,431),(518,436.5),(540,440),(560,445)); KEEP=sbox(586,430,636,448); GHALL=sbox(546,402,577,417)
+CWALL=sc((549,464),(553,472),(562,477.6),(576,479),(590,479),(614,478),(632,472),(642,459),(644,446),(638,435)); CGATE=(582,479.4)
+COURT=PC([(541,433),(546,420),(578,420),(585,432),(585,449),(637,450),(640,458),(631,469),(613,474.6),(590,475.6),(562,474),(552,466),(548,452),(541,447)]).buffer(-2).buffer(2)
+elane=U([ELS.buffer(5.6),ell(491,423.6,11,8),COURT,sc((488,423),(477,426),(466,426)).buffer(3.6),sc((582,474),(581.8,482),(580.4,491)).buffer(4)])
+HAGS=(458,425)
 # ── Tundra Forest: winding trails around Mountain Ranger Rescue and right through it, a river from the waterfall, the mountain
-MRR=sbox(524,501,568,527); tring=LineString(list(curve([(598,520),(588,545),(564,560),(532,561),(506,548),(494,522),(501,495),(521,480),(549,476),(579,487)],True,10))+[(598,520)])
-trails=U([tring.buffer(4.2),sc((660,518),(640,519),(620,523),(598,520)).buffer(5),sc((506,548),(496,562),(494,578),(500,590)).buffer(4),sc((588,545),(598,556),(606,570)).buffer(4),sc((500,590),(512,606),(512,624),(508,641)).buffer(3.6),ell(502,592,12,7),sc((521,480),(536,492),(546,500)).buffer(2.6),sc((546,528),(552,542),(560,560)).buffer(3.2)])
+MRR=sbox(524,501,568,527); tring=LineString(list(curve([(598,520),(588,545),(564,560),(532,561),(506,548),(494,522),(501,501),(521,491),(549,488.6),(580,496)],True,10))+[(598,520)])
+trails=U([tring.buffer(4.2),sc((660,518),(640,519),(620,523),(598,520)).buffer(5),sc((506,548),(496,562),(494,578),(500,590)).buffer(4),sc((588,545),(598,556),(606,570)).buffer(4),sc((500,590),(512,606),(512,624),(508,641)).buffer(3.6),ell(502,592,12,7),sc((521,491),(534,496),(546,503)).buffer(2.6),sc((546,528),(552,542),(560,560)).buffer(3.2)])
 MTN=ell(432,514,51,57); river=U([sc((468,552),(484,561),(500,570),(520,575),(544,574),(566,580),(584,585)).buffer(4.2),ell(466,551,10,7),ell(590,585,13,7.4)]); jeep=sc((568,508),(580,503),(588,512),(584,528),(574,536),(566,528),(562,522)); jeep2=sc((524,520),(514,524),(509,512),(514,500),(524,505))
 TIMB=(612,575,34,20); OUTP=(630,535.6); CDST=sbox(472,600,502,611)
 # ── Great North: the arena, the pancake lodge, and the lake with its boathouse
-ARENA=sbox(450,148,534,200); MAPLE=sbox(603,228.6,650,249); lake=U([ell(652,284,21,12.6),ell(638,278,12,9)]); BOAT=(620,272)
-gnorth=U([sc((577,253),(592,254),(612,255),(640,255.6),(662,259),(676,270),(681,288),(676,308)).buffer(4.4),sbox(600,248,654,262).buffer(-2).buffer(2),sbox(454,199,538,214).buffer(-2).buffer(2),sc((536,208),(556,209),(578,214)).buffer(4.4),sbox(612,262,630,268)])
+ARENA=sbox(452,134,536,184); MAPLE=sbox(603,228.6,650,249); BOAT=(620,272)
+lake=U([ell(652,284,21,12.6),ell(638,278,12,9)]); brook=U([sc((662,276),(670,266),(682,260),(691,250),(690,240)).buffer(2.4),ell(690,238,6,4.4)])   # the brook that feeds the lake, under a footbridge
+pondw=U([ell(424,190,17,10.5),ell(412,182,10,8),sc((414,180),(420,162),(412,142),(420,122),(414,104)).buffer(2.7)]); ponde=U([ell(603,176,11.5,9),sc((603,176),(594,156),(603,136),(594,116),(600,98)).buffer(2.5)]); GNW=U([lake,brook,pondw,ponde])
+ICEP=U([sbox(450,184,556,212.6),PC([(548,184),(566,174),(592,206),(588,216),(572,219.5),(548,212.6)])]).buffer(5).buffer(-5).buffer(-3).buffer(3)   # the big plaza in front of Icebound, wide open to the walkway
+gnorth=U([sc((577,253),(592,254),(612,255),(640,255.6),(662,259),(676,270),(681,288),(676,308)).buffer(4.4),sbox(600,248,654,262).buffer(-2).buffer(2),ICEP,sbox(612,262,630,268),sc((452,204),(443,205),(434,204)).buffer(2.6),ell(432,203,6,3.4)])
 # ── Fiesta Plaza: a round dance floor, the big hacienda, a market street, and a garden side that leads to Liberty Square
-FP=(932,270,27,17.5); CASA=sbox(917,232,964,253); fiesta=U([ell(*FP),sbox(899,238,916,262).buffer(-2).buffer(2),sc((896,250),(908,258),(920,266)).buffer(7),sc((956,274),(980,278),(1006,276),(1028,268)).buffer(8),sc((934,284),(937,300),(934,318),(928,337)).buffer(4.4),sbox(912,251,968,262),sc((890,262),(868,260),(846,258),(818,263),(800,280),(796,306)).buffer(4.6),ell(846,258,13,8)])
+FP=(1014,270,26,17); CASA=sbox(990,229,1038,250); MKT=sc((893,250),(905,256.5),(930,262.5),(960,266.5),(992,269)); FSL=sc((1012,284),(1005,296),(986,303.6),(956,305.4),(928,302.4),(906,294.6),(884,282))
+fiesta=U([ell(*FP),MKT.buffer(8.2),sbox(988,248,1040,262).buffer(-2).buffer(2),FSL.buffer(3.8),sc((950,305),(947,317),(938,329),(929,338)).buffer(4.2),sc((890,262),(868,260),(846,258),(818,263),(800,280),(796,306)).buffer(4.6),ell(846,258,13,8)])
 # ── Wonder Gardens: a rainbow loop around the carousel and the greenhouse, with Rainbow Run flying around the edge
 wring=LineString(list(curve([(848,392),(868,404),(897,409),(932,408),(966,402),(990,388),(996,368),(980,350),(950,341),(915,336),(885,339),(862,351),(849,370)],True,10))+[(848,392)])
 wonder=U([wring.buffer(5),sc((818,402),(832,400),(850,394)).buffer(6),ell(893,372,24,21),sc((995,372),(1030,374),(1074,376)).buffer(3.4),ell(1004,398,12,9),sbox(920,384,970,398)]); CARO=(893,372,15.5); TEA=sbox(924,358,972,384); PETAL=(841,357); SPROUT=(1012,345); RRST=sbox(1008,392,1036,404)
-fiesta=U([fiesta,sc((932,317.4),(950,316.8),(972,312.4),(998,309.8),(1016,308),(1027,302),(1027.6,292),(1023,278)).buffer(3.3),sc((934,318),(920,315.4),(904,309)).buffer(3.4)])
 wonder=U([wonder,sc((841,364.4),(845,369),(850,374)).buffer(3.6),ell(841,364.6,7,4),sc((1012,356),(1004,362),(994,368)).buffer(3.4),ell(1012,356.6,8,4.4)])
-WLK=U([west,east]); links=links.difference(WLK); pst=pst.difference(WLK); gnorth,fiesta,wonder,trails=[q.difference(WLK).difference(RINGP) for q in (gnorth,fiesta,wonder,trails)]; elane=elane.difference(pst)
-lands2=U([gnorth,fiesta,wonder,trails,elane]); GW,GF=(546,126),(924,126)
+# every walkway stops cleanly where it meets a bigger one, and the corners flare out so people don't have to turn sharp
+WLK=U([west,east]); big=U([WLK,RINGP,street,wgate,fgate]); links=links.difference(U([WLK,RINGP])).difference(npl); pst=pst.difference(WLK).difference(sbox(466,392,500,412)); gnorth=gnorth.difference(U([big,links,npl])); wonder=wonder.difference(big); fiesta=fiesta.difference(U([big,links,npl,wring.buffer(5)])); trails=trails.difference(big); elane=elane.difference(U([pst,trails]))
+LD=dict(links=links,gnorth=gnorth,fiesta=fiesta,wonder=wonder,trails=trails,elane=elane); ALLP=U([big,npl,ave,pst,front]+list(LD.values())); NOFILL=U([tramw.buffer(1),GNW.buffer(.5),river.buffer(.5),ARENA,MAPLE,CASA,KEEP,GHALL,sbox(486,404,540,431),MRR,TEA,RRST])
+for z_ in getattr(ALLP.buffer(5.5).buffer(-5.5).difference(ALLP),"geoms",[]):
+    if not .4<z_.area<46: continue
+    k_=max(LD,key=lambda k:z_.buffer(.25).intersection(LD[k]).area); LD[k_]=U([LD[k_],z_.buffer(.06).difference(NOFILL).difference(ALLP)]) if z_.buffer(.25).intersection(LD[k_]).area>.05 else LD[k_]
+ok_=lambda q:U([z for z in getattr(U([q.buffer(-.7).buffer(.7),q.intersection(U([big,npl,pst,trails,wring.buffer(5)]).buffer(1.4)).buffer(-.12).buffer(.12)]).buffer(.05).buffer(-.05),"geoms",[q]) if z.area>2]); links,gnorth,fiesta,wonder,trails,elane=[ok_(LD[k]) for k in ("links","gnorth","fiesta","wonder","trails","elane")]
+elane=max(getattr(elane,"geoms",[elane]),key=lambda z:z.area); lands2=U([gnorth,fiesta,wonder,trails,elane]); GW,GF=(546,126),(924,126)
 paths=U([RINGP,west,east,street,ave,capw,wgate,fgate,npl,links,front,outer,patio,plat,lands2])
 SPL=sbox(696,760.6,774,790)
 # ── what part 1 of the map shows
@@ -77,5 +89,5 @@ if __name__=="__main__":
     d(P1,(90,170,120)); d(garden,(120,200,140)); d(paths,(200,215,225)); d(roadband,(110,110,110)); d(pst,(150,170,185)); d(paths_g,(150,190,210)); d(tramw,(90,90,100)); d(plat,(60,140,220))
     for q,c in [(bldW,(250,250,250)),(bldC,(235,235,235)),(FLY,(160,150,130)),(LOW_,(200,170,150)),(Point(CIR[:2]).buffer(CIR[2]),(60,50,190)),(Point(FX,FY).buffer(45),(210,170,70)),(HALL,(120,160,90))]+[(t,(140,160,60)) for t in tix]: d(q,c)
     d(sbox(EIF[0]-12,EIF[1]-12,EIF[0]+12,EIF[1]+12),(90,110,130)); cv2.rectangle(im,tuple(f(VIEW[:2])),tuple(f(VIEW[2:])),(255,255,255),2)
-    d(MTN,(120,130,130)); d(river,(200,150,60)); d(lake,(200,150,60)); [d(q,(70,90,150)) for q in (ARENA,MAPLE,CASA,CASTLE,TEA,MRR,CDST,RRST,sbox(TIMB[0]-17,TIMB[1]-10,TIMB[0]+17,TIMB[1]+10))]; d(Point(CARO[:2]).buffer(CARO[2]),(200,60,200)); d(RINGB,(140,160,60)); d(tramw,(90,90,100))
+    d(MTN,(120,130,130)); d(river,(200,150,60)); d(GNW,(200,150,60)); [d(q,(70,90,150)) for q in (ARENA,MAPLE,CASA,KEEP,GHALL,CWALL.buffer(1.4),TEA,MRR,CDST,RRST,sbox(TIMB[0]-17,TIMB[1]-10,TIMB[0]+17,TIMB[1]+10))]; d(Point(CARO[:2]).buffer(CARO[2]),(200,60,200)); d(RINGB,(140,160,60)); d(tramw,(90,90,100))
     cv2.imwrite("/tmp/plan.png",im)

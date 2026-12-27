@@ -64,11 +64,6 @@ b=B()
 def kiosk(x,y,r=2.4,m="aw0",m2="tent"):
     b.cyl(r*.8,0,2.6,"sgrn","sgrn",cx=x,cy=-y,n=8); b.wins(b.circ(r*.8,8,x,-y),.9,2.4,1,1,"winlit","sgld",.7,.8); [b.face([(x+r*1.45*math.cos(a),-y+r*1.45*math.sin(a),2.6),(x+r*1.45*math.cos(a+.785),-y+r*1.45*math.sin(a+.785),2.6),(x,-y,4.9)],m if i%2 else m2) for i,a in enumerate(np.arange(.39,6.4,.7854))]; ball(b,x,-y,5.1,.25,.25,.3,"gold2",6,5); solid.append(Point(x,y).buffer(r*1.3))
 
-b.T=move(CR_[0],-CR_[1],0,0,0,0,1.55); [b.cyl(.14,0,3.0,"gold2",cx=3.2*math.cos(a),cy=3.2*math.sin(a),n=6) for a in np.arange(.39,6.4,.7854)]; b.cyl(2.2,0,1.1,"woodd","marble",n=16); b.cyl(1.5,1.1,2.4,"winlit","sgld",n=10)
-for i,a in enumerate(np.arange(0,6.28,.3927)):
-    P=lambda r,t,z:(r*math.cos(t),r*math.sin(t),z); m_="tent" if i%2 else "tent2"; b.face([P(3.7,a,2.9),P(3.7,a+.3927,2.9),P(2.0,a+.3927,4.1),P(2.0,a,4.1)],m_); b.face([P(2.0,a,4.1),P(2.0,a+.3927,4.1),P(.15,a+.3927,6.0),P(.15,a,6.0)],m_); b.face([P(3.7,a,2.35),P(3.7,a+.3927,2.35),P(3.7,a+.3927,2.9),P(3.7,a,2.9)],"tentg" if i%2 else "tent")
-ball(b,0,0,6.3,.3,.3,.36,"gold2",8,6); b.T=None; solid.append(Point(CR_).buffer(5.8))
-kiosk(566,343.5,1.8,"aw2","aw1"); 
 def morris(x,y): b.cyl(.85,0,.6,"sgrn",cx=x,cy=-y,n=14); b.cyl(.72,.6,3.2,"scrm",cx=x,cy=-y,n=14); [b.face([(x+.74*math.cos(a),-y+.74*math.sin(a),z),(x+.74*math.cos(a+.75),-y+.74*math.sin(a+.75),z),(x+.74*math.cos(a+.75),-y+.74*math.sin(a+.75),z+1.7),(x+.74*math.cos(a),-y+.74*math.sin(a),z+1.7)],m_) for a,z,m_ in ((3.9,1.0,"fl4"),(4.75,1.1,"fl6"),(5.6,1.0,"steal"))]; b.cyl(1.0,3.2,3.6,"sgrn","sgrn",cx=x,cy=-y,n=14); b.dome(.95,3.6,1.0,"sgrn",cx=x,cy=-y,n=14,k=5); ball(b,x,-y,4.8,.18,.18,.24,"gold2",6,4); solid.append(Point(x,y).buffer(1.3))
 morris(603,344.4); morris(500,341.4); morris(546,352.6); morris(642,358.4)
 def oldcar(x,y,yaw,m): b.T=move(x,-y,0,yaw); b.box(4.2,1.35,.45,1.15,m,m); b.box(2.0,1.4,1.1,1.75,m,m,cx=-.75); b.box(1.8,1.44,1.2,1.62,"glassd",m,cx=-.75); b.box(1.5,.95,1.1,1.3,m,m,cx=1.2); [ (ring(b,sx*1.35,sy*.78,.42,.3,.14,"rubber",axis="y",n=14,m=5),b.box(1.3,.35,.75,.95,m,m,cx=sx*1.35,cy=sy*.82)) for sx in (-1,1) for sy in (-1,1)]; [ball(b,2.1,s*.5,.95,.17,.17,.17,"bulbs",6,4) for s in (-1,1)]; b.T=None; solid.append(Point(x,y).buffer(2.6))

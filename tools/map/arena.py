@@ -17,10 +17,11 @@ def decal(name,p,em=.3):
     me=bpy.data.meshes.new("d"); me.from_pydata([tuple(q) for q in p],[],[(0,1,2,3)]); uv=me.uv_layers.new(); [setattr(uv.data[i],"uv",u) for i,u in enumerate(((0,0),(1,0),(1,1),(0,1)))]; me.materials.append(_T[name]); o=bpy.data.objects.new("d",me); bpy.context.scene.collection.objects.link(o); return o
 def flatsign(name,x,y,w,z0,z1,em=.3): return decal(name,[(x-w/2,-y,z0),(x+w/2,-y,z0),(x+w/2,-y,z1),(x-w/2,-y,z1)],em)   # faces south, y is a plan y
 _F=[None]
-def letter(t,x,y,z,h,yaw=0,mat="ledw2",flat=False,d=.35):
+_FN={}
+def letter(t,x,y,z,h,yaw=0,mat="ledw2",flat=False,d=.35,font=None):
     """one 3D word or letter, standing up and facing south (B coordinates: y up)"""
     if _F[0] is None: _F[0]=bpy.data.fonts.load("/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf")
-    c=bpy.data.curves.new("t","FONT"); c.body=t; c.font=_F[0]; c.size=h*1.42; c.extrude=d/2; c.align_x="CENTER"; c.align_y="BOTTOM_BASELINE"; c.resolution_u=3; c.materials.append(MATS[mat]); o=bpy.data.objects.new("t",c); o.location=(x,y,z); o.rotation_euler=(0 if flat else math.pi/2,0,yaw); bpy.context.scene.collection.objects.link(o); return o
+    c=bpy.data.curves.new("t","FONT"); c.body=t; c.font=_F[0] if not font else _FN.setdefault(font,None) or _FN.__setitem__(font,bpy.data.fonts.load(os.path.abspath(f"tex/{font}.ttf"))) or _FN[font]; c.size=h*1.42; c.extrude=d/2; c.align_x="CENTER"; c.align_y="BOTTOM_BASELINE"; c.resolution_u=3; c.materials.append(MATS[mat]); o=bpy.data.objects.new("t",c); o.location=(x,y,z); o.rotation_euler=(0 if flat else math.pi/2,0,yaw); bpy.context.scene.collection.objects.link(o); return o
 # ═════════ the stadium. Local coordinates: x right, y north, middle of the field at 0,0
 class Bowl:
     def __init__(s,N=192):

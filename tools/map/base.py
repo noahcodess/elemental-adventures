@@ -3,7 +3,8 @@ from shapely.geometry import Polygon, LineString, Point, box as sbox, MultiPoint
 from shapely.ops import unary_union
 from shapely.prepared import prep
 from kit import *
-X0,Y0,X1,Y1=-1620,-820,2600,1960
+X0,Y0,X1,Y1=-1620,-820,2600,2360
+DY=400   # Element Earth and Omni Stonegate moved this far south, so Element Water and Element Fire fit at real size between them and the lagoon
 S=Scene(); R=random.Random(11)
 def ext(S,pts,h,wall,top,base=0,zz=0,rows=0,wc="#fff2c4",e=""):
     pg=Polygon(pts); up=[(a,b-h) for a,b in pts]; hull=MultiPoint(pts+up).convex_hull; y=max(b for a,b in pts)
@@ -28,23 +29,23 @@ def sm(p): # polygon for the smoothed outline
     import re; return Polygon(p).buffer(6)
 water=unary_union([sm(LAG),sm(RIV1),sm(RIV2),sm(LAKE)])
 # ───────────── roads
-ROADS=[([(-900,-640),(2740,-640)],26),([(444,-640),(444,-500)],11),([(-400,-640),(-400,245),(-385,285),(-345,300),(-10,300),(12,308),(20,330),(20,660),(40,680),(1300,680),(1325,672),(1330,650),(1330,330),(1338,308),(1360,300),(1790,300),(1812,292),(1820,270),(1820,-640)],26),
- ([(1349,300),(1349,32)],11),([(1330,569),(1238,569)],11),([(328,680),(328,1096)],28),
- ([(1560,850),(1560,1000),(1548,1020),(1310,1020),(1295,1035),(1295,1420),(1310,1435),(2070,1435),(2085,1450),(2085,1800)],24),
- ([(-1640,1458),(-1300,1455),(-980,1442),(-700,1416),(-560,1390),(-450,1345),(-366,1298),(-296,1252),(-236,1210),(-170,1188),(-90,1186),(0,1170),(160,1136),(330,1096),(620,1076),(900,1040),(1160,980),(1400,896),(1640,770),(1900,640),(2160,545),(2440,480)],46)]
+ROADS=[([(-900,-640),(2740,-640)],26),([(444,-640),(444,-500)],11),([(-400,-640),(-400,245),(-385,285),(-345,300),(-10,300),(12,308),(20,330),(20,660),(38,684),(66,704),(78,730),(78,1050),(92,1072),(120,1080),(1300,1080),(1325,1072),(1330,1050),(1330,330),(1338,308),(1360,300),(1790,300),(1812,292),(1820,270),(1820,-640)],26),
+ ([(1349,300),(1349,32)],11),([(1330,969),(1238,969)],11),([(356,1080),(356,1330)],28),
+ ([(1560,1180),(1560,1370),(1548,1390),(1310,1390),(1295,1405),(1295,1790),(1310,1805),(2070,1805),(2085,1820),(2085,2170)],24),
+ ([(-1640,1458),(-1300,1455),(-980,1442),(-700,1416),(-560,1390),(-450,1345),(-366,1298),(-296,1252),(-236,1210),(-170,1190),(-90,1200),(0,1222),(160,1282),(330,1326),(620,1348),(900,1340),(1160,1310),(1400,1246),(1640,1130),(1860,960),(2040,790),(2230,630),(2440,480)],46)]
 rl=[(LineString(p),w) for p,w in ROADS]; roads=unary_union([l.buffer(w/2) for l,w in rl])
 # ───────────── places from the sketch (x, y, w, d)
-B=(-390,-149)
-PL=dict(harbor=(187,-313,270,144),mariner=(187,-469,146,134),iron=(-123,-335,196,171),azure=(-293,-4,170,134),lunar=(73,-16,232,268),stad=(-512,455,200,110),espn=(-345,352,200,80),golf=(1456,-48,304,300),club=(1355,-39,158,63),omni=(1104,440,138,88),cpark=(899,-394,319,224),cg=(1242,-442,155,119),lands=(350,6,730,628),
+B=(-390,221)
+PL=dict(harbor=(187,-313,270,144),mariner=(187,-469,146,134),iron=(-123,-335,196,171),azure=(-293,-4,170,134),lunar=(73,-16,232,268),stad=(-512,455,200,110),espn=(-345,352,200,80),golf=(1456,-48,304,300),club=(1355,-39,158,63),omni=(1104,440+DY,138,88),cpark=(899,-394,319,224),cg=(1242,-442,155,119),lands=(350,-10,980,1190),
  beta=(1990+B[0],1209+B[1],472,351),gear=(1712+B[0],1209+B[1],163,144),campus=(2487+B[0],1586+B[1],304,300))
-LOTS=[(1104,543,138,51),(488,-323,386,153),(350,-469,80,134),(-28,-458,101,98),(-86,-4,118,236),(52,451,240,210),(350,699,284,241),(40,699,266,241),(1206,104,137,51),(1355,36,86,118),(1712+B[0],1380+B[1],256,180),(1882+B[0],1214+B[1],86,136)]
+LOTS=[(1104,543+DY,138,51),(488,-323,386,153),(350,-469,80,134),(-28,-458,101,98),(-86,-4,118,236),(52,451,240,210),(112,704,244,168),(112,892,244,168),(392,1200,320,96),(758,1200,320,96),(1206,104,137,51),(1355,36,86,118),(1712+B[0],1380+B[1],256,180),(1882+B[0],1214+B[1],86,136)]
 # ───────────── ground
 S.ground(RC(X0,Y0,X1-X0,Y1-Y0,"#7ba94e"))
 for _ in range(560): x,y=R.uniform(X0,X1),R.uniform(Y0,Y1); S.ground(EL(x,y,R.uniform(18,60),R.uniform(10,34),R.choice(["#86c464","#74b255","#8dca6a"]),'opacity=".55"'))
 lawn=lambda pts,c="#a3d977":S.ground(D(smooth(pts),c))
 
 
-lawn([(320,-6),(700,-14),(1100,-4),(1108,300),(1100,640),(700,652),(330,644),(326,300)],"#b9dd8a")
+lawn([(366,-24),(800,-30),(1200,-24),(1202,240),(1200,490),(1100,500),(1096,840),(1092,1180),(730,1190),(372,1180),(366,800),(366,300)],"#b9dd8a")
 for l,w in rl:
     c=" ".join(f(v) for xy in l.coords for v in xy); d="M"+f(l.coords[0][0])+" "+f(l.coords[0][1])+"L"+" ".join(f(a)+" "+f(b) for a,b in l.coords[1:])
     S.ground(L(d,"#e4e2cf",w+7))
@@ -206,7 +207,7 @@ for _ in range(85):
 x,y,w,d=PL["club"]; plaza([(x-2,y+4),(x+80,y-4),(x+w,y+4),(x+w,y+d),(x-2,y+d)],"#e7dcc4"); box(S,x+8,y+18,64,30,22,"#3f4a55","#f3ecdd",(2,8),"gx",wc="#ffcf5e",door=8); box(S,x+84,y+14,62,28,26,"#2f3a44","#cfd8e2",(3,9),"flat",wc="#ffcf5e",units=1)
 # ───────────── Elemental Lands: just the big shapes for now, each land gets drawn properly later
 x,y,w,d=PL["lands"]
-S.ground(RC(384,274,665,322,"#9fd873",60)+RC(384,8,420,244,"#a7dcc0",56)+RC(826,8,223,244,"#d8b9a4",48)); paved.append(sbox(344,0,1090,650))
+SB=S; S=Scene(); S.ground(RC(384,274,665,322,"#9fd873",60)); paved+=[sbox(374,-24,1200,496),sbox(374,490,1092,1180)]
 path("M716 660V520M716 520Q560 540 470 470T440 330Q520 300 640 330M716 520Q880 540 960 470T990 330Q900 300 790 330M640 330Q716 300 790 330M640 330Q620 280 600 236M800 330Q880 280 930 236",15)
 S.ground(EL(716,520,64,42,"#ead9b4")+EL(716,455,56,26,"#b6e886")); fountain(S,716,520,34,7)
 box(S,560,612,120,22,24,"#c8523a","#fbeedd",(1,9),"gx",wc="#5f93a8"); box(S,752,612,120,22,24,"#c8523a","#fbeedd",(1,9),"gx",wc="#5f93a8"); S.add(636,"".join(RC(a,590,10,46,"#fbeedd",2)+P([(a-3,590),(a+5,576),(a+13,590)],"#2f8f9a") for a in (686,736))+RC(684,588,64,12,"#2f6f9f",4))
@@ -223,6 +224,7 @@ for a,b2,rf,wl in ((800,470,"#c8523a","#fbe3c2"),(836,474,"#3f8f5c","#ffe9d6"),(
 for _ in range(150):
     a,b2=R.uniform(392,1044),R.uniform(290,592); 
     if math.hypot((a-716)/110,(b2-500)/90)>1 and not(640<a<800 and b2<440): use(S,"t2" if a<560 and b2<470 else R.choice(["t0","t1","t3","t2" if a<520 else "t0"]),a,b2,.85) if min(LineString(l).distance(Point(a,b2)) for l in ([(716,660),(716,520),(560,528),(470,470),(440,390),(440,330),(520,312),(640,330),(790,330),(990,330),(1000,400),(960,470),(880,525),(716,520)],[(800,460),(940,480)],[(470,520),(550,510)]))>17 else None
+SB.ground(f'<g transform="translate(374 492) scale({706/665:.4f} {684/386:.4f}) translate(-384 -274)">{S.out()}</g>'); S=Scene(); S.ground(RC(384,8,420,244,"#a7dcc0",56))
 # water
 lg=[(480,120),(540,88),(620,84),(700,100),(740,140),(700,186),(600,196),(510,176)]; S.ground(D(smooth(lg),"#ead9b4",'stroke="#ead9b4" stroke-width="26"')+D(smooth(lg),"#2676c4")); S.add(160,f'<g transform="translate(560 150) scale(.26)">{clip(0,0,1)}</g>'.replace("#24395f","#3b2418").replace("#fffaf0","#2f2a3a").replace("#d8dfea","#1f1b28"))
 for a,b2 in ((720,70),(752,78),(690,60)): cyl(S,a,b2,9,46,"#c8763f","#a85a34",dome=8,win=(3,3),wc="#ffcf5e")
@@ -231,11 +233,13 @@ cyl(S,756,206,20,12,"#5fc4d6","#2f6f8f",dome=15,win=(1,6),wc="#aef0ff"); cyl(S,7
 for _ in range(70):
     a,b2=R.uniform(396,796),R.uniform(24,246)
     if not Polygon(lg).buffer(24).contains(Point(a,b2)) and not(630<a<790 and (b2<92 or b2>186)) and not(400<a<486 and 80<b2<206): use(S,R.choice(["pm","t0","pm","t1"]),a,b2,.85)
+SB.ground(f'<g transform="translate(380 -18) scale({508/420:.4f} {500/244:.4f}) translate(-384 -8)">{S.out()}</g>'); S=Scene(); S.ground(RC(826,8,223,244,"#d8b9a4",48))
 # fire
 for a,b2,ww,h in ((842,44,40,30),(888,38,34,38),(930,44,42,28),(980,50,44,34),(842,110,34,26),(990,120,40,28),(850,170,40,24),(976,186,46,26)): box(S,a,b2,ww,24,h,"#8f2f22","#efe6dc",(2,5),"hip",rh=7,wc="#ffb03c")
 box(S,900,104,66,34,58,"#4a2a2a","#e9dccd",(5,8),"hip",rh=12,wc="#ff9f3c"); 
 for a,b2 in ((880,150),(986,160),(934,210)): S.add(b2,EL(a,b2,7,4,"#4a2a2a")+D(f"M{a-5} {b2}Q{a-7} {b2-9} {a} {b2-20}Q{a+7} {b2-9} {a+5} {b2}Z","#ff7a1f")+D(f"M{a-2.6} {b2}Q{a-3} {b2-5} {a} {b2-12}Q{a+3} {b2-5} {a+2.6} {b2}Z","#ffe08a"))
 for a,b2 in ((836,96),(836,156),(1040,60),(1040,110),(1040,170),(840,232),(900,240),(960,240),(1020,236)): use(S,"t1",a,b2,.8)
+SB.ground(f'<g transform="translate(902 -18) scale({294/223:.4f} {500/244:.4f}) translate(-826 -8)">{S.out()}</g>'); S=SB
 path("M812 -30V20",10,"#d9a86c"); S.ground(L("M812 -160V-30","#8a5a34",15)+L("M812 -160V-30","#dba970",11)+"".join(L(f"M806.5 {yy}h11","#b57c47",.9) for yy in range(-158,-30,6))); path("M812 -160Q820 -168 860 -176T905 -200",9)
 # ───────────── Elemental BETA: rough shapes for now
 x,y,w,d=PL["beta"]; cx,cy=x+w/2,y+d/2; pts=[]
@@ -286,7 +290,7 @@ while yy<Y1+26:
         xx+=17.5
     yy+=13.5
 print("trees",n)
-LABELS=[("Elemental Lands",716,-22,1.5),("Element Earth",716,560,1),("Element Water",596,226,1),("Element Fire",938,226,1),("Elemental Harbor",322,-150,1),("The Mariner",260,-328,.8),("Ironworks Factory Resort",-25,-156,.8),("Azure Palms Resort",-208,140,.8),("Lunar Dunes Resort",189,262,.8),("ESPN Stadium",-412,592,.9),("Elemental ESPN Sports Resort",-245,452,.8),("Omni Stonegate Resort",1173,534,.8),("Celestial Park",1059,-162,1),("Celestia Gardens Resort",1320,-316,.8),("Vallée Reserve",1608,262,.9),("Elemental BETA",1836,1424,1.4),("Gearline Hotel",1404,1214,.8),("Elemental Campus",2249,1752,.9)]
+LABELS=[("Elemental Lands",716,-22,1.5),("Element Earth",716,960,1),("Element Water",634,440,1),("Element Fire",1066,440,1),("Elemental Harbor",322,-150,1),("The Mariner",260,-328,.8),("Ironworks Factory Resort",-25,-156,.8),("Azure Palms Resort",-208,140,.8),("Lunar Dunes Resort",189,262,.8),("ESPN Stadium",-412,592,.9),("Elemental ESPN Sports Resort",-245,452,.8),("Omni Stonegate Resort",1173,934,.8),("Celestial Park",1059,-162,1),("Celestia Gardens Resort",1320,-316,.8),("Vallée Reserve",1608,262,.9),("Elemental BETA",1836,1424,1.4),("Gearline Hotel",1404,1214,.8),("Elemental Campus",2249,1752,.9)]
 def label(t,x,y,s):
     fs=17*s; w=len(t)*fs*.56+fs*1.5; h=fs*1.75; return RC(x-w/2,y-h/2+1.6,w,h,"#1d2b45",h/2,'opacity=".28"')+RC(x-w/2,y-h/2,w,h,"#ffffff",h/2)+f'<text x="{f(x)}" y="{f(y+fs*.35)}" font-size="{f(fs)}" text-anchor="middle" fill="#1d3557">{t}</text>'
 def title(): 

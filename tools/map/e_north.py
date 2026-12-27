@@ -4,32 +4,62 @@ LEAF=[(0,1),(.12,.72),(.30,.80),(.24,.42),(.52,.62),(.60,.50),(.90,.54),(.80,.34
 def leaf(b,x,y,z,s,m="mred",fn=None):   # a maple leaf laid on a surface
     P_=[(x+u*s,y+v*s) for u,v in LEAF]; tri=__import__("shapely").constrained_delaunay_triangles(PC(P_)) if hasattr(__import__("shapely"),"constrained_delaunay_triangles") else None
     f=fn or (lambda u,v:z); Q=[(u,v,f(u,v)) for u,v in P_]; Q=Q if PC(P_).exterior.is_ccw else Q[::-1]; b.face(Q,m)
-# ── the arena: a wide arched roof of white ribs with a big red maple leaf, glass front, ice crystals over the doors
-x0,y0,x1,y1=ARENA.bounds; cx,cy=(x0+x1)/2,(y0+y1)/2; w,d=x1-x0,y1-y0; b=B(cx,cy); r=b.rect(w,d); b.prism(r,0,11,"wpan" if "wpan" in MATS else "icew","roof2"); nz_=18; zf=lambda t:11+7.5*math.sin(math.pi*t)**.8 if 0<t<1 else 11.0; hs=[zf(k/nz_) for k in range(nz_+1)]; ys=[-d/2-1.2+(d+2.4)*k/nz_ for k in range(nz_+1)]
-for k in range(nz_): b.face([(-w/2-1,ys[k],hs[k]),(w/2+1,ys[k],hs[k]),(w/2+1,ys[k+1],hs[k+1]),(-w/2-1,ys[k+1],hs[k+1])],"icew" if 5<k<13 or k in (0,17) else "mred",True)
-for s in (-1,1): P_=[(s*(w/2+1),ys[k],hs[k]) for k in range(nz_+1)]; b.face(P_ if s>0 else P_[::-1],"icew"); P_=P_+[(s*(w/2+.0),ys[-1],0),(s*(w/2+.0),ys[0],0)]
-hz=lambda v:float(np.interp(v,ys,hs))
-for u in np.linspace(-w/2,w/2,12): tube(b,[(u,ys[k],hs[k]+.15) for k in range(nz_+1)],.26,"icew",5)
-for k in range(24):   # the big leaf, cut into strips so it follows the arch
-    a0,a1=-11.5+k*23/24*1.0,-11.5+(k+1)*23/24; q=PC([(u*13.5,v*13.5+.6) for u,v in LEAF]).intersection(sbox(-20,a0,20,a1))
-    for g in getattr(q,"geoms",[q]):
-        if g.geom_type=="Polygon" and g.area>.02: P_=list(g.exterior.coords)[:-1]; P_=P_ if PC(P_).exterior.is_ccw else P_[::-1]; b.face([(u,v,hz(v)+.62) for u,v in P_],"mred")
-yf=-d/2; n=14
-for k in range(n): u=-w/2+w/n*(k+.5); b.box(w/n-.7,.2,.8,9.4,"glasslab" if "glasslab" in MATS else "iceg","icew",cx=u,cy=yf-.12); [b.box(w/n-.6,.3,z,z+.18,"icew","icew",cx=u,cy=yf-.16) for z in (3.6,6.4)]
-b.box(30,6,0,8.4,"icew","icew",cy=yf-2.8); b.box(26,.3,.6,4.2,"winlit","icew",cy=yf-5.85); [b.box(.3,.4,.4,4.3,"mredd","mredd",cx=u,cy=yf-5.9) for u in np.linspace(-13,13,14)]; b.box(32,8,8.4,9.0,"mred","icew",cy=yf-3.4); b.box(24,.6,9.0,12.6,"sblk","icew",cy=yf-6.2)
-for k in range(26): u=-15+k*1.2; h=NQ.uniform(1.0,2.4); b.cyl(.34,8.4-h,8.4,"icel" if k%3 else "iceg",cx=u,cy=yf-7.2,n=5,r1=.34); 
-for k in range(34): s=(-1)**k; u=s*(16+NQ.uniform(0,5.5)); h=NQ.uniform(3,9.5); b.T=move(u,yf-NQ.uniform(1.0,5.2),0,0,NQ.uniform(-14,14),NQ.uniform(-12,12)); b.cyl(NQ.uniform(.5,1.1),0,h,"iceg" if k%3 else "icel",n=6,r1=.05); b.T=None
-[(b.box(3,2.4,11.6,13.4,"metal","metal",cx=s*(w/2-6),cy=d/2-4)) for s in (-1,1)]; b.done("arena"); letter("ICEBOUND",cx,-cy+yf-6.6,9.5,2.5,0,"icel",d=.25); solid.append(sbox(x0-2,y0-2,x1+2,y1+7))
-b=B()
-for k,s in enumerate((-1,1)):   # ice sculptures and flags on the plaza
-    X=cx+s*31; b.cyl(1.7,0,.7,"concrete","icew",cx=X,cy=-208,n=8); [b.cyl(.5-.1*j,.7,4.4-j*.9,"iceg" if j%2 else "icel",cx=X+.8*math.cos(j*1.6),cy=-208+.8*math.sin(j*1.6),n=6,r1=.06) for j in range(4)]; solid.append(Point(X,208).buffer(2.2))
-for X in (463,473,511,521): b.cyl(.13,0,11,"alu",cx=X,cy=-212.5,n=6); [b.face(f,m) for o,wq,m in ((0,1.1,"mred"),(1.1,2.2,"icew"),(3.3,1.1,"mred")) for f in ([(X+o,-212.5,10.8),(X+o+wq,-212.5,10.8),(X+o+wq,-212.7,8.2),(X+o,-212.7,8.2)],[(X+o,-212.5,8.2),(X+o+wq,-212.5,8.2),(X+o+wq,-212.5,10.8),(X+o,-212.5,10.8)][::-1])]; solid.append(Point(X,212.5).buffer(.7))
+# ── Icebound: the Great North Arena. A big old wooden hockey barn: painted clapboard fronts in a row like a Canadian fishing town, a tall timber lobby in the middle, a long curved roof with cupolas behind
+for n_,c in dict(cwred="#c23b32",cwblu="#2f6ea5",cwyel="#e9b23c",cwgrn="#3f8a5c",cwwht="#f3efe4",cwtea="#2f97a0",cworg="#de7634").items(): M(n_,c,.85,.12,.6,.3,"course",.42)
+M("iroof","#33566b",.55,.16,.5,.4,"seam",1.5,spec=.45); M("iroofd","#2b4a5d",.6,.16,.5,.4,"seam",1.5)
+x0,y0,x1,y1=ARENA.bounds; cx,cy=(x0+x1)/2,(y0+y1)/2; w,d=x1-x0,y1-y0; db=d-9; b=B(cx,cy-4.5); r=b.rect(w,db); b.prism(r,0,9.6,"logw","iroofd"); b.prism(b.rect(w+.6,db+.6),0,1.6,"rkc","rkc"); [b.box(.5,.5,0,9.6,"logd","logd",cx=-w/2+w*k/16,cy=s*(db/2+.1)) for k in range(17) for s in (-1,1)]; nz_=16; ys=[-db/2-1.4+(db+2.8)*k/nz_ for k in range(nz_+1)]; hs=[9.6+10.5*math.sin(math.pi*k/nz_)**.72 for k in range(nz_+1)]
+for k in range(nz_): b.face([(-w/2-1.4,ys[k],hs[k]),(w/2+1.4,ys[k],hs[k]),(w/2+1.4,ys[k+1],hs[k+1]),(-w/2-1.4,ys[k+1],hs[k+1])],"iroof",True)
+for s in (-1,1): P_=[(s*(w/2+.3),ys[k],hs[k]-.1) for k in range(nz_+1)]; b.face(P_ if s>0 else P_[::-1],"cwred"); tube(b,[(s*(w/2+1.4),ys[k],hs[k]+.1) for k in range(nz_+1)],.42,"cwwht",6)
+hz=lambda v:float(np.interp(v,ys,hs)); [tube(b,[(u,ys[k],hs[k]+.12) for k in range(nz_+1)],.2,"iroofd",4) for u in np.linspace(-w/2+7,w/2-7,9)]
+for u in (-30,-15,0,15,30):   # white cupolas along the ridge
+    z=hz(0)-.3; b.box(3.2,3.2,z,z+2.8,"cwwht","iroof",cx=u); [b.box(.7,.1,z+.8,z+2.2,"winlit","cwwht",cx=u+o,cy=-1.66) for o in (-.8,.8)]; b.hip(3.2,3.2,z+2.8,2.0,"cwred",cx=u,o=.5); b.cyl(.07,z+4.6,z+6.2,"gold2",cx=u,n=5)
+for u in (-22,22): b.T=move(u,-db*.27,hz(-db*.27)+.05,0,0,-22); b.box(9,4.6,0,.5,"cwwht","iceg"); [b.box(.16,4.6,.5,.62,"cwwht","cwwht",cx=o) for o in (-2.2,0,2.2)]; b.T=None
+b.names=["cwwht" if q=="trim" else q for q in b.names]; b.done("arena")
+yf=y1-9   # the row of painted houses across the front
+FR=[(9.2,"cwyel",7.4),(8.6,"cwblu",8.8),(9.4,"cwred",7.0),(8.8,"cwtea",8.6)]; X=x0+.4
+def clap(xc,w_,wall,H,ix):
+    b=B(xc,yf+4.6); D=9.6; b.prism(b.rect(w_,D),0,H,wall,"iroof"); b.gable(w_,D,H,w_*.52,"iroofd" if ix%2 else "shing",wall,axis="y",o=.7,th=.35); [b.box(.45,.2,0,H,"cwwht","cwwht",cx=s*(w_/2-.2),cy=-D/2-.05) for s in (-1,1)]; [stick(b,(s*w_/2,-D/2-.12,H),(0,-D/2-.12,H+w_*.52),.17,"cwwht",5) for s in (-1,1)]
+    b.box(w_-1.4,.16,.6,3.4,"winlit","cwwht",cy=-D/2-.06); [b.box(.2,.24,.4,3.5,"cwwht","cwwht",cx=u,cy=-D/2-.1) for u in np.linspace(-w_/2+.8,w_/2-.8,5)]; b.awning((-w_/2+.5,-D/2-.1),(w_/2-.5,-D/2-.1),3.9,1.8,.6,("cwred","cwblu","cwgrn")[ix%3],"cwwht"); [win(b,u,-D/2,4.7,1.2,1.9,"winlit" if (ix+k)%2 else "glassd","cwwht",0,True) for k,u in enumerate((-w_*.24,w_*.24))]; win(b,0,-D/2,H+.6,1.2,1.7,"winlit","cwwht",0,True); b.names=["cwwht" if q=="trim" else q for q in b.names]; b.done("clap")
+for side in (-1,1):
+    X=cx+side*12.4
+    for ix,(w_,m,H) in enumerate(FR if side>0 else [(8.8,"cwgrn",8.6),(9.2,"cworg",7.2),(8.8,"cwtea",8.8),(8.6,"cwred",7.2)]):
+        if abs(X+side*w_-cx)>w/2+1: break
+        clap(X+side*w_/2,w_,m,H,ix); X+=side*w_
+# the lobby: heavy timber frame, a wall of warm glass, the name in lit ice, crossed hockey sticks and a puck clock
+b=B(cx,yf+3.2); W_,D_,H_=24.6,17,11.5; b.prism(b.rect(W_,D_),0,H_,"logw","iroof"); b.prism(b.rect(W_+.8,D_+.8),0,1.7,"rkc","rkc"); b.gable(W_,D_+3.6,H_,11.2,"cwred","logw",axis="y",o=1.5,th=.55,cy=-1.8); yq=-D_/2; b.box(W_-3,.2,.4,H_-3.6,"winlit","logd",cy=yq-.12); [b.box(.34,.4,.2,H_-3.4,"logd","logd",cx=u,cy=yq-.2) for u in np.linspace(-W_/2+1.5,W_/2-1.5,9)]; b.box(W_-2.6,.44,4.0,4.4,"logd","logd",cy=yq-.2)
+yg=yq-3.6; b.face([(-W_/2+1.4,yg+.02,H_+.1),(W_/2-1.4,yg+.02,H_+.1),(0,yg+.02,H_+9.9)],"winlit"); [stick(b,(s*(W_/2+.2),yg-.16,H_),(0,yg-.16,H_+11),.36,"logd",6) for s in (-1,1)]; [stick(b,(u,yg-.12,H_),(u,yg-.12,H_+(1-abs(u)/(W_/2))*10.8),.17,"logd",5) for u in np.linspace(-W_/2+3,W_/2-3,7)]; stick(b,(-W_/2,yg-.2,H_),(W_/2,yg-.2,H_),.42,"logd",6)
+[ (b.cyl(.62,1.6,H_,"logd",cx=s*u,cy=yg+.5,n=10),b.box(2.1,2.1,0,2.0,"rka","rkc",cx=s*u,cy=yg+.5)) for s in (-1,1) for u in (W_/2-1.0,W_/2-7.2)]
+b.box(21,.7,H_-3.4,H_+.4,"sblk","logd",cy=yg-.7); [b.box(21.4,.8,z,z+.25,"icel","icel",cy=yg-.72) for z in (H_-3.6,H_+.4)]
+for k in range(19): u=-10+k*1.11; h=NQ.uniform(.7,1.8); b.cyl(.03,H_-3.6-h,H_-3.6,"icel" if k%3 else "iceg",cx=u,cy=yg-.8,n=5,r1=.26)
+for s in (-1,1):   # crossed sticks over the glass
+    stick(b,(-s*3.6,yg-.5,H_+1.6),(s*3.0,yg-.5,H_+7.4),.24,"cwyel",6); stick(b,(-s*3.6,yg-.5,H_+1.6),(-s*5.2,yg-.5,H_+1.5),.34,"cwyel",6)
+b.T=move(0,yg-.8,H_+4.5,0,0,90); b.cyl(1.3,-.1,.25,"sblk","icel",n=22); b.T=None; b.names=["logd" if q=="trim" else q for q in b.names]; b.done("lobby"); letter("ICEBOUND",cx,-(yf+3.2)+yg-1.15,H_-3.05,2.75,0,"icel",d=.3); solid.append(sbox(x0-2,y0-2,x1+2,y1+1)); solid.append(sbox(cx-13.4,y1,cx+13.4,y1+5.6))
+# the plaza: a small outdoor rink with boards, benches and fire pits, flags along the walk, maples in stone rings
+RKX,RKY=527,200.6; b=B(RKX,RKY); q=PC([(-10,-4.6),(10,-4.6),(10,4.6),(-10,4.6)]).buffer(1.6); P_=list(q.exterior.coords)[:-1]; P_=P_ if PC(P_).exterior.is_ccw else P_[::-1]; b.face([(*p,.14) for p in P_],"icew"); b.box(.24,9.6,.15,.17,"cwred","cwred"); [b.box(.2,9.6,.15,.17,"cwblu","cwblu",cx=u) for u in (-3.6,3.6)]; ring(b,0,0,.16,1.5,.07,"cwblu",n=20,m=4); [tube(b,[(*p,z) for p in P_+[P_[0]]],r_,m,5,False) for z,r_,m in ((.35,.2,"cwwht"),(.75,.2,"cwwht"),(1.1,.13,"cwred"))]
+for s in (-1,1): [tube(b,[(s*9,-.9,.15),(s*9,-.9,1.3),(s*9,.9,1.3),(s*9,.9,.15)],.09,"cwred",5)]
+for k,(u,v,m) in enumerate(((-5,1.4,"cwred"),(-1.5,-2.2,"cwblu"),(2.4,1.8,"cwyel"),(6,-1.6,"cwgrn"),(5,2.6,"cwred"))): b.cyl(.3,.2,1.3,m,cx=u,cy=v,n=8,r1=.22); ball(b,u,v,1.55,.18,.18,.2,"peach",6,4); stick(b,(u+.2,v,.9),(u+.9,v-.3,.2),.05,"wood",4)
+b.done("rink"); solid.append(sbox(RKX-12.4,RKY-7,RKX+12.4,RKY+7)); b=B()
+for X in (458,470,482,504): b.cyl(.13,0,9,"alu",cx=X,cy=-210.6,n=6); [b.face(f,m) for o,wq,m in ((0,.95,"mred"),(.95,1.9,"icew"),(2.85,.95,"mred")) for f in ([(X+o,-210.6,8.9),(X+o+wq,-210.6,8.9),(X+o+wq,-210.7,6.7),(X+o,-210.7,6.7)],[(X+o,-210.6,6.7),(X+o+wq,-210.6,6.7),(X+o+wq,-210.6,8.9),(X+o,-210.6,8.9)][::-1])]; solid.append(Point(X,210.6).buffer(.7))
+for X,Y in ((464,197),(476,203)): b.cyl(1.4,0,.55,"rka","coal",cx=X,cy=-Y,n=12); ball(b,X,-Y,.9,.55,.55,.75,"fl2",7,5); [b.box(2.2,.6,0,.5,"logw","logw",cx=X+3*c,cy=-Y) for c in (-1,1)]; solid.append(Point(X,Y).buffer(4.2))
+MAPR=[(455.6,190.6),(456.6,204),(488,206.4),(549,194),(558,204),(558,186.5)]
+for X,Y in MAPR: b.cyl(2.1,0,.6,"rkc","soil2",cx=X,cy=-Y,n=16); solid.append(Point(X,Y).buffer(2.3))
 b.done("plaza")
 # ── Maple Ridge Pancake House, and the Muskoka Dock & Grill in a boathouse on the water
 mx0,my0,mx1,my1=MAPLE.bounds; lodge((mx0+mx1)/2,(my0+my1)/2-1.0,mx1-mx0-3,my1-my0-5,6.4,"MAPLE RIDGE","mred","logw",porch=4.0,rise=.34,dorm=4,sgn=1.25,chims=2)
 def lakeedge(q): 
     waterbody(q,rocks=True,gap=2.1)
-lakeedge(lake)
+[lakeedge(q_) for q_ in (U([lake,brook]).buffer(1).buffer(-1),pondw,ponde)]
+footbridge(670.2,265.6,-52,8.2,8.4,"logd")   # the lake walk goes over the brook
+b=B()
+for fx,fy,ax in ((414,104,0),(600,98,0),(690,235,0)):   # little falls where each brook starts, tumbling over boulders
+    [boulder(b,fx+NQ.uniform(-5.5,5.5),fy+NQ.uniform(-4.5,1),NQ.uniform(1.4,2.6),NQ.uniform(0,.8)) for _ in range(11)]; [boulder(b,fx+u,fy-2.4,2.4,2.0) for u in (-2.6,2.6)]
+    for w_,o,m in ((2.6,.0,"lakes"),(1.7,.16,"foam")): f=[(fx-w_/2,-(fy-2.0),4.6+o),(fx+w_/2,-(fy-2.0),4.6+o),(fx+w_/2,-(fy+1.6)-.0,.35+o),(fx-w_/2,-(fy+1.6),.35+o)]; b.face(f,m); b.face(f[::-1],m)
+    [ball(b,fx+NQ.uniform(-1.6,1.6),-(fy+2+NQ.uniform(-.6,1)),.35,.5,.45,.3,"foam",6,4) for _ in range(7)]
+for q_ in (pondw,ponde,lake.difference(brook.buffer(3))):   # stepping stones, fallen logs and lily pads
+    L_=q_.exterior.length
+    for t in np.arange(3,L_,17): p=q_.exterior.interpolate(t); boulder(b,p.x,p.y,NQ.uniform(1.0,1.7)) if not WALKP[0].contains(p) else None
+for X,Y in ((418,193),(428,188),(609,178),(664,291)): [(lambda z_:b.cyl(NQ.uniform(.4,.7),z_,z_+.05,"moss2" if "moss2" in MATS else "leaf0",cx=X+NQ.uniform(-2.4,2.4),cy=-Y+NQ.uniform(-1.6,1.6),n=9))(.12+.012*_) for _ in range(6)]
+b.done("falls2"); b=B(432,203); b.cyl(3.6,.3,.75,"woodd","deck",n=20); [b.cyl(.12,.75,1.8,"logd",cx=3.4*math.cos(a),cy=3.4*math.sin(a),n=5) for a in np.arange(.8,3.6,.35)]; tube(b,[(3.4*math.cos(a),3.4*math.sin(a),1.8) for a in np.arange(.8,3.4,.2)],.09,"logd",5); b.done("lookout2"); solid.append(Point(424,206).buffer(1))
 bx,by=BOAT; b=B(bx,by); b.box(19,13,.25,1.0,"woodd","deck"); [b.cyl(.2,0,1.0,"logd",cx=u,cy=-6.2,n=6) for u in np.linspace(-9,9,7)]; b.box(14,8,1.0,5.6,"mredd","shing",cy=1.8); b.gable(14,8,5.6,3.6,"shing","mredd",cy=1.8,axis="x",o=1.0,th=.35)
 for u in (-4.4,0,4.4): b.box(3.1,.14,1.3,4.3,"winlit","icew",cx=u,cy=-2.26); [b.box(.16,.24,1.2,4.4,"icew","icew",cx=u+o,cy=-2.3) for o in (-1.6,0,1.6)]; b.box(3.5,.24,4.3,4.55,"icew","icew",cx=u,cy=-2.3)
 b.names=["icew" if q=="trim" else q for q in b.names]; b.done("boathouse"); letter("MUSKOKA",bx,-by-2.6,4.62,.95,0,"icel",d=.12); solid.append(sbox(bx-10,by-7,bx+10,by+8)); b=B()
@@ -40,7 +70,8 @@ def canoe(x,y,yaw,m): b.T=move(x,-y,.25,yaw); P_=[(-2.6,0),(-1.6,-.5),(0,-.66),(
 canoe(637,275.6,-10,"mred"); canoe(641.6,283,20,"tgrn" if "tgrn" in MATS else "sgrn"); canoe(655,280,-35,"dulcy" if "dulcy" in MATS else "gold2"); canoe(661,289,15,"mred")
 def muskoka(x,y,yaw,m):   # the big slanted wooden chair
     b.T=move(x,-y,0,yaw); b.T=b.T@move(0,0,.45,0,0,8); b.box(.8,.9,0,.1,m,m); [b.box(.17,.1,.1,1.2,m,m,cx=u,cy=.46) for u in (-.3,-.1,.1,.3)]; [b.box(.2,1.0,.35,.45,m,m,cx=u,cy=-.05) for u in (-.5,.5)]; b.T=None
-for k,a in enumerate(np.arange(20,165,18)): X,Y=652+25.6*math.cos(math.radians(a)),284+17*math.sin(math.radians(a)); (muskoka(X,Y,0+(90-a),("mred","icew","sgrn")[k%3]) if not gnorth.buffer(.8).contains(Point(X,Y)) else None); solid.append(Point(X,Y).buffer(1.1))
+for k,a in enumerate(np.arange(20,165,18)): X,Y=652+25.6*math.cos(math.radians(a)),284+17*math.sin(math.radians(a)); (muskoka(X,Y,0+(90-a),("mred","icew","sgrn")[k%3]) if not U([gnorth,WLK,brook]).buffer(1.5).contains(Point(X,Y)) else None); solid.append(Point(X,Y).buffer(1.1))
 def picnic(x,y,yaw=0): b.T=move(x,-y,0,yaw); b.box(2.3,.95,.72,.86,"wood","wood"); [b.box(2.3,.36,.42,.52,"wood","wood",cy=s*.9) for s in (-1,1)]; [b.box(.14,2.0,.1,.72,"logd","logd",cx=s*.8) for s in (-1,1)]; b.T=None; solid.append(Point(x,y).buffer(1.6))
-[picnic(x,y,a) for x,y,a in ((596,265,8),(588.6,262.6,-14),(602,271,20),(630,264,0),(645,266.6,0),(664,268,-16))]
+[(muskoka(X,Y,a,m)) for X,Y,a,m in ((436.6,199.6,40,"mred"),(441,198.6,20,"icew"),(615,186,-60,"mred"),(617,181,-80,"sgrn"))]
+[picnic(x,y,a) for x,y,a in ((447,199.4,0),(596,265,8),(588.6,262.6,-14),(602,271,20),(630,264,0),(645,266.6,0),(664,268,-16))]
 b.cyl(1.5,0,.55,"rka","coal",cx=652,cy=-307,n=12); ball(b,652,-307,.9,.6,.6,.8,"fl2",7,5); [b.box(2.4,.6,.0,.55,"logw","logw",cx=652+3.4*c,cy=-307) for c in (-1,1)]; solid.append(Point(652,307).buffer(5)); b.done("lakeside")
