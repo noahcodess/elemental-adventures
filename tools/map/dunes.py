@@ -1,5 +1,6 @@
 """Lunar Dunes parts: long white wings with colored panels and a glass spine, round glass pods, domes, fan palms and dry garden plants."""
 import numpy as np
+import shapely.affinity as aff
 from steam import *
 from azure import *
 def space():
@@ -118,3 +119,26 @@ def shells(b,LB,n=40,k=12):
         for q in (-.52,0,.52):   # long slots of glass running over the back
             sl=[g(1.5708+q,t) for t in np.linspace(.42,1.36,12)]; wd=.9+.02*w
             for p0,p1,s0,s1 in zip(sl,sl[1:],np.linspace(0,1,12),np.linspace(0,1,12)[1:]): v=lambda p,s:wd*math.sin(max(.02,s)*3.1)*1.0; b.face([(p0[0]-v(p0,s0),p0[1],p0[2]+.18),(p0[0]+v(p0,s0),p0[1],p0[2]+.18),(p1[0]+v(p1,s1),p1[1],p1[2]+.18),(p1[0]-v(p1,s1),p1[1],p1[2]+.18)],"glassn2",True)
+
+def lagoon(b,cx,cy,a=22.6,d=15.2,H=8.8):
+    """the Lagoon Lobby: a low glass ring, two floors, wrapped around an open courtyard with a round pool. White bands and copper lines, like the buildings around it"""
+    R=random.Random(12); el=lambda p,q,oy=0:aff.scale(Point(cx,cy+oy).buffer(1,48),p,q); O=el(a,d); I=el(9.4,5.8,.4); Rg=O.difference(I)
+    block(b,O.buffer(-1.8).difference(I.buffer(1.2)),0,H-.6,"glassn2","dark"); block(b,O.buffer(-.9).difference(I.buffer(.5)),H/2-.45,H/2+.25,"shw","shw"); g_=O.buffer(-.78).difference(O.buffer(-1.1)); block(b,g_,H/2+.25,H/2+.42,"copr","copr")
+    for e,o in ((O.buffer(-1.8),1),(I.buffer(1.2),-1)):
+        for i,(x,y,ux,uy) in enumerate(edge_pts(e,2.3)):
+            if o<0: ux,uy=-ux,-uy
+            for z0,z1 in ((.1,H/2-.5),(H/2+.3,H-.7)):
+                k=R.random(); wall_at(b,x,y,ux,uy,2.0,z0,z1,"warm2" if k<.24 else ("glassl" if k<.4 else ("glassn" if k<.55 else "glassn2")),.08)
+            wall_at(b,x+ux*1.15,y+uy*1.15,ux,uy,.2,0,H-.6,"shw",.2)
+    for i in range(20): t=i*.3142+.157; x,y=cx+(a-1)*math.cos(t),cy+(d-1)*math.sin(t); b.cyl(.2,0,H-.6,"shw",cx=x,cy=-y,n=7)
+    block(b,Rg,H-.6,H+.35,"shw","shw"); block(b,O.buffer(.06).difference(O.buffer(-.3)),H+.1,H+.4,"copr","copr"); block(b,I.buffer(.3).difference(I.buffer(-.05)),H+.1,H+.4,"copr","copr")
+    U=O.buffer(-1.7).difference(I.buffer(1.5)); block(b,U,H+.35,H+1.0,"shw","roofs"); block(b,U.difference(U.buffer(-.5)),H+1.0,H+1.35,"shw","shw")
+    mid=lambda t,k=.5:(cx+(9.4+1.5+(a-1.7-10.9)*k)*math.cos(t),cy+.4*(1-k)+(5.8+1.5+(d-1.7-7.3)*k)*math.sin(t))
+    for t0,t1 in ((-.62,.62),(math.pi-.62,math.pi+.62)):   # solar strips on both ends, curved like the ones next door
+        L_=LineString([mid(t0+(t1-t0)*k/24) for k in range(25)]); block(b,L_.buffer(3.1),H+1.0,H+1.5,"shw","shw"); block(b,L_.buffer(2.7),H+1.5,H+1.58,"pvn","pvn"); [block(b,LineString([L_.interpolate(s),L_.interpolate(s+.22)]).buffer(2.6,cap_style=2),H+1.58,H+1.62,"shw2","shw2") for s in np.arange(2.6,L_.length-1,4)]
+    for t in list(np.arange(1.0,2.2,.23))+list(np.arange(4.1,5.35,.23)):   # skylights fan out over the two entrances
+        p,q=mid(t,.12),mid(t,.9); block(b,LineString([p,q]).buffer(.62),H+1.0,H+1.4,"shw","glassl")
+    block(b,I.buffer(1.1),-.1,.25,"shw2","shw"); b.cyl(4.1,.2,.75,"shw","shw",cx=cx,cy=-cy-.2,n=40); b.cyl(3.6,.75,.8,"poolm","poolm",cx=cx,cy=-cy-.2,n=40)
+    for s,yy,w in ((1,cy+d+2.6,17),(-1,cy-d-2.2,13)):   # a rounded canopy over each front door
+        q=sbox(cx-w/2,yy-3.4,cx+w/2,yy+3.4).buffer(-2.6).buffer(2.6); block(b,q,4.6,5.15,"shw","shw"); block(b,q.buffer(.05).difference(q.buffer(-.25)),4.9,5.22,"copr","copr"); block(b,q.buffer(-1.3),5.15,5.35,"shw","glassl"); [b.cyl(.2,0,4.6,"shw",cx=cx+u*(w/2-1.6),cy=-(yy+s*2.2),n=7) for u in (-1,1)]
+    return U

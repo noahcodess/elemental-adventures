@@ -34,11 +34,11 @@ def wander(l,side,t0,t1,off=35,amp=4):   # a path that wanders along beside the 
     for t in np.arange(t0,L_.length-t1,14): p=L_.interpolate(t); q=l.interpolate(l.project(p)); d_=math.dist((p.x,p.y),(q.x,q.y)) or 1; o=amp*math.sin(t*.05); P_.append((p.x+(p.x-q.x)/d_*o,p.y+(p.y-q.y)/d_*o))
     return LineString(curve(P_,False,6))
 TRL=[wander(way[0],"right",26,30)]; TRL=[sc((2,655),(-20,664),*[c for c in TRL[0].coords if c[0]>-182 and c[0]<-48][::3],(-206,1014),(-236,1022),(-263,1021))]
-YP=[LineString([(-105,778),(-105,912)]),LineString([(-186,849),(-186,962)]),sc((-186,884),(-150,888),(-105,884),(-70,888),(-40,880),(0,884)),LineString([(-127,832),(-105,832)]),LineString([(-105,836),(-90,836)]),LineString([(-198,990),(-176,990)])]+[LineString([(x,1118),(x,1134)]) for x in (HX-58,HX+22)]
+YP=[LineString([(-105,778),(-105,912)]),LineString([(-186,849),(-186,962)]),sc((-186,884),(-150,888),(-105,884),(-70,888),(-40,880),(0,884)),LineString([(-127,832),(-105,832)]),LineString([(-105,836),(-90,836)]),LineString([(-198,990),(-176,990)])]+[LineString([(x,1118),(x,1134)]) for x in (HX-58,HX+22)]+[LineString([(12,y),(33,y)]) for y in (962,1030)]
 EW=[LineString([(-621,592+95.6*k-5.1),(-470,592+95.6*k-5.1)]) for k in (2,3,4)]+[LineString([(-621,682.5),(-498,682.5)])]; NP=[LineString([(SX,669),(SX,712)])]
 GLK=((-263,792),(-228,781))   # stadium gate to garage
 plazaS=campS.difference(STADU.buffer(-2)); plazaH=campH.difference(HOTU.buffer(-1)); TGP=Point(TG).buffer(TGR,40)
-hardS=unary_union([plazaS,TGP,LineString(GLK).buffer(5)]); wS_=unary_union([l.buffer(2.4) for l in EW]+[l.buffer(4) for l in NP]).difference(unary_union([rdS.buffer(.4),lotUS.buffer(.4),hardS])); wH_=unary_union([l.buffer(2.1) for l in YP]).difference(unary_union([rdH.buffer(.4),lotUH.buffer(.4),plazaH]))
+GPW=sbox(SX-4.6,1120,SX+4.6,GPR.bounds[3]); BPU=unary_union([l.buffer(2.6,cap_style=2) for l in BPT]+[sbox(-620,1133.4,-368,1138),sbox(-336,1133.4,-229,1138)]); hardS=unary_union([plazaS,TGP,LineString(GLK).buffer(5),GPW,BPU]).difference(rdS.buffer(.4)); wS_=unary_union([l.buffer(2.4) for l in EW]+[l.buffer(4) for l in NP]).difference(unary_union([rdS.buffer(.4),lotUS.buffer(.4),hardS])); wH_=unary_union([l.buffer(2.1) for l in YP]).difference(unary_union([rdH.buffer(.4),lotUH.buffer(.4),plazaH]))
 wW_=unary_union([l.buffer(1.7) for l in TRL]+[PROM.buffer(5),Point(PNODE).buffer(13),GWALK.buffer(2)]).difference(unary_union([rd.buffer(.4),toS(hardS),toH(plazaH)])); STONE=("#d3cec4","#e0dbd1","#ebe7de")
 lay(wW_.intersection(W0.buffer(-1)),STONE,grid(2.1,26),rim="#b9b1a4")
 # ═════════ roads
@@ -70,14 +70,14 @@ def glot(l,blue):
                 for s,Y in ((-1,y+2.4),(1,y+10.2)): bl=blue(X,Y); STALL.append((X,Y,bl,l)); (g.lay(sbox(X-w/2+.15,Y-2.3,X+w/2-.15,Y+2.3),("#3b78b8","#4a86c4"),edge=0,shadow=0) if bl else None)
         if r<n-1: [arrow(x,y+16.1,0 if r%2 else 180,.8) for x in np.arange(a+20,c-14,36)]
 if MAIN:
-    lots_in(FS,LOTSS,lambda x,y:(x>-530 and y>LOTW[3].bounds[1]+60) or (x>-300 and y>LOTN[0].bounds[1]+66),.5); lots_in(FH,LOTH,lambda x,y:HX-32<x<HX+8 and y<1146,.74)
+    lots_in(FS,LOTSS,lambda x,y:(y>1142 and y<1160 and abs(x-SX)<36) or (x>-530 and LOTW[3].bounds[1]+60<y<1090) or (x>-300 and LOTN[0].bounds[1]+66<y<700),.5); lots_in(FH,LOTH,lambda x,y:HX-32<x<HX+8 and y<1146,.74)
     frame(FS); jx=None; g.lay(unary_union([l.buffer(3.9,cap_style=2) for l in lkS]).intersection(unary_union(LOTSS).buffer(.8)),("#72757b","#80838a"),(18,4),edge=0,shadow=0)
     for x,y,r_ in POCKS:   # the pockets of parking on the new road
         for s in (-1,1): g.line([(x+s*1.45,y-2.5),(x+s*1.45,y+2.5)] if not r_ else [(x-2.5,y+s*1.45),(x+2.5,y+s*1.45)],"#eceeef",.2)
         STALLW.append((*pt(FS,x,y),0 if not r_ else math.pi/2,.55))
     for x in (-420,-500,-590,-300): arrow(x,1093,180); arrow(x,1097.3,180); arrow(x,1110.7,0); arrow(x,1115,0)
     for a in ((-500,563.8,180),(-350,568.4,0),(WX-2.2,640,-90),(WX+2.2,760,90),(WX-2.2,940,-90),(WX+2.2,1020,90),(-560,823.7,180),(-545,828.3,0),(-488.2,730,90),(-483.8,790,-90),(-380,678.7,180),(-360,683.3,0),(-233.8,600,90),(-238.2,606,-90)): arrow(*a)
-    zebra(SX,1095,9,"y"); zebra(SX,1113,9,"y"); zebra(SX,681,9.4,"y"); [zebra(-486,592+95.6*k-5.1,9.4,"x") for k in (2,)]; word("BUS",-309,1088,2.2); word("BUS",-282,1120.6,2.2)
+    zebra(SX,GY,9,"y"); zebra(SX,681,9.4,"y"); [zebra(-486,592+95.6*k-5.1,9.4,"x") for k in (2,)]; word("BUS",-309,1088,2.2); word("BUS",-282,1120.6,2.2)
     # ═════════ stadium grounds
     lay(unary_union([STAD.buffer(24),sbox(-476,686,-232,930)]).buffer(6).buffer(-6).difference(unary_union([rdS.buffer(1),lotUS.buffer(1),hardS])),GRN,mow(5),rim=None); lay(TILE.difference(rdS.buffer(.8)),GRN,mow(5),rim=None)
     lay(wS_,STONE,grid(2.1,26),rim="#b9b1a4")
@@ -89,6 +89,7 @@ if MAIN:
         for y in (846,889,943): dr(L,f,[(-228,y),(-138,y)],64,int(.8*G_.k))
         for i in range(0,288,8): a=i/288*6.2832; x,y=sup(SA,SB,2.35,a); dr(L,f,[(SX+x*1.02,SY+y*1.02),(SX+x*1.3,SY+y*1.24)],70,int(.8*G_.k))
     lay(plazaS,PLZ,pavers,rim="#989187"); lay(LineString(GLK).buffer(5).difference(plazaS).difference(GARE),PLZ,grid(2.2,24),rim="#989187")
+    lay(unary_union([GPW,BPU]).difference(rdS.buffer(.4)).difference(lotUS.buffer(.3)),PLZ,grid(2.2,24),rim="#989187"); lay(unary_union([sbox(SX-10.6,1138,SX-4.9,GPR.bounds[3]),sbox(SX+4.9,1138,SX+10.6,GPR.bounds[3])]).difference(rdS.buffer(.8)),GRN,None,rim=None)
     lay(TGP,PLZ,lambda L,f:[dr(L,f,list(Point(TG).buffer(r).exterior.coords),88,int(.9*G_.k)) for r in (12.6,16)]+[dr(L,f,[(TG[0]+9*math.cos(a),TG[1]+9*math.sin(a)),(TG[0]+17*math.cos(a),TG[1]+17*math.sin(a))],64,int(.5*G_.k)) for a in np.arange(0,6.28,.393)],rim="#e0463f")
     # ═════════ the field
     X_=lambda x,y:(SX+x,SY-y); fb=BOWL.buffer(.5); g.lay(fb,("#a6262f","#b8323b"),edge=0,shadow=0)
@@ -263,6 +264,22 @@ if MAIN:
         for t in np.arange(0,z.length,2.2): p=z.interpolate(t); b.cyl(.07,0,1.6,"eblk",cx=p.x,cy=-p.y,n=4)
         for t in np.arange(0,z.length+1,17.6): p=z.interpolate(t); b.box(.9,.9,0,2.3,"conc","fwhite",cx=p.x,cy=-p.y)
     X8,Y8=a_-3,b_+42.7; [b.box(1.8,1.8,0,5.4,"conc","eblk",cx=X8,cy=-Y8+t) for t in (-6.6,6.6)]; b.box(1.6,15,5.4,6.4,"eblk","ledr",cx=X8,cy=-Y8); b.box(9,1,0,3.6,"eblk","ledr",cx=X8-5,cy=-Y8-14); flatsign("prem",X8-5,Y8+14.6,8.6,.5,3.4,.5); solid.append(sbox(X8-10,Y8+11,X8,Y8+17)); b.done("grounds")
+    # ═════════ the walking bridges over the boulevard: stairs and an elevator at both ends
+    b=B(); ZB=6.4
+    for x,w in BRG:
+        yc=(BY0+BY1)/2; L9=BY1-BY0; h9=w/2; b.box(w,L9,ZB-.8,ZB,"eblk","conc",cx=x,cy=-yc); [b.box(.24,L9,ZB-.7,ZB-.3,"ledr","ledr",cx=x+s*(h9+.06),cy=-yc) for s in (-1,1)]
+        for s in (-1,1):
+            b.box(.9,L9-7,ZB,ZB+.75,"eblk","hedge",cx=x+s*(h9-.7),cy=-yc); A9=[(x+s*(h9+.25),-(BY0+L9*k/18),ZB-.5+6.4*math.sin(math.pi*k/18)) for k in range(19)]; tube(b,A9,.34,"ered",7); [stick(b,(A9[k][0],A9[k][1],ZB-.4),A9[k],.09,"fwhite",4) for k in range(2,17)]
+            for i,y in enumerate(np.arange(BY0+4.4,BY1-4,1.4)): put(R.choice(SHR if i%3==0 else FLW[0]),x+s*(h9-.7),y,.78,i,ZB+.55,ix=1)
+        for y in (BY0+1.2,yc,BY1-1.2): [b.cyl(.5,0,ZB-.7,"conc",cx=x+s*(h9-1.4),cy=-y,n=9) for s in (-1,1)]
+        for y,s in ((BY0,-1),(BY1,1)):
+            n=16; L_=11; sw=w-2.4 if w>8 else 3.4
+            for i in range(n): b.box(sw,L_/n+.02,0,ZB*(1-(i+.5)/n),"conc","fwhite" if i%2 else "conc",cx=x,cy=-(y+s*(i+.5)*L_/n))
+            [stick(b,(x+t*sw/2,-y,ZB+1),(x+t*sw/2,-(y+s*L_),1),.1,"ered",5) for t in ((-1,0,1) if w>8 else (-1,1))]
+            ex=x-h9-2.1; b.box(3.4,3.4,0,ZB+4,"glassc","eblk",cx=ex,cy=-(y-s*1.7)); b.box(4,4,ZB+4,ZB+4.5,"ered","ered",cx=ex,cy=-(y-s*1.7)); [b.box(3.5,3.5,z,z+.25,"eblk","eblk",cx=ex,cy=-(y-s*1.7)) for z in (3.1,6.2)]
+            solid+=[sbox(x-sw/2-.6,min(y,y+s*L_),x+sw/2+.6,max(y,y+s*L_)),sbox(ex-2.4,y-s*1.7-2.4,ex+2.4,y-s*1.7+2.4)]
+        solid.append(sbox(x-h9-1.6,BY0,x+h9+1.6,BY1))
+    b.done("bridges")
     # the garage roof: cars and a garden
     for i,(x,y,a) in enumerate(GTOP): put(R.choice(CR),x,y,1,a+(0 if i%2 else math.pi),GT_) if R.random()<.62 else None
     for t in np.arange(2,GMID.length-1,1.5): p=GMID.interpolate(t); put(R.choice(SHR+FLW[0]),p.x,p.y,.85,t,GT_+.8,ix=1)
@@ -280,6 +297,7 @@ if MAIN:
     for i,q in enumerate(BEDS_): bedfill(q,i,n=int(q.area*9))
     for l,w in [(q,2.4) for q in EW]+[(q,4) for q in NP]: [(row(l,s*(w+1.2),1.5,FLW[0]+FLW[1]+SHR,.8,1.2,1,.5),row(l,s*(w+2.6),9.5,PM,.95,4,2,.8)) for s in (-1,1)]
     row(pinkS,-7.4,10,PM,.98,5,2.4,1.1); row(pinkS,7.4,10,PM,.98,5,2.4,1.1); [row(pinkS,s*7.2,1.6,SHR+FLW[1]+FLW[0],.82,1.2,1.2,.7) for s in (-1,1)]; row(GDRS,7,9,PM,.9,5,3,1.1); row(GDRS,-7,9,PM,.9,5,3,1.1)
+    [([put(PM[int(y)%5],SX+s*7.4,y,1.02,y,ix=1) for y in np.arange(1143,GPR.bounds[3]-4,10.4) if abs(y-GY)>7.5],row(LineString([(SX+s*5.7,1140),(SX+s*5.7,GPR.bounds[3]-2)]),0,1.5,FLW[0]+FLW[1]+SHR,.8,1.2,1,.5)) for s in (-1,1)]; [row(BPT[0],s*4.4,10,PM,.95,5,2,.9) for s in (-1,1)]
     for _ in range(420):   # the gardens where a lot used to be, the lawns around the stadium, and beside the garage
         x,y=R.uniform(-622,-150),R.uniform(676,930); w=Point(x,y)
         if can(x,y,3,4.4) and far(x,y,8.4) and not w.intersects(GARE.buffer(5)): add(TR if R.random()<.55 else PM,x,y,R.uniform(.8,1.05),7.4)
@@ -347,7 +365,7 @@ for q in PONDS:   # a fountain in every pond
     x,y=q.centroid.x,q.centroid.y; b.cyl(1.2,WL,WL+.5,"conc","conc",cx=x,cy=-y,n=14); tube(b,[(x,-y,WL),(x,-y,WL+8)],[.55,.12],"sprayw",7); [tube(b,[(x+6.4*k/7*math.cos(a),-y+6.4*k/7*math.sin(a),WL+.3+4.6*math.sin(k/7*3.1416)) for k in range(8)],.14,"sprayw",4,False) for a in np.arange(0,6.28,.45)]
 X9,Y9=PNODE; b.cyl(5.4,0,1,"conc","fwhite",cx=X9,cy=-Y9,n=36); b.cyl(4.7,1,1.05,"pool","pool",cx=X9,cy=-Y9,n=36); ring(b,X9,-Y9,1.02,5.4,.18,"ledr",n=36,m=5); [tube(b,[(X9+(4.3-2.6*k/6)*math.cos(a),-Y9+(4.3-2.6*k/6)*math.sin(a),1+3.2*math.sin(k/6*3.1416)) for k in range(7)],.12,"sprayw",4,False) for a in np.arange(0,6.28,.45)]; tube(b,[(X9,-Y9,1),(X9,-Y9,6.4)],[.5,.1],"sprayw",6); solid.append(Point(PNODE).buffer(6.4))
 FL=[]; ug=unary_union(solid+[lotU]).buffer(1); CAMPW=unary_union([toS(campS),toH(campH)])
-SGW=toH(sbox(HX-34,1062,HX+30,1128))   # keep palms and flags away from the sign garden
+SGW=unary_union([toH(sbox(HX-34,1062,HX+30,1128))]+[toS(sbox(x-w/2-5.4,BY0-12,x+w/2+3.6,BY1+18)) for x,w in BRG])   # keep palms and flags away from the sign garden
 for l0,s,o in [(l,s,14.6) for l in DUAL for s in ("left","right")]:
     l=l0.parallel_offset(o,s); l=l if l.geom_type=="LineString" else max(l.geoms,key=lambda z:z.length)
     for i,t in enumerate(np.arange(26,l.length-20,40)):
@@ -379,7 +397,7 @@ for l in (srd,srd2,hdr,spur,east):
     for s in (-1,1): row(l,s*8,13,TR if s>0 else PM,.95,5,2.4,1.2)
 [row(l,-4,30,TR,.85,6,2.5) for l in TRL]; [row(GWALK,s*4.6,8,PM,.92,5,2.4,.8) for s in (-1,1)]; [row(GWALK,s*3.1,1.5,FLW[0]+FLW[1]+SHR,.78,1.2,1,.5) for s in (-1,1)]; [row(PROM,s*6.4,1.5,FLW[0]+FLW[1]+SHR,.8,1.2,1.2,.5) for s in (-1,1)]
 SRc=np.array(srd.coords); SR9=lambda x:float(np.interp(-x,-SRc[:,0],SRc[:,1])); BLc=np.array([c for c in BLV.coords]); o9=np.argsort(BLc[:,0]); BL9=lambda x:float(np.interp(x,BLc[o9,0],BLc[o9,1]))
-drv=prep(ALLW.buffer(34)); cp=prep(unary_union([toS(campS).buffer(4),toH(campH).buffer(4),toH(YARD).buffer(2),lotU.buffer(5),toS(sbox(-626,672,-150,1088)),PROM.buffer(12)])); nt=0; SEAMX=lambda y:-338 if y<948 else -246
+drv=prep(ALLW.buffer(34)); cp=prep(unary_union([toS(campS).buffer(4),toH(campH).buffer(4),toH(YARD).buffer(2),lotU.buffer(5),toS(sbox(-626,672,-150,1088)),PROM.buffer(12)])); nt=0; SEAMX=lambda y:-330 if y<790 else (-322+(y-790)*.6 if y<950 else -226)
 def openland(x,y):   # what stays grass
     if x>34 or y<SR9(x)+12+5*math.sin(x*.05): return False
     if x>-285: return y<1098+6*math.sin(x*.05)
@@ -390,7 +408,7 @@ for _ in range(900):   # a few park trees on the lawns by the drive
 GR=[]; Q=random.Random(14)   # groves standing in the open grass; the same ones in both pictures
 for _ in range(1500):
     x,y=Q.uniform(-672,34),Q.uniform(500,1140); w=Point(x,y)
-    if len(GR)<26 and openland(x,y) and not ALLW.buffer(34).contains(w) and abs(x-SEAMX(y))>24 and not (abs(y-948)<24 and -350<x<-235) and all(math.hypot(x-u,y-v)>62 for u,v in GR): GR.append((x,y))
+    if len(GR)<26 and openland(x,y) and not ALLW.buffer(34).contains(w) and abs(x-SEAMX(y))>24 and True and all(math.hypot(x-u,y-v)>62 for u,v in GR): GR.append((x,y))
 for gi,(gx9,gy9) in enumerate(GR):
     Q=random.Random(100+gi)
     for _ in range(Q.randint(4,9)*3):

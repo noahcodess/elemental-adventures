@@ -7,7 +7,7 @@ import shapely.affinity as aff
 from props import curve
 PC=Polygon; sc=lambda *p,n=10:LineString(curve(list(p),False,n)); cv=lambda *p,n=8:PC(curve(list(p),n=n)); WL=-1.2; bx=lambda x,y,w,d:sbox(x,y,x+w,y+d)
 PART=os.environ.get("PART","main"); MAIN=PART=="main"
-VIEW={"main":(-1196,448,-225,1262),"meadow":(-356,474,52,1130)}[PART]; G0={"main":(-1246,408,-170,1312),"meadow":(-406,430,100,1180)}[PART]
+VIEW={"main":(-1196,448,-205,1325),"meadow":(-356,474,52,1130)}[PART]; G0={"main":(-1246,408,-150,1375),"meadow":(-406,430,100,1180)}[PART]
 # ── frames
 DS=(-518,-92); FS=[1,0,0,1,*DS]; MR=(-285,1010); TH=math.radians(30); ct,st=math.cos(TH),math.sin(TH); HX,HL,HD,HY,FY=-80,150,22,944,1104
 PRX,PRY=MR[0]-125*ct,MR[1]+125*st; FH=[ct,st,-st,ct,PRX-ct*HX-st*FY,PRY+st*HX-ct*FY]; toS=lambda q:aff.affine_transform(q,FS); toH=lambda q:aff.affine_transform(q,FH)
@@ -26,22 +26,22 @@ HOT=PC([hf(i/40) for i in range(41)]+[hf(i/40,HD) for i in range(40,-1,-1)]); SL
 # ── roads. RN: stadium traffic turns off. RB: the drive starts. MR: you're there
 RN=(20,532); RB=(20,640); WX=-643; W2=wS(WX,FY); OFF=9; W2S=(WX,FY)
 way=[sc((-2,640),(-64,646),(-126,690),(-150,775),(-158,875),(-192,962),(-262,1006))]
-srd=sc((-2,532),(-70,540),(-150,574),(-236,582),(-326,556),(-420,516),(-520,494),(-620,478),(-700,474),(-800,474),(-900,474)); spur=sc((-281,1030),(-270,1064),(-266,1100),(-266,1140),(-276,1194))
-HWY=sc((-100,1172),(-190,1166),(-246,1190),(-292,1236),(-350,1290),(-440,1330)); hwc=[HWY.parallel_offset(11.5,s) for s in ('left','right')]
+srd=sc((-2,532),(-70,540),(-150,574),(-236,582),(-326,556),(-420,516),(-520,494),(-620,478),(-700,474),(-800,474),(-900,474)); spur=sc((-280,1030),(-264,1064),(-253,1100),(-247,1150),(-246,1202))
+HWY=sc((-90,1186),(-170,1188),(-236,1210),(-296,1252),(-366,1298),(-450,1345),(-560,1390)); hwc=[HWY.parallel_offset(11.5,s) for s in ('left','right')]
 BLV=sc((MR[0]-22*ct,MR[1]+22*st),wH(HX+60,FY),wH(HX,FY),wH(HX-70,FY),wH(-215,FY),(-562,1156),(-622,1136),(-666,1084),(-706,1036),(-764,1013),(-840,1012),(-960,1012),(W2[0]+22,1012)); DUAL=[way[0],BLV]
 arc=lambda cx,cy,r,a0,a1,n=8:[(cx+r*math.cos(math.radians(a0+(a1-a0)*i/n)),cy+r*math.sin(math.radians(a0+(a1-a0)*i/n))) for i in range(n+1)]
 srd2=toS(LineString([(-370,566),(WX+20,566)]+arc(WX+20,586,20,270,180)[1:]+[(WX,FY-22)]))
 pinkS=LineString([(WX,826)]+arc(-506,806,20,90,0)+arc(-466,701,20,180,270)+[(-306,681)]+[(x,y) for x,y in curve([(-290,681),(-262,676),(-242,656),(-236,630),(-236,600)],False,8)]+[(-236,566)]); pink=toS(pinkS)
 GDRS=sc((-236,634),(-222,642),(-205,658),(-190,684),(-183,712),(-181,730),(-184,742),(-196,747)); gdr=toS(GDRS)   # into the garage
-hdr=toH(LineString([(-212,FY),(-212,1010)])); east=sc((42,640),(70,642),(110,655),(160,672))
-mS=[LineString([(20+s*6.8,a),(20+s*6.8,b)]) for s in (-1,1) for a,b in ((400,512),(552,618))]; TWO=[srd,srd2,pink,gdr,hdr,spur,east]; RND=[RN,RB,MR,W2]
+PITCH=19.6; GY=1142+3.5+3*PITCH; hdr=toH(LineString([(-212,FY),(-212,1010)])); gw=toS(LineString([(WX,FY+18)]+[(WX,FY+40),(WX,GY-16)]+arc(WX+16,GY-16,16,180,90)+[(-618,GY)])); ge=toS(LineString([(-231,GY),(-131,GY)])); east=sc((42,640),(70,642),(110,655),(160,672))
+mS=[LineString([(20+s*6.8,a),(20+s*6.8,b)]) for s in (-1,1) for a,b in ((400,512),(552,618))]; TWO=[srd,srd2,pink,gdr,hdr,spur,east,gw,ge]; RND=[RN,RB,MR,W2]
 blv=[l.parallel_offset(OFF,s) for l in DUAL for s in ("left","right")]
 GL=(HX,1010); LPR=27.5; loopH=Point(GL).buffer(LPR+5.6,40).difference(Point(GL).buffer(LPR-5.6,40)); linH=[sc((HX-32,1096),(HX-30,1060),(HX-23,1034)),sc((HX+32,1096),(HX+30,1060),(HX+23,1034))]
 # ── parking
 PITCH=19.6; lotb=lambda x0,x1,y,n:sbox(x0,y,x1,y+7+n*PITCH)
-LOTH=[lotb(HX-130,HX+45,1131,4),lotb(-270,-196,948,3)]   # only for hotel guests: the big one below the hotel, and a small one beside it
-LOTN=[lotb(-486,-252,586,4)]; LOTW=[lotb(-622,-502,592+95.6*k,4) for k in (0,1,3,4)]; LOTSS=LOTN+LOTW; lotU=unary_union([toH(l) for l in LOTH]+[toS(l) for l in LOTSS])
-lkS=[LineString(p) for p in [((-390,589),(-390,564)),((-300,589),(-300,564)),((-410,668),(-410,683)),((-320,668),(-320,683)),((-505,730.4),(-486,730.4))]+[((-618,634.7+95.6*k),(WX-2,634.7+95.6*k)) for k in (0,1,3,4)]]; lkH=[LineString([(x,FY+6),(x,1134)]) for x in (HX-32,HX+32)]
+LOTH=[lotb(HX-215,HX+45,1131,5),lotb(-270,-196,948,3),lotb(32,104,859.4,10)]   # only for hotel guests: the big one below the hotel, a small one beside it, and a tall one on the right
+LOTN=[lotb(-486,-252,586,4)]; LOTW=[lotb(-622,-502,592+95.6*k,4) for k in (0,1,3,4)]; LOTG=[lotb(-622,-364,1142,6),lotb(-340,-227,1142,6)]; LOTSS=LOTN+LOTW+LOTG; lotU=unary_union([toH(l) for l in LOTH]+[toS(l) for l in LOTSS])   # LOTG: the big lot south of the boulevard, with a garden walk through it
+lkS=[LineString(p) for p in [((-390,589),(-390,564)),((-300,589),(-300,564)),((-410,668),(-410,683)),((-320,668),(-320,683)),((-505,730.4),(-486,730.4))]+[((-618,634.7+95.6*k),(WX-2,634.7+95.6*k)) for k in (0,1,3,4)]]; lkS+=[LineString([(-368,GY),(-336,GY)])]; lkH=[LineString([(x,FY+6),(x,1134)]) for x in (HX-32,HX+32,-212)]+[LineString([(45,1088),(45,1060)])]
 links=[toS(l) for l in lkS]+[toH(l) for l in lkH]
 # a few spaces along the new road, in small pockets between the gardens: x, y, which way the car points
 POCKS=[(u+1.45+i*2.9,826+s*7.2,0) for s,U in ((-1,(-612,-566,-528)),(1,(-590,-546))) for u in U for i in range(5)]+[(-493.2,u+1.45+i*2.9,1) for u in (745,772) for i in range(5)]+[(u+1.45+i*2.9,681-7.2,0) for u in ( ) for i in range(5)]
@@ -58,7 +58,7 @@ medB=unary_union([l.buffer(4.6,cap_style=2) for l in DUAL]).difference(unary_uni
 medS=unary_union([sbox(20-2.4,a,20+2.4,b).buffer(-1.8).buffer(1.8) for a,b in ((400,500),(570,606))])
 rd=unary_union(raw+BAY).buffer(6).buffer(-6).difference(unary_union(isl+[medB,medS,lotU,toH(Point(GL).buffer(LPR-5.6,40))]))
 # ── one lake inside the curve
-PONDS=[cv((-262,772),(-232,762),(-214,790),(-218,832),(-206,872),(-226,912),(-262,922),(-296,900),(-318,862),(-306,828),(-318,796),(-296,772))]; water=unary_union(PONDS)
+PONDS=[aff.translate(cv((-262,772),(-232,762),(-214,790),(-218,832),(-206,872),(-226,912),(-262,922),(-296,900),(-318,862),(-306,828),(-318,796),(-296,772)),14,-122)]; water=unary_union(PONDS)
 # ── stadium campus, S frame
 rdS,rdH,lotUS,lotUH=unS(rd),unH(rd),unS(lotU),unH(lotU)
 campS=unary_union([STAD.buffer(24),sbox(-476,930,-224,1084),sbox(-230,842,-138,1084),sbox(-252,896,-216,960)]).buffer(8).buffer(-8).difference(rdS.buffer(1.6)).difference(lotUS.buffer(3)).difference(GARE.buffer(.5))
@@ -66,6 +66,8 @@ COURT=[bx(-477,1000,19,32),bx(-453,1000,19,32)]; TENN=[bx(-444,1045,15,34),bx(-4
 rr=lambda x0,y0,x1,y1,r=4:sbox(x0,y0,x1,y1).buffer(-r).buffer(r); FLAG=bx(-322,1040,66,34); LAWN=[rr(-424,984,-382,1033),rr(-322,984,-280,1033),rr(-218,896,-184,938),rr(-178,896,-148,938)]; PITCHF=sbox(-271,1002,-229,1031); BEER=cv((-290,918),(-262,898),(-240,906),(-233,938),(-238,974),(-262,980),(-282,960)); SCRL=cv((-474,912),(-452,906),(-436,924),(-424,948),(-430,968),(-458,972),(-474,954))
 MINI=cv((-214,962),(-196,954),(-180,964),(-178,990),(-186,1010),(-180,1026),(-196,1034),(-214,1026),(-218,1004),(-212,984)); CAGE=[bx(-216,1042,42,6),bx(-216,1050,42,6),bx(-216,1058,42,6)]; KO=(54,146); SKATE=aff.translate(cv((-228,806),(-206,800),(-196,812),(-197,846),(-204,860),(-222,856),(-226,838)),*KO)
 TG=(-458,712); TGR=17   # the trophy garden
+# ── two walking bridges over the boulevard, S frame: x, width. The wide one lands on the main walkway
+BRG=[(SX,12),(-487,6)]; BY0,BY1=1087,1121; GPR=sbox(SX-7,1121,SX+7,1142+7+6*PITCH-4); BPT=[LineString([(-487,1080),(-487,969)]),LineString([(-487,1128),(-487,1146)])]
 # ── hotel grounds, H frame
 campH=sbox(-180,936,20,1084).buffer(-4).buffer(4).difference(rdH.buffer(1.4)).difference(lotUH.buffer(3)); COURTF=[bx(-166,1039,18,34),bx(-143,1039,18,34)]; TENNF=[bx(-38,1044,15,34)]; PICKF=[bx(x,y,8.6,15.4) for x in (-17,-5.6) for y in (1044,1062.6)]
 DGAR=cv((HX-17,1050),(HX,1045),(HX+17,1050),(HX+20,1068),(HX+18,1080),(HX,1083),(HX-18,1080),(HX-20,1068)); H_=HX+593; YARD=sbox(-690+H_,790,-494+H_,884).buffer(-10).buffer(10); COURTH=[bx(-672+H_,808,32,19),bx(-672+H_,836,32,19)]
@@ -77,15 +79,15 @@ if __name__=="__main__":
     import cv2; cnt=lambda l:round((l.bounds[3]-l.bounds[1]-7)/PITCH)*2*int((l.bounds[2]-l.bounds[0]-17)/2.9*.93)
     f_=330+44+way[0].length+44+BLV.project(Point(wH(HX+32,FY)))+95; print("guest lots",[cnt(l) for l in LOTH],"stadium lots",sum(cnt(l) for l in LOTSS),"+",len(POCKS),"garage",round(GARE.area*NLEV/32),"rooms",round(2*HL/3.9*14*.89),"drive",round(f_),"m",round(f_/11.18/60,1),"min at 25 mph")
     print("lobby to stadium gate",round(math.dist(wH(HX,914),wS(SX+92,SY+62))),"m; garage",[round(v) for v in GARE.bounds],"stadium center",wS(SX,SY),"hotel",wH(HX,936))
-    k=1.5; x0,y0,x1,y1=(-1200,190,60,1270); im=np.full((int((y1-y0)*k),int((x1-x0)*k),3),(90,150,110),np.uint8); f=lambda c:((np.array(c)-(x0,y0))*k).astype(np.int32)
+    k=1.5; x0,y0,x1,y1=(-1200,190,60,1400); im=np.full((int((y1-y0)*k),int((x1-x0)*k),3),(90,150,110),np.uint8); f=lambda c:((np.array(c)-(x0,y0))*k).astype(np.int32)
     def dr(g,c):
         for p in ([g] if g.geom_type=="Polygon" else g.geoms):
             if p.geom_type!="Polygon" or p.is_empty: continue
             t=np.zeros(im.shape[:2],np.uint8); cv2.fillPoly(t,[f(p.exterior.coords)],255); [cv2.fillPoly(t,[f(h.coords)],0) for h in p.interiors]; im[t>0]=c
-    dr(toS(campS),(200,205,210)); dr(toH(campH),(200,205,210)); dr(PROM.buffer(5),(215,220,225)); dr(GWALK.buffer(2),(215,220,225)); dr(rd,(105,105,105)); dr(lotU,(140,140,140)); dr(water,(210,160,70)); dr(medB,(80,200,80)); dr(toS(STADU),(60,60,160)); dr(toS(BOWL),(80,190,80)); dr(toS(GARE),(150,90,150)); dr(toH(HOTU),(40,40,40))
+    dr(toS(campS),(200,205,210)); dr(toH(campH),(200,205,210)); dr(toS(GPR),(215,220,225)); dr(PROM.buffer(5),(215,220,225)); dr(GWALK.buffer(2),(215,220,225)); dr(rd,(105,105,105)); dr(lotU,(140,140,140)); dr(water,(210,160,70)); dr(medB,(80,200,80)); dr(toS(STADU),(60,60,160)); dr(toS(BOWL),(80,190,80)); dr(toS(GARE),(150,90,150)); dr(toH(HOTU),(40,40,40))
     for F,L,c in ((toS,COURT,(60,60,210)),(toH,COURTF+COURTH,(60,60,210)),(toS,TENN+PICK,(190,110,60)),(toH,TENNF+PICKF,(190,110,60)),(toS,VOLL,(150,210,235)),(toS,LAWN+[FLAG,PITCHF,MINI],(80,200,80)),(toS,CAGE+[SKATE],(90,90,90)),(toS,[BEER],(90,170,220)),(toH,[POOLF],(220,190,60)),(toH,[DGAR],(60,120,60)),(toS,[Point(TG).buffer(TGR)],(60,200,240))): [dr(F(q),c) for q in L]
     dr(toH(Point(GL).buffer(12)),(60,60,230))
     try:
-        import hub_plan as hp; dr(hp.rd,(105,105,105)); dr(hp.lots,(140,140,140)); dr(hp.med,(80,200,80)); dr(hp.plaza,(200,205,210)); dr(hp.bld,(240,240,240)); dr(hp.pools,(220,190,60)); dr(hp.bridges,(60,60,60))
+        import hub_plan as hp; [dr(toS(sbox(x-w/2,BY0,x+w/2,BY1)),(255,255,255)) for x,w in BRG]; dr(hp.rd,(105,105,105)); dr(hp.lots,(140,140,140)); dr(hp.med,(80,200,80)); dr(hp.plaza,(200,205,210)); dr(hp.bld,(240,240,240)); dr(hp.pools,(220,190,60)); dr(hp.bridges,(60,60,60))
     except ImportError: pass
     cv2.imwrite("plan.png",im)

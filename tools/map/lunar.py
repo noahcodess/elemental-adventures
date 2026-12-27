@@ -52,7 +52,7 @@ for kd,l,wk in BL: ENT.append(sandwing(b,l,wk,BW,HT,NF,None))
 for (ex,ey),_ in ENT: solid.append(Point(ex,ey).buffer(5))
 b.done("pairs")
 # ═════════ two lobbies
-b=B(); shells(b,LOB2); X,Y_c,r=LOBC   # the round lobby: a glass drum under a wide white disc with a skylight in the middle
+b=B(); lagoon(b,142,-14.6); X,Y_c,r=LOBC   # the round lobby: a glass drum under a wide white disc with a skylight in the middle
 b.cyl(r-1.4,0,6.4,"glassn2","shw",cx=X,cy=-Y_c,n=44)
 for k in range(44): a=k*.1428; b.box(.22,.22,0,6.4,"shw",cx=X+(r-1.3)*math.cos(a),cy=-Y_c+(r-1.3)*math.sin(a)); (b.face([(X+(r-1.25)*math.cos(a+u),-Y_c+(r-1.25)*math.sin(a+u),z) for u,z in ((.02,.3),(.12,.3),(.12,6),(.02,6))],"warm2") if k%3==0 else None)
 b.cyl(r+.4,6.4,7.6,"shw","shw",cx=X,cy=-Y_c,n=48,r1=r+3); ring(b,X,-Y_c,7.7,r+3,.32,"copr",n=48,m=6); b.dome(r+2.8,7.7,3.6,"shw",cx=X,cy=-Y_c,n=48,k=8); b.cyl(5.2,10.6,12,"shw","shw",cx=X,cy=-Y_c,n=32); b.dome(4.7,12,1.7,"glassl",cx=X,cy=-Y_c,n=28,k=5); ring(b,X,-Y_c,12.1,5,.24,"copr",n=32,m=5)
@@ -107,6 +107,7 @@ for x,y,rr in ((230,98,8),(246,76,4),(216,118,4),(230,406,6)): b.cyl(rr,.3,1.1,"
 def moon(x,y,z,r,tilt=18):   # a white moon with a copper ring, set over water
     ball(b,x,-y,z,r,r,r,"shw",26,14); b.T=move(x,-y,z,20,tilt,0); ring(b,0,0,0,r*1.7,r*.055,"copr",n=40,m=6); ring(b,0,0,0,r*1.45,r*.03,"copr",n=40,m=5); b.T=None; b.cyl(r*.5,0,z-r*.8,"shw","shw",cx=x,cy=-y,n=14)
 moon(230,98,8,4.6)
+moon(142,-14.4,3.4,2,14)
 tx,ty=205,92; b.cyl(2.8,0,10,"shw","shw",cx=tx,cy=-ty,n=20); b.cyl(3.6,10,10.6,"copr","shw",cx=tx,cy=-ty,n=22); canopy(tx,ty,8.4,8.4,10.4,"shw2",3)
 for P_,m in (([(tx+2,-ty+1,10.4),(tx+8,-ty+5,9),(tx+10,-ty+13,7),(tx+16,-ty+18,4.6),(tx+22,-ty+15,2.4),(tx+24,-ty+11,1)],"shw"),([(tx+2,-ty-2,10.4),(tx+7,-ty-7,8.8),(tx+4,-ty-14,6.6),(tx+8,-ty-20,4.2),(tx+14,-ty-20,2.2),(tx+17,-ty-17,1)],"copr")): tube(b,smooth3(P_,5),1.1,m,9)
 solid.append(Point(tx,ty).buffer(5)); b.done("pools"); b=B()
@@ -154,7 +155,7 @@ for q in (deckC,deckP,dry(plaza1),dry(plaza2)): [row(LineString(z.buffer(2.2).ex
 [put(R.choice(SG),230+6.6*math.cos(a),98+6.6*math.sin(a),.9,a,1.1,ix=1) for a in np.arange(0,6.2,.42)]
 for x,y,r_ in ((246,76,4),(216,118,4),(230,406,5.4)): [put(R.choice(FP),x+r_*.62*math.cos(a),y+r_*.62*math.sin(a),.62,a,1.1,ix=1) for a in np.arange(.5,6.2,2.1 if r_<6 else 1.25)]
 for l,z0 in ((L1,0),): [(put(FP[i%5],x,y,.85,i,0,ix=1),[put(SG[i%3],x+2.4*math.cos(a),y+2.4*math.sin(a),.8,a,0,ix=1) for a in (0,2.1,4.2)]) for i,(x,y) in enumerate(((205,331),(214,336),(246,336),(255,331)))]
-put(FP[2],104,-4,.9,0,0,ix=1); [put(SG[i%3],104+3*math.cos(i),-4+3*math.sin(i),.8,i,0,ix=1) for i in range(6)]
+[put(FP[i%5],x,y,.62,i,.25,ix=1) for i,(x,y) in enumerate(((135.4,-13.4),(148.6,-13.4)))]; put(FP[2],104,-4,.9,0,0,ix=1); [put(SG[i%3],104+3*math.cos(i),-4+3*math.sin(i),.8,i,0,ix=1) for i in range(6)]
 for a in np.arange(0,6.28,.524): put(AG[0] if int(a*2)%2 else SG[0],20+8.2*math.cos(a),310+8.2*math.sin(a),.9,a,0,ix=1)
 for i in range(9): put(PM[i%5],GC[0],-GC[1]-42+i*10.5,.62,i,GH_+1,ix=1); [put(R.choice(SG),GC[0]+u,-GC[1]-37+i*10.5,.9,i,GH_+1,ix=1) for u in (-2,0,2)]
 for q in med: a,b_,c,d=q.bounds; L_=LineString([((a+c)/2,b_+3),((a+c)/2,d-3)]) if d-b_>c-a else LineString([(a+3,(b_+d)/2),(c-3,(b_+d)/2)]); [(put(R.choice(PM),L_.interpolate(t).x,L_.interpolate(t).y,.95,R.uniform(0,6),0,ix=1),[put(R.choice(SG),L_.interpolate(t+u).x,L_.interpolate(t+u).y,.8,u,0,ix=1) for u in (3,6)]) for t in np.arange(2,L_.length-7,10) if not bldU.buffer(8).contains(L_.interpolate(t))]
@@ -195,4 +196,7 @@ for x in np.arange(-40.4,-31,1.7): put(SHR[int(x)%4],x,214.3,1.05,x,0,ix=1)
 for _ in range(900):
     x,y=R9.uniform(6,88),R9.uniform(-41,-15)
     if all((x-u)**2+(y-v)**2>38 for u,v in T9): T9.append((x,y)); put(R9.choice(TR if R9.random()<.6 else PM),x,y,R9.uniform(.8,1.1),R9.uniform(0,6),zat(x,y),ix=1)
+FPM={m.name for m in FP}
+for o in list(bpy.data.objects):   # keep the lobby's front door clear
+    if o.type=="MESH" and o.data.name in FPM and 133<o.location.x<151 and 1<-o.location.y<18: bpy.data.objects.remove(o)
 exec(open("common_render.py").read())

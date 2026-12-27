@@ -535,7 +535,7 @@ hotels: [
   { id: "stonegate", name: "Omni Stonegate Resort", font: "Cormorant SC:700", tier: "Moderate", rooms: "About 750", opened: "Early 2020",
     perk: "Continuous trams to the front entrance of Element Earth",
     desc: [
-      "Omni Stonegate Resort is a large-scale resort hotel located near the eastern expansion corridor of Element Earth. Developed in partnership with Omni Hotels & Resorts, the property combines contemporary architecture with layered stone, canyon, and desert-inspired environmental design intended to reflect the rocky landscapes surrounding the nearby Rocky Road district.",
+      "Omni Stonegate Resort is a large-scale resort hotel located near the eastern expansion corridor of Element Earth. Developed in partnership with Omni Hotels & Resorts, it feels like it was built inside a ravine: two long, low walls of rough gray stone curve around a winding pool, with a glass lobby under a bronze dome in the middle. It’s modern, wide instead of tall so you can’t see it from the park, and kept dim on purpose, with few windows and warm lights tucked under the rocks.",
       "The resort is widely recognized for its balanced approach between atmosphere, location, and operational quality, with many guests describing it as one of the most consistently reliable hotels at Elemental Jacksonville Resort despite not being considered the resort’s flagship luxury property."
     ] },
   { id: "celestial", gate: "water", scene: "celestial", name: "Celestia Gardens Resort", font: "Cinzel:700", tier: "Deluxe", rooms: "About 750", opened: "Mid 2019",
@@ -569,7 +569,7 @@ hotels: [
     desc: [
       "Elemental ESPN Sports Resort is a large value-category resort developed through a partnership with ESPN. Guest rooms and public areas feature themes, memorabilia, artwork, and displays inspired by athletes from a variety of professional sports, along with interactive recreation spaces and sports-themed dining venues.",
       "Between the hotel and the stadium there’s a lot to play: basketball, tennis, pickleball, sand volleyball, batting cages, mini golf, a skate park, play lawns and a flag football field just for kids. Behind the hotel there’s a pool shaped like a football inside a running track.",
-      "Right next door is ESPN Stadium, a futuristic 50,000-seat venue. It’s a short walk from the hotel, on a private path lined with palms. Its traffic has its own road and its own parking on the far side, so hotel guests never sit in it. There’s something on most weekends: big games, monster trucks, parades, concerts, tournaments, and Field Day, Elemental’s own league. Hotel guests get 30% off event tickets."
+      "Right next door is ESPN Stadium, a futuristic 50,000-seat venue. It’s a short walk from the hotel, on a private path lined with palms. Its traffic has its own road and its own parking, with walking bridges over to the gates, so hotel guests never sit in it. There’s something on most weekends: big games, monster trucks, parades, concerts, tournaments, and Field Day, Elemental’s own league. Hotel guests get 30% off event tickets."
     ] }
 ],
 
