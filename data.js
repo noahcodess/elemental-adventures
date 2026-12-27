@@ -583,8 +583,6 @@ lands: [
     desc: "Liberty Square's White House and Capitol, the Canadian lodges of Great North, and the music and food of Fiesta Plaza." },
   { id: "wonder", park: "lands", area: "earth", name: "Wonder Gardens", match: ["Wonder Gardens"], scene: "earth", opened: "2021",
     desc: "A colorful family district of flower gardens and oversized whimsy, one of the busiest family areas in the park." },
-  { id: "rocky", park: "lands", area: "earth", name: "Rocky Road", match: ["Rocky Road"], scene: "radiator", opened: "2024",
-    desc: "Layered desert rockwork, winding canyon paths and elevated bridges built from the former Ravine. A quieter walk-through district for now." },
   { id: "blackwater", park: "lands", area: "water", name: "Blackwater Bay", match: ["Blackwater Bay"], scene: "water", opened: "Early 2024",
     desc: "Element Water's entrance: a pirate lagoon of docked ships, wooden bridges and coral reefs that glows with lanterns and fog at night." },
   { id: "copper", park: "lands", area: "water", name: "Copper Harbor", match: ["Copper Harbor"], scene: "water", opened: "Early 2024",
