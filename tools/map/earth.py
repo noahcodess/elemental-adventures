@@ -2,7 +2,7 @@
 import sys, time, os, cv2, json, numpy as np
 from shapely.prepared import prep
 from ekit import *; from earth_plan import *; from paint2 import Ground
-PX=int(sys.argv[1]) if len(sys.argv)>1 else 1200; SPP=int(sys.argv[2]) if len(sys.argv)>2 else 6; OUT=sys.argv[3] if len(sys.argv)>3 else "o1"; GN="ge"; PLAT=[]; water=Point(-9999,0).buffer(1); ONLY=os.environ.get("ONLY","front,fount,white,lib,paris").split(","); PLANT=os.environ.get("PLANT","1")=="1"
+PX=int(sys.argv[1]) if len(sys.argv)>1 else 1200; SPP=int(sys.argv[2]) if len(sys.argv)>2 else 6; OUT=sys.argv[3] if len(sys.argv)>3 else "o1"; GN="ge"; PLAT=[]; water=Point(-9999,0).buffer(1); ONLY=os.environ.get("ONLY","front,fount,white,lib,paris,tram").split(","); PLANT=os.environ.get("PLANT","1")=="1"
 R=random.Random(71); K=float(os.environ.get("K","3")); VW,VH=VIEW[2]-VIEW[0],VIEW[3]-VIEW[1]; W0=sbox(*G0)
 g=Ground(*G0,k=K,seed=43); dr=lambda L,f,pts,v,w=1: cv2.polylines(L,[np.array([f(p) for p in pts],np.int32)],False,v,w,cv2.LINE_AA,4)
 exec(open("common_ground.py").read())
@@ -39,48 +39,54 @@ G(W0.buffer(-1),("#42702f","#54843b","#699a49"),(16,5),edge=0,shadow=0)
 rdq=roadband.intersection(W0.buffer(-.5)); G(rdq,("#6f7278","#7d8086"),(18,4),edge=.12,rim="#cfcabd")
 G(MR.buffer(2.4).intersection(W0.buffer(-.5)),("#7fa84f","#9bbf66"),edge=.2,rim="#e6e3d8",shadow=.2)
 for l in mrs: stripe(l,W_,.22,(3,4),None); [stripe(par(l,d),W_,.2,None,None) for d in (-3.9,3.9)]
-[g.line([(704+i*2.3,669.4),(704+i*2.3,677.2)],W_,1.0) for i in range(28)]; [g.line([(704+i*2.3,682.8),(704+i*2.3,690.6)],W_,1.0) for i in range(28)]; G(sbox(703,677.4,768,682.6),GRA,flag(2.4),rim="#a8957a")
-G(sbox(696,691.6,776,703).intersection(W0),GRA,flag(2.8),rim="#a8957a")
-# tram track from the Omni
-G(TRAM.buffer(3.4),("#8b8780","#989389","#a5a095"),None,rim="#c9c4b7"); [g.line(list(par(TRAM,o).coords),"#5e6166",.2) for o in (-.8,.8)]
+[[g.line([(702+i*2.3,y0),(702+i*2.3,y1)],W_,1.0) for i in range(29)] for y0,y1 in ((739.4,747.2),(752.8,760.6))]; G(sbox(700,747.2,768.5,752.8),GRA,flag(2.4),rim="#a8957a"); G(SPL.intersection(W0),GRA,flag(2.8),rim="#a8957a")
 # walkways: warm cut stone with darker bands along both edges
-lay(U([west,east,wgate,fgate]),GRA,flag(3.0),rim="#a08a6c"); 
+lay(U([west,east,wgate,fgate]),GRA,flag(3.0),rim="#a08a6c")
 for l in (WW,EW): [g.line(list(par(l,d).coords),"#b39a78",.55) for d in (-5.1,5.1)]; [g.line(list(par(l,d).coords),"#8d7657",.14) for d in (-4.6,4.6)]
-for l in (WW,EW):   # a round inlay every so often
-    for t in np.arange(14,l.length-8,24): p=l.interpolate(t); G(p.buffer(2.7),GRB,radial(p.x,p.y,[0,1.2,2.7],10),rim="#8d7657",shadow=0); G(p.buffer(1.05),("#a9855a","#bd9a6c"),None,rim="#7d6543",shadow=0)
-lay(outer,GRA,flag(3.0),rim="#a08a6c")
+for l in (WW,EW):   # a round inlay every so often, never where the tram crosses
+    for t in np.arange(14,l.length-22,24):
+        p=l.interpolate(t)
+        if tramw.buffer(4.5).intersects(p) or (l is WW and 283<p.y<300): continue
+        G(p.buffer(2.7),GRB,radial(p.x,p.y,[0,1.2,2.7],10),rim="#8d7657",shadow=0); G(p.buffer(1.05),("#a9855a","#bd9a6c"),None,rim="#7d6543",shadow=0)
+lay(outer.difference(roadband),GRA,flag(3.0),rim="#a08a6c")
 lay(RINGP,GRA,radial(FX,FY,[66,69.2,72.5,75.8,79],72),rim="#a08a6c")
 for r,w,c in ((67.2,.8,"#b08d64"),(77.8,.8,"#b08d64"),(72.5,.3,"#8d7657")): g.line([(FX+r*math.cos(t),FY+r*math.sin(t)) for t in np.linspace(0,6.2832,200)],c,w)
 for i in range(24): a=i*.2618+.1309; x,y=FX+72.5*math.cos(a),FY+72.5*math.sin(a); G(Point(x,y).buffer(2.5),GRB,radial(x,y,[0,1.1,2.5],10),rim="#8d7657",shadow=0); G(PC([(x+(2.1 if k%2==0 else .8)*math.cos(k*.7854+a),y+(2.1 if k%2==0 else .8)*math.sin(k*.7854+a)) for k in range(8)]),("#2f8f98","#46a9ae"),None,rim="#8d7657",edge=0,shadow=0)
 G(Point(FX,FY).buffer(66),("#d9ccb4","#e6dac4"),radial(FX,FY,[49.2,52.4],60),edge=0)
-# front plaza: a line of achievements in bronze, and a dark blue starry walk around the moon
-lay(front.difference(moonw.buffer(.2)),GRA,flag(2.8,seed=8),rim="#a08a6c"); gx1,gy1=GLOBE[:2]; G(Point(gx1,gy1).buffer(18.6),GRB,radial(gx1,gy1,[11,13.2,15.8,18.6],40),rim="#8d7657",shadow=0)
+# the entrance plaza: sun rays and rings around the globe, and a bronze line all the way to the fountain
+gx1,gy1=GLOBE[:2]; lay(front,GRA,flag(2.8,seed=8),rim="#a08a6c"); PP=PLZ.buffer(-1.4)
+for r0,r1 in ((26,28.2),(38,39.6),(52,53.2)): G(Point(gx1,gy1).buffer(r1,48).difference(Point(gx1,gy1).buffer(r0,48)).intersection(PP),GRB,None,rim="#8d7657",shadow=0)
+for k in range(24): a=k*.2618; G(PC([(gx1+20*math.cos(a-.016),gy1+20*math.sin(a-.016)),(gx1+80*math.cos(a-.012),gy1+80*math.sin(a-.012)),(gx1+80*math.cos(a+.012),gy1+80*math.sin(a+.012)),(gx1+20*math.cos(a+.016),gy1+20*math.sin(a+.016))]).intersection(PP),("#b99a72","#c9ad86"),None,edge=0,shadow=0)
+G(Point(gx1,gy1).buffer(18.6),GRB,radial(gx1,gy1,[11,13.2,15.8,18.6],40),rim="#8d7657",shadow=0)
 for k in range(16): a=k*.3927; q=PC([(gx1+11.6*math.cos(a-.05),gy1+11.6*math.sin(a-.05)),(gx1+18*math.cos(a),gy1+18*math.sin(a)),(gx1+11.6*math.cos(a+.05),gy1+11.6*math.sin(a+.05))]); G(q,("#a9855a","#c09c6c"),None,edge=0,shadow=0)
-G(sbox(733.8,586,736.2,596),("#a9855a","#c09c6c"),grid(1.2,70),edge=0,shadow=0); G(sbox(733.8,633,736.2,656),("#a9855a","#c09c6c"),grid(1.2,70),edge=0,shadow=0)
-lay(moonw,("#18233f","#202e50","#2a3a62"),None,rim="#c9b48c"); Q=random.Random(4)
-for _ in range(230):
-    a,r=Q.uniform(0,6.283),Q.uniform(MOON[2]+1,MOON[2]+5); x,y=MOON[0]+r*math.cos(a),MOON[1]+r*math.sin(a); s=Q.choice((.09,.1,.13,.22)); G(Point(x,y).buffer(s),("#fff6d8","#ffffff"),None,edge=0,shadow=0,rim=None)
-lay(Point(PAD).buffer(7.4),("#8f9294","#a2a5a6"),radial(PAD[0],PAD[1],[2,4.5,7.4],16),rim="#d9b13a")
-# Liberty Square brick, with stone sidewalks
-BRK=("#a86f52","#b98065","#c79379"); lay(U([street,ave,npl,links]),BRK,herring(.75,55),rim="#d9cdb6")
-[G(q,GRA,flag(1.8),rim="#b8a88c",shadow=.1) for q in (sbox(604,234.7,858,237.6),sbox(746,244.9,858,247.8),sbox(604,244.9,724.4,247.8),sbox(726.2,248,729,302),sbox(741,248,743.8,302))]; G(Point(735,241.2).buffer(5.2),GRB,radial(735,241.2,[0,2,3.6,5.2],20),rim="#7d3f33",shadow=0); q=PC([(735+(4.6 if k%2==0 else 1.8)*math.sin(k*.62832),241.2-(4.6 if k%2==0 else 1.8)*math.cos(k*.62832)) for k in range(10)]); G(q,("#24406b","#31528a"),None,edge=0,shadow=0,rim="#e9dfce")
-G(Point(735,282).buffer(5),GRB,radial(735,282,[0,3,5],18),rim="#7d3f33",shadow=0)
-yards=U([sbox(694,249,726,302),sbox(744,249,776,302)]); lay(yards,("#8d8475","#9d9484"),bond(1.6,.8,50),rim=None)
+G(sbox(733.8,591.6,736.2,637),("#a9855a","#c09c6c"),grid(1.2,70),edge=0,shadow=0); [G(sbox(x,601,x+1.0,640),("#8d7657","#a08a6c"),None,edge=0,shadow=0) for x in (725,744)]
+# Liberty Square brick, with stone sidewalks and the tram lane set into the street
+BRK=("#a86f52","#b98065","#c79379"); lay(U([street.difference(WLK),ave,npl,links]),BRK,herring(.75,55),rim="#d9cdb6"); lay(patio,GRA,flag(1.6),rim="#b8a88c"); lay(capw,("#e6dccb","#f1e9da"),flag(1.5),rim="#a5907a")
+[G(q,GRA,flag(1.8),rim="#b8a88c",shadow=.1) for q in (sbox(618,205.2,852,208),sbox(745.8,220.4,852,222.6),sbox(618,220.4,724.2,222.6),sbox(724.6,222.8,727.6,304),sbox(742.4,222.8,745.4,304))]
+def star5(x,y,r): G(Point(x,y).buffer(r+.6),GRB,radial(x,y,[0,r*.4,r*.7,r+.6],20),rim="#7d3f33",shadow=0); q=PC([(x+(r if k%2==0 else r*.4)*math.sin(k*.62832),y-(r if k%2==0 else r*.4)*math.cos(k*.62832)) for k in range(10)]); G(q,("#24406b","#2f5085"),None,rim="#e9e2d2",shadow=0)
+star5(735,234,4.4); star5(735,310.5,4.4); G(Point(735,262).buffer(5),GRB,radial(735,262,[0,3,5],18),rim="#7d3f33",shadow=0)
+for s in (-1,1):   # brick garden walks behind the avenue, with a round for benches
+    pass
 # White House drives and lawn garden
 lay(slawn,GRN,None,rim=None); lay(sdrive,GRA,flag(1.6),rim="#b8a88c")
-# Paris: fan cobbles, stone sidewalks and an inlaid star under the tower
-COB=("#8f877b","#a09789","#b0a797"); lay(pst,COB,fans(2.4,62),rim="#d9ccb4")
-nl,sl_=off(PS,-PHW+1.5),off(PS,PHW-1.5); [G(l.buffer(1.5,cap_style=2).difference(WLK),("#c7b99f","#d6c9b1"),flag(1.5),rim="#a3947a",shadow=.15) for l in (nl,sl_)]
-G(ell(492,331,9,5.5),GRB,radial(492,331,[0,2,4,6,9],20),rim="#7d7568",shadow=0)
-lay(inP.difference(pst).buffer(-.2),("#8f8674","#a09684"),bond(1.4,.7,50),rim=None); lay(FLYP,COB,fans(2.4,62),rim="#d9ccb4")
-yardN=PC([(588,300),(604,304),(640,316),(640,346),(612,342),(588,334)]); lay(yardN,("#8f8674","#a09684"),bond(1.4,.7,50),rim=None); lay(Point(CIR[:2]).buffer(25.5),("#b59a72","#c7ad84"),radial(CIR[0],CIR[1],[22,23.8,25.5],60),rim="#8d7657")
+# Paris: gray cobbles in fans, stone sidewalks, gravel walks in the tower garden
+COB=("#a29c91","#b1aba0","#bfb9ae"); lay(garden,("#5b9040","#6ea64c","#83b95c"),None,rim="#cbbd9c"); lay(paths_g,("#d8c69f","#e4d5b2"),None,rim="#a08f6c")
+inP=U([sbox(460,332,486,360),sbox(476,326,576,342),PC([(476,308),(480,306),(492,306),(504,312),(504,328),(476,328)]),PC([(535,316),(548,308),(566,302.4),(576,305),(576,328),(535,328)]),sbox(486,356,578,392),FLY,PC([(585,287),(601,295),(616,302),(630,309.6),(636,322),(646,340),(647.6,356),(584,356)]),sbox(636,372,649.6,427)]).buffer(.9).difference(WLK); lay(inP,("#8f8674","#a09684"),bond(1.4,.7,50),rim=None); lay(pst,COB,fans(2.4,62),rim="#d9ccb4")
+nl,sl_=off(S1,-7.6),off(S1,7.6); [G(l.buffer(1.5,cap_style=2).difference(WLK).difference(sbox(584,300,633,380)),("#c7b99f","#d6c9b1"),flag(1.5),rim="#a3947a",shadow=.15) for l in (nl,sl_)]
+G(ell(592,356.5,10.5,10.5),GRB,radial(592,356.5,[0,4,7.4,10.5],24),rim="#7d7568",shadow=0); G(ell(609,373,8,5),GRB,radial(609,373,[0,2.5,5,8],20),rim="#7d7568",shadow=0)
+lay(Point(CIR[:2]).buffer(22).intersection(sbox(580,318,628,350)),("#b59a72","#c7ad84"),radial(CIR[0],CIR[1],[19,20.6,22],50),rim="#8d7657")
+# the park tram: a street tram, so its rails sit flat in a small road, brick or stone panels where people cross
+lay(tramw.intersection(W0.buffer(-1)),("#7b7d82","#898b90","#95979b"),None,rim="#d8d3c6"); T1_=TRL.intersection(W0.buffer(-1)); lay(plat,("#d9cfbb","#e6decd"),flag(1.2),rim="#8a7d66")
+for x,y,w,rot in XING: tn=TRL.interpolate(TRL.project(Point(x,y))); tq=TRL.interpolate(TRL.project(Point(x,y))+.5); a=math.degrees(math.atan2(tq.y-tn.y,tq.x-tn.x)); G(aff.rotate(sbox(x-w/2,y-TRW,x+w/2,y+TRW),a,origin=(x,y)),("#8f5f4c","#a06d58","#b07c66"),bond(1.0,.5,60),rim="#e9e2d2",shadow=0); [G(aff.rotate(sbox(x-w/2,y+s*(TRW+.75)-.45,x+w/2,y+s*(TRW+.75)+.45),a,origin=(x,y)),("#e3b73a","#efc754"),grid(.45,60),edge=0,shadow=0) for s in (-1,1)]
+for z in getattr(T1_,"geoms",[T1_]): [g.line(list(par(z,o).coords),"#3f4247",.26) for o in (-.8,.8)]; [g.line(list(par(z,o).coords),"#dfe3e6",.13) for o in (-.62,.62)]
+G(plat.buffer(-.2).intersection(U([sbox(623,599.9,720,600.7),sbox(643,220.2,686,221)])),("#e3b73a","#efc754"),grid(.45,60),edge=0,shadow=0)
 g.save("/tmp/"+GN); print("ground",round(time.process_time()),flush=True); g._im=None; del g.wet
 bpy.ops.wm.read_factory_settings(use_empty=True); basics(); more(); metals(); tropics(); earthmats()
 yy_,xx_=np.mgrid[0:1,0:1]
 def SINK(H):   # the fountain sits in a shallow bowl
     h,w=H.shape; yy,xx=np.mgrid[0:h,0:w]; r=np.hypot(G0[0]+xx/3-FX,G0[1]+yy/3-FY); return np.where(r<66.6,-2.9*np.clip((66.6-r)/1.6,0,1),H).astype(np.float32)
 exec(open("common_terrain.py").read().replace("zat=lambda","Hm=SINK(Hm)\nzat=lambda",1)); solid=[]; BLD=[]
-for nm_ in ("front","fount","white","lib","paris"):
+for nm_ in ("front","fount","white","lib","paris","tram"):
     if nm_ in ONLY: t0=time.time(); exec(compile(open(f"e_{nm_}.py").read(),f"e_{nm_}.py","exec")); print(nm_,round(time.time()-t0,1),"s",flush=True)
 if PLANT: exec(compile(open("e_plants.py").read(),"e_plants.py","exec"))
 exec(open("common_render.py").read())

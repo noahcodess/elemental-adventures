@@ -5,10 +5,9 @@ def capwing(cx,w,d,H,portico=True):
     n=max(3,round(w/3.1)); [ (win(b,cx-w/2+w/n*(j+.5),-d/2,.8,1.3,1.8,"whglass","wh"),win(b,cx-w/2+w/n*(j+.5),-d/2,4.6,1.45,2.9,"winlit" if (j*7+int(cx))%5==0 else "whglass","wh",2 if j%2 else 1),win(b,cx-w/2+w/n*(j+.5),-d/2,H-3.6,1.2,1.6,"whglass","wh")) for j in range(n)]; [b.box(.6,.26,3.9,H-1.1,"wh","wh",cx=cx-w/2+w/n*j,cy=-d/2-.12) for j in range(n+1)]; b.wins(r,1,H-1.4,3,3.4,"whglass","wh",.38,.6,only=(1,3))
 capwing(-24,17,19,11.8); capwing(24,17,19,11.8); capwing(-40,17,27,13.4); capwing(40,17,27,13.4)
 for s in (-1,1):   # each end wing gets its own columned porch and a shallow glass dome
-    x=s*40; y=-13.5; steps(b,14,4.4,3.6,8,"marble",x,y-2.6); b.box(15,2.8,0,3.6,"marbled","marble",cx=x,cy=y-1.3); [col(b,x-6.6+j*1.88,y-2.1,3.6,11.4,.46,"wh",10) for j in range(8)]; b.box(15.4,3.4,11.4,12.6,"wh","wh",cx=x,cy=y-1.2); pedi(b,x-7.4,x+7.4,y-2.6,y+5,12.6,3.3,"wh","lead"); skylt(b,x,3,8,12,13.7,1.8)
+    x=s*40; y=-13.5; b.box(15,2.8,0,3.6,"marbled","marble",cx=x,cy=y-1.3); [col(b,x-6.6+j*1.88,y-2.1,3.6,11.4,.46,"wh",10) for j in range(8)]; b.box(15.4,3.4,11.4,12.6,"wh","wh",cx=x,cy=y-1.2); pedi(b,x-7.4,x+7.4,y-2.6,y+5,12.6,3.3,"wh","lead"); skylt(b,x,3,8,12,13.7,1.8)
     x=s*24; b.cyl(4.7,12.1,13.6,"wh","wh",cx=x,n=32); b.dome(4.4,13.6,2.6,"lead",cx=x,n=32,k=6); b.cyl(1.2,16,17,"wh","glassv",cx=x,n=14); b.dome(1.15,17,.7,"lead",cx=x,n=14,k=3)
 r=b.rect(28,31); b.prism(r,0,3.8,"whr","wh"); b.prism(r,3.8,14.6,"marble","whroof"); corn(b,r,13.6,1.4,1.0); balus(b,b.rect(27.6,30.6),15,1.4,"wh",1); y=-15.5
-steps(b,26,8.0,3.8,13,"marble",0,y-3.0); [b.box(1.6,8.4,0,z_,"marbled","marble",cx=s*13.9,cy=y-7) for s,z_ in ((-1,2.6),(1,2.6))]; [ (b.cyl(.5,2.6,3.6,"marble","marble",cx=s*13.9,cy=y-10,n=12),ball(b,s*13.9,y-10,4.2,.7,.7,.7,"lamplit",10,7)) for s in (-1,1)]
 b.box(28,3.2,0,3.8,"marbled","marble",cy=y-1.5); [col(b,-12.6+j*2.52,y-2.4,3.8,13.0,.58,"wh",12) for j in range(11)]; [win(b,-11.3+j*2.52,y,4.6,1.3,4.4,"winlit" if j in (4,5) else "whglass","wh",1) for j in range(10)]; b.box(29,4.2,13.0,14.6,"wh","wh",cy=y-1.2); pedi(b,-8.6,8.6,y-3.0,y+7,14.6,4.4,"wh","lead","marbled")
 [ball(b,-5.4+k*1.8,y-3.8,15.6+(2.0-abs(k-3)*.55),.5,.35,.6+(1.0-abs(k-3)*.28),"wh",7,5) for k in range(7)]
 yD=1.0   # the great dome, tier by tier
@@ -29,7 +28,13 @@ for i in range(24):
         a+=.1309
         for t,s_ in ((.22,.75),(.55,.6),(.86,.45)): r_,z_=dz(t); b.T=move(r_*1.0*math.cos(a),yD+r_*math.sin(a),z_,math.degrees(a)+90,0,-math.degrees(t)*.8); b.box(s_*1.5,.18,-s_,s_,"wh","wh",cy=-.02); b.box(s_*.95,.2,-s_*.7,s_*.7,"whglass","whglass",cy=-.08); b.T=None
 b.cyl(2.9,46.4,47.4,"wh","wh",cy=yD,n=24); b.cyl(1.7,47.4,51.0,"glassd","wh",cy=yD,n=16); [b.cyl(.2,47.4,51,"wh",cx=2.2*math.cos(a),cy=yD+2.2*math.sin(a),n=6) for a in np.arange(0,6.2,.5236)]; b.cyl(2.6,51,51.7,"wh","wh",cy=yD,n=20); b.cyl(1.6,51.7,53.4,"wh","wh",cy=yD,n=14,r1=.8); b.cyl(.55,53.4,56.4,"bronze","bronze",cy=yD,n=10,r1=.42); ball(b,0,yD,56.9,.42,.42,.5,"bronze",8,6); tube(b,[(.4,yD,55.6),(1.1,yD-.2,54.6),(1.2,yD-.2,53.4)],.13,"bronze",5); usflag(b,-13,-9,14.6,6,3.6,8); usflag(b,13,-9,14.6,6,3.6,8)
-b.done("capitol"); solid+=[bldC.buffer(1.5),sbox(cx0-15,cy0+14,cx0+15,cy0+27) if False else sbox(cx0-15,cy0+14,cx0+15,cy0+20.5)]
+# the restaurant front: a wide lit doorway at ground level under a red canopy, warm windows, awnings over the patio, and the smokehouse chimney
+y=-18.7; b.box(9.4,.3,0,3.7,"marble","marble",cy=y-.1); [b.box(1.9,.12,.15,3.1,"winlit","woodd",cx=x,cy=y-.32) for x in (-3.1,-1.05,1.05,3.1)]; [b.box(.12,.1,.15,3.1,"woodd","woodd",cx=x,cy=y-.42) for x in (-4.1,-2.08,0,2.08,4.1)]
+b.awning((-4.9,y-.3),(4.9,y-.3),4.0,3.4,.7,"aw0","aw1"); [b.cyl(.13,0,3.2,"gold2",cx=s*4.6,cy=y-3.6,n=7) for s in (-1,1)]; [ (lantern_(b,s*6.4,y-1.2,3.2),b.box(2.0,1.0,0,.8,"marbled","soil2",cx=s*6.4,cy=y-2.6)) for s in (-1,1)]
+for s in (-1,1):
+    [b.box(1.5,.12,.9,2.9,"winlit","wh",cx=s*(7.0+k*2.3),cy=y-.2) for k in range(3)]; b.awning(*sorted([(s*6.0,y-.2),(s*13.6,y-.2)]),3.5,1.7,.6,"aw3","aw1"); b.awning((s*24-7.6,-9.7),(s*24+7.6,-9.7),3.5,2.2,.8,"aw0","aw1"); b.awning((s*40-7.0,-16.5),(s*40+7.0,-16.5),3.6,2.2,.8,"aw3","aw1"); [b.box(1.6,.12,.6,2.9,"winlit","wh",cx=s*40+k*2.8,cy=-16.3) for k in (-2,-1,0,1,2)]
+x=26.5; b.box(4.4,3.2,11.8,19.4,"bk1","bk0",cx=x,cy=5.6); b.box(5.0,3.8,18.4,19.0,"lime","lime",cx=x,cy=5.6); [b.cyl(.55,19.4,21.0,"pots",cx=x+k*1.2,cy=5.6,n=9,r1=.42) for k in (-1,0,1)]; [ball(b,x+dx,5.6+dy,z,q,q,q*.8,"rockw",9,6) for dx,dy,z,q in ((.2,.3,22.2,.8),(.9,.6,23.8,1.15),(1.9,1.2,25.8,1.5),(3.3,1.6,28.0,1.8))]
+b.done("capitol"); letter("THE CAPITOL",cx0,-cy0-19.95,13.35,1.15,0,"sbur",d=.2); solid+=[bldC.buffer(1.5),sbox(cx0-5,cy0+16,cx0+5,cy0+21.6)]
 # ═════════ Liberty Square: classic American streets. Every building is its own design
 LR_=random.Random(77)
 def shell_(b,w,d,H,wall,roof="roof",plinth="marbled",rim=None): r=b.rect(w,d,0,d/2); b.prism(r,0,H,wall,roof); b.prism(b.rect(w+.3,d+.3,0,d/2),0,.7,plinth,plinth); return r
@@ -89,32 +94,41 @@ ROOFT=[]; b=B()
 def plant_(kind,x,y,yaw,*a,**k):   # stand a building at plan point x,y with its front facing yaw (0 = south)
     b.T=move(x,-y,0,yaw); kind(b,*a,**k); w,d=a[0],a[1]; c,s=math.cos(math.radians(yaw)),math.sin(math.radians(yaw)); q=PC([(x+c*u-s*v,y-(s*u+c*v)) for u,v in ((-w/2,-1),(w/2,-1),(w/2,d+.6),(-w/2,d+.6))]); solid.append(q); BLD.append(q); b.T=None
 AW,AR,AB_=("sgrn","aw1"),("aw0","aw1"),("aw3","aw1")
-# west side of the avenue faces east (yaw 90), east side faces west (yaw -90)
-XW,XE=725.2,744.8
-for kind,y,a in ((bank,255.6,(13.6,15)),(statehall,270.6,(15.4,14)),(brownstone,281.9,(6.8,13.4,"brown")),(brownstone,288.7,(6.8,13.4,"bk1")),(federal,295.2,(6.2,13,"bk4","sgrn","sblk"))): plant_(kind,XW-(2.9 if kind is bank else 0),y,90,*a)
-for kind,y,a in ((library,256,(14.4,14.5)),(theater,270.2,(13.4,15)),(italianate,281.4,(8.8,14,"bk5","snav",AB_)),(federal,289.1,(6.6,13,"bk0","snav","sred")),(brownstone,295.8,(6.8,13.4,"bk3"))): plant_(kind,XE,y,-90,*a)
+def lemonade(b,w,d):   # Founders' Frozen Lemonade: a sunny yellow Federal house with white columns and a lemon on the cupola
+    H=9.6; r=shell_(b,w,d,H,"lemy","slate"); n=5
+    [ (win(b,-w/2+w/n*(j+.5),0,1.1,1.35,2.6,"winlit","wh",1) if j not in (1,2,3) else None,win(b,-w/2+w/n*(j+.5),0,5.6,1.35,2.5,"winlit" if j%2 else "whglass","wh",2 if j==2 else 1,True,"sgrn" if j!=2 else None)) for j in range(n)]
+    [b.box(.8,.35,0,H-.4,"wh","wh",cx=s*(w/2-.3),cy=-.05) for s in (-1,1)]; b.box(w+.2,.25,4.5,4.85,"wh","wh",cy=-.05); b.box(w*.56,.2,.5,3.4,"winlit","winlit",cy=-.12); [b.box(.14,.1,.5,3.4,"wh","wh",cx=x,cy=-.28) for x in np.linspace(-w*.28,w*.28,7)]; b.box(w*.58,.9,.95,1.15,"wh","marble",cy=-.5)
+    b.box(w*.72,3.0,4.1,4.6,"wh","deck",cy=-1.5); [col(b,x,-2.6,.3,4.1,.26,"wh",9) for x in np.linspace(-w*.33,w*.33,5)]; b.box(w*.74,3.2,0,.3,"marbled","marble",cy=-1.5); balus(b,[(-w*.35,-2.8),(w*.35,-2.8)],4.6,.95,"wh",.7,False); b.awning((-w*.34,-2.9),(w*.34,-2.9),3.9,1.7,.7,"fl6","fl3")
+    corn(b,r,H-.5,1.0,.8); b.hip(w,d,H+.4,3.4,"lemr",cy=d/2,o=.7,flat=.34); balus(b,b.rect(w*.5,d*.4,0,d/2),H+3.8,.9,"wh",.9); [chim(b,s*(w/2-1),d*.62,H+1,3.6,1.6,"bk4") for s in (-1,1)]
+    b.gable(w*.42,2.4,H+.3,1.9,"slate","lemy",cy=.4,axis="y",o=.25) if False else pedi(b,-w*.2,w*.2,-.3,3.6,H+.2,2.1,"wh","lemr"); y=d/2; b.cyl(1.9,H+3.7,H+6.6,"winlit","wh",cy=y,n=8); [b.cyl(.22,H+3.7,H+6.6,"wh",cx=2.0*math.cos(a),cy=y+2.0*math.sin(a),n=6) for a in np.arange(.39,6.4,.785)]; b.cyl(2.5,H+6.6,H+7.1,"wh","wh",cy=y,n=16); b.dome(2.1,H+7.1,1.7,"gold2",cy=y,n=18,k=5)
+    b.T,T0=b.T@move(0,y,H+10.5,20,0,0),b.T; ball(b,0,0,0,2.1,1.55,1.55,"lemon",18,12); ball(b,1.95,0,0,.5,.42,.42,"lemon",9,6); ball(b,-1.95,0,0,.5,.42,.42,"lemon",9,6); [b.face(q,"leaf2") or b.face(q[::-1],"leaf2") for q in ([(-1.6,0,.9),(-2.3,.8,1.9),(-3.4,.6,2.0),(-2.6,-.2,1.3)],[(-1.6,0,.9),(-1.2,-1.0,1.9),(-1.8,-1.9,2.2),(-2.1,-.8,1.4)])]; b.T=T0
+    b.wins(r,1.4,H-.9,2,3.2,"whglass","wh",.36,.56,only=(1,2,3))
+def mercantile(b,w,d):   # the Liberty Square gift shop: red brick, big shop windows, and a stepped front with a star
+    H=9.4; r=shell_(b,w,d,H,"bk1","roof2"); n=4; b.box(w-.4,.4,.2,4.0,"snav","snav",cy=-.15); [b.box(w/n*.76,.1,.7,3.3,"winlit","winlit",cx=-w/2+w/n*(j+.5),cy=-.4) for j in range(n)]; b.box(w,.8,3.6,4.9,"snav","snav",cy=-.25); b.awning((-w/2+.4,-.6),(w/2-.4,-.6),3.7,2.3,.9,"aw3","aw1"); [win(b,-w/2+w/n*(j+.5),0,5.7,1.5,2.4,"winlit" if j%2 else "whglass","wh",2) for j in range(n)]
+    corn(b,r,H-.5,1.0,.8); [b.box(w*q,1.0,H+z,H+z+1.1,"bk1","lime",cy=.2) for q,z in ((.62,.4),(.42,1.4),(.24,2.4))]; b.T,T0=b.T@move(0,-.34,H+2.0,0,0,90),b.T; b.prism([((1.15 if k%2==0 else .46)*math.sin(k*.62832),(1.15 if k%2==0 else .46)*math.cos(k*.62832)) for k in range(10)][::-1],0,.2,"gold2","gold2"); b.T=T0; b.rim(r,H,.7,1.0,"bk1"); skylight2(b,0,d*.6,w*.56,d*.44,H); usflag(b,-w*.36,1.4,H,6,3.8); usflag(b,w*.36,1.4,H,6,3.8); b.wins(r,1.6,H-.9,2,3.2,"whglass","wh",.36,.56,only=(1,2,3))
+M("lemr","#f3c63e",.6,.12,.4,.35,"seam",.55); M("lemy","#f7c935",.85,.07,.5,.18,"course",1.1); M("lemon","#ffd92e",.5,.08,1.2,.3,spec=.5)
+# one row on each side of the avenue. West faces east (yaw 90), east faces west (yaw -90)
+XW,XE=723.8,746.2
+for kind,y,a in ((library,231.8,(14.4,15)),(statehall,246.8,(15.4,15)),(bank,261.6,(13.6,15)),(brownstone,272.0,(7,14.4,"brown")),(federal,279.2,(7,14,"bk4","sgrn","sblk"))): plant_(kind,XW-(2.9 if kind is bank else 0),y,90,*a)
+for kind,y,a in ((theater,231.4,(13.4,16)),(italianate,243.1,(9.8,15,"bk5","snav",AB_)),(brownstone,251.7,(7.2,14.4,"bk3")),(tavern,261.8,(12.6,14,"par4")),(federal,271.9,(7.2,14,"bk0","snav","sred")),(italianate,279.7,(7.8,14.6,"par1","sgrn",AW))): plant_(kind,XE,y,-90,*a)
+# the two corners look south at the White House: lemonade on the left, the gift shop on the right
+plant_(lemonade,715.2,299.6,0,16.6,14.4); b.done("av1"); letter("FOUNDERS' FROZEN LEMONADE",715.2,-299.6-2.95,5.0,.86,0,"sgrn",d=.18); b=B()
+plant_(mercantile,754.8,299.6,0,16.6,14.4); b.done("av2"); letter("LIBERTY MERCANTILE",754.8,-299.6-.72,3.82,.98,0,"gold2",d=.18); b=B()
 # along the top street, north side, facing south where every front shows
-X=690
-for kind,a in ((italianate,(9.6,12.5,"bk3","sgrn",AW)),(federal,(7.4,12,"bk0","sblk","sred")),(brownstone,(7.6,12.5,"brown")),(firehouse,(12.4,13)),(federal,(7.2,12,"bk4","snav","sgrn")),(italianate,(8.4,12,"par1","sbur",AR))): X-=a[0]/2+.05; plant_(kind,X-3,233.0,0,*a); X-=a[0]/2
-X=784
-for kind,a in ((federal,(7.4,12,"bk2","sgrn","sblk")),(italianate,(9.4,12.5,"bk1","snav",AB_)),(brownstone,(7.6,12.5,"bk5")),(tavern,(12.6,12)),(federal,(7,12,"bk0","snav","sred")),(italianate,(8.6,12,"par4","sgrn",AW))): X+=a[0]/2+.05; plant_(kind,X,233.0,0,*a); X+=a[0]/2
-# top street, south side: fronts face north, backs and gardens face us
-X=709.5
-for kind,a in ((federal,(7.2,11.5,"bk1","sgrn","sgrn")),): X-=a[0]/2; plant_(kind,X-1.6,249.6,180,*a); X-=a[0]/2
-X=766
-for kind,a in ((italianate,(8.8,12,"bk0","sbur",AR)),(federal,(7.2,11.5,"bk4","snav","sblk")),(brownstone,(7.4,12,"bk3")),(federal,(6.8,11.5,"par0","sgrn","sred")),(italianate,(8.6,12,"bk2","sgrn",AW)),(federal,(7,11.5,"bk1","sblk","snav"))): X+=a[0]/2; plant_(kind,X,249.6,180,*a); X+=a[0]/2
-# second row behind the avenue
-for kind,x,y,yaw,a in ((federal,703.5,268,0,(8.4,9,"bk5","sgrn","sred")),(tavern,703,301,0,(11,11.5,"par1")),(federal,703.4,283.6,0,(8,9,"bk2","snav","sgrn")),(italianate,767,274,0,(9.4,9.4,"bk4","sred",AR)),(tavern,767.4,301.4,0,(11.4,12,"par4")),(federal,767,287.6,0,(8,9,"bk1","sgrn","sblk"))): plant_(kind,x,y,yaw,*a)
+YT=204.8; X=686.4
+for kind,a in ((italianate,(9.6,12.5,"bk3","sgrn",AW)),(federal,(7.4,12,"bk0","sblk","sred")),(brownstone,(7.6,12.5,"brown")),(firehouse,(12.4,13)),(federal,(7.2,12,"bk4","snav","sgrn")),(italianate,(8.4,12,"par1","sbur",AR))): X-=a[0]/2+.05; plant_(kind,X,YT,0,*a); X-=a[0]/2
+X=783.6
+for kind,a in ((federal,(7.4,12,"bk2","sgrn","sblk")),(italianate,(9.4,12.5,"bk1","snav",AB_)),(brownstone,(7.6,12.5,"bk5")),(tavern,(12.6,12)),(federal,(7,12,"bk0","snav","sred")),(italianate,(8.6,12,"par4","sgrn",AW))): X+=a[0]/2+.05; plant_(kind,X,YT,0,*a); X+=a[0]/2
 b.done("avenue")
 # the avenue itself: a general on horseback, flags on lines, lemonade cart, benches and lamps
-b=B(735,282); b.box(5.2,3.4,0,.6,"marbled","marbled"); b.box(4.0,2.3,.6,3.2,"marble","marbled"); b.box(4.4,2.7,3.2,3.6,"marble","marble"); b.T=move(0,0,3.6,-14); ball(b,0,0,1.75,1.25,.5,.55,"bronze",12,8); tube(b,[(-1.0,0,2.0),(-1.55,0,2.7),(-1.75,0,3.15)],[.42,.3,.24],"bronze",8); tube(b,[(-1.65,0,3.15),(-2.25,0,2.85)],[.24,.15],"bronze",7); [tube(b,[(x_,y_,1.5),(x_+q,y_,.8),(x_+q*.6,y_,0)],[.2,.13,.12],"bronze",6) for x_,y_,q in ((.85,.28,.1),(.85,-.28,-.1),(-.8,.28,-.15))]; tube(b,[(-.8,-.28,1.5),(-1.5,-.28,1.35),(-1.45,-.28,.8)],[.2,.13,.11],"bronze",6); tube(b,[(1.2,0,1.9),(1.65,0,1.5),(1.7,0,.7)],[.16,.14,.05],"bronze",6); b.box(.5,.45,2.1,3.2,"bronze","bronze",cx=.1); ball(b,.08,0,3.55,.25,.25,.3,"bronze",8,6); b.cyl(.42,3.72,3.82,"bronze","bronze",cx=.08,n=10); tube(b,[(-.1,-.25,3.0),(-.8,-.5,3.5),(-1.5,-.55,4.1)],.08,"bronze",5); b.T=None; b.done("statue"); solid.append(Point(735,282).buffer(3.4))
+b=B(735,262); b.box(5.2,3.4,0,.6,"marbled","marbled"); b.box(4.0,2.3,.6,3.2,"marble","marbled"); b.box(4.4,2.7,3.2,3.6,"marble","marble"); b.T=move(0,0,3.6,-14); ball(b,0,0,1.75,1.25,.5,.55,"bronze",12,8); tube(b,[(-1.0,0,2.0),(-1.55,0,2.7),(-1.75,0,3.15)],[.42,.3,.24],"bronze",8); tube(b,[(-1.65,0,3.15),(-2.25,0,2.85)],[.24,.15],"bronze",7); [tube(b,[(x_,y_,1.5),(x_+q,y_,.8),(x_+q*.6,y_,0)],[.2,.13,.12],"bronze",6) for x_,y_,q in ((.85,.28,.1),(.85,-.28,-.1),(-.8,.28,-.15))]; tube(b,[(-.8,-.28,1.5),(-1.5,-.28,1.35),(-1.45,-.28,.8)],[.2,.13,.11],"bronze",6); tube(b,[(1.2,0,1.9),(1.65,0,1.5),(1.7,0,.7)],[.16,.14,.05],"bronze",6); b.box(.5,.45,2.1,3.2,"bronze","bronze",cx=.1); ball(b,.08,0,3.55,.25,.25,.3,"bronze",8,6); b.cyl(.42,3.72,3.82,"bronze","bronze",cx=.08,n=10); tube(b,[(-.1,-.25,3.0),(-.8,-.5,3.5),(-1.5,-.55,4.1)],.08,"bronze",5); b.T=None; b.done("statue"); solid.append(Point(735,262).buffer(3.4))
 def cart(x,y,c1,c2,yaw=0,lem=True):
     b=B(x,y,yaw); b.box(2.9,1.5,.6,1.7,c1,c2); b.box(3.1,1.7,1.7,1.85,"wood","wood"); [ring(b,s*1.0,-.85,.55,.45,.07,"woodd",axis="y",n=16,m=4) for s in (-1,1)]; [stick(b,(s*1.35,t*.7,1.8),(s*1.35,t*.7,3.2),.05,"wh",4) for s in (-1,1) for t in (-1,1)]
     for i in range(8): b.face([(-1.7+i*.425,-1.2,3.0),(-1.7+(i+1)*.425,-1.2,3.0),(-1.7+(i+1)*.425,0,3.7),(-1.7+i*.425,0,3.7)],c1 if i%2 else c2); b.face([(-1.7+(i+1)*.425,1.2,3.0),(-1.7+i*.425,1.2,3.0),(-1.7+i*.425,0,3.7),(-1.7+(i+1)*.425,0,3.7)],c1 if i%2 else c2)
     if lem: [ball(b,-.9+k*.45,-.2,2.05,.2,.2,.2,"fl6",7,5) for k in range(5)]
     b.done("cart"); solid.append(Point(x,y).buffer(2.2))
-cart(731.4,268.5,"fl6","fl3",20)
+
 b=B(); b.fine=True
-for y in range(254,302,8):
-    Pa,Pb=(727.3,-y,8.4),(742.7,-y,8.4); pts=[(Pa[0]+(Pb[0]-Pa[0])*t,-y,8.4-2.0*4*t*(1-t)) for t in np.linspace(0,1,23)]; tube(b,pts,.035,"iron2",3,False); [b.face([(p[0],p[1]-.02,p[2]),(q[0],q[1]-.02,q[2]),((p[0]+q[0])/2,p[1]-.02,p[2]-.75)],("fl4","fl3","fl5")[k%3]) for k,(p,q) in enumerate(zip(pts,pts[1:]))]
+for y in range(232,304,9):
+    Pa,Pb=(724.8,-y,8.4),(745.2,-y,8.4); pts=[(Pa[0]+(Pb[0]-Pa[0])*t,-y,8.4-2.0*4*t*(1-t)) for t in np.linspace(0,1,23)]; tube(b,pts,.035,"iron2",3,False); [b.face([(p[0],p[1]-.02,p[2]),(q[0],q[1]-.02,q[2]),((p[0]+q[0])/2,p[1]-.02,p[2]-.75)],("fl4","fl3","fl5")[k%3]) for k,(p,q) in enumerate(zip(pts,pts[1:]))]
 b.done("bunting")

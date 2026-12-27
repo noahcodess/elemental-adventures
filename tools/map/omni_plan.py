@@ -29,7 +29,8 @@ LC=(CX,537); LR=17.; loop=Point(LC).buffer(LR+5,48).difference(Point(LC).buffer(
 LOT=sbox(1120,571,1308,660); lke=LineString([(1304,605.3),(1322,605.3)]); mids=(CX-14,)
 BAY=sbox(1258,560,1296,568).buffer(-3).buffer(3)
 TRC=(1158,537); tram=unary_union([Point(TRC).buffer(1).buffer(0)]); TRL=PC([(TRC[0]+s*0,0)]*3) if False else None
-TLO=LineString([(1143,537),(1173,537)]).buffer(14.6,24); TLI=LineString([(1143,537),(1173,537)]).buffer(7,24); tramw=sc((1000,544),(1100,542),(1118,540),(1132,538)); tramrd=unary_union([TLO.difference(TLI),tramw.buffer(4)]).buffer(4).buffer(-4).difference(TLI)
+# the tram to Element Earth is on hold, so its loop is a small garden terrace for now
+TLI=Point(1166,535).buffer(6.4); TLO=TLI; tramw=LineString([(-9999,0),(-9990,0)]); tramrd=Point(-9999,0).buffer(1)
 OPN=[sbox(1318,546,1342,566),sbox(1318,595,1342,616)]
 med=MR.buffer(2.4,cap_style=2).difference(unary_union(OPN)); med=unary_union([q.buffer(-1.8).buffer(1.8) for q in getattr(med,"geoms",[med])])
 raw=[l.buffer(4.4) for l in mrs]+[loop,drv.buffer(5),lkl.buffer(4.2),lke.buffer(4.2),BAY]+[LineString([(1322,y),(1338,y)]).buffer(5) for y in (556,605.3)]

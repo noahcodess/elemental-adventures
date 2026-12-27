@@ -7,8 +7,25 @@ def topi():
 def cypress(s):
     b=B(); QQ=random.Random(s); b.cyl(.2,0,.6,"bark",n=5); [b.cyl(1.05*(1-k/9)**.7*QQ.uniform(.92,1.08),.5+k*1.0,1.75+k*1.0,"hedge","leaf0",n=9,r1=.9*(1-(k+.6)/9.4)**.7) for k in range(8)]; return b.done("cy",True)
 BH=boxhedge(); TP=topi(); CY=[cypress(i) for i in range(3)]
-SQ=[q.buffer(.2) for q in solid]; pS=prep(U(SQ)); hard=U([paths,pst,cirw,inP,yardN,yards,SPL]); pH=prep(hard); pR=prep(roadband.union(TRAM.buffer(4))); GH={}; P1p=prep(P1.buffer(34)); P1n=prep(P1.buffer(14)); LOW=prep(U([slawn.buffer(3),sbox(680,386,790,412),sbox(672,404,798,436),Point(GLOBE[:2]).buffer(20),Point(MOON[:2]).buffer(23),sbox(664,628,700,642),sbox(690,648,784,668)])); north_=lambda q:q
-front_=prep(U([aff.translate(q,0,5.5).union(q).convex_hull for q in SQ if q.area>60]))   # ground right in front of a building: only low plants, so the front shows
+FIR=[fir(i) for i in range(7)]; MAP=[retint(t,'map') for t in TR[:4]]; PLN=[retint(t,'pln') for t in TR[:4]]; MAG=[retint(t,'mag') for t in TR[:3]]; ELM=[retint(t,'elm') for t in TR[:5]]; JAC=[retint(t,'jac') for t in TR[:3]]; BOU=[retint(s,'bou') for s in SHR]; LAV=[shrub(90+k,("lav","lav","leaf0")) for k in range(2)]; HYD=[shrub(94+k,("fl5","chb3","leaf0")) for k in range(2)]
+# what grows where: every land gets its own trees
+_wp=sorted([(p[1],p[0]) for p in WW.coords if p[1]>229]); _ep=sorted([(p[1],p[0]) for p in EW.coords if p[1]>229])
+rim_=lambda y:math.sqrt(max(0,79**2-(min(y,590)-512)**2))
+WX=lambda y:float(np.interp(y,[p[0] for p in _wp],[p[1] for p in _wp])) if y<474 else 735-rim_(y)
+EX=lambda y:float(np.interp(y,[p[0] for p in _ep],[p[1] for p in _ep])) if y<474 else 735+rim_(y)
+def zone(x,y):
+    if y>586: return "front"
+    if y<206: return "north" if x<612 else ("dc" if x<858 else "fiesta")
+    if x<WX(y)-2: return "europe" if 252<y<446 else ("north" if y<=252 else "taiga")
+    if x<700 and y<306: return "north"
+    if x>EX(y)+2: return "fiesta" if y<300 else ("garden" if y<470 else "south")
+    if x>770 and y<306: return "fiesta"
+    return "dc"
+KINDS={"front":(TR*2+ELM,PM,.62),"dc":(ELM*3+TR+DK,CH*3+MAG,.60),"europe":(PLN*3+TR,PLN+ELM,.7),"north":(FIR,MAP,.68),"taiga":(FIR,FIR,.9),"fiesta":(TR*2+JAC,PM,.62),"garden":(TR*2+ELM,JAC+CH+MAG,.6),"south":(TR*2+DK,PM,.76)}
+SHZ={"front":SHR*2+FLS["fl1"]+FLS["fl2"],"dc":SHR*3+HYD*2+FLS["fl4"]+FLS["fl3"]+FLS["fl5"],"europe":SHR*2+LAV*4+FLS["fl1"]+FLS["fl3"],"north":SHR*4+FLS["fl4"],"taiga":SHR*4+FLS["fl3"],"fiesta":SHR*2+BOU*3+FLS["fl2"]+FLS["fl6"],"garden":SHR*2+FLS["fl0"]+FLS["fl1"]+FLS["fl6"]+FLS["fl2"],"south":SHR*4+BOU}
+def grow(x,y): z=zone(x,y); a,b_,p=KINDS[z]; cold=z in ("taiga","north"); add(a if R.random()<p else b_,x,y,R.uniform(.85,1.15),R.uniform(3.6,4.4) if cold else R.uniform(4.7,5.9))
+SQ=[q.buffer(.2) for q in solid]; pS=prep(U(SQ)); hard=U([paths,pst,paths_g,inP,SPL]); pH=prep(hard); pR=prep(roadband); GH={}; P1p=prep(P1.buffer(34)); P1n=prep(P1.buffer(14)); LOW=prep(U([slawn.buffer(3),sbox(680,386,790,412),sbox(672,404,798,436),Point(GLOBE[:2]).buffer(20),sbox(676,196,794,206)])); north_=lambda q:q
+front_=prep(U([aff.translate(q,0,5.5).union(q).convex_hull for q in SQ if q.area>60 and q.convex_hull.area<q.area*3]))   # ground right in front of a building: only low plants, so the front shows
 def far(x,y,d):
     a,c=int(x//8),int(y//8); return not any((x-u)**2+(y-v)**2<(max(d,e) if e>2.2 or d<3 else 2.2)**2 for i in range(a-2,a+3) for j in range(c-2,c+3) for u,v,e in GH.get((i,j),()))
 def rem(x,y,d): GH.setdefault((int(x//8),int(y//8)),[]).append((x,y,d))
@@ -42,17 +59,26 @@ if "fount" in ONLY:
     for i in range(32):
         a=(i+.5)*6.28318/32; dd=min(abs(math.atan2(math.sin(a+s),math.cos(a+s))) for s in STA)
         if dd>.075: x,y=FX+65.2*math.cos(a),FY+65.2*math.sin(a); put(PM[i%6] if math.sin(a)<.12 else TP,x,y,.9 if math.sin(a)<.12 else 1.25,a*3,-.1,ix=1); rem(x,y,3)
-# trees and beds along both sides of every main walkway
+# both sides of every main walkway: a clipped hedge, a ribbon of flowers, then the trees of that land
+ROWT={"dc":CH,"europe":PLN,"north":MAP,"taiga":FIR,"fiesta":JAC,"garden":CH+JAC,"south":TR,"front":PM}; RIB={"dc":("fl4","fl3"),"europe":None,"north":("fl4","fl2"),"taiga":("fl3","fl3"),"fiesta":("fl2","fl1"),"garden":("fl0","fl6"),"south":("fl2","fl0"),"front":("fl1","fl2")}
 for l in (WW,EW):
-    for s in (-1,1): hedge(l,s*7.6); along(l,s*9.0,1.25,FLS["fl1" if s>0 else "fl3"]+FLS["fl0"],.85,1.05,1.0,.7); along(l,s*12.2,8.6,CH if s*(1 if l is WW else -1)>0 else MIX,.92,6.5,3.4,2.2); along(l,s*10.6,4.3,SHR,1.15,1.6,1.4,1)
-RG=LineString(Point(FX,FY).buffer(RO,96).exterior.coords); RGO=lambda d:LineString(Point(FX,FY).buffer(RO+d,96).exterior.coords)
-hedge(RGO(1.5)); along(RGO(2.8),0,1.2,FLS["fl2"]+FLS["fl0"],.85,1.05,1,.6); along(RGO(4.0),0,1.2,FLS["fl4"]+FLS["fl3"],.85,1.05,1,.6); 
+    for s in (-1,1):
+        hedge(l,s*7.6)
+        for o_,st_,wh in ((9.0,1.25,0),(12.2,8.4,1),(10.6,4.3,2)):
+            q=off(l,s*o_)
+            for t in np.arange(.6,q.length,st_):
+                p=q.interpolate(t); z=zone(p.x,p.y)
+                if wh==0 and can(p.x,p.y,.7,1.0) and far(p.x,p.y,1.05): add(LAV if RIB[z] is None else FLS[RIB[z][int(t/6)%2]],p.x,p.y,.85,1.05)
+                if wh==1 and can(p.x,p.y,2.2,3.2) and far(p.x,p.y,6): add(ROWT[z],p.x,p.y,R.uniform(.88,1.0),6.2)
+                if wh==2 and can(p.x,p.y,1,1.4) and far(p.x,p.y,1.6): add(SHZ[z],p.x,p.y,1.12,1.6)
+RGO=lambda d:LineString(Point(FX,FY).buffer(RO+d,96).exterior.coords)
+hedge(RGO(1.5)); along(RGO(2.8),0,1.2,FLS["fl2"]+FLS["fl0"],.85,1.05,1,.6); along(RGO(4.0),0,1.2,FLS["fl4"]+FLS["fl3"],.85,1.05,1,.6)
 for d_ in (6.2,12.4,18.6):   # ribbons of flowers that follow the curve of the fountain across the south lawn
     q=RGO(d_).intersection(slawn.buffer(-1.5)); q=[z for z in getattr(q,"geoms",[q]) if z.length>4]
     for l in q: hedge(l,0,0,.72); [along(l,o,1.05,FLS[c],.8,.95,.8,.5) for o,c in ((1.15,"fl4"),(2.05,"fl3"),(2.95,"fl5"))]
-for t in np.arange(0,RGO(6.6).length,8):
-    p=RGO(6.6).interpolate(t)
-    if not slawn.buffer(4).contains(p) and not LOW.contains(p) and can(p.x,p.y,1.4,2.6) and far(p.x,p.y,5): add(PM,p.x,p.y,.98,5)
+for t in np.arange(0,RGO(6.8).length,8):
+    p=RGO(6.8).interpolate(t)
+    if not slawn.buffer(4).contains(p) and not LOW.contains(p) and can(p.x,p.y,1.4,2.6) and far(p.x,p.y,5): add(FIR if zone(p.x,p.y)=="taiga" else PM if p.y>470 else CH,p.x,p.y,.95,5)
 # south lawn of the White House: clipped scrolls, red white and blue beds, topiary, low so the house shows
 for s in (-1,1):
     for x,y,a,c_,rot,cols in ((24,409.7,7.5,1.5,0,("fl3","fl4")),(40,408.3,7,1.6,0,("fl3","fl5")),(55,408.8,6.5,1.7,0,("fl4","fl3"))):
@@ -62,74 +88,72 @@ for s in (-1,1):
     for i in range(6): x,y=735+s*(60+R.uniform(0,8)),409+i*4.6; (add(CH,x,y,.8,5) if can(x,y,2,3) and far(x,y,5) and abs(x-735)>63 else None)
     q=sbox(*sorted((735+s*49,735+s*63)),405.2,407.6) if False else None
 hedge(sc((676,407),(690,407.4),(706,407.6)),0,0,.8); hedge(sc((764,407.6),(780,407.4),(794,407)),0,0,.8)
-# deep green on both sides of the ride building, so the walkways only see trees
+# Washington: cherry trees and elms in rows down both sides of the White House, so the walkways only see trees
 for s in (-1,1):
-    for _ in range(900):
-        x,y=735+s*R.uniform(40,72),R.uniform(330,404)
-        if can(x,y,2.0,2.2) and far(x,y,5.0): add(CH if R.random()<.22 else MIX,x,y,R.uniform(1.0,1.25),5.0)
-# Capitol grounds
-for s in (-1,1): bed(ell(735+s*24,232,8.6,1.5),("fl4","fl3","fl5"),1.05); bed(ell(735+s*41,232.6,7,1.3),("fl3","fl5"),1.05); hedge(LineString([(735+s*15.5,233.8),(735+s*50,233.8)]),0,0,.8); [add(CY,735+s*x,231.6,.72,2) for x in (16.4,32.2,49.6)]
-# street trees in Liberty Square, in brick squares
+    for x_,k_ in ((43,ELM),(50,CH),(57,ELM),(64,CH)):
+        for y in np.arange(338,384,6.4): (add(k_,735+s*x_,y+(x_%2)*2,R.uniform(.95,1.1),5.4) if can(735+s*x_,y,2.0,2.4) and far(735+s*x_,y,5) else None)
+# Capitol: tables under umbrellas on the patio, clipped hedges, red, white and blue beds between the wings
+UC=[umbrella("aw0","aw1"),umbrella("aw3","aw1")]
+for s in (-1,1):
+    for i,(x,y) in enumerate(((17,200.6),(22,202.2),(27,200.6),(32,202.2),(37,200.8),(42.4,202.4))): put(UC[i%2],735+s*x,y,.95,x,0); rem(735+s*x,y,2)
+    bed(ell(735+s*24,192.6,7.4,1.6),("fl4","fl3","fl5"),1.05); hedge(LineString([(735+s*16.5,195.4),(735+s*31.5,195.4)]),0,0,.8); [add(CY,735+s*x,192.4,.72,2) for x in (16.0,32.0)]
+# Liberty Square: elms in brick squares, benches and lamps all the way down the avenue
 if "lib" in ONLY:
-    for x,y in [(730.2,254),(739.8,254),(730.2,263.5),(739.8,263.5),(730.2,293),(739.8,293),(730.2,300.5),(739.8,300.5)]+[(x,237.2) for x in list(range(612,712,13))+list(range(762,856,13))]+[(x,246.2) for x in (650,664,678)]: put(R.choice(TR),x,y,.52,x,0,ix=1); rem(x,y,2)
-    b=B()
-    for x,y,a in ((730.6,258.8,90),(739.4,258.8,-90),(730.6,297,90),(739.4,297,-90),(722,236.6,0),(748,236.6,0),(700,245.6,180),(790,236.8,0),(806,236.8,0),(668,236.8,0)): bench(b,x,-y,a)
-    b.done("benches")
+    for x,y in [(x,y) for x in (728.8,741.2) for y in (241,250,271,280,289,298)]+[(x,206.8) for x in list(range(622,686,13))+list(range(788,852,13))]: put(R.choice(ELM),x,y,.5,x,0,ix=1); rem(x,y,2)
+    b=B(); [bench(b,x,-y,a) for x,a in ((728.4,90),(741.6,-90)) for y in (236.4,245.6,266,275.6,284.6,293.6)]; [bench(b,x,-206.4,0) for x in (628,654,794,820)]; b.done("benches")
     for (v,k) in ROOFT: put(R.choice(FLS["fl1"]+SHR),v.x,-v.y,1.1,k,v.z,ix=1)
-    for x,y in ((692,262),(691,276),(692.5,290),(780,262),(779,276),(780,292),(697,277.6),(774,280.4)):
-        if can(x,y,.4,2,True): add(TR,x,y,.7,4)
-# north side of the White House: a loop of hedges and flowers by the porch
-for s in (-1,1): bed(ell(735+s*24,318.4,9,1.6),("fl1","fl3"),1.05); hedge(LineString([(735+s*14,316.4),(735+s*46,316.4)]),0,0,.75) if False else None
-# Paris: plane trees down the street, chestnuts in the courtyards, geraniums, pots by the tower
+    UL=umbrella("fl6","fl3")
+    for x,y in ((704.6,305.4),(709.4,306.6),(714.6,305.6),(720,306.8)): put(UL,x,y,.95,x,0) if can(x,y,.2,.6,True) else None
+    for s in (-1,1): [add(MAG,735+s*30.5,y,.72,4.2) for y in (233,243,253,263,273,283,293) if can(735+s*30.5,y,1,2)]; hedge(LineString([(735+s*34.6,228),(735+s*34.6,299)]))
+for s in (-1,1): bed(ell(735+s*24,316.6,8.6,1.1),("fl4","fl3","fl5"),1.05)
+# Paris: plane trees along the curbs, a formal garden behind the tower with clipped hedges, lavender, cypress and roses
 if "paris" in ONLY:
-    for t in np.arange(12,Lp-10,11.5):
-        for s in (-1,1):
-            p=off(PS,s*(PHW-2.0)); p=order(p).interpolate(min(t,p.length-2))
-            if can(p.x,p.y,.4,.7,True): put(R.choice(TR),p.x,p.y,.5,t,0,ix=1); rem(p.x,p.y,3)
-    for q_,n_ in ((yardN,90),(inP,120),(PC([(508,338),(520,300),(548,284),(512,284),(500,296)]),60)):
-        x0,y0,x1,y1=q_.bounds; pq=prep(q_)
-        for _ in range(n_*6):
-            x,y=R.uniform(x0,x1),R.uniform(y0,y1)
-            if pq.contains(Point(x,y)) and not pS.intersects(Point(x,y).buffer(1.7)) and far(x,y,4.2) and not prep(pst).intersects(Point(x,y).buffer(1)): add(TR,x,y,R.uniform(.5,.68),4.2)
-    b=B()
-    for a in range(20,170,16):
-        x,y=EIF[0]+20.5*math.cos(math.radians(a)),EIF[1]+15.2*math.sin(math.radians(a))
-        if can(x,y,.3,.9,True): b.cyl(.85,0,.95,"sgrn","soil2",cx=x,cy=-y,n=10,r1=1.0); put(TP,x,y,.72,a,.9,ix=1)
-    b.done("pots")
-    for a in range(0,360,9):
-        x,y=CIR[0]+24.6*math.cos(math.radians(a)),CIR[1]+24.6*math.sin(math.radians(a))
-        if can(x,y,.2,.6,True): put(R.choice(FLS["fl4" if a%18 else "fl6"]),x,y,.75,a,0,ix=1)
+    for l_ in (off(S1,-7.4),off(S1,7.4)):
+        for t in np.arange(6,l_.length-4,10.4):
+            p=l_.interpolate(t)
+            if can(p.x,p.y,.3,.7,True) and far(p.x,p.y,3): put(R.choice(PLN),p.x,p.y,.5,t,0,ix=1); rem(p.x,p.y,3)
+    gl=garden.difference(paths_g.buffer(.9)).difference(U(SQ).buffer(1.2)).buffer(-1.2)
+    for z in getattr(gl,"geoms",[gl]):
+        if z.area<30: continue
+        hedge(LineString(z.exterior.coords),0,0,.8)
+        for w in getattr(z.buffer(-2.0),"geoms",[z.buffer(-2.0)]): along(LineString(w.exterior.coords),0,1.15,LAV,.85,1.0,.8,.5) if w.area>10 else None
+        for w in getattr(z.buffer(-4.0),"geoms",[z.buffer(-4.0)]): bed(w.difference(w.buffer(-1.7)),("fl1","fl3"),1.1) if w.area>14 else None
+    for x in (498,505,533,541,549,557): [add(CY,x,y,.95,2.4) for y in (277.6,286.6) if can(x,y,.5,1.0)]
     UB=[umbrella("aw0","aw1"),umbrella("aw0","aw0"),umbrella("aw2","aw1")]
-    for l_,n0 in ((order(off(PS,-PHW+2.6)),0),):
-        for t in (10,13.4,16.8,20.2,24,58,61.5): p=l_.interpolate(t+4); (put(UB[int(t)%3],p.x,p.y,.92,t,0),rem(p.x,p.y,2)) if can(p.x,p.y,.2,1.0,True) and far(p.x,p.y,1.6) else None
-    for x,y in ((478,336),(482,340),(503,339),(499,342.5)): put(UB[0],x,y,.95,x,0) if can(x,y,.2,1,True) else None
-    hedge(LineString([(605,438.4),(605,434)]),0,0,.8); 
-    for s in (-1,1): bed(ell(615+s*18,438.6,11,1.4),("fl4","fl3"),1.05); [add(CY,615+s*x,438.4,.8,2) for x in (9,20,30)]
-# the front of the park
+    for i,(x,y) in enumerate(((507.6,340.2),(511.6,340.8),(526.4,340.8),(530.6,340.2),(629.6,356.6),(633.4,357.4),(637.4,356.8),(641,357.6),(551,341.4),(599.6,346.4),(588.4,346.6))): (put(UB[i%3],x,y,.9,x,0),rem(x,y,2)) if can(x,y,.2,.5,True) else None
+    b=B()
+    for x,y in ((600.6,374.4),(617.4,374.4),(600.6,368),(617.4,368),(516,341),(522,341)):
+        if can(x,y,.3,.4,True): b.cyl(.85,0,.95,"sgrn","soil2",cx=x,cy=-y,n=10,r1=1.0); put(TP,x,y,.72,x,.9,ix=1)
+    [bench(b,x,-y,0) for x,y in ((500,281.2),(508,281.2),(536,281.2),(546,281.2))]; b.done("pots")
+    for a in range(18,163,9):
+        x,y=CIR[0]+21.0*math.cos(math.radians(a)),CIR[1]+20.4*math.sin(math.radians(a))
+        if can(x,y,.2,.4,True) and abs(x-CIR[0])>9: put(R.choice(FLS["fl4" if a%18 else "fl6"]),x,y,.75,a,0,ix=1)
+# the front of the park: palms in big planters with benches, topiary around the globe, café tables
 if "front" in ONLY:
-    for q,cols in ((ell(712.5,612.5,2.6,8),("fl5","fl3","fl0")),(ell(758,613,3.2,6),("fl2","fl6","fl4")),(ell(714,592.5,3,2.2),("fl1","fl3")),(ell(757,592.5,3,2.4),("fl1","fl3")),(ell(735,650.6,11,1.1),("fl0","fl2","fl3")),(ell(700,650.6,7,1.1),("fl1","fl3")),(ell(770,650.4,7,1.1),("fl1","fl3")),(ell(790,626.2,12,1.0),("fl2","fl4"))): bed(q.difference(U(SQ)),cols,1.05); hedge(LineString(q.buffer(.7).exterior.coords),0,0,.62)
-    for a in range(0,360,18):
+    b=B()
+    for x,y in [(735+s*u,v) for s in (-1,1) for u,v in ((33,644),(33,672),(50,644),(50,672),(62,658))]:
+        b.cyl(2.6,0,.75,"marble","soil2",cx=x,cy=-y,n=24); ring(b,x,-y,.75,2.5,.14,"marbled",n=24,m=5); put(PM[int(x)%6],x,y,.78,x,.6,ix=1); [put(R.choice(FLS[("fl1","fl2","fl3")[k%3]]),x+1.7*math.cos(k*.785),y+1.7*math.sin(k*.785),.72,k,.6,ix=1) for k in range(8)]; [bench(b,x+3.4*math.cos(a),-y+3.4*math.sin(a),math.degrees(a)+90) for a in (0,1.571,3.142,4.712)]
+    b.done("planters")
+    for a in range(10,370,20):
         t=math.radians(a); x,y=GLOBE[0]+17.4*math.cos(t),GLOBE[1]+17.4*math.sin(t)
-        if can(x,y,.3,1.0,True) and abs(math.cos(t))>.34 and abs(math.sin(t))>.2 and far(x,y,2): put(TP,x,y,1.05,a,0,ix=1); rem(x,y,2.6)
-    for x in (694,702,768,776): put(PM[x%6],x,663.2,.85,x,0,ix=1)
-    [add(CY,x,y,.75,2) for x,y in ((768.5,625.4),(811.5,625.4),(716.4,640),(753.6,640)) if can(x,y,.2,.5,True)]
-    along(LineString([(640,664.6),(688,664.6)]),0,1.8,SHR,1.1,1.3,1,.6); along(LineString([(784,665.4),(826,665.4)]),0,1.8,SHR,1.1,1.3,1,.6)
-# palms down the middle of the main road, shrubs between
-for t in np.arange(G0[0]+4,G0[2],10): (put(R.choice(PM),t,680,.95,t,0,ix=1),[put(R.choice(SHR),t+u,680,.85,u,0,ix=1) for u in (2.6,5,7.4)]) if not 700<t<771 else None
-for r_,k_,st_ in ((11.5,CH,8.4),(17.5,MIX,8.0)):   # cherry trees in a ring around the fountain walk, but never in front of the house or the front plaza
-    q=RGO(r_)
-    for t in np.arange(0,q.length,st_):
-        p=q.interpolate(t)
-        if not LOW.contains(p) and can(p.x,p.y,2,3) and far(p.x,p.y,6) and abs(p.x-FX)>30: add(k_,p.x,p.y,R.uniform(.88,1.02),6)
-# everywhere else: mixed trees, thick undergrowth, never open ground
-for _ in range(52000):
+        if can(x,y,.3,1.0,True) and abs(math.cos(t))>.42: put(TP,x,y,1.05,a,0,ix=1); rem(x,y,2.6)
+    for x in (677,686,695,775,784,793): put(PM[int(x)%6],x,734.6,.85,x,0,ix=1)
+    UW=umbrella("sgrn","aw1")
+    for x,y in ((693,638.6),(698,640),(703,638.6),(708,640)): put(UW,x,y,.95,x,0)
+    for x,y in ((668.6,638.4),(673,640),(678,638.4),(683,640)): put(UBC[0],x,y,.95,x,0)
+# palms and shrubs down the middle of the main road
+for t in np.arange(4,MR.length-4,10):
+    p=MR.interpolate(t)
+    if not 698<p.x<772: put(R.choice(PM),p.x,p.y,.95,t,0,ix=1); [(lambda q:put(R.choice(SHR),q.x,q.y,.85,u,0,ix=1))(MR.interpolate(t+u)) for u in (2.6,5,7.4)]
+for s in ("left","right"): along(MR.parallel_offset(13.4,s),0,1.8,SHR,1.05,1.3,1,.6)
+gard_=prep(garden.buffer(1.5))
+# everywhere else: the trees of that land, thick undergrowth, never open ground
+for _ in range(70000):
     x,y=R.uniform(G0[0]+4,G0[2]-4),R.uniform(G0[1]+4,G0[3]-4); p=Point(x,y)
-    if not P1p.contains(p): continue
-    if can(x,y,2.6,3.0) and far(x,y,5.1) and not front_.contains(p) and not LOW.contains(p) and not 690<y<698.5: add((CH if y<320 and 655<x<812 and R.random()<.3 else MIX) if R.random()<.84 else PM,x,y,R.uniform(.82,1.18),R.uniform(4.7,5.9))
-for _ in range(60000):
-    x,y=R.uniform(585,880),R.uniform(188,668)
-    if R.random()<.35: x,y=R.uniform(462,664),R.uniform(282,448)
-    if P1n.contains(Point(x,y)) and not slawn.contains(Point(x,y)) and can(x,y,.7,.9) and far(x,y,1.7): add(SHR if R.random()<.72 else FLS[R.choice(("fl0","fl1","fl2","fl3"))],x,y,R.uniform(.8,1.25),1.5)
+    if P1p.contains(p) and can(x,y,2.6,3.0) and far(x,y,3.9 if zone(x,y) in ("taiga","north") else 5.1) and not front_.contains(p) and not LOW.contains(p) and not gard_.contains(p): grow(x,y)
+for _ in range(90000):
+    x,y=R.uniform(456,912),R.uniform(120,745); p=Point(x,y)
+    if P1n.contains(p) and not slawn.contains(p) and not garden.contains(p) and can(x,y,.7,.9) and far(x,y,1.7): add(SHZ[zone(x,y)],x,y,R.uniform(.8,1.25),1.5)
 # lamps
 b=B(); LP=[]
 def lamp_at(x,y,kind=0):
@@ -137,8 +161,11 @@ def lamp_at(x,y,kind=0):
 for l in (WW,EW):
     for s in (-1,1): q=off(l,s*5.7); [lamp_at(*q.interpolate(t).coords[0],0) for t in np.arange(5,q.length,13)]
 [lamp_at(FX+66.9*math.cos(a),FY+66.9*math.sin(a),0) for a in np.arange(.1,6.3,.1963)]; [lamp_at(FX+78*math.cos(a),FY+78*math.sin(a),0) for a in np.arange(.0,6.3,.1963)]
-[lamp_at(x,y,1) for x in list(range(610,730,14))+list(range(744,856,14)) for y in (235.6,246.8)]; [lamp_at(x,y,1) for x in (727.6,742.4) for y in range(250,304,11)]
-for s in (-1,1): q=order(off(PS,s*(PHW-1.2))); [lamp_at(*q.interpolate(t).coords[0],2) for t in np.arange(6,q.length,12)]
-[lamp_at(EIF[0]+22.6*math.cos(a),EIF[1]+16.8*math.sin(a),2) for a in np.arange(.1,3.1,.42)]; [lamp_at(GLOBE[0]+13*math.cos(a),GLOBE[1]+13*math.sin(a),1) for a in np.arange(.4,6.3,.785)]; [lamp_at(x,y,1) for x in range(694,780,12) for y in (651.4,665.6)]; [lamp_at(MOON[0]+20*math.cos(a),MOON[1]+20*math.sin(a),0) for a in np.arange(0,6.3,.7)]
-b.done("lamps"); CR=[car(c) for c in ("white","navy","red","metal","dark","teal")]; [put(R.choice(CR),x,y,1,-math.pi/2 if y<680 else math.pi/2) for x,y in ((652,676.4),(676,671.0),(690,683.6),(640,689),(800,676.4),(822,683.4),(786,689),(846,671))]
+[lamp_at(x,206.2,1) for x in list(range(618,686,14))+list(range(786,856,14))]; [lamp_at(x,221.8,1) for x in list(range(690,722,14))+list(range(750,850,14))]; [lamp_at(x,y,1) for x in (727.0,743.0) for y in range(232,304,9)]
+for s in (-1,1): q=off(S1,s*8.0); [lamp_at(*q.interpolate(t).coords[0],2) for t in np.arange(4,q.length,12)]
+[lamp_at(x,y,2) for x,y in ((496,285),(512,274),(526,274),(556,285),(586,372),(632,372),(599,378),(619,378))]
+[lamp_at(x,y,1) for x in range(670,802,13) for y in (636.4,681)]; [lamp_at(x,y,1) for x in (721.6,748.4) for y in (592,603,612)]; [lamp_at(x,737.2,1) for x in range(674,800,12)]; [lamp_at(x,604.6,0) for x in (674,710)]
+b.done("lamps"); CR=[car(c) for c in ("white","navy","red","metal","dark","teal")]
+for x,s,ln in ((600,0,1),(634,0,-1),(682,0,1),(812,0,-1),(850,0,1),(890,0,-1),(612,1,-1),(660,1,1),(690,1,-1),(790,1,1),(838,1,-1),(880,1,1)):
+    l=mrs[s]; t=min(np.arange(0,l.length,1.0),key=lambda u:abs(l.interpolate(u).x-x)); p,q=l.interpolate(t),l.interpolate(t+1); a=math.atan2(-(q.y-p.y),q.x-p.x); put(R.choice(CR),p.x+1.95*ln*math.sin(a),p.y+1.95*ln*math.cos(a),1,a+(math.pi/2 if s else -math.pi/2))
 print("plants",len(bpy.data.objects),flush=True)

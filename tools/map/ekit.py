@@ -62,7 +62,9 @@ def earthmats():
     for i,c in enumerate(("#f2a3c4","#f8c3d8","#e07fa9","#fde0ea")): M(f"chb{i}",c,.75,.14,1.5,0,spec=.3)
     for i,c in enumerate(("#3f7a35","#4d8c3e","#33672f","#63a24a")): M(f"dkl{i}",c,.75,.2,1.5,0,spec=.3)
     for i,c in enumerate(("#a9bf3f","#c0d155","#8fa634","#d6e075")): M(f"yel{i}",c,.75,.16,1.5,0,spec=.3)
-    M("heli","#24503a",.4,.08,spec=.6); M("asph","#53575d",.95,.12,.4,.3)
+    for pre,cs in (("fir",("#2f6048","#3b7356","#254d3b","#4d8a68")),("map",("#d9542b","#ea7a2e","#b83a24","#f2a03c")),("pln",("#8fae55","#a5c169","#7a9a47","#bcd480")),("mag",("#f6eef0","#fffafa","#e6d3da","#f9dfe8")),("elm",("#5f9440","#74aa4d","#4e8036","#88bd5c")),("jac",("#8d6fc4","#a78adb","#7457a8","#c0a8ea")),("bou",("#d8347f","#ee5a9c","#b32467","#f58dbb"))):
+        for i,c in enumerate(cs): M(f"{pre}{i}",c,.75,.16,1.5,0,spec=.3)
+    M("lav","#8a78c9",.8,.16,2,.2); M("heli","#24503a",.4,.08,spec=.6); M("asph","#53575d",.95,.12,.4,.3)
 # ── classical parts, in the current frame of b (local x along the front, front faces -y)
 def col(b,*a,**k):
     with Fine(b): col_(b,*a,**k)
@@ -110,6 +112,15 @@ def retint(me,pre):   # the same tree with other leaves
     for i,m in enumerate(q.materials):
         if m and m.name.startswith('leaf'): q.materials[i]=MATS[pre+m.name[4]]
     return q
+def fir(seed,h=None):   # a tall northern spruce: tiers of drooping branches around a straight trunk
+    R=random.Random(seed); b=B(); h=h or R.uniform(12,15); rb=R.uniform(2.7,3.3); b.cyl(.34,0,h*.9,"bark",n=6,r1=.08); T_=12
+    for t in range(T_):
+        f=t/T_; z=1.5+(h-1.7)*f; r=rb*(1-f)**.85+.18; n=max(6,int(13*(1-f*.5))); a0=R.uniform(0,6)
+        for i in range(n):
+            a=a0+6.2832*i/n+R.uniform(-.1,.1); L=r*R.uniform(.82,1.12); w=.62*r*2.6/n+.24; d=Vector((math.cos(a),math.sin(a),0)); s=Vector((-d.y,d.x,0)); c=Vector((0,0,z+.95)); tip=d*L+Vector((0,0,z-.5*r*.42)); mid=d*L*.55+Vector((0,0,z+.42)); m=f"fir{R.choice((0,0,1,1,2,3) if t>2 else (0,2,2,1))}"
+            b.face([c,mid-s*w,tip,mid+s*w],m); [b.face([d*L*q+Vector((0,0,z+.42*(1-q)+.1)),d*L*(q+.24)+s*g*w*1.35+Vector((0,0,z-.25)),d*L*(q+.3)+Vector((0,0,z+.0))][::g],m) for q in (.3,.55) for g in (-1,1)]
+        b.cyl(r*.62,z-.3,z+.9,"fir2",n=9,r1=.1)
+    return b.done("fir",True)
 def lampost(b,x,y,h=4.2,globes=1,mat="iron2"):
     b.cyl(.34,0,.5,mat,cx=x,cy=y,n=8,r1=.2); b.cyl(.11,.5,h,mat,cx=x,cy=y,n=6)
     if globes==1: ball(b,x,y,h+.35,.38,.38,.42,"lamplit",9,6); b.cyl(.3,h+.72,h+.95,mat,cx=x,cy=y,n=8,r1=.05)

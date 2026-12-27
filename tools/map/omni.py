@@ -18,7 +18,7 @@ def flag(s,v=70):   # big cut stones that don't line up
 grounds=unary_union([bld.buffer(9),PC(list(WN.coords)+list(WS.coords)[::-1]),sbox(1116,470,1312,570).buffer(-12).buffer(12)]).difference(rd.buffer(.4)).difference(LOT)
 lay(unary_union([rd.buffer(13),grounds.buffer(3)]).intersection(W0.buffer(-1)).difference(LOT),GRN,None,rim=None)
 beds0=unary_union([bld.buffer(5.5)]).difference(roads.buffer(1)); lay(beds0,("#7b766c","#8d887c","#a09b8e"),None,rim="#6d6a63")   # dark gravel along the walls
-[lay(aff.scale(Point(x,y).buffer(s+.8),1.25,.72),("#7b766c","#8d887c","#a09b8e"),None,rim="#6d6a63") for x,y,s in ((1146,500,7),(1164,511,5.5),(1140,522,4),(1262,512,7),(1282,503,5.5),(1291,524,5),(1246,532,3.6),(1300,488,5))]; lay(ledge1,("#77824f","#8a955c","#9aa668"),None,rim="#74777a"); lay(unary_union([deckU,deckL]),SLT,flag(2.2),rim="#5d6064")
+[lay(aff.scale(Point(x,y).buffer(s+.8),1.25,.72),("#7b766c","#8d887c","#a09b8e"),None,rim="#6d6a63") for x,y,s in ((1146,500,7),(1164,511,5.5),(1140,522,4),(1146,535,6),(1134,546,4.5),(1158,549,4),(1262,512,7),(1282,503,5.5),(1291,524,5),(1246,532,3.6),(1300,488,5))]; lay(ledge1,("#77824f","#8a955c","#9aa668"),None,rim="#74777a"); lay(unary_union([deckU,deckL]),SLT,flag(2.2),rim="#5d6064")
 lay(plaza,PAV,flag(2.8),rim="#74777a"); lay(walks.difference(plaza.buffer(-.1)),PAV,flag(2.2),rim="#74777a")
 g.lay(rd.intersection(W0),("#6f7278","#7d8086"),(18,4),edge=.12,rim="#cfcabd"); lay(tramrd.intersection(W0),("#8b8780","#989389","#a5a095"),None,rim="#c9c4b7")
 g.lay(LOT.buffer(1.5),("#767a80","#868a8f"),(22,4),edge=.08,rim="#d6d3c8"); g.lay(unary_union([l.buffer(3.9,cap_style=2) for l in (lkl,lke)]).intersection(LOT.buffer(1.6)),("#72757b","#80838a"),(18,4),edge=0,shadow=0)
@@ -27,7 +27,6 @@ jx=unary_union([o.buffer(4) for o in OPN]);
 for l in mrs: stripe(l,W_,.22,(3,4)); [stripe(par(l,d),W_,.2) for d in (-3.9,3.9)]
 jx=unary_union([sbox(1314,540,1346,620),BAY.buffer(2),Point(LC).buffer(LR+7)]); [stripe(par(drv,d),Y_,.18) for d in (-.26,.26)]; stripe(LineString(Point(LC).buffer(LR).exterior.coords),W_,.18,(2,2.4),None)
 tl=LineString(LineString([(1143,537),(1173,537)]).buffer(10.8,24).exterior.coords)
-for o in (-.9,.9): g.line(list(LineString([(1143,537),(1173,537)]).buffer(10.8+o,24).exterior.coords),"#5e6166",.18); g.line(list(par(tramw,o).coords),"#5e6166",.18)
 for a in ((1300,553.6,180),(1300,558.5,0),(1323.2,470,90),(1323.2,640,90),(1336.8,480,-90),(1336.8,630,-90),(1240,676.4,180),(1240,683.6,0)): arrow(*a)
 word("BUS",1262,564.6,2.0); zebra(CX,515.5,9,"y") if False else None; zebra(CX-14,556.5,7,"y")
 lot(LOT,(CX-14,),lambda x,y,s:y<585 and abs(x-CX+14)<17)
@@ -133,16 +132,14 @@ for r_,z in ((5.6,1.9),(3.6,3.1),(1.8,4.4)): block(b,rough(Point(x,y).buffer(r_)
 for a in np.arange(0,6.28,.63): [tube(b,[(x+r0*math.cos(a+k),-y+r0*math.sin(a+k),z0),(x+(r0+.8)*math.cos(a+k),-y+(r0+.8)*math.sin(a+k),z0-.5),(x+(r0+1.1)*math.cos(a+k),-y+(r0+1.1)*math.sin(a+k),z1)],.2,"sprayw",4,False) for r0,z0,z1,k in ((1.4,4.45,3.2,0),(2.9,3.15,2,.3),(4.6,1.95,.9,.1))]
 tube(b,[(x,-y,4.4),(x,-y,7),(x,-y,8.6)],[.45,.24,.05],"sprayw",7); solid.append(Point(x,y).buffer(10))
 RGD=[]
-for x,y,s in ((1146,500,7),(1164,511,5.5),(1140,522,4),(1262,512,7),(1282,503,5.5),(1291,524,5),(1246,532,3.6),(1300,488,5)): RGD.append((x,y,s)); solid.append(aff.scale(Point(x,y).buffer(s),1.25,.72)); [rockpile(x+u*s,y+v*s,s*w,4) for u,v,w in ((-.35,-.1,.26),(.3,-.2,.34),(.05,.25,.2))]
+for x,y,s in ((1146,500,7),(1164,511,5.5),(1140,522,4),(1146,535,6),(1134,546,4.5),(1158,549,4),(1262,512,7),(1282,503,5.5),(1291,524,5),(1246,532,3.6),(1300,488,5)): RGD.append((x,y,s)); solid.append(aff.scale(Point(x,y).buffer(s),1.25,.72)); [rockpile(x+u*s,y+v*s,s*w,4) for u,v,w in ((-.35,-.1,.26),(.3,-.2,.34),(.05,.25,.2))]
 # the sign by the main road
 sx,sy=1302,541; strata(b,sbox(sx-8,sy-1.2,sx+8,sy+1.2),0,3.6,-.1,.3,.9); solid.append(sbox(sx-10,sy-3,sx+10,sy+6)); b.box(15.4,.2,.1,.35,"warmd","warmd",cx=sx,cy=-sy-1.7)
-# the tram stop
-q=sbox(1144,533.6,1172,540.4); [b.cyl(.28,0,4.4,"blkf",cx=x,cy=-537,n=7) for x in (1147,1158,1169)]; block(b,q,4.4,5.1,"blkf","charl"); block(b,q.difference(q.buffer(-.6)),5.1,5.4,"rk3","rt3"); block(b,sbox(1148,535.4,1168,538.6),5.1,5.6,"blkf","mead"); [b.box(4,.9,.1,.6,"dkw" if "dkw" in MATS else "wood","wood",cx=x,cy=-537) for x in (1152,1164)]; solid.append(TLI)
-def tramcar(x,y,rot,n=3):
-    b.T=move(x,-y,0,rot)
-    for i in range(n): u=(i-(n-1)/2)*7.4; b.box(6.8,2.5,.4,1.3,"blkf","blkf",cx=u); b.box(6.7,2.4,1.3,2.7,"gldl","gldl",cx=u); b.box(7,2.7,2.7,3.15,"rk3","rt3",cx=u); b.box(5.6,.7,3.15,3.3,"warmd","warmd",cx=u)
-    b.T=None
-tramcar(1158,526.2,0); tramcar(1106,541.6,4,2); b.done("arrival"); letter("OMNI STONEGATE",sx,-sy-1.75,1.15,1.45,0,"ledw2",d=.2)
+# a small garden terrace: stone benches around a fire bowl
+b.cyl(1.3,0,.7,"rk2","rk3",cx=1166,cy=-535,n=18); b.cyl(1.0,.7,.74,"warmin" if "warmin" in MATS else "ledw2","warmin" if "warmin" in MATS else "ledw2",cx=1166,cy=-535,n=16)
+for a_ in (20,92,164,236,308): T0=getattr(b,"T",None); b.T=move(1166+4.6*math.cos(math.radians(a_)),-535+4.6*math.sin(math.radians(a_)),0,a_+90); b.box(3.0,.8,0,.55,"rk2","rk3"); b.T=T0
+solid.append(TLI)
+b.done("arrival"); letter("OMNI STONEGATE",sx,-sy-1.75,1.15,1.45,0,"ledw2",d=.2)
 bus(1277,564.4,180,"navy"); shelter(1270,570,9,180); shelter(1284,570,9,180)
 # ═════════ planting: soft grasses and dark leaves by the stone, trees all around
 NOT=unary_union([sbox(1286,540,1318,556),sbox(1192,500,1236,520)])
@@ -199,7 +196,7 @@ for q in polys(med):   # palms down the main road
 for q in GREEN: c=q.centroid; put(R.choice(TR if R.random()<.5 else PM),c.x,c.y-1.6,.72,R.uniform(0,6),ix=1); [put(R.choice(SHR),c.x,c.y+u,.8,R.uniform(0,6),ix=1) for u in (1.6,3)]
 e=LineString(LOT.buffer(3.2).exterior.coords); row(e,0,1.8,SHR,1.05,1.3,1.2,.8); row(LineString(LOT.buffer(6.2).exterior.coords),0,12,PM,.85,6,4,1.6)
 for l in mrs: row(l,(-1 if l is mrs[0] else 1)*7.6,11,PM,.95,6); row(l,(1 if l is mrs[0] else -1)*7.6,11,PM,.95,6)
-[row(drv,s*8,10,PM,.95,5,2.4,1.1) for s in (-1,1)]; [row(tramw,s*7,9,TR,.9,5,2.4,1.1) for s in (-1,1)]
+[row(drv,s*8,10,PM,.95,5,2.4,1.1) for s in (-1,1)]
 gd=prep(grounds.buffer(2))
 for _ in range(1500):
     x,y=R.uniform(1108,1322),R.uniform(350,572)
