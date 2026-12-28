@@ -97,7 +97,21 @@ b.done("roadstones"); solid+=[jeep.buffer(3.2),jeep2.buffer(3.2)]
 tx,ty,tw,td=TIMB; lodge(tx,ty-2,tw,td-3,6.8,"TIMBERLINE GRILL","shing","logw",porch=4.2,rise=.36,dorm=4,sgn=1.15,chims=2)
 b=B(592,575.6); b.box(9.5,12,.2,.9,"woodd","deck"); [stick(b,(u,v,0),(u,v,2.0),.09,"logd",5) for u in np.linspace(-4.6,4.6,5) for v in (-5.8,5.8)]+[stick(b,(-4.7,v,0),(-4.7,v,2.0),.09,"logd",5) for v in np.linspace(-5.8,5.8,6)]; stick(b,(-4.7,-5.8,1.9),(-4.7,5.8,1.9),.09,"logd",5); [stick(b,(-4.7,v,1.9),(4.7,v,1.9),.09,"logd",5) for v in (-5.8,5.8)]; b.cyl(1.1,.9,1.5,"rka","coal",cx=0,n=12); ball(b,0,0,1.7,.5,.5,.6,"fl2",7,5); b.done("deck_"); UT=umbrella("sgrn","sgrn"); [put(UT,x,y,.9,x,.9) for x,y in ((589.6,571.6),(594.4,571.8),(589.6,579.6),(594.4,579.4))]; solid.append(sbox(587,569.4,597.4,582))
 lodge(OUTP[0],OUTP[1]-5,12,8,4.4,"RANGER OUTPOST","shingg","logw",porch=3.0,rise=.42,dorm=0,sgn=.62,chims=1)
+# the pavilion built onto its left side: a log roof on thick posts, open all around, where Jack meets guests in the shade while the line waits under it too
+JPX,JPY,JW,JD=616.6,531.0,15.4,9.6; b=B(JPX,JPY); b.box(JW,JD,0,.3,"rkc","deck"); H=4.5
+for u in np.linspace(-JW/2+.5,JW/2-.5,5):
+    for v in (-JD/2+.5,JD/2-.5): b.cyl(.36,.3,H,"logw",cx=u,cy=v,n=9); b.box(1.2,1.2,.3,1.2,"rka","rkc",cx=u,cy=v); [stick(b,(u,v,H-1.1),(u+s*1.1,v,H-.1),.14,"logd",5) for s in (-1,1) if abs(u+s*1.1)<JW/2]
+[stick(b,(-JW/2-.4,v,H),(JW/2+.2,v,H),.32,"logd",7) for v in (-JD/2+.5,0,JD/2-.5)]; b.gable(JW,JD,H+.1,3.5,"shingg","logd",cx=0,axis="x",o=1.2,th=.35); [stick(b,(-JW/2-.1,v,H+.2),(-JW/2-.1,0,H+3.5),.2,"logw",6) for v in (-JD/2+.4,JD/2-.4)]
+b.gable(7.4,6.0,H+.3,2.9,"shingg","logw",cx=-1.2,cy=-JD/2+1.7,axis="y",o=.8,th=.3); b.box(9.2,.4,H-1.15,H+.35,"logd","logd",cx=-1.2,cy=-JD/2-1.3); [stick(b,(-1.2+s*4.0,-JD/2-1.1,H+.3),(-1.2+s*4.0,-JD/2+.5,H+.3),.16,"logd",5) for s in (-1,1)]
+for s in (-1,1): stick(b,(-1.2-s*1.5,-JD/2-1.55,H+.75),(-1.2+s*1.3,-JD/2-1.55,H+2.5),.13,"spruce",5); b.box(.95,.16,H+2.15,H+2.75,"alu","alu",cx=-1.2+s*1.45,cy=-JD/2-1.58)   # crossed axes on the front gable
+for k in range(4): [b.cyl(.07,.3,1.3,"iron2",cx=2.0+k*1.5,cy=v,n=5) for v in (-3.2,-1,1.2)]; tube(b,[(2.0+k*1.5,-3.2,1.2),(2.0+k*1.5,1.2,1.2)],.05,"mred" if "mred" in MATS else "rope",4,False)   # ropes for the line
+[b.cyl(.34,.35+.55*j,.35+.55*j+.01,"logw","spruce",cx=0,cy=0,n=6) for j in ()]
+for j in range(4):
+    for k in range(5-j): b.T=move(-JW/2+1.0,2.2-(k+.5*j)*.72,.62+.6*j,0,90,0); b.cyl(.34,-.9,.9,"logw","spruce",n=9); b.T=None   # stacked firewood
+b.cyl(.75,0,1.0,"logw","spruce",cx=-4.6,cy=-JD/2-2.6,n=12); stick(b,(-4.4,-JD/2-2.6,1.0),(-3.7,-JD/2-2.5,2.5),.08,"spruce",5); b.box(.6,.14,.95,1.4,"alu","alu",cx=-4.5,cy=-JD/2-2.6)   # the chopping stump and his axe
+X_=-1.2; Yj=-JD/2-2.7; [b.cyl(.2,0,1.0,"navy",cx=X_+s*.24,cy=Yj,n=7) for s in (-1,1)]; b.cyl(.5,1.0,2.0,"cred",cx=X_,cy=Yj,n=10,r1=.58); [ball(b,X_+s*.72,Yj,1.55,.2,.24,.5,"cred",7,5) for s in (-1,1)]; ball(b,X_,Yj,2.4,.34,.34,.38,"peach",9,6); ball(b,X_,Yj-.18,2.2,.32,.24,.34,"fl2",8,5)   # Jack himself, big red beard and all
+b.names=["logd" if q=="trim" else q for q in b.names]; b.done("jackpav"); letter("MEET JACK",JPX-1.2,-JPY-JD/2-1.54,H-.86,.95,0,"tentg",d=.14,font="rye"); solid.append(sbox(JPX-JW/2-1.2,JPY-JD/2-1.2,JPX+JW/2+1,JPY+JD/2+3.6))
 b=B(); 
-for x,y in ((622,532),(641,531),(644,527)): b.box(2.0,.8,.7,.85,"wood","wood",cx=x,cy=-y); [b.box(2.0,.35,.4,.5,"wood","wood",cx=x,cy=-y+s*.8) for s in (-1,1)]; b.box(.2,1.4,0,.7,"logd","logd",cx=x,cy=-y); solid.append(Point(x,y).buffer(1.4))
+for x,y in ((641,531),(644,527),(613,544.6),(622,544.6),(632,544.6)): b.box(2.0,.8,.7,.85,"wood","wood",cx=x,cy=-y); [b.box(2.0,.35,.4,.5,"wood","wood",cx=x,cy=-y+s*.8) for s in (-1,1)]; b.box(.2,1.4,0,.7,"logd","logd",cx=x,cy=-y); solid.append(Point(x,y).buffer(1.4))
 for x,y in ((608,517),(503,562),(526,470)): b.cyl(.22,0,5.6,"logd",cx=x,cy=-y,n=7); [b.box(3.4,.18,z,z+.7,"wood","wood",cx=x+.6*s,cy=-y-.2) for z,s in ((4.6,1),(3.7,-1),(2.8,1))]; solid.append(Point(x,y).buffer(1.0))
 b.done("signs")

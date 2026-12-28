@@ -16,6 +16,7 @@ WX=lambda y:float(np.interp(y,[p[0] for p in _wp],[p[1] for p in _wp])) if y<474
 EX=lambda y:float(np.interp(y,[p[0] for p in _ep],[p[1] for p in _ep])) if y<474 else 735+rim_(y)
 TRIN_=prep(PC(TRL.coords).buffer(9))
 def zone(x,y):
+    if x>1085: return "south"   # past the tram it's plain Florida woods
     if y>586 and not (x<612 and TRIN_.contains(Point(x,y))): return "front"
     if y>586: return "taiga"
     if y<206: return "north" if x<612 else ("dc" if x<858 else "south")
@@ -66,6 +67,7 @@ def bed(poly,cols,gap=1.15,z=0,s=.82):   # flowers in stripes of color
             if pp.contains(Point(x,y)): c=cols[int((y-y0)/gap)%len(cols)]; put(R.choice(FLS[c]),x+R.uniform(-.15,.15),y+R.uniform(-.15,.15),s*R.uniform(.85,1.15),R.uniform(0,6),z,ix=1); rem(x,y,1.0)
             x+=gap
         y+=gap*.86; i+=1
+wring_in=prep(PC(wring.coords).buffer(-6.2))
 # the fountain: flowers behind the fence, a few low shrubs, and palms at the top of the terraces like the photo
 if "fount" in ONLY:
     k=0
@@ -162,6 +164,15 @@ for t in np.arange(4,MR.length-4,10):
     p=MR.interpolate(t)
     if not 698<p.x<772: put(R.choice(PM),p.x,p.y,.95,t,0,ix=1); [(lambda q:put(R.choice(SHR),q.x,q.y,.85,u,0,ix=1))(MR.interpolate(t+u)) for u in (2.6,5,7.4)]
 for s in ("left","right"): along(MR.parallel_offset(13.4,s),0,1.8,SHR,1.05,1.3,1,.6)
+if "wonder" in ONLY:   # the carousel's gardens: rings of roses, hydrangeas and lavender, clipped balls, cherry trees and palms
+    cx_,cy_,cr_=CARO; HYP=[shrub(200+k,(c1,c2,"leaf0")) for k,(c1,c2) in enumerate((("fl1","chb0"),("chb2","chb3"),("fl0","lav"),("lav","chb3"),("fl5","lav"),("chb0","fl3")))]
+    rr_=lambda r_,st,f,s_,d_:[(lambda x,y:(add(f(a),x,y,s_,d_) if can(x,y,.5,.35) and far(x,y,d_) else None))(cx_+r_*math.cos(a),cy_+r_*math.sin(a)) for a in np.arange(0,6.2832,st/r_)]
+    rr_(18.3,1.05,lambda a:FLS["fl3"],.72,.9); rr_(19.3,1.15,lambda a:HYP[int(a/6.2832*18)%2],.95,1.0); rr_(20.5,1.2,lambda a:HYP[2+int(a/6.2832*14)%2],1.0,1.05); rr_(21.7,1.2,lambda a:HYP[(4,0,5,3)[int(a/6.2832*20)%4]],.95,1.05); rr_(22.6,1.0,lambda a:LAV,.72,.85)
+    for a in np.arange(.22,6.4,.5236): x,y=cx_+20.6*math.cos(a),cy_+20.6*math.sin(a); (put(TP,x,y,.92,a,0,ix=1),rem(x,y,1.4)) if can(x,y,.4,.5) else None
+    for a in np.arange(.05,6.3,.42): x,y=cx_+25.3*math.cos(a),cy_+25.3*math.sin(a); (add(HYP,x,y,1.25,1.5) if can(x,y,.8,.6) else None)
+    for x,y,k,s_ in ((861.5,356,CH,.62),(859.6,382,CH,.66),(867,392,PM,.8),(880,398,CH,.6),(908.6,399,PM,.8),(872.6,350.4,PM,.8),(893,346.8,CH,.5),(912,348.6,PM,.78),(921.6,351,CH,.55),(882,392.6,JAC,.5)): (add(k,x,y,s_,3.2) if can(x,y,.6,.8) else None)
+    for a in np.arange(0,6.28,.05):
+        for r_ in (26.8,28.4,30.0,31.6): x,y=cx_+r_*math.cos(a),cy_+r_*math.sin(a); (add((HYP[int(a*7+r_)%6],) and HYP[int(a*7+r_)%6],x,y,R.uniform(.8,1.05),1.35) if 852<x<921 and wring_in.contains(Point(x,y)) and can(x,y,.7,.7) and far(x,y,1.35) else None)
 gard_=prep(garden.buffer(1.5))
 # everywhere else: the trees of that land, thick undergrowth, never open ground
 nzp=lambda x,y:_mn.noise(Vector((x*.035,y*.035,9.1))); FARZ={"taiga":3.9,"north":3.9,"elder":4.1,"wonder":7.5,"meadow":6.2}
@@ -176,16 +187,24 @@ for g_ in getattr(trails.buffer(1.0),"geoms",[trails.buffer(1.0)]):
         for t in np.arange(0,l_.length,2.1):
             p=l_.interpolate(t+R.uniform(-.6,.6))
             if can(p.x,p.y,.6,.8) and far(p.x,p.y,1.4): add(SHR+FLS["fl3"],p.x,p.y,R.uniform(.7,1.0),1.4)
-for _ in range(190000):
+for _ in range(206000):
     x,y=R.uniform(G0[0]+4,G0[2]-4),R.uniform(G0[1]+4,G0[3]-4); p=Point(x,y)
     if P1p.contains(p) and can(x,y,2.6,3.0) and not TRKF.contains(p) and far(x,y,FARZ.get(zone(x,y),5.1)) and (zone(x,y)!="meadow" or nzp(x,y)>-.04) and not front_.contains(p) and not LOW.contains(p) and not gard_.contains(p): grow(x,y)
-for _ in range(230000):
+for _ in range(252000):
     x,y=R.uniform(VIEW[0]-12,VIEW[2]+12),R.uniform(VIEW[1]-12,VIEW[3]); p=Point(x,y)
     if zone(x,y)=="meadow" and nzp(x*2.2,y*2.2)<.12: continue
     if P1n.contains(p) and not slawn.contains(p) and not garden.contains(p) and can(x,y,.7,.9) and far(x,y,1.7): add(SHZ[zone(x,y)],x,y,R.uniform(.8,1.25),1.5)
 if "elder" in ONLY: [put(R.choice(k),x,y,q,x,z,ix=1) for k,x,y,q,z in ((ELD,PORT[0]-6.6,389.5,.62,9.4),(ELG,PORT[0]+6.4,390.5,.5,9.0),(ELD,PORT[0]+10,392,.42,5.6),(BOU,PORT[0]-2,391,1.0,11.6),(LAV,PORT[0]+2.4,391,1.0,11.6))]   # small trees on the hill over the tunnel
 if "north" in ONLY: [put(R.choice(k),X,Y,.55,i,.6,ix=1) for i,((X,Y),k) in enumerate(zip(MAPR,(MAP,MPG,MPR,MAP,MPG,MAP)))]
+if "north" in ONLY:   # the round flag gardens: red and white rings, little evergreens around the pole
+    for X,Y in FLB:
+        for r_,c_,n_ in ((3.55,"fl4",20),(2.75,"fl3",15),(1.95,"fl4",10)): [put(R.choice(FLS[c_]),X+r_*math.cos(k*6.2832/n_),Y+r_*math.sin(k*6.2832/n_),.7,k,.55,ix=1) for k in range(n_)]
+        [put(TP,X+1.15*math.cos(k*1.5708+.785),Y+1.15*math.sin(k*1.5708+.785),.5,k,.55,ix=1) for k in range(4)]
 if "signs" in ONLY:
+    for X,Y,yw,L_,W_ in ISL:   # the flower islands under the signs
+        a_=math.radians(yw); cc=("fl4","fl3","fl4") if X<700 else ("fl2","fl1","fl6")
+        for j,v in enumerate((-W_*.3,0,W_*.3)):
+            for u in np.arange(-L_/2+.9,L_/2-.8,.95): put(R.choice(FLS[cc[j]]),X+u*math.cos(a_)+v*math.sin(a_),Y-u*math.sin(a_)+v*math.cos(a_),.72,u,.36,ix=1)
     for X,Y,yw in LSB:   # Liberty Square's arches stand in round beds of red, white and blue with clipped evergreens
         for r_,c_,n_ in ((3.6,"fl4",16),(4.5,"fl3",20),(5.4,"fl5",24)):
             for k in range(n_):

@@ -11,11 +11,11 @@
 (function(){
 const D=window.EA_DATA;
 D.meets=[
-  {id:"jack",name:"Jack the Lumberjack",font:"Rye",park:"lands",area:"earth",land:"Tundra Forest",where:"The chopping yard, Tundra Forest",col:"#8a4b22",outdoor:true,
+  {id:"jack",name:"Jack the Lumberjack",font:"Rye",park:"lands",area:"earth",land:"Tundra Forest",where:"The pavilion at Ranger Outpost, Tundra Forest",col:"#8a4b22",outdoor:true,
    norm:{sets:[3,4],len:1},full:{span:[9.5,"close-1"]},base:20,cap:45,
    tag:"An original since the early days",
    desc:["Jack is one of the park's original characters: a giant of a man in furs, braids and a Viking helmet who swears he's just a simple lumberjack.",
-     "He doesn't stand still for photos. Expect him to split a log mid-sentence, size up your axe swing and hand the smallest kid in line a wood chip for luck."]},
+     "He doesn't stand still for photos. Expect him to split a log mid-sentence, size up your axe swing and hand the smallest kid in line a wood chip for luck. He's under the log roof on the left side of Ranger Outpost Provisions, so you wait in the shade."]},
   {id:"queen",name:"The Queen of Eldermore",font:"Cinzel Decorative:700",park:"lands",area:"earth",land:"Europe · Eldermore",where:"Castle courtyard, Eldermore",col:"#4c3a8f",outdoor:true,
    norm:{sets:[2,3],len:1},full:{span:[10,"close-2"]},inParade:["lanterns"],base:25,cap:50,
    tag:"Royal audience",

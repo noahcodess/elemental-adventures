@@ -11,26 +11,19 @@ def flower(b,x,y,h,r,m,c="rb2",kind=0,z=0):   # flowers taller than you
     else:   # tulip
         for k in range(6): a=1.047*k; u,v=math.cos(a),math.sin(a); f=[(X+u*r*.2,Yy+v*r*.2,Z),(X+(u*.72-v*.42)*r*.7,Yy+(v*.72+u*.42)*r*.7,Z+r*.6),(X+u*r*.62,Yy+v*r*.62,Z+r*1.5),(X+(u*.72+v*.42)*r*.7,Yy+(v*.72-u*.42)*r*.7,Z+r*.6)]; b.face(f,m); b.face(f[::-1],m)
 def shroom(b,x,y,h,r,m="rb0"): b.cyl(r*.32,0,h,"wcr",cx=x,cy=-y,n=10,r1=r*.24); b.dome(r,h-.1,r*.72,m,cx=x,cy=-y,n=18,k=5); [ (lambda a,q:ball(b,x+r*q*math.cos(a),-y+r*q*math.sin(a),h-.05+r*.72*math.sqrt(max(0,1-q*q)),r*.14,r*.14,r*.07,"wcr",6,4))(k*1.05+x,.62 if k%2 else .3) for k in range(6)]
-# ── the gate of toy blocks across the rainbow path
-b=B(828,403.4); T_="WONDER"; cols=RB
-for s in (-1,1):
-    for k in range(3): b.T=move(s*8.6,0,k*2.6,(-8,6,-4)[k]*s); b.box(2.5,2.5,.02,2.58,cols[(k*2+(s>0))%6],"wcr"); [b.box(1.9,.1,.35,2.25,"wcr","wcr",cy=o*1.26) for o in (-1,)]; b.T=None
-b.box(20.4,2.3,7.8,8.5,"rb4","rb2"); b.done("gate"); 
-for row,(tx,z,hh) in enumerate((("WONDER",8.5,2.7),)):
-    b=B(828,403.4)
-    for k,ch in enumerate(tx): X=-7.6+k*3.04; b.T=move(X,0,z,(-7,4,-3,6,-5,3)[k]); b.box(2.7,2.4,0,hh,cols[k%6],cols[(k+2)%6]); b.box(2.2,.1,.25,hh-.25,"wcr","wcr",cy=-1.22); b.T=None; letter(ch,828+X,-403.4-1.3,z+.42,2.3,0,cols[k%6],d=.12)
-    b.done("blocks")
-letter("GARDENS",828,-403.4-1.3,7.86,.66,0,"wcr",d=.1); [solid.append(Point(828+s*8.6,403.4).buffer(2)) for s in (-1,1)]
-# ── Skyspinner Carousel: striped flower canopy on a golden center, horses, birds and bees two by two
-x,y,R_=CARO; r=13.0; b=B(x,y); b.cyl(r+.9,0,.45,"wpk","wcr",n=48); b.cyl(r+.2,.45,.7,"gold2","wood",n=48); ns=24; zc,zt=8.4,14.2
-for k in range(ns):
-    a0,a1=6.28318*k/ns,6.28318*(k+1)/ns; m=RB[(k//2)%6] if k%2==0 else "wcr"; pr=[(r+1.0,zc),(r*.72,zc+2.6),(r*.40,zc+4.1),(r*.17,zt)]
-    for (ra,za),(rb_,zb) in zip(pr,pr[1:]): b.face([(ra*math.cos(a0),ra*math.sin(a0),za),(ra*math.cos(a1),ra*math.sin(a1),za),(rb_*math.cos(a1),rb_*math.sin(a1),zb),(rb_*math.cos(a0),rb_*math.sin(a0),zb)],m,True)
-    am=(a0+a1)/2; b.face([((r+1.0)*math.cos(a0),(r+1.0)*math.sin(a0),zc),((r+1.0)*math.cos(a0),(r+1.0)*math.sin(a0),zc-.5),((r+1.1)*math.cos(am),(r+1.1)*math.sin(am),zc-1.3),((r+1.0)*math.cos(a1),(r+1.0)*math.sin(a1),zc-.5),((r+1.0)*math.cos(a1),(r+1.0)*math.sin(a1),zc)],"wpk" if k%2 else "rb2"); ball(b,(r+1.05)*math.cos(a0),(r+1.05)*math.sin(a0),zc+.1,.24,.24,.24,"bulbA",6,4)
-b.cyl(r*.17+.3,zt-.1,zt+1.7,"gold2","gold2",n=18); [b.box(.7,.7,zt+.2,zt+1.3,"winlit","winlit",cx=2.4*math.cos(a),cy=2.4*math.sin(a)) for a in np.arange(-2.6,-.4,.42)]; b.cyl(2.8,zt+1.7,zt+4.2,"wpk","wpk",n=18,r1=.2); b.cyl(3.4,.7,zc,"wmint","wmint",n=16); [b.box(1.2,.1,2,5,"winlit","gold2",cx=3.4*math.cos(a),cy=3.4*math.sin(a)) for a in np.arange(0,6.28,.785)]; b.cyl(.1,zt+4,zt+6,"gold2",n=5); b.done("carousel"); b=B(x,y); flower(b,0,0,.7,1.9,"wpk","rb2",0,zt+4.4)
-for k in range(16):   # the ride-on animals around the open edge
-    a=k*.3927+.1; q=(r-1.4) if k%2 else r-3.4; u,v=q*math.cos(a),q*math.sin(a); m=("wcr","wpk","wmint","rb2","rb4")[k%5]; b.cyl(.08,.7,zc,"gold2",cx=u,cy=v,n=5); b.T=move(u,v,2.0+.5*math.sin(k*2.1),math.degrees(a)+90); ball(b,0,0,0,1.0,.42,.46,m,9,6); tube(b,[(.7,0,.2),(1.15,0,.95)],[.3,.24],m,7); ball(b,1.4,0,1.05,.42,.2,.22,m,7,5); [b.cyl(.09,-1.1,-.2,m,cx=c,cy=e,n=5) for c in (-.6,.6) for e in (-.2,.2)]; tube(b,[(-.9,0,.2),(-1.3,0,-.3)],[.14,.05],RB[k%6],5); b.box(.6,.7,.3,.5,RB[(k+2)%6],RB[(k+2)%6]); b.T=None
-b.done("horses"); solid.append(Point(x,y).buffer(r+1.2)); b=B(); [flower(b,x+18.6*math.cos(a),y+17.4*math.sin(a),WQ.uniform(2.0,3.0),WQ.uniform(.9,1.25),RB[k%6] if k%2 else "wpk","rb2" if k%6!=2 else "rb5",k%3==0) for k,a in enumerate(np.arange(0,6.2,.4)) if not wring.buffer(4.6).contains(Point(x+18.6*math.cos(a),y+17.4*math.sin(a)))]; b.done("flowers1")
+# ── the gate of toy blocks: a tower on each side of the path, and the name in blocks along its edge
+WGP=sc((818,402),(832,400),(850,394)); cols=RB
+def alongside(l,x,y,o): t=l.project(Point(x,y)); a,c=l.interpolate(t-1.5),l.interpolate(t+1.5); d=math.hypot(c.x-a.x,c.y-a.y); dx,dy=(c.x-a.x)/d,(c.y-a.y)/d; m=l.interpolate(t); return m.x+dy*o,m.y-dx*o,math.degrees(math.atan2(-dy,dx))
+for o in (8.6,-8.6):
+    X,Y,yw=alongside(WGP,823.6,401.4,o); b=B(X,Y)
+    for k in range(4): b.T=move(0,0,k*2.6,(-8,6,-4,9)[k]+yw); b.box(2.6,2.6,.02,2.58,cols[(k*2+(o>0))%6],"wcr"); b.box(1.95,.1,.35,2.25,"wcr","wcr",cy=-1.31); b.T=None
+    ball(b,0,0,11.4,1.15,1.15,1.15,"rb2",12,8); b.done("blocktower"); solid.append(Point(X,Y).buffer(2.2))
+X,Y,yw=alongside(WGP,833.2,400,9.4); a_=math.radians(yw); at_=lambda u,v:(X+u*math.cos(a_)-v*math.sin(a_),-Y+u*math.sin(a_)+v*math.cos(a_))
+b=B(X,Y); b.T=move(0,0,0,yw); b.box(20.6,2.8,0,.7,"wcr","wcr"); b.box(20.2,2.3,.7,2.5,"rb4","rb2"); b.T=None; b.done("gate")
+for k,ch in enumerate("WONDER"):
+    u=-7.6+k*3.04; b=B(X,Y); b.T=move(0,0,0,yw)@move(u,0,2.5,(-7,4,-3,6,-5,3)[k]); b.box(2.7,2.4,0,2.7,cols[k%6],cols[(k+2)%6]); b.box(2.2,.1,.25,2.45,"wcr","wcr",cy=-1.22); b.T=None; b.done("blocks"); q=at_(u,-1.32); letter(ch,q[0],q[1],2.92,2.3,a_,cols[k%6],d=.12)
+q=at_(0,-1.2); letter("GARDENS",q[0],q[1],1.15,1.05,a_,"wcr",d=.1); solid.append(aff.rotate(sbox(X-10.8,Y-1.8,X+10.8,Y+1.8),-yw,origin=(X,Y)))
+exec(compile(open('e_carousel.py').read(),'e_carousel.py','exec'))
 # ── Teacup Garden Café: a glasshouse with a teapot on its dome, and giant cups for planters
 x0,y0,x1,y1=TEA.bounds; cx,cy=(x0+x1)/2,(y0+y1)/2; b=B(cx,cy); w,d=x1-x0,y1-y0-2; b.box(w,d,0,1.1,"wcr","wmint"); b.box(w-.6,d-.6,1.1,5.4,"wgls","wmint"); b.fine=True; [b.box(.22,.22,1.1,5.5,"wcr","wcr",cx=-w/2+w*k/14,cy=-d/2+.2) for k in range(15)]; [b.box(w,.24,z,z+.2,"wcr","wcr",cy=-d/2+.2) for z in (2.9,5.3)]; b.fine=False
 def vaultg(xa,xb,rr,z,n=10):
@@ -80,7 +73,7 @@ for _ in range(6000):
     solid.append(Point(a_,c_).buffer(1.6))
 b.done("giants"); solid.append(trk.buffer(1.9)); b=B(); b.fine=True
 q=[off(wring,s*5.6) for s in (-1,1)]; nl=22
-for k in range(nl):   # posts with strings of colored bulbs across the rainbow path
+for k in range(nl):   # posts with strings of colored bulbs across the garden path
     t=wring.length*k/nl; p=wring.interpolate(t); a1,a2=[l.interpolate(l.project(p)) for l in q]
     for e in (a1,a2): b.cyl(.13,0,5.2,"wcr",cx=e.x,cy=-e.y,n=6); ball(b,e.x,-e.y,5.4,.35,.35,.35,RB[k%6],7,5)
     P_=[(a1.x+(a2.x-a1.x)*u,-(a1.y+(a2.y-a1.y)*u),5.2-1.0*4*u*(1-u)) for u in np.linspace(0,1,11)]; tube(b,P_,.03,"iron2",3,False); [ball(b,u,v,z-.15,.17,.17,.2,RB[(k+j)%6],6,4) for j,(u,v,z) in enumerate(P_[1:-1])]

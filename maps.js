@@ -1,11 +1,11 @@
 /* The resort map: the whole resort blurred (base), with the finished places on top cut into tiles at three sizes, and where the pins go (0 to 1 across and down).
    Made by tools/map/pins.py after a render. Pin: [type, id, priority, x, y]. dine, shop and hotel ids match data.js. */
 window.EA_MAPS = {
-  resort: { name: "Elemental Jacksonville Resort", dir: "images/map/43911b5e/", base: "images/map/43911b5e/base.webp", thumb: "images/map/43911b5e/thumb.webp", bg: "#5b9a4e", tile: 1024, ppm: 6.4655,
-    w: 27284, h: 20560, ox: 2741, oy: 1681, fw: 16526, fh: 12187,
+  resort: { name: "Elemental Jacksonville Resort", dir: "images/map/1f69bdd5/", base: "images/map/1f69bdd5/base.webp", thumb: "images/map/1f69bdd5/thumb.webp", bg: "#5b9a4e", tile: 1024, ppm: 6.4655,
+    w: 27284, h: 20560, ox: 2741, oy: 1681, fw: 16914, fh: 12187,
     tiles: [["4_0", "5_0", "6_0", "7_0", "8_0", "9_0", "10_0", "11_0", "12_0", "4_1", "5_1", "6_1", "7_1", "8_1", "9_1", "10_1", "11_1", "12_1", "4_2", "5_2", "6_2", "7_2", "8_2", "9_2", "10_2", "11_2", "12_2", "4_3", "5_3", "6_3", "7_3", "8_3", "9_3", "10_3", "11_3", "12_3", "4_4", "5_4", "6_4", "7_4", "8_4", "9_4", "4_5", "5_5", "6_5", "7_5", "8_5", "9_5", "0_6", "1_6", "2_6", "3_6", "4_6", "5_6", "6_6", "7_6", "8_6", "9_6", "10_6", "11_6", "12_6", "13_6", "14_6", "0_7", "1_7", "2_7", "3_7", "4_7", "5_7", "6_7", "7_7", "9_7", "10_7", "11_7", "12_7", "13_7", "14_7", "0_8", "1_8", "2_8", "3_8", "4_8", "5_8", "6_8", "7_8", "9_8", "10_8", "11_8", "12_8", "13_8", "14_8", "15_8", "16_8", "0_9", "1_9", "2_9", "3_9", "4_9", "5_9", "6_9", "7_9", "9_9", "10_9", "11_9", "12_9", "13_9", "14_9", "15_9", "16_9", "0_10", "1_10", "2_10", "3_10", "4_10", "5_10", "6_10", "7_10", "9_10", "10_10", "11_10", "12_10", "13_10", "14_10", "15_10", "16_10", "0_11", "1_11", "2_11", "3_11", "4_11", "5_11", "6_11"], ["2_0", "3_0", "4_0", "5_0", "6_0", "2_1", "3_1", "4_1", "5_1", "6_1", "2_2", "3_2", "4_2", "0_3", "1_3", "2_3", "3_3", "4_3", "5_3", "6_3", "7_3", "0_4", "1_4", "2_4", "3_4", "4_4", "5_4", "6_4", "7_4", "8_4", "0_5", "1_5", "2_5", "3_5", "4_5", "5_5", "6_5", "7_5", "8_5"], ["1_0", "2_0", "3_0", "0_1", "1_1", "2_1", "3_1", "0_2", "1_2", "2_2", "3_2", "4_2"]],
     start: [0.46493, 0.18082], wide: [0.41232, 0.23899], wideW: 7644,
-    places: [["Elemental Harbor", 0.46493, 0.18239], ["The Mariner", 0.44313, 0.12264], ["Ironworks Factory", 0.37204, 0.15409], ["Azure Palms", 0.34123, 0.27673], ["Lunar Dunes", 0.43839, 0.29403], ["Lunar Dunes", 0.43839, 0.36792], ["ESPN Sports Resort", 0.27601, 0.56136], ["ESPN Stadium", 0.17773, 0.49937], ["The Hub", 0.36161, 0.4], ["Omni Stonegate", 0.67156, 0.53145], ["Element Earth", 0.55806, 0.55975], ["Liberty Square", 0.55806, 0.46384], ["1940s Paris", 0.51659, 0.49371], ["Tundra Forest", 0.50711, 0.55346], ["Eldermore", 0.50237, 0.51887], ["Great North", 0.51659, 0.45912], ["Fiesta Plaza", 0.609, 0.46855], ["Wonder Gardens", 0.60664, 0.50472]],
+    places: [["Elemental Harbor", 0.46493, 0.18239], ["The Mariner", 0.44313, 0.12264], ["Ironworks Factory", 0.37204, 0.15409], ["Azure Palms", 0.34123, 0.27673], ["Lunar Dunes", 0.43839, 0.29403], ["Lunar Dunes", 0.43839, 0.36792], ["ESPN Sports Resort", 0.27601, 0.56136], ["ESPN Stadium", 0.17773, 0.49937], ["The Hub", 0.36161, 0.4], ["Omni Stonegate", 0.68578, 0.53145], ["Element Earth", 0.55806, 0.55975], ["Liberty Square", 0.55806, 0.46384], ["1940s Paris", 0.51659, 0.49371], ["Tundra Forest", 0.50711, 0.55346], ["Eldermore", 0.50237, 0.51887], ["Great North", 0.51659, 0.45912], ["Fiesta Plaza", 0.609, 0.46855], ["Wonder Gardens", 0.60664, 0.50472]],
     pins: [
       ["dine", "starbucks", 1, 0.45569, 0.15124],
       ["dine", "mcdonalds", 2, 0.47647, 0.15186],
@@ -98,11 +98,11 @@ window.EA_MAPS = {
       ["tran", "ld-garage", 1, 0.39526, 0.28055],
       ["tran", "ld-lot", 1, 0.33886, 0.35113],
       ["amen", "hub", 1, 0.36161, 0.38739],
-      ["hotel", "stonegate", 1, 0.67156, 0.53118],
-      ["amen", "om-pool", 1, 0.66043, 0.5196],
-      ["tran", "om-bus", 1, 0.68649, 0.56079],
-      ["tran", "om-pickup", 2, 0.67156, 0.54086],
-      ["tran", "om-lot", 1, 0.67156, 0.57736],
+      ["hotel", "stonegate", 1, 0.68578, 0.53118],
+      ["amen", "om-pool", 1, 0.67464, 0.5196],
+      ["tran", "om-bus", 1, 0.70071, 0.56079],
+      ["tran", "om-pickup", 2, 0.68578, 0.54086],
+      ["tran", "om-lot", 1, 0.68578, 0.57736],
       ["hotel", "espn", 1, 0.2715, 0.54464],
       ["fun", "stadium", 1, 0.17773, 0.48887],
       ["amen", "es-pool", 1, 0.26449, 0.51789],
@@ -119,7 +119,7 @@ window.EA_MAPS = {
       ["ride", "hagrids", 1, 0.49242, 0.51823],
       ["ride", "cave-dweller", 1, 0.49953, 0.57252],
       ["ride", "mountain-ranger-rescue", 1, 0.51327, 0.54716],
-      ["ride", "skyspinner", 1, 0.5955, 0.50082],
+      ["ride", "skyspinner", 1, 0.59645, 0.49861],
       ["ride", "rainbow-run", 1, 0.62607, 0.5091],
       ["show", "le-cirque", 1, 0.52701, 0.48193],
       ["show", "icebound", 1, 0.50095, 0.43939],
@@ -127,7 +127,7 @@ window.EA_MAPS = {
       ["meet", "washington", 2, 0.55427, 0.4592],
       ["meet", "mr-america", 1, 0.57156, 0.44685],
       ["meet", "leonardo", 2, 0.50355, 0.49193],
-      ["meet", "jack", 2, 0.52085, 0.55042],
+      ["meet", "jack", 2, 0.52972, 0.55156],
       ["meet", "queen", 2, 0.52891, 0.52725],
       ["dine", "the-capitol", 1, 0.55806, 0.44453],
       ["dine", "founders-lemonade", 2, 0.55336, 0.47556],
@@ -171,7 +171,7 @@ window.EA_MAPS = {
       ["land", "eldermore", 0, 0.51801, 0.52431],
       ["land", "tundra", 0, 0.50308, 0.5566]
     ],
-    lands: {"liberty": ["Liberty Square", "Brick streets and classic American buildings, with the White House at one end and the Capitol at the other. White arches with the land's name stand at every way in.", "America · Liberty Square", "#1f4a9c"], "north": ["Great North", "A Canadian forest in full fall color, with maples, birches, brooks and little waterfalls. Icebound plays in the old wooden hockey arena, and the pancake lodge looks out over the lake.", "America · Great North", "#c9352b"], "fiesta": ["Fiesta Plaza", "El Mercado comes first, a market street of bright houses and stalls under paper flags. It leads to the dance floor and Casa del Sol at the far end.", "America · Fiesta Plaza", "#e8742a"], "wonder": ["Wonder Gardens", "A garden for little kids where the flowers are taller than you. Follow the rainbow path around the carousel, the teacup greenhouse and Rainbow Run.", "Wonder Gardens", "#dd4f97"], "paris": ["1940s Paris", "Gray cobbles, warm café windows and the Eiffel Tower over the rooftops. At the end of the street a mossy stone tunnel leads somewhere else entirely.", "Europe · 1940s Paris", "#a3752c"], "eldermore": ["Eldermore", "Walk through the glowing tunnel at the end of the Paris street and you're in a village of crooked, lantern-lit houses that all lean on each other. The castle curves around the far end, and its back gate opens to Tundra Forest.", "Europe · Eldermore", "#7b3fc6"], "tundra": ["Tundra Forest", "Northern timber country: pines, larches and birches, a river, and a snow-topped mountain with something living inside it.", "Tundra Forest", "#2c8049"]},
+    lands: {"liberty": ["Liberty Square", "Brick streets and classic American buildings, with the White House at one end and the Capitol at the other. White arches with the land's name stand at every way in.", "America · Liberty Square", "#1f4a9c"], "north": ["Great North", "A Canadian forest in full fall color, with maples, birches, brooks and little waterfalls. Icebound plays in the old wooden hockey arena, and the pancake lodge looks out over the lake.", "America · Great North", "#c9352b"], "fiesta": ["Fiesta Plaza", "Every building comes from somewhere different, from Seville to Cartagena to Buenos Aires. El Mercado's stalls come first, and the street leads to the dance floor and Casa del Sol at the far end.", "America · Fiesta Plaza", "#e8742a"], "wonder": ["Wonder Gardens", "A garden for little kids where the flowers are taller than you. Hexagons in every color are scattered through the path that loops around the glass carousel, the teacup greenhouse and Rainbow Run.", "Wonder Gardens", "#dd4f97"], "paris": ["1940s Paris", "Gray cobbles, warm café windows and the Eiffel Tower over the rooftops. At the end of the street a mossy stone tunnel leads somewhere else entirely.", "Europe · 1940s Paris", "#a3752c"], "eldermore": ["Eldermore", "Walk through the glowing tunnel at the end of the Paris street and you're in a village of crooked, lantern-lit houses that all lean on each other. The castle curves around the far end, and its back gate opens to Tundra Forest.", "Europe · Eldermore", "#7b3fc6"], "tundra": ["Tundra Forest", "Northern timber country: pines, larches and birches, a river, and a snow-topped mountain with something living inside it.", "Tundra Forest", "#2c8049"]},
     spots: {
       "gate": ["Harbor Entrance", "in", "The glass pavilion everyone comes in through, with the ship’s anchor on the roof. Security is inside, the bus stop is right behind it, and the main walkway starts at the bottom of the steps."],
       "stands": ["Harbor Lights Stands", "seat", "Six rows of timber benches that step down to the water all the way around the circle, with five ways in. Seats are first come, first served, and free."],
@@ -232,7 +232,7 @@ window.EA_MAPS = {
       "ee-tram1": ["Tram Stop: Main Entrance", "bus", "The park's own street tram, running since the park opened. It goes all the way around Element Earth, beside the walkways and through the trees behind the lands. Free to ride.", "Element Earth"],
       "ee-tram2": ["Tram Stop: Liberty Square", "bus", "The only tram stop inside a land. The tram runs right down the side of the street, with crossing gates wherever people walk across.", "Element Earth"],
       "ee-tram3": ["Tram Stop: Tundra Forest", "bus", "At the end of the trail past The Cave Dweller. From here the tram goes straight through the foot of the mountain in a stone tunnel.", "Element Earth"],
-      "ee-tram4": ["Tram Stop: Wonder Gardens", "bus", "On the east side of the park, at the end of the flower path from the rainbow loop. The easy way to the little kids' rides.", "Element Earth"],
+      "ee-tram4": ["Tram Stop: Wonder Gardens", "bus", "On the east side of the park, at the end of the flower path from the garden loop. The easy way to the little kids' rides.", "Element Earth"],
       "ee-water": ["To Element Water", "walk", "The walkway out the back of Great North to Element Water.", "Element Earth"],
       "ee-fire": ["To Element Fire", "walk", "The walkway out the back of Fiesta Plaza to Element Fire.", "Element Earth"],
       "wc-ee": ["Restrooms & Lockers", "wc", "On the right side of the entrance plaza, by the gates. First aid is here too.", "Element Earth"]

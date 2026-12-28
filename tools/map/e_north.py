@@ -29,19 +29,33 @@ for side in (-1,1):
 b=B(cx,yf+3.2); W_,D_,H_=24.6,17,11.5; b.prism(b.rect(W_,D_),0,H_,"logw","iroof"); b.prism(b.rect(W_+.8,D_+.8),0,1.7,"rkc","rkc"); b.gable(W_,D_+3.6,H_,11.2,"cwred","logw",axis="y",o=1.5,th=.55,cy=-1.8); yq=-D_/2; b.box(W_-3,.2,.4,H_-3.6,"winlit","logd",cy=yq-.12); [b.box(.34,.4,.2,H_-3.4,"logd","logd",cx=u,cy=yq-.2) for u in np.linspace(-W_/2+1.5,W_/2-1.5,9)]; b.box(W_-2.6,.44,4.0,4.4,"logd","logd",cy=yq-.2)
 yg=yq-3.6; b.face([(-W_/2+1.4,yg+.02,H_+.1),(W_/2-1.4,yg+.02,H_+.1),(0,yg+.02,H_+9.9)],"winlit"); [stick(b,(s*(W_/2+.2),yg-.16,H_),(0,yg-.16,H_+11),.36,"logd",6) for s in (-1,1)]; [stick(b,(u,yg-.12,H_),(u,yg-.12,H_+(1-abs(u)/(W_/2))*10.8),.17,"logd",5) for u in np.linspace(-W_/2+3,W_/2-3,7)]; stick(b,(-W_/2,yg-.2,H_),(W_/2,yg-.2,H_),.42,"logd",6)
 [ (b.cyl(.62,1.6,H_,"logd",cx=s*u,cy=yg+.5,n=10),b.box(2.1,2.1,0,2.0,"rka","rkc",cx=s*u,cy=yg+.5)) for s in (-1,1) for u in (W_/2-1.0,W_/2-7.2)]
-b.box(21,.7,H_-3.4,H_+.4,"sblk","logd",cy=yg-.7); [b.box(21.4,.8,z,z+.25,"icel","icel",cy=yg-.72) for z in (H_-3.6,H_+.4)]
-for k in range(19): u=-10+k*1.11; h=NQ.uniform(.7,1.8); b.cyl(.03,H_-3.6-h,H_-3.6,"icel" if k%3 else "iceg",cx=u,cy=yg-.8,n=5,r1=.26)
+# the marquee: a big old theater sign over the doors, the name inside rows of glowing bulbs, with a lit canopy under it
+M("mqr","#a3201f",.45,.08,.4,.05,spec=.6); M("mqn","#14233c",.4,.08,.4,.05,spec=.6); M("mqb","#ffe9a6",.3,.02,1,0,emit=2.4); M("mqw","#fff7e2",.35,.03,1,0,emit=1.5)
+MW,MZ0,MZ1=25.4,H_-4.2,H_+1.5; ym=yg-1.5; nA=16; top_=lambda u:MZ1+1.5*max(0,1-(u/(MW*.30))**2)**.5 if abs(u)<MW*.30 else MZ1
+MQO=[(-MW/2,MZ0),(MW/2,MZ0),(MW/2,MZ1)]+[(u,top_(u)) for u in np.linspace(MW*.30,-MW*.30,nA)]+[(-MW/2,MZ1)]
+def plate(o,m,y0_,y1_):   # the sign's outline moved in by o, as a flat plate
+    q=PC(MQO).buffer(-o,join_style=2) if o else PC(MQO); P_=list(q.exterior.coords)[:-1]; P_=P_ if q.exterior.is_ccw else P_[::-1]; b.face([(u,y0_,z) for u,z in P_],m); [b.face([(P_[(k+1)%len(P_)][0],y0_,P_[(k+1)%len(P_)][1]),(P_[k][0],y0_,P_[k][1]),(P_[k][0],y1_,P_[k][1]),(P_[(k+1)%len(P_)][0],y1_,P_[(k+1)%len(P_)][1])],m) for k in range(len(P_))]
+plate(0,"goldh",ym,yg-.4); plate(.22,"mqr",ym-.10,ym); plate(1.12,"goldh",ym-.16,ym); plate(1.28,"mqn",ym-.22,ym)
+for o,st,r_ in ((.66,.86,.24),(1.28,.70,.13)):   # two rows of bulbs all the way around the name
+    l=PC(MQO).buffer(-o,join_style=2).exterior; nb=int(l.length/st); [ball(b,q.x,ym-.24,q.y,r_,r_,r_,"mqb",8,6) for q in (l.interpolate(k*l.length/nb) for k in range(nb))]
+b.prism([(-MW/2-.8,ym-3.0),(MW/2+.8,ym-3.0),(MW/2-.2,yg-.3),(-MW/2+.2,yg-.3)],MZ0-.95,MZ0-.1,"mqr","mqr"); [b.box(MW+1.7,.12,z,z+.14,"goldh","goldh",cy=ym-3.02) for z in (MZ0-.95,MZ0-.24)]; [ball(b,u,ym-3.1,MZ0-.52,.19,.19,.19,"mqb",8,6) for u in np.linspace(-MW/2-.3,MW/2+.3,34)]; b.box(MW-1,2.6,MZ0-1.05,MZ0-.95,"mqw","mqw",cy=ym-1.3)
+star_=[(0,0)]; [ball(b,s*(MW/2-2.6),ym-.4,(MZ0+MZ1)/2,.62,.2,.62,"mqw",10,7) for s in (-1,1)]
 for s in (-1,1):   # crossed sticks over the glass
-    stick(b,(-s*3.6,yg-.5,H_+1.6),(s*3.0,yg-.5,H_+7.4),.24,"cwyel",6); stick(b,(-s*3.6,yg-.5,H_+1.6),(-s*5.2,yg-.5,H_+1.5),.34,"cwyel",6)
-b.T=move(0,yg-.8,H_+4.5,0,0,90); b.cyl(1.3,-.1,.25,"sblk","icel",n=22); b.T=None; b.names=["logd" if q=="trim" else q for q in b.names]; b.done("lobby"); letter("ICEBOUND",cx,-(yf+3.2)+yg-1.15,H_-3.05,2.75,0,"icel",d=.3); solid.append(sbox(x0-2,y0-2,x1+2,y1+1)); solid.append(sbox(cx-13.4,y1,cx+13.4,y1+5.6))
-# the plaza: a small outdoor rink with boards, benches and fire pits, flags along the walk, maples in stone rings
-RKX,RKY=527,200.6; b=B(RKX,RKY); q=PC([(-10,-4.6),(10,-4.6),(10,4.6),(-10,4.6)]).buffer(1.6); P_=list(q.exterior.coords)[:-1]; P_=P_ if PC(P_).exterior.is_ccw else P_[::-1]; b.face([(*p,.14) for p in P_],"icew"); b.box(.24,9.6,.15,.17,"cwred","cwred"); [b.box(.2,9.6,.15,.17,"cwblu","cwblu",cx=u) for u in (-3.6,3.6)]; ring(b,0,0,.16,1.5,.07,"cwblu",n=20,m=4); [tube(b,[(*p,z) for p in P_+[P_[0]]],r_,m,5,False) for z,r_,m in ((.35,.2,"cwwht"),(.75,.2,"cwwht"),(1.1,.13,"cwred"))]
-for s in (-1,1): [tube(b,[(s*9,-.9,.15),(s*9,-.9,1.3),(s*9,.9,1.3),(s*9,.9,.15)],.09,"cwred",5)]
-for k,(u,v,m) in enumerate(((-5,1.4,"cwred"),(-1.5,-2.2,"cwblu"),(2.4,1.8,"cwyel"),(6,-1.6,"cwgrn"),(5,2.6,"cwred"))): b.cyl(.3,.2,1.3,m,cx=u,cy=v,n=8,r1=.22); ball(b,u,v,1.55,.18,.18,.2,"peach",6,4); stick(b,(u+.2,v,.9),(u+.9,v-.3,.2),.05,"wood",4)
-b.done("rink"); solid.append(sbox(RKX-12.4,RKY-7,RKX+12.4,RKY+7)); b=B()
-for X in (458,470,482,504): b.cyl(.13,0,9,"alu",cx=X,cy=-210.6,n=6); [b.face(f,m) for o,wq,m in ((0,.95,"mred"),(.95,1.9,"icew"),(2.85,.95,"mred")) for f in ([(X+o,-210.6,8.9),(X+o+wq,-210.6,8.9),(X+o+wq,-210.7,6.7),(X+o,-210.7,6.7)],[(X+o,-210.6,6.7),(X+o+wq,-210.6,6.7),(X+o+wq,-210.6,8.9),(X+o,-210.6,8.9)][::-1])]; solid.append(Point(X,210.6).buffer(.7))
-for X,Y in ((464,197),(476,203)): b.cyl(1.4,0,.55,"rka","coal",cx=X,cy=-Y,n=12); ball(b,X,-Y,.9,.55,.55,.75,"fl2",7,5); [b.box(2.2,.6,0,.5,"logw","logw",cx=X+3*c,cy=-Y) for c in (-1,1)]; solid.append(Point(X,Y).buffer(4.2))
-MAPR=[(455.6,190.6),(456.6,204),(488,206.4),(549,194),(558,204),(558,186.5)]
+    stick(b,(-s*3.0,yg-.5,H_+3.5),(s*2.4,yg-.5,H_+8.4),.22,"cwyel",6); stick(b,(-s*3.0,yg-.5,H_+3.5),(-s*4.4,yg-.5,H_+3.4),.3,"cwyel",6)
+b.T=move(0,yg-.8,H_+5.9,0,0,90); b.cyl(1.15,-.1,.25,"sblk","icel",n=22); b.T=None; b.names=["logd" if q=="trim" else q for q in b.names]; b.done("lobby"); letter("ICEBOUND",cx,-(yf+3.2)+yg-1.5-.30,H_-2.72,3.0,0,"mqw",d=.22,font="limelight"); solid.append(sbox(x0-2,y0-2,x1+2,y1+1)); solid.append(sbox(cx-13.4,y1,cx+13.4,y1+5.6))
+# the plaza: four round gardens in a row, each with a Canadian flag in the middle, fire pits to the side, maples in stone rings
+FLB=[(465.6,203.4),(483.2,203.4),(504.8,203.4),(522.4,203.4)]; QF=random.Random(3)
+def canflag(b,x,y,h=12.5,w=6.4,t=3.2):   # a big flag, half lifted by the wind
+    b.cyl(.34,0,.9,"rka","rkc",cx=x,cy=y,n=10); b.cyl(.15,.9,h,"alu",cx=x,cy=y,n=8,r1=.09); ball(b,x,y,h+.2,.26,.26,.26,"goldh",8,6); n=16; P=lambda u,v:(x+.12+u*w,y-.5*math.sin(u*5.2)*u-.18*v,h-.35-v*t-.5*u*u)
+    for i in range(n):
+        u0,u1=i/n,(i+1)/n; m="mred" if (u0+u1)/2<.25 or (u0+u1)/2>.75 else "cwht"
+        for j in range(4): f=[P(u0,(j+1)/4),P(u1,(j+1)/4),P(u1,j/4),P(u0,j/4)]; b.face(f,m); b.face(f[::-1],m)
+    for e in (-1,1): L_=[P(.5+q*.19,.46-v*.42) for q,v in LEAF]; L_=[(p[0],p[1]+e*.07,p[2]) for p in L_]; ccw=PC([(p[0],p[2]) for p in L_]).exterior.is_ccw; b.face(L_ if ccw==(e<0) else L_[::-1],"mred")
+b=B()
+for X,Y in FLB:
+    b.cyl(4.3,0,.62,"rka","soil2",cx=X,cy=-Y,n=36); ring(b,X,-Y,.62,4.15,.26,"rkc",n=36,m=6); canflag(b,X,-Y); solid.append(Point(X,Y).buffer(4.6))
+for X,Y in ((541,192.6),(541,206.2)): b.cyl(1.4,0,.55,"rka","coal",cx=X,cy=-Y,n=12); ball(b,X,-Y,.9,.55,.55,.75,"fl2",7,5); [b.box(2.2,.6,0,.5,"logw","logw",cx=X+3*c,cy=-Y) for c in (-1,1)]+[b.box(.6,2.2,0,.5,"logw","logw",cx=X,cy=-Y+3*c) for c in (-1,1)]; solid.append(Point(X,Y).buffer(4.2))
+MAPR=[(455.4,191.4),(533.6,199.6),(533.4,190.6),(549.4,199.4)]
 for X,Y in MAPR: b.cyl(2.1,0,.6,"rkc","soil2",cx=X,cy=-Y,n=16); solid.append(Point(X,Y).buffer(2.3))
 b.done("plaza")
 # ── Maple Ridge Pancake House, and the Muskoka Dock & Grill in a boathouse on the water

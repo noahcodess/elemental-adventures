@@ -86,13 +86,20 @@ def spill(src,dst,cols,reach=6.5,n=330):
         x,y=QM.uniform(x0,x1),QM.uniform(y0,y1); p=Point(x,y); d_=src.distance(p)
         if dst.contains(p) and 0<=d_<reach and QM.random()<(1-d_/reach)**1.7: r_=QM.uniform(.26,.46); G(PC([(x+r_*QM.uniform(.8,1.15)*math.cos(k*1.047),y+r_*QM.uniform(.7,1.0)*math.sin(k*1.047)) for k in range(6)]).intersection(dst),cols,None,rim="#5b554e",edge=.05,shadow=.08)
 spill(elane,trails,("#9a8f7c","#aa9f8b"),4.6,300)
-lay(gnorth,("#b8aa96","#c8bba7","#d8ccb9"),flag(2.2),rim="#7f7262"); lay(fiesta,("#c9704a","#d88458","#e59a6d"),grid(1.3,46),rim="#f0dcb4"); [G(ell(FP[0],FP[1],FP[2]*q,FP[3]*q),c,None,rim="#f3e3c0",shadow=0) for q,c in ((.86,("#e2a04a","#ecb25e")),(.70,("#cf5f3f","#dc7350")),(.52,("#2f8f98","#46a9ae")),(.36,("#e2a04a","#ecb25e")),(.18,("#cf5f3f","#dc7350")))]
+lay(gnorth,("#b8aa96","#c8bba7","#d8ccb9"),flag(2.2),rim="#7f7262"); lay(fiesta,("#a65f45","#b87254","#c98a69"),fans(1.7,66),rim="#efd9ae"); [G(ell(FP[0],FP[1],FP[2]*q,FP[3]*q),c,None,rim="#f3e3c0",shadow=0) for q,c in ((.86,("#e2a04a","#ecb25e")),(.70,("#cf5f3f","#dc7350")),(.52,("#2f8f98","#46a9ae")),(.36,("#e2a04a","#ecb25e")),(.18,("#cf5f3f","#dc7350")))]
 [G(PC([(FP[0]+FP[2]*.84*math.cos(a-.05),FP[1]+FP[3]*.84*math.sin(a-.05)),(FP[0]+FP[2]*.2*math.cos(a),FP[1]+FP[3]*.2*math.sin(a)),(FP[0]+FP[2]*.84*math.cos(a+.05),FP[1]+FP[3]*.84*math.sin(a+.05))]),("#f3e3c0","#fbf0d6"),None,edge=0,shadow=0) for a in np.arange(0,6.28,.3927)]
-lay(wonder,("#ecd3a0","#f4dfb4","#f9e9c8"),bond(1.6,.8,50),rim="#c9a56c")
-for i,cc in enumerate((("#e0504a","#ea6a60"),("#ee9440","#f4a85c"),("#f2ca48","#f7d968"),("#62b45a","#7cc472"),("#3f9fd2","#5cb2de"),("#8460c4","#9a78d2"))):   # the rainbow follows the whole loop
-    o=3.6-i*1.44; q=wring.parallel_offset(abs(o),"left" if o>0 else "right") if abs(o)>.01 else wring; [G(z.buffer(.74),cc,bond(1.2,.74,50),rim=None,edge=0,shadow=0) for z in getattr(q,"geoms",[q])]
-    q=sc((818,402),(832,400),(850,394)); q=off(q,-o*1.1) if abs(o)>.01 else q; G(q.buffer(.8,cap_style=2).difference(WLK),cc,bond(1.2,.74,50),rim=None,edge=0,shadow=0)
-G(ell(893,372,22.4,19.6).difference(ell(893,372,17,15.4)),("#e58fb6","#efa8c8"),radial(893,372,[17,19.6,22.4],40),rim="#fbe9d0",shadow=0)
+lay(wonder,("#d9ccb4","#e4d9c4","#ece3d1"),flag(2.1),rim="#b7a78a")
+HXC=(("#ea6a5a","#f08474"),("#f4b63f","#f8c964"),("#58b7d6","#79c9e2"),("#7cc47a","#98d293"),("#a487d6","#b9a0e2"),("#ef8fb4","#f4a9c6"),("#f09245","#f5a967"),("#3fb0a6","#62c2b8")); QH=random.Random(77); hr=1.22; hexa=lambda x,y,r:PC([(x+r*math.cos(k*1.0472+.5236),y+r*math.sin(k*1.0472+.5236)) for k in range(6)])
+wi_=prep(wonder.buffer(-.35)); wb_=wonder.bounds; HXS={}; hxy=lambda i,j:(wb_[0]+(i+(j%2)*.5)*hr*1.7321,wb_[1]+j*hr*1.5); NBR=lambda i,j:[(i-1,j),(i+1,j)]+[(i+(j%2)-q,j+s_) for q in (0,1) for s_ in (-1,1)]
+for _ in range(4200):   # some alone, some in little bunches like a honeycomb
+    i,j=QH.randrange(int((wb_[2]-wb_[0])/(hr*1.7321))),QH.randrange(int((wb_[3]-wb_[1])/(hr*1.5)))
+    if not wi_.contains(hexa(*hxy(i,j),hr)) or any(abs(i-u)<4 and abs(j-v)<4 for u,v in HXS): continue
+    bunch=[(i,j)]
+    for _ in range(QH.choice((0,0,1,2,3,4,5))): n_=QH.choice(NBR(*QH.choice(bunch))); bunch+=[n_] if n_ not in bunch and wi_.contains(hexa(*hxy(*n_),hr)) else []
+    c0=QH.randrange(8)
+    for k,q in enumerate(bunch): HXS[q]=(c0+k*QH.choice((1,3,5)))%8
+for q,c in HXS.items(): G(hexa(*hxy(*q),hr*.97),HXC[c],None,(6,3),rim="#f3e9d6",edge=.06,shadow=.04)
+print("hexagons",len(HXS),flush=True)
 def melt(q,other,cols,lines,w=1.15):   # two walkways that run into each other share one flat floor: no curb left standing across the way
     global BB
     for z in polys(q):
@@ -100,9 +107,10 @@ def melt(q,other,cols,lines,w=1.15):   # two walkways that run into each other s
         if e_.is_empty or e_.length<1: continue
         for t in polys(e_.buffer(w,cap_style=2).intersection(U([z,other]).buffer(.3).buffer(-.35))):
             if t.area>.3: BB=[math.floor(v/12)*12 for v in z.bounds[:2]]+[z.bounds[2]+2,z.bounds[3]+2]; g.lay(t,cols,(14,4),lines=lines,rim=None,edge=0,shadow=0)
-FT=("#c9704a","#d88458","#e59a6d"); GNC=("#b8aa96","#c8bba7","#d8ccb9")
-cr_=wonder.difference(wring.buffer(5.2)).intersection(sbox(924,316,956,342)); G(cr_.buffer(.5).difference(wring.buffer(5.05)).intersection(U([wonder,fiesta]).buffer(-.12)),FT,grid(1.3,46),rim=None,edge=0,shadow=0)
-melt(gnorth,wgate.difference(WLK),GNC,flag(2.2)); melt(fiesta,U([links,npl]),FT,grid(1.3,46)); melt(gnorth,U([links,npl]),GNC,flag(2.2))
+FT=("#a65f45","#b87254","#c98a69"); GNC=("#b8aa96","#c8bba7","#d8ccb9")
+cr_=wonder.difference(wring.buffer(5.2)).intersection(sbox(924,316,956,342)); G(cr_.buffer(1.1).difference(wring.buffer(4.9)).intersection(U([wonder,fiesta]).buffer(-.12)),FT,fans(1.7,66),rim=None,edge=0,shadow=0)
+G(ell(941,331.4,4.6,4.2).difference(wring.buffer(5.05)).intersection(U([wonder,fiesta]).buffer(.05).buffer(-.3)),FT,fans(1.7,66),rim=None,edge=0,shadow=0)
+melt(gnorth,wgate.difference(WLK),GNC,flag(2.2)); melt(fiesta,U([links,npl]),FT,fans(1.7,66)); melt(gnorth,U([links,npl]),GNC,flag(2.2))
 # the park tram: a street tram, so its rails sit flat in a small road, brick or stone panels where people cross
 lay(tramw.intersection(W0.buffer(-1)),("#7b7d82","#898b90","#95979b"),None,rim="#d8d3c6"); T1_=TRL.intersection(W0.buffer(-1)); lay(plat,("#d9cfbb","#e6decd"),flag(1.2),rim="#8a7d66")
 for x,y,w,rot in XING: tn=TRL.interpolate(TRL.project(Point(x,y))); tq=TRL.interpolate(TRL.project(Point(x,y))+.5); a=math.degrees(math.atan2(tq.y-tn.y,tq.x-tn.x)); G(aff.rotate(sbox(x-w/2,y-TRW,x+w/2,y+TRW),a,origin=(x,y)),("#8f5f4c","#a06d58","#b07c66"),bond(1.0,.5,60),rim="#e9e2d2",shadow=0); [G(aff.rotate(sbox(x-w/2,y+s*(TRW+.75)-.45,x+w/2,y+s*(TRW+.75)+.45),a,origin=(x,y)),("#e3b73a","#efc754"),grid(.45,60),edge=0,shadow=0) for s in (-1,1)]
