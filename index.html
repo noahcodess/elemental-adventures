@@ -1174,15 +1174,15 @@ section .sh button{color:var(--sc2,var(--brand))}
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"></section>
 
-<script src="data.js?v=7fc8c901a7"></script>
-<script src="beta-dining.js?v=7fc8c901a7"></script>
-<script src="entertainment.js?v=7fc8c901a7"></script>
-<script src="stadium.js?v=7fc8c901a7"></script>
-<script src="maps.js?v=7fc8c901a7"></script>
-<script src="signals.js?v=7fc8c901a7"></script>
-<script src="engine.js?v=7fc8c901a7"></script>
-<script src="config.js?v=7fc8c901a7"></script>
-<script src="live.js?v=7fc8c901a7"></script>
+<script src="data.js?v=c9080c3c45"></script>
+<script src="beta-dining.js?v=c9080c3c45"></script>
+<script src="entertainment.js?v=c9080c3c45"></script>
+<script src="stadium.js?v=c9080c3c45"></script>
+<script src="maps.js?v=c9080c3c45"></script>
+<script src="signals.js?v=c9080c3c45"></script>
+<script src="engine.js?v=c9080c3c45"></script>
+<script src="config.js?v=c9080c3c45"></script>
+<script src="live.js?v=c9080c3c45"></script>
 <script>
 {
 "use strict";
@@ -1545,7 +1545,7 @@ function sheetSpot(id){const M=MAPS.resort,x=M.spots[id],p=M.pins.find(p=>p[1]==
 function sheetLand(id,c){const M=MAPS.resort,x=M.lands[id],h=y=>y.land===x[2],sec=(t,s)=>s?'<h3 class="lsh">'+t+'</h3>'+s:"",sh=(D.parkShops||[]).filter(h);
   return '<div class="sb gut" style="--mc:'+x[3]+'"><span class="grab" style="background:var(--line2)"></span><div class="spot-h"><span class="land-ic">'+LANDPIN+'</span><span><small>'+esc(x[4]||"Element Earth")+'</small><h2>'+esc(x[0])+'</h2></span><button class="xbtn" data-act="close" aria-label="Close">'+I.x+'</button></div><div class="desc"><p>'+esc(x[1])+'</p></div>'+
     sec("Attractions",D.rides.filter(h).map(r=>rideRow(r,c)).join(""))+sec("Entertainment",D.shows.filter(h).map(s=>showRow(s,c)).join("")+(D.meets||[]).filter(h).map(m=>meetRowJ(m,c)).join(""))+sec("Dining",D.dining.filter(h).map(r=>dineRow(r,c)).join(""))+sec("Shops",sh.length?'<div class="shopgrid">'+sh.map(s=>pshopTile(s,c)).join("")+'</div>':"")+'</div>'}
-const MP={s:0,x:0,y:0,f:["all"]};let mapFilter=()=>{};
+const MP={s:0,x:0,y:0,f:["ride"]};let mapFilter=()=>{};
 function mapMount(view){
   const el=view.querySelector("#mapw");if(!el||el._on)return;el._on=1;
   const M=MAPS.resort,cv=el.querySelector(".mapc"),g=cv.getContext("2d"),pinsEl=el.querySelector(".mpins"),pins=[...el.querySelectorAll(".mp")],quiet=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1599,7 +1599,7 @@ function mapMount(view){
       if(!full)hold.t=setTimeout(()=>{if(!hold)return;hold.on=1;drop();skip=performance.now()+900;show(MP.f.concat(t));shake(b,1);confetti(b);try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}},HOLD)});
     b.addEventListener("pointermove",e=>{if(hold&&hold.b===b&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>12)drop()});
     ["pointerup","pointercancel","pointerleave"].forEach(k=>b.addEventListener(k,()=>{if(hold&&hold.b===b)drop()}));b.addEventListener("contextmenu",e=>e.preventDefault())});
-  if(!MP.s){const ph=W<760;MP.s=ph?.283:clampS(W/(M.wideW||M.fw));const c=ph?M.start:M.wide;centre(c[0],c[1])}
+  if(!MP.s){const ph=W<760;MP.s=ph?.165:clampS(W/(M.wideW||M.fw));const c=ph?M.start:M.wide;centre(c[0],c[1])}
   show(MP.f);draw();
   new ResizeObserver(()=>{if(!el.isConnected||!el.clientWidth)return;const fx=(W/2-MP.x)/(M.w*MP.s),fy=(H/2-MP.y)/(M.h*MP.s);W=el.clientWidth;H=el.clientHeight;fit();MP.s=clampS(MP.s);centre(fx,fy);draw()}).observe(el);
   /* Fingers and mouse */

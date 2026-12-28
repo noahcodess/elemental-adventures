@@ -44,7 +44,8 @@ DZ=prep(U([canyon.buffer(5),desert.buffer(9),POOL.buffer(13)])); SAND_=prep(U([c
 def zone(x,y):
     p=Point(x,y)
     if DZ.contains(p): return "desert"
-    if x<0 or y<-16 and x<250: return "edge"
+    if y<112 and x>122 or 232<x<260 and y<236: return "abyss"
+    if x<30 and y<372 or y<330 and x<236: return "edge"
     if x>250 and y<235+max(0,(330-x))*.25: return "abyss"
     if (x>282 and y>252) or x>330: return "copper" if y>240 else "abyss"
     return "pirate"
@@ -57,8 +58,8 @@ def far(x,y,d):
     a,c=int(x//8),int(y//8); return not any((x-u)**2+(y-v)**2<(max(d,e) if e>2.2 or d<3 else 2.2)**2 for i in range(a-2,a+3) for j in range(c-2,c+3) for u,v,e in GH.get((i,j),()))
 def rem(x,y,d): GH.setdefault((int(x//8),int(y//8)),[]).append((x,y,d))
 RT=[LineString([(p[0],p[1]) for p in Pcc if p[2]<30]).buffer(1.6) if "Pcc" in globals() else Point(-999,0).buffer(1)]
-SQ=[q.buffer(.2) for q in solid]; pS=prep(U(SQ)); hard=U([paths,LG.buffer(.6),SEA.buffer(1),POOL.buffer(1.5),FLUME.buffer(3.6)]); pH=prep(hard)
-TRKF=prep(U([aff.translate(q,0,d) for q in RT for d in (0,2,4,6)]+[aff.translate(paths,0,d) for d in (0,2,4,5.5)]+[aff.translate(LG,0,d) for d in (0,2.4)]+SGN+[Point(-999,0).buffer(1)]))   # tall trees may not lean over a path, the water or a sign
+PADR=ell(*PAD,26,22); GARD=ell(262,150,19,20); SQ=[q.buffer(.2) for q in solid]+[PADR,GARD]+[q.buffer(2.6) for q in TRACKW[:1]]; pS=prep(U(SQ)); hard=U([paths,LG.buffer(.6),SEA.buffer(1),POOL.buffer(1.5),FLUME.buffer(3.6)]); pH=prep(hard)
+TRKF=prep(U([aff.translate(q,0,d) for q in RT for d in (0,2,4,6)]+[aff.translate(paths,0,d) for d in (0,2,4,5.5)]+[aff.translate(LG,0,d) for d in (0,2.4)]+[aff.translate(FLUME.buffer(3.4),0,d) for d in (0,3,6,9)]+[aff.translate(desert,0,3)]+SGN+[Point(-999,0).buffer(1)]))   # tall trees may not lean over a path, the water or a sign
 front_=prep(U([aff.translate(q,0,8.5).union(q).convex_hull for q in SQ if q.area>40 and q.convex_hull.area<q.area*2.4 and q.area<9000]))
 can=lambda x,y,r,wall,hardok=False:(lambda p:not(pS.intersects(p.buffer(wall)) or (not hardok and pH.intersects(p.buffer(r)))))(Point(x,y))
 IN_=prep(sbox(VIEW[0]-12,VIEW[1]-6,VIEW[2]+12,VIEW[3]+12))
@@ -89,12 +90,27 @@ for q_ in polys(paths.buffer(4.2)):
         for t in np.arange(0,l_.length,7.4):
             p=l_.interpolate(t); z=zone(p.x,p.y)
             if can(p.x,p.y,1.8,2.4) and far(p.x,p.y,5) and zrock(p.x,p.y)<.4 and not any(s_.contains(p) for s_ in SGN): add(ROWT[z],p.x,p.y,R.uniform(.7,.92),4.6)
+# flower beds in rings around the survey ship, a neat hedge on the outside, and the water garden
+def ringplant(cx,cy,a0,b0,k,s,step,clear=None):
+    n=int(6.2832*math.sqrt((a0*a0+b0*b0)/2)/step)
+    for j in range(n):
+        t=6.2832*j/n; x,y=cx+a0*math.cos(t),cy+b0*math.sin(t)
+        if clear is None or not clear.contains(Point(x,y)): put(R.choice(k),x,y,s*R.uniform(.92,1.08),R.uniform(0,6.28),0,ix=1)
+_pp=prep(abyss.buffer(.9))
+for a0,b0,k,s in ((18.9,16.5,FLS["fl3"],.62),(20.3,17.7,LAV,.66),(21.7,18.8,FLS["fl6"],.62),(23.0,19.8,HYD,.70),(24.3,20.8,BOU,.62)): ringplant(*PAD,a0,b0,k,s,1.25,_pp)
+_gp=prep(U([ell(262,150,10.6,10.8)]+[ell(x,y,4.8,4.8) for x,y in ((251.6,141),(272.6,141),(250.6,158.4),(273.4,158.4))]))
+for a0,k,s in ((17.6,BOU,.6),(16.2,LAV,.66),(14.8,FLS["fl3"],.62),(13.4,FRN,.75),(12.0,HYD,.66)): ringplant(262,150,a0,a0*1.04,k,s,1.35,_gp)
+for q in BEDS:   # cactus, agave and one shade tree in every bed on the desert plaza
+    cx,cy=q.centroid.x,q.centroid.y; x0,y0,x1,y1=q.bounds; pq=prep(q.buffer(-.8)); cx+=5.6 if q is BEDS[0] else 0; put(R.choice(ACA),cx,cy,.62,R.uniform(0,6),0,ix=1); got=[(cx,cy)]
+    for _ in range(400):
+        x,y=R.uniform(x0,x1),R.uniform(y0,y1)
+        if pq.contains(Point(x,y)) and all(math.dist((x,y),p)>1.35 for p in got) and not any(z.contains(Point(x,y)) for z in solid): got.append((x,y)); put(R.choice(CAC) if R.random()<.16 else R.choice(AGV+PPR+SCR+FLS["fl6"]),x,y,R.uniform(.6,.85),R.uniform(0,6),0,ix=1)
 # palms in the plaza, in barrels on the fort, in planters
-for x,y in [(158.6,444),(175,445.4),(158.4,456.6),(175.6,456)]:
+for x,y in [(146.4,449),(183.6,452),(150,440.4),(180,461),(66.4,420.6),(92,404.6)]:
     if can(x,y,0,.6,True): add(PM,x,y,.72,3)
 for x,y in (TUBS if "TUBS" in globals() else []): put(R.choice(PM),x,y,.62,x,1.3,ix=1)
 # up on the rock: only where it's flat
-nT_=0; TRd=prep(TRACKW[0].buffer(4.4)) if TRACKW else None; dpr=prep(U([Point(q).buffer(4.4) for q in CAMP]+[DBLD,RAPIDS.buffer(6),POOL.buffer(2)]))
+nT_=0; TRd=prep(TRACKW[0].buffer(4.4)) if TRACKW else None; dpr=prep(U([desert]+BEDS+[Point(q).buffer(4.4) for q in CAMP]+[DBLD,RAPIDS.buffer(6),POOL.buffer(2)]))
 for _ in range(16000):
     x,y=R.uniform(0,250),R.uniform(-16,348); p=Point(x,y); z=zrock(x,y)
     if z<2 or TRd.contains(p) or dpr.contains(p) or not far(x,y,3.0) or max(abs(zrock(x+u,y+v)-z) for u,v in ((1.5,0),(-1.5,0),(0,1.5),(0,-1.5)))>.8: continue

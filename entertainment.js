@@ -42,7 +42,7 @@ D.meets=[
    tag:"Sometimes with the crew",
    desc:["The Captain keeps an eye on the bay from the end of the main dock, and will happily explain why everything you're carrying belongs to the ship.",
      "Some of the crew usually hang around too. Kids can sign on as deckhands, and nobody has ever been made to walk the plank. Officially."]},
-  {id:"fathom",name:"Fathom, the Station Robot",font:"Russo One",park:"lands",area:"water",land:"Abyssal Point",where:"Research deck, Abyssal Point",col:"#0b6f86",indoor:true,robot:true,
+  {id:"fathom",name:"Fathom, the Station Robot",font:"Russo One",park:"lands",area:"water",land:"Abyssal Point",where:"The meet and greet rooms off the walkway, Abyssal Point",col:"#0b6f86",indoor:true,robot:true,
    norm:{sets:[4,5],len:1.25},full:{span:[9.5,"close-1"]},base:25,cap:55,
    tag:"A real robot, not a costume",
    desc:["Fathom is a full-size humanoid robot, and the strangest part is how normal it feels. It turns to face you, talks with its hands, leans in to hear the quiet kids and answers in real time.",

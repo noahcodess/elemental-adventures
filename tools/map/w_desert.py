@@ -44,12 +44,13 @@ def raft(x,y,yaw,z=.1,big=1.0):   # round yellow rafts with black high-backed se
     b.cyl(.3,.4,1.0,"alu","rafty",n=10); b.T=None; b.done("raft")
 for t in (.06,.27,.46,.70,.93): p=RIVER.interpolate(t,normalized=True); raft(p.x,p.y,DQ.uniform(0,60))
 for t in (.12,.38,.55,.82): p=RAPIDS.interpolate(t,normalized=True); raft(p.x,p.y,DQ.uniform(0,60),.15)
-cavemouth(136.6,247.2,9.4,6.2,"cany",wat="lakes",yaw=8); cavemouth(195.4,247.2,9.4,6.2,"cany",wat="lakes",yaw=-8); cavemouth(168.6,20.4,9.6,7.4,"cany",wat="lakes",yaw=-24)
+cavemouth(136.6,247.2,9.4,6.2,"cany",wat="lakes",yaw=8); cavemouth(195.4,247.2,9.4,6.2,"cany",wat="lakes",yaw=-8); cavemouth(71.4,128.4,9.6,7.0,"cany",wat="lakes",yaw=-10)
+b=B(39.6,194); b.box(12.5,7,0,4.4,"plk","shkd"); b.gable(12.5,7,4.4,2.8,"shkd","plk",axis="x",o=.9,th=.25); b.names=["logk" if q=="trim" else q for q in b.names]; b.done("rapidshed"); solid.append(sbox(32.6,190,46.6,198))   # where the river goes back inside
 [solid.append(q) for q in (POOL.buffer(1),sbox(131,243,143,249),sbox(189,243,201,249))]
 archbridge(131,262.5,143.5,253,3.0,1.6) ; archbridge(188.5,253,201,262.5,3.0,1.6)
 # rocks on the banks of the open rapids and in the shallows
 b=B()
-for l,o_,n_ in ((RAPIDS,5.2,120),(RIVER,4.6,0)):
+for l,o_,n_ in ((RAPIDS,5.2,64),(RIVER,4.6,0)):
     for k in range(n_): t=DQ.uniform(0,l.length); s=DQ.choice((-1,1)); p=l.interpolate(t); q=l.interpolate(min(l.length,t+.5)); d=math.hypot(q.x-p.x,q.y-p.y) or 1; boulder(b,p.x-(q.y-p.y)/d*s*o_*DQ.uniform(.85,1.2),p.y+(q.x-p.x)/d*s*o_*DQ.uniform(.85,1.2),DQ.uniform(.5,1.5),0,"cany")
 for a in np.arange(0,6.28,.16): x,y=px+34.4*math.cos(a),py+23.4*math.sin(a); (boulder(b,x,y,DQ.uniform(.5,1.3),-.3,"cany") if not sbox(160,230,172,250).contains(Point(x,y)) else None)
 b.done("bankrocks")
@@ -77,7 +78,7 @@ def west(x,y,yaw,w,d,H,wall,trim,front="step",name=None,fl=1,porch=True,roof="sh
     if DQ.random()<.7: b.cyl(.28,H,H+w*.24+1.6,"iron2",cx=w*.28,cy=d*.6,n=7)
     b.names=[trim if q=="trim" else q for q in b.names]; b.done("west"); solid.append(aff.rotate(sbox(x-w/2-.3,y-d-.3,x+w/2+.3,y+(2.9 if porch else .6)),-yaw,origin=(x,y)))
 # ── the freight car by the river, the billboard, water tower, wagons, hitching posts
-x,y,yw=stand(DST,16,-10.4) if False else (128,284,62); b=B(x,y,yw); b.box(10,3.0,1.0,1.4,"logk","logk"); b.box(9.6,2.8,1.4,4.4,"wred","wred"); b.gable(9.6,2.8,4.4,.7,"shkd","wred",axis="x",o=.35,th=.18); [b.box(.16,.1,1.4,4.4,"plkd","plkd",cx=u,cy=v) for u in np.linspace(-4.6,4.6,8) for v in (-1.44,1.44)]; b.box(2.4,.14,1.5,4.0,"plk","plk",cy=-1.45); [ring(b,u,v,.75,.62,.16,"iron2",axis="y",n=14,m=5) for u in (-3.4,-1.9,1.9,3.4) for v in (-1.2,1.2)]; [b.box(14,.16,-.0,.2,"iron2","raily",cy=v) for v in (-1.0,1.0)]; [b.box(.4,3.2,-.05,.1,"logk","logk",cx=-6.6+k*1.1) for k in range(13)]; b.names=["wred" if q=="trim" else q for q in b.names]; b.done("boxcar"); solid.append(Point(x,y).buffer(5.5))
+x,y,yw=stand(DST,16,-10.4) if False else (124,306,68); b=B(x,y,yw); b.box(10,3.0,1.0,1.4,"logk","logk"); b.box(9.6,2.8,1.4,4.4,"wred","wred"); b.gable(9.6,2.8,4.4,.7,"shkd","wred",axis="x",o=.35,th=.18); [b.box(.16,.1,1.4,4.4,"plkd","plkd",cx=u,cy=v) for u in np.linspace(-4.6,4.6,8) for v in (-1.44,1.44)]; b.box(2.4,.14,1.5,4.0,"plk","plk",cy=-1.45); [ring(b,u,v,.75,.62,.16,"iron2",axis="y",n=14,m=5) for u in (-3.4,-1.9,1.9,3.4) for v in (-1.2,1.2)]; [b.box(14,.16,-.0,.2,"iron2","raily",cy=v) for v in (-1.0,1.0)]; [b.box(.4,3.2,-.05,.1,"logk","logk",cx=-6.6+k*1.1) for k in range(13)]; b.names=["wred" if q=="trim" else q for q in b.names]; b.done("boxcar"); solid.append(Point(x,y).buffer(5.0))
 def watertower(x,y,z,s=1.0,m="plk",roof="shkd"):
     b=B(x,y,0,z); b.T=move(0,0,0,0,0,0,s); [stick(b,(sx*2.6,sy*2.6,0),(sx*1.7,sy*1.7,7),.22,"logk",6) for sx in (-1,1) for sy in (-1,1)]
     for z0,z1,r0,r1 in ((0,3.5,2.6,2.15),(3.5,7,2.15,1.7)):
@@ -92,27 +93,34 @@ def windpump(x,y,z,s=1.0):
     stick(b,(0,-.7,10.6),(0,2.4,10.6),.08,"iron2",5); b.face([(0,1.6,10.0),(0,3.4,9.7),(0,3.4,11.5),(0,1.6,11.2)],"wred"); b.face([(0,1.6,11.2),(0,3.4,11.5),(0,3.4,9.7),(0,1.6,10.0)],"wred"); b.T=None; b.done("windpump")
 def wagon(x,y,yaw,z=0):
     b=B(x,y,yaw,z); b.box(4.6,2.2,.9,1.6,"plk","plkr"); vault(b,4.4,2.2,1.6,1.7,"canvw","canvw",axis="x",n=10,over=.12); [ring(b,u,v*1.25,.75,.72,.09,"logk",axis="y",n=16,m=5) for u in (-1.5,1.5) for v in (-1,1)]; [stick(b,(u,v*1.25,.75),(u+.7*math.cos(a),v*1.25,.75+.7*math.sin(a)),.04,"logk",4) for u in (-1.5,1.5) for v in (-1,1) for a in np.arange(0,6.2,.785)]; stick(b,(2.3,0,1.0),(4.6,0,.5),.08,"logk",5); b.done("wagon")
-wagon(118.6,281,20); solid.append(Point(118.6,281).buffer(3)); wagon(219,232,-32) if False else None
+wagon(88,216,20); solid.append(Point(88,216).buffer(3)); wagon(219,232,-32) if False else None
 def onrock(fn,x,y,*a,**k): z=zrock(x,y); fn(x,y,*a,z=z-.1,**k) if fn is wagon else fn(x,y,z-.1,*a,**k)
-onrock(watertower,206,150,1.15); onrock(windpump,184,170,1.1); onrock(windpump,60,250,1.1); onrock(watertower,76,64,1.1); onrock(wagon,150,192,14); onrock(wagon,112,78,-24)
-b=B(141,292.5,14); [b.cyl(.2,0,8.4,"logk",cx=u,n=6) for u in (-4,0,4)]; b.box(9.6,.3,3.0,8.2,"wred","wred",cy=-.2); b.box(9.0,.34,3.3,7.9,"woch","woch",cy=-.22); b.done("board"); a=math.radians(14); [letter(t,141+.5*math.sin(a),-292.5-.5*math.cos(a),z,h,a,m,d=.08,font="rye") for t,z,h,m in (("TEMPEST RIVER",6.0,.86,"wred"),("RAPIDS",4.0,1.35,"wblu"))]; solid.append(Point(141,292.5).buffer(4.6))
-b=B(); [(b.cyl(.13,0,1.1,"log",cx=x+u,cy=-y,n=6),) for x,y in ((150,221.6),(182,222.6)) for u in (-1.4,1.4)]; [stick(b,(x-1.7,-y,1.0),(x+1.7,-y,1.0),.1,"log",5) for x,y in ((150,221.6),(182,222.6))]; [(b.cyl(.5,0,1.0,"plk","logk",cx=x,cy=-y,n=9),b.cyl(.52,.3,.4,"iron2",cx=x,cy=-y,n=9)) for x,y in ((144,222),(145.2,222.6),(190,221.4),(120,240),(108.6,300))]; b.done("street")
+onrock(watertower,188,160,1.0); onrock(windpump,170,176,1.0); onrock(windpump,67,274,1.0); onrock(wagon,122,196,14)
+b=B(147,297.6,0); [b.cyl(.2,0,8.4,"logk",cx=u,n=6) for u in (-4,0,4)]; b.box(9.6,.3,3.0,8.2,"wred","wred",cy=-.2); b.box(9.0,.34,3.3,7.9,"woch","woch",cy=-.22); b.done("board"); a=0; [letter(t,147+.5*math.sin(a),-297.6-.5*math.cos(a),z,h,a,m,d=.08,font="rye") for t,z,h,m in (("TEMPEST RIVER",6.0,.86,"wred"),("RAPIDS",4.0,1.35,"wblu"))]; solid.append(Point(147,297.6).buffer(4.6))
+b=B(); [(b.cyl(.13,0,1.1,"log",cx=x+u,cy=-y,n=6),) for x,y in ((151,226.2),(184,226.4)) for u in (-1.4,1.4)]; [stick(b,(x-1.7,-y,1.0),(x+1.7,-y,1.0),.1,"log",5) for x,y in ((151,226.2),(184,226.4))]; [(b.cyl(.5,0,1.0,"plk","logk",cx=x,cy=-y,n=9),b.cyl(.52,.3,.4,"iron2",cx=x,cy=-y,n=9)) for x,y in ((144.6,227.4),(145.8,227.8),(191,227),(103.4,300),(84,222))]; b.done("street")
 # ── Desert Runoff: station, then up and around the whole canyon on wooden trestles. The track always clears the rock under it
 mx,my,mw,md=MINE
-TRX=[(74,188.6),(92,188.6),(108,188),(130,178),(150,160),(150,136),(126,142),(100,154),(72,150),(48,124),(24,108),(21,74),(40,40),(72,25),(106,29),(124,52),(127,82),(142,98),(164,108),(188,92),(202,64),(222,82),(215,118),(212,160),(217,196),(206,225),(176,236.6),(146,235.6),(122,227),(100,228),(84,244),(78,270),(64,297),(40,284),(30,248),(38,224),(54,200),(63,190)]
+TRX=[(74,188.6),(92,188.6),(110,188),(128,180),(143,166),(146,148),(134,131),(112,124),(94,130),(92,146),(106,157),(128,156),(152,150),(170,142),(186,130),(200,134),(205,152),(201,172),(207,196),(202,224),(176,236.6),(146,235.6),(122,227),(100,229),(80,236),(60,250),(48,270),(56,292),(76,294),(86,276),(76,254),(58,238),(47,220),(47,203),(58,190)]   # it climbs, curls around and crosses over itself twice
 def spline2(P,step=1.1):
     P=np.array(P,float); n=len(P); o=[]
     for i in range(n):
         p0,p1,p2,p3=P[i-1],P[i],P[(i+1)%n],P[(i+2)%n]; t=np.linspace(0,1,26,endpoint=False)[:,None]; o.append(.5*(2*p1+(p2-p0)*t+(2*p0-5*p1+4*p2-p3)*t*t+(3*p1-p0-3*p2+p3)*t**3))
     q=np.vstack(o); q=np.vstack([q,q[:1]]); s=np.r_[0,np.cumsum(np.hypot(*np.diff(q,axis=0).T))]; m=int(s[-1]/step); u=np.linspace(0,s[-1],m,endpoint=False); return np.stack([np.interp(u,s,q[:,0]),np.interp(u,s,q[:,1])],1)
 TW=spline2(TRX); nT=len(TW); hh=np.array([max(zrock(x+dx,y+dy) for dx in (-2.6,0,2.6) for dy in (-2.6,0,2.6)) for x,y in TW]); zt=hh+2.2; ist=[i for i,(x,y) in enumerate(TW) if 74<=x<=110 and 186<y<191]
-DSTp=prep(DST.buffer(12)); zt=np.array([max(z,8.8) if DSTp.contains(Point(x,y)) and not(74<=x<=110 and 186<y<191) else max(z,2.2) for z,(x,y) in zip(zt,TW)])
+DSTp=prep(U([DST.buffer(13),MYARD.buffer(3)])); zt=np.array([max(z,8.8) if DSTp.contains(Point(x,y)) and not(74<=x<=110 and 186<y<191) else max(z,2.2) for z,(x,y) in zip(zt,TW)])
 for i in ist: zt[i]=2.2
-for _ in range(3):   # never steeper than a mine train should be
+DD_=np.hypot(TW[:,None,0]-TW[None,:,0],TW[:,None,1]-TW[None,:,1]); IX_=np.arange(nT); GAP_=np.abs(IX_[:,None]-IX_[None,:]); GAP_=np.minimum(GAP_,nT-GAP_); XO=[(i,j) for i in range(nT) for j in range(i+20,nT) if GAP_[i,j]>20 and DD_[i,j]<.9]; XOVER=[]
+for i,j in XO:   # where the track meets itself, one of the two goes over the other
+    if not any(abs(i-p)<14 for p,_,_ in XOVER): XOVER.append((i,j,1 if i<nT*.4 else 0))
+print("crossings",[(tuple(np.round(TW[i]).astype(int).tolist()),k) for i,j,k in XOVER])
+for _ in range(6):   # never steeper than a mine train should be
+    for i,j,k in XOVER:
+        o_,u_=(j,i) if k else (i,j)
+        for q in range(-7,8): zt[(o_+q)%nT]=max(zt[(o_+q)%nT],zt[(u_-3)%nT:(u_+4)%nT].max()+7.6)
     for i in range(nT*2): j=i%nT; zt[j]=max(zt[j],zt[j-1]-.52*1.1) if j not in ist else zt[j]
     for i in range(nT*2,0,-1): j=i%nT; zt[j]=max(zt[j],zt[(j+1)%nT]-.62*1.1) if j not in ist else zt[j]
 ker=np.hanning(23); ker/=ker.sum(); zs=np.convolve(np.r_[zt[-40:],zt,zt[:40]],ker,"same")[40:-40]; zs=np.maximum(zs,np.where(hh>.5,hh+1.3,0)); ker=np.hanning(9); ker/=ker.sum(); zs=np.convolve(np.r_[zs[-20:],zs,zs[:20]],ker,"same")[20:-20]
-Wm=np.stack([TW[:,0],-TW[:,1],zs],1); TRACKW.append(LineString([tuple(p) for p in TW]+[tuple(TW[0])]))
+print("clear",[round(float(abs(zs[i]-zs[j])),1) for i,j,_ in XOVER],"top",round(float(zs.max()),1),"length",nT*1.1); Wm=np.stack([TW[:,0],-TW[:,1],zs],1); TRACKW.append(LineString([tuple(p) for p in TW]+[tuple(TW[0])]))
 def frames_(W,bank=.9):
     n=len(W); T_=np.array([W[(i+1)%n]-W[i-1] for i in range(n)]); T_/=np.linalg.norm(T_,axis=1)[:,None]; C_=np.array([T_[(i+3)%n]-T_[i-3] for i in range(n)]); Up=np.array([0,0,1.0])+C_*bank*np.array([1,1,0]); Up-=(Up*T_).sum(1)[:,None]*T_; Up/=np.linalg.norm(Up,axis=1)[:,None]; return T_,Up,np.cross(T_,Up)
 Tm,Um,Sm=frames_(Wm,1.1); V3=lambda v:tuple(float(q) for q in v); b=B(); b.fine=True
@@ -120,10 +128,10 @@ for i0 in range(0,nT,40): [tube(b,[V3(Wm[k%nT]+Sm[k%nT]*s*.62) for k in range(i0
 b.done("rails"); b=B()
 for i in range(0,nT):   # ties
     c,s,u,t=Wm[i]-Um[i]*.18,Sm[i],Um[i],Tm[i]; q=[c+s*a*1.35+t*e*.2 for a,e in ((-1,-1),(1,-1),(1,1),(-1,1))]; b.face([V3(p) for p in q],"wtan" if i%4 else "log"); b.face([V3(q[0]-u*.18),V3(q[1]-u*.18),V3(q[1]),V3(q[0])],"logk"); b.face([V3(q[2]-u*.18),V3(q[3]-u*.18),V3(q[3]),V3(q[2])],"logk")
-b.done("ties"); b=B(); b.fine=True; RAPp=prep(RAPIDS.buffer(4.4)); POLp=prep(U([RIVER.buffer(3.4),sbox(162.6,222,169.4,262)])); STRp=prep(DST.buffer(5.0)); prev=None
+b.done("ties"); b=B(); b.fine=True; RAPp=prep(RAPIDS.buffer(4.4)); POLp=prep(U([RIVER.buffer(3.4),sbox(162.6,222,169.4,262)])); STRp=prep(desert); STRq=prep(U([DST.buffer(4.6),PASS.buffer(4)])); prev=None
 for i in range(0,nT,3):   # trestle: a wooden frame every few meters, braced both ways, all the way down to the rock
     x,y,z=TW[i][0],TW[i][1],zs[i]
-    if i in ist or any(q.contains(Point(x,y)) for q in (STRp,POLp)): prev=None; continue
+    if i in ist or POLp.contains(Point(x,y)) or (STRp.contains(Point(x,y)) and (i%12 or STRq.contains(Point(x,y)))) or ((GAP_[i]>14)&(DD_[i]<3.7)&(zs<zs[i])).any(): prev=None; continue
     s=np.array([Sm[i][0],Sm[i][1],0]); s/=np.linalg.norm(s); c=np.array([x,-y,0]); feet=[]; zb=z-.75
     wt=RAPp.contains(Point(x,y)); g_=min(zrock(x+s[0]*k,y-s[1]*k) for k in (-1.8,1.8)); H_t=zb-g_; 
     if H_t<.5: prev=None; continue
@@ -144,17 +152,17 @@ def minecar(b,k):
 def train_(W,T_,Up,S_,i0,n,gap,fn,name="car"):
     for k in range(n):
         i=int(i0-k*gap)%len(W); b=B(); fn(b,k); o=b.done(name); o.matrix_basis=Matrix(((T_[i][0],-S_[i][0],Up[i][0],W[i][0]),(T_[i][1],-S_[i][1],Up[i][1],W[i][1]),(T_[i][2],-S_[i][2],Up[i][2],W[i][2]),(0,0,0,1)))
-near_=lambda x,y:int(np.argmin(np.hypot(TW[:,0]-x,TW[:,1]-y))); train_(Wm,Tm,Um,Sm,near_(196,231),7,2.6,minecar); train_(Wm,Tm,Um,Sm,near_(60,27),7,2.6,minecar); train_(Wm,Tm,Um,Sm,near_(100,188),7,2.6,minecar)
+near_=lambda x,y:int(np.argmin(np.hypot(TW[:,0]-x,TW[:,1]-y))); train_(Wm,Tm,Um,Sm,near_(188,232),7,2.6,minecar); train_(Wm,Tm,Um,Sm,near_(112,124),7,2.6,minecar); train_(Wm,Tm,Um,Sm,near_(100,188),7,2.6,minecar)
 # the station: a mine building with a headframe and an open platform
 b=B(mx,my-2); b.box(mw,md-4,0,1.4,"logk","plkr",cy=-1); [b.cyl(.26,1.4,6.2,"logk",cx=u,cy=v,n=7) for u in np.linspace(-mw/2+.8,mw/2-.8,8) for v in (-md/2+2.4,md/2-4)]; b.gable(mw,md-4,6.1,3.6,"tinred" if False else "shkd","plk",0,-1,axis="x",o=1.4,th=.3); b.gable(9,8,6.4,3.4,"shkd","plk",0,-md/2+3.2,axis="y",o=.9,th=.3); b.box(11.6,.4,5.0,7.0,"wred","wred",cy=-md/2-1.0); [b.box(3,2.2,9.3,11.0,"plk","shkd",cx=u,cy=-1) for u in (-9,9)]; b.names=["logk" if q=="trim" else q for q in b.names]; b.done("mstation"); letter("DESERT RUNOFF",mx,-(my-2)-md/2-1.24,5.55,1.0,0,"wcrm",d=.1,font="rye"); solid.append(sbox(mx-mw/2-1,my-md/2-3,mx+mw/2+1,my+md/2+1))
 def headframe(x,y,z,s=1.0):
     b=B(x,y,0,z); b.T=move(0,0,0,0,0,0,s); [stick(b,(sx*2.4,sy*2.4,0),(sx*1.1,sy*1.1,13),.26,"logk",6) for sx in (-1,1) for sy in (-1,1)]; [stick(b,(sx*1.1,-1.1,12.6),(sx*2.0,-7.4,0),.24,"logk",6) for sx in (-1,1)]
     for k in range(4): z0,z1=k*3.25,(k+1)*3.25; r0,r1=2.4-.325*k,2.4-.325*(k+1); [stick(b,(-r0,sg*r0,z0),(r1,sg*r1,z1),.1,"log",4) or stick(b,(r0,sg*r0,z0),(-r1,sg*r1,z1),.1,"log",4) for sg in (-1,1)]; [stick(b,(-r1,sg*r1,z1),(r1,sg*r1,z1),.14,"log",5) for sg in (-1,1)]
     b.box(3.4,3.4,13,13.3,"logk","plkr"); [ring(b,sx*.6,0,14.6,1.3,.12,"iron2",axis="x",n=20,m=5) for sx in (-1,1)]; b.gable(3.6,3.6,15.9,1.0,"shkd","plk",axis="x",o=.3,th=.15); [b.cyl(.12,13.2,15.9,"logk",cx=sx*1.6,cy=sy*1.6,n=5) for sx in (-1,1) for sy in (-1,1)]; b.names=["logk" if q=="trim" else q for q in b.names]; b.T=None; b.done("headframe")
-hx_,hy_=70,204; onrock(headframe,64,176,1.15); solid.append(Point(64,176).buffer(3.6))
-HO=5.2+3.4; TRL_=TRACKW[-1].buffer(3.2)   # the fronts stand behind a boardwalk on the upper side of the street
+hx_,hy_=70,204; onrock(headframe,120,170,1.1); solid.append(Point(120,170).buffer(3.6))
+HO=DSW+3.3; TRL_=TRACKW[-1].buffer(3.2)   # the fronts stand behind a boardwalk on the upper side of the street
 WLST=[(9.5,9,5.6,"wtan","wcrm","step","ASSAY",1,False,"wblu"),(9.0,9.5,5.2,"wlil","wcrm","flat","BATHS",1,False,"wlil"),(10.5,10,5.4,"wgrn","woch","gable","HATS",1,False,None),(11.6,10.5,8.4,"wblu","wred","step","SALOON",2,True,None),(9.4,10,5.8,"woch","wcrm","arch","GENERAL STORE",1,False,"wred"),(9.4,9.5,5.4,"wtan","wred","step","TELEGRAPH",1,False,None),(11.4,9.5,5.6,"wcrm","wred","flat","PRICKLY PEAR SWEETS",1,False,"wlil"),(9.6,10,7.8,"wtea","wcrm","step","HOTEL",2,True,None),(9,9,5.4,"wred","wcrm","arch","BARBER",1,False,"wblu"),(10,9.5,5.6,"wgrn","wcrm","step","TRADING POST",1,False,None),(9,9,5.2,"wblu","wcrm","gable","BAKERY",1,False,"wblu"),(9,9,5.4,"wtan","wred","arch","SHERIFF",1,False,None)]
-t_=12.0; WPOS={}; pathD=U([desert.difference(DST.buffer(5.3)),PRM])
+t_=12.0; WPOS={}; pathD=U([desert.difference(DST.buffer(DSW+.1)),PRM])
 for w,dd,H,wl,tr,fr,nm,fl,ba,aw in WLST:
     while t_<DST.length-3:
         x,y,yw=stand(DST,t_+w/2,HO); fp=aff.rotate(sbox(x-w/2-.2,y-dd,x+w/2+.2,y+2.6),-yw,origin=(x,y))
@@ -166,13 +174,13 @@ def rockarch(x,y,L,H,yaw):
     z=max(0,min(zrock(x+u*L/2*math.cos(math.radians(yaw)),y-u*L/2*math.sin(math.radians(yaw))) for u in (-1,1)))-.8; b=B(x,y,yaw,z); n=13
     for k in range(n+1): t=math.pi*k/n; s=1.0+.55*abs(math.cos(t))**2; b.T=move(-L/2*math.cos(t),DQ.uniform(-.4,.4),H*max(0,math.sin(t))**.8,DQ.uniform(-20,20),math.degrees(-(t-math.pi/2)) if 0<k<n else 0,DQ.uniform(-10,10)); q=L/n*1.05*s; b.box(q*1.5,q*1.5,-q*.75,q*.75,"cany","cany"); b.T=None
     b.done("arch")
-rockarch(168,52,17,10,18); rockarch(44,92,14,9,-30)
+rockarch(174,156,15,9,14); rockarch(62,214,12,8,-24)
 b=B(); nb=0
 for _ in range(2600):
-    x,y=DQ.uniform(2,250),DQ.uniform(-14,346); z=zrock(x,y)
-    if nb<330 and z>2 and max(abs(zrock(x+u,y+v)-z) for u,v in ((1.6,0),(-1.6,0),(0,1.6),(0,-1.6)))<.7: boulder(b,x,y,DQ.choice((.5,.7,.9,1.3,2.0)),z-.15,"cany"); nb+=1
+    x,y=DQ.uniform(24,216),DQ.uniform(104,336); z=zrock(x,y)
+    if nb<190 and z>2 and max(abs(zrock(x+u,y+v)-z) for u,v in ((1.6,0),(-1.6,0),(0,1.6),(0,-1.6)))<.7: boulder(b,x,y,DQ.choice((.5,.7,.9,1.3,2.0)),z-.15,"cany"); nb+=1
 b.done("toprocks")
-SHK_=[(84,318,0),(68,326,8),(95,296,-10),(46,334,0),(27,322,6),(76,306,0),(58,312,-6)]   # pirate lookouts climb the desert cliffs right beside the village: this is where the two lands mix
+SHK_=[(80,316,0),(66,322,8),(92,294,-10),(50,322,0),(74,304,0),(58,308,-6)]   # pirate lookouts climb the desert cliffs right beside the village: this is where the two lands mix
 
 # ── life up on the plateau: a prospectors' camp by the edge, an old shaft with its cart track, and a lookout over the river
 def tent(x,y,yaw,z,s=1.0,m="canvw"):
@@ -180,12 +188,26 @@ def tent(x,y,yaw,z,s=1.0,m="canvw"):
 def shackr(x,y,yaw,z,w=6,d=5,m="plk",r="tinred"): b=B(x,y,yaw,z); b.box(w,d,0,3,m,"shkd"); b.gable(w,d,3,1.7,r,m,axis="x",o=.6,th=.18); b.box(1.2,.14,0,2.2,"woodd","woodd",cx=-w*.2,cy=-d/2-.06); b.box(1.2,.14,1.1,2.2,"winlit","logk",cx=w*.24,cy=-d/2-.06); b.names=["logk" if q=="trim" else q for q in b.names]; b.done("shack")
 CAMP=[]
 def flatz(x,y): z=zrock(x,y); return z if z>3 and max(abs(zrock(x+u,y+v)-z) for u,v in ((2.4,0),(-2.4,0),(0,2.4),(0,-2.4)))<1.2 else None
-for fn,x,y,yw,kw in ((tent,88,84,14,{}),(tent,97,88,-20,{"s":.9}),(tent,86,96,30,{"s":.85,"m":"wcrm"}),(shackr,102,76,-8,{}),(shackr,176,142,12,{"m":"wtan"}),(tent,186,148,-16,{}),(tent,176,152,20,{"s":.9}),(shackr,58,268,10,{"w":7}),(tent,50,276,-24,{}),(shackr,122,166,-6,{"m":"wtan","w":7})):
+for fn,x,y,yw,kw in ((tent,108,142,14,{}),(tent,116,138,-20,{"s":.9}),(tent,104,136,30,{"s":.85,"m":"wcrm"}),(shackr,122,146,-8,{}),(shackr,160,178,12,{"m":"wtan"}),(tent,176,186,-16,{}),(shackr,66,268,10,{"w":7}),(tent,58,276,-24,{}),(tent,70,284,12,{"s":.9})):
     for dx,dy in [(0,0)]+[(u,v) for u in (-4,4,-8,8) for v in (-4,4,0)]:
         z=flatz(x+dx,y+dy)
         if z and not TRACKW[0].buffer(5).contains(Point(x+dx,y+dy)) and all(math.dist((x+dx,y+dy),q)>6.5 for q in CAMP): fn(x+dx,y+dy,yw,z-.15,**kw); CAMP.append((x+dx,y+dy)); break
 b=B()
-for x,y in ((93,93),(182,150)):
+for x,y in ((111,146),(182,178)):
     z=flatz(x,y)
     if z: [boulder(b,x+1.1*math.cos(a),y+1.0*math.sin(a),.34,z-.05) for a in np.arange(0,6.2,.7)]; [stick(b,(x-.7*math.cos(a),-y-.7*math.sin(a),z+.1),(x+.7*math.cos(a),-y+.7*math.sin(a),z+.45),.13,"logk",5) for a in (0,1,2)]; ball(b,x,-y,z+.55,.4,.4,.6,"glowo",7,5); CAMP.append((x,y))
 b.done("campfire"); print("camp",len(CAMP))
+
+# ── room to sit down: shade roofs with picnic tables all over the plaza, benches, people-sized things
+def ramada(x,y,yaw,w=7.4,d=5.6,m="wtan"):
+    b=B(x,y,yaw); [b.cyl(.2,0,3.3,"logk",cx=sx*(w/2-.4),cy=sy*(d/2-.4),n=7) for sx in (-1,1) for sy in (-1,1)]; [b.box(w+1.0,.24,3.2,3.45,"logk","logk",cy=v) for v in (-d/2+.4,d/2-.4)]; n=int((w+1.2)/.55)
+    for k in range(n): b.box(.40,d+1.2+DQ.uniform(-.4,.3),3.45+.05*(k%2),3.6+.05*(k%2),m if k%4 else "plk",m if k%4 else "plk",cx=-(w+1.2)/2+.55*k+.27)
+    for u in (-w/4,w/4): b.box(2.4,.95,.78,.92,"plk","plkr",cx=u); [b.box(2.4,.34,.44,.54,"plk","plkr",cx=u,cy=s*.95) for s in (-1,1)]; [b.box(.14,.9,0,.8,"logk","logk",cx=u+q) for q in (-.8,.8)]
+    b.done("ramada"); solid.append(Point(x,y).buffer(max(w,d)/2+.3))
+RAMS=[(200,291,-18),(131,284,16),(174.6,298.4,4),(208.6,257,-60),(97.4,217.6,0),(125,244,40)]
+for q in RAMS: ramada(*q)
+def ptab(b,x,y): b.box(2.2,.9,.78,.92,"plk","plkr",cx=x,cy=-y); [b.box(2.2,.32,.44,.54,"plk","plkr",cx=x,cy=-y+s*.92) for s in (-1,1)]; [b.box(.14,.86,0,.8,"logk","logk",cx=x+q,cy=-y) for q in (-.75,.75)]
+b=B(); [ptab(b,*q) for q in ((133,304),(158,300.4),(197,304),(214,294),(108,222),(91,223.4),(116,268))]; [lampw(b,x,y,3.8) for x,y in ((135,276),(150,304.6),(186,307.6),(205,284),(217,262),(112,212),(84,210),(140,315),(172,316),(204,312))]
+[lampw(b,*stand(PASS,t,o)[:2],3.8) for t in np.arange(14,PASS.length-8,15) for o in (5.0,)]; b.done("plazabits")
+for q in BEDS:   # a ring of red stones around every bed
+    b=B(); [boulder(b,p.x,p.y,DQ.uniform(.45,.8),0,"cany") for t in np.arange(0,q.exterior.length,.85) for p in (q.exterior.interpolate(t),)]; b.done("bedrocks")

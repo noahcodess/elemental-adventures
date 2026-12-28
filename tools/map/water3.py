@@ -22,7 +22,9 @@ g.water(SEA); g.water(LG,wall="#5b5038",wallh=1.4,cols=("#6f8f74","#3f736c","#23
 SND=("#c3a878","#d2b98a","#e0ca9f"); DEKC=("#8f6a44","#a37b52","#b68e63")
 lay(prom,SND,flag(2.6),rim="#8f7650"); lay(fire,GRA,flag(3.0),rim="#a08a6c"); q_=ent.intersection(sbox(100,482,230,560)); lay(q_,GRA,flag(3.0),rim=None)
 for r_,c_ in ((6.0,"#a98a5c"),): [g.line(list(l.coords),c_,.3) for l in getattr(LG.buffer(12.2).boundary.intersection(prom.buffer(-.4)),"geoms",[]) if l.length>4]
-G(ell(167,450,11,7.6),("#b3905c","#c4a26c"),radial(167,450,[3,5.4,7.8,11],22),rim="#7a5f3a",shadow=0); G(ell(167,450,4.2,3.2),("#22323a","#2f424c"),None,rim="#d8b45c",shadow=0)
+G(ell(165,450.5,17,11.6),("#b3905c","#c4a26c"),radial(165,450.5,[3,6,9,12,17],30),rim="#7a5f3a",shadow=0); G(ell(165,450.5,13.6,9.2),("#9a7a4c","#ab8a58"),None,rim="#d8c394",shadow=0); G(ell(165,450.5,12.6,8.4),("#b3905c","#c4a26c"),radial(165,450.5,[4,8,12],24),rim=None,shadow=0)
+for k in range(8): a=k*.7854; q=11.6 if k%2==0 else 7.6; f_=[(165+q*math.cos(a),450.5+q*.67*math.sin(a)),(165+2.6*math.cos(a+.7854),450.5+1.8*math.sin(a+.7854)),(165,450.5),(165+2.6*math.cos(a-.7854),450.5+1.8*math.sin(a-.7854))]; G(PC(f_).buffer(0),(("#7d2f28","#8c3a30") if k%2==0 else ("#2f5f74","#3a6d82")),None,rim="#e6d3a2",shadow=0,edge=.05)
+G(ell(165,450.5,4.4,3.3),("#22323a","#2f424c"),None,rim="#d8b45c",shadow=0)
 lay(pirate,("#a47c4c","#b88f5c","#c9a26e"),None,rim="#6f5232"); lay(desert,("#c28849","#d49b5a","#e2af70"),None,rim="#99643a")
 QR=random.Random(12)
 for q_,cs in ((pirate,("#8a6438","#d0aa78","#7a5630")),(desert,("#ad7238","#ecc08a","#9a6230"))):   # foot-worn dirt, pebbles and plank ends
@@ -30,17 +32,25 @@ for q_,cs in ((pirate,("#8a6438","#d0aa78","#7a5630")),(desert,("#ad7238","#ecc0
     for _ in range(1500):
         x,y=QR.uniform(x0,x1),QR.uniform(y0,y1)
         if q_.contains(Point(x,y)): G(ell(x,y,QR.uniform(.15,.5),QR.uniform(.12,.32),QR.uniform(0,90)).intersection(q_),(QR.choice(cs),)*2,None,(4,2),rim=None,edge=.05,shadow=.1)
+cx_,cy_,ca_,cb_=COURT   # a compass laid into the planks in front of the ride
+G(ell(cx_,cy_+1,12.4,9.4),("#8a6440","#99734c"),radial(cx_,cy_+1,[3,6,9,12.4],32),rim="#4f3a24",shadow=.1); G(ell(cx_,cy_+1,10.2,7.7),("#c9ac78","#d6bb88"),None,rim="#4f3a24",shadow=0)
+for k in range(16):
+    a=k*.3927; q=(9.6,4.6,6.6,4.6)[k%4]; w_=.5; f_=[(cx_+q*math.cos(a),cy_+1+q*.76*math.sin(a)),(cx_+2.2*math.cos(a+w_),cy_+1+1.7*math.sin(a+w_)),(cx_,cy_+1),(cx_+2.2*math.cos(a-w_),cy_+1+1.7*math.sin(a-w_))]; G(PC(f_).buffer(0),(("#8c2f28","#9b3a31") if k%4==0 else ("#3a2c22","#4a392c") if k%2==0 else ("#a5834f","#b08f5a")),None,rim=None,shadow=0,edge=.05)
 COBB=("#8b8076","#9c9085","#ada196"); lay(copper,("#a89a80","#b9ab91","#c9bca3"),fans(2.2,60),rim="#5b4a40"); lay(TERR.intersection(copper),("#94614e","#a6705b"),herring(.8,55),rim="#4a3a34")
 for r_,c_ in ((26,("#7d5244","#8d6252")),(22.6,("#a89a80","#c0b298")),(19.4,("#7d5244","#8d6252")),(16.4,("#8d8378","#a0958a")),(13.6,("#2f3338","#3d4248")),(12.0,("#6a6c70","#7e8084"))): G(ell(*TT,r_,r_*.86),c_,herring(.9,60) if r_<13 else radial(*TT,[0,r_*.5,r_],40),rim="#4a3a34",shadow=.1,edge=.1)
 ABY=("#a5b4c2","#b7c4d0","#c9d4dd"); lay(abyss,ABY,grid(3.0,34),rim="#f2f7fa")
 for z_ in polys(abyss):   # thin lines of blue light set into the floor, one meter in from every edge
     for q_ in polys(z_.buffer(-1.25)): [g.line(list(c.coords),"#27c4ea",.34) for c in [q_.exterior]+list(q_.interiors) if c.length>14]
 G(U([z for z in BRG]),("#97a6b4","#a9b7c4"),grid(1.5,40),rim="#f2f7fa",shadow=0); G(hring.buffer(-1.6),("#97a6b4","#a9b7c4"),radial(*HYD,[40,44,48,52,56,60],72),rim=None,shadow=0,edge=0)
-for (x,y),r_ in (((276,96),9),((344,14),4.6),((392,193),6),((496,176),4)): G(ell(x,y,r_*1.2 if r_>5 else r_,r_*.7),("#0f2a44","#17395a"),None,rim="#27c4ea",shadow=0)
-PDX,PDY=PAD
-G(ell(PDX,PDY,19,17.2),("#4a5866","#5a6977"),radial(PDX,PDY,[5,10,15,19],24),rim="#27c4ea",shadow=0)
-for r_ in (15.4,9.6): g.line([(PDX+r_*math.cos(a),PDY+r_*.905*math.sin(a)) for a in np.linspace(0,6.2832,80)],"#ffb14a" if r_>12 else "#e9f3f7",.5)
-G(ell(*REACT,11,9.6),("#0f2a44","#17395a"),radial(*REACT,[6,9,11],20),rim="#27c4ea",shadow=0)
+def basin(q,cols=("#3aa9c4","#1f7f9f","#175f7f"),rim="#f2f7fa",glow="#27c4ea"): G(q.buffer(.9),(rim,)*2,None,edge=.15,shadow=.3); G(q,cols,None,(6,2),rim=None,edge=.35,shadow=0); g.wet[:]=np.where(g.mask(q)>127,255,g.wet); [g.line(list(z.buffer(1.7).exterior.coords),glow,.3) for z in polys(q)] if glow else None
+for q_ in ((254,97,8.5,5.0),(344,14,5.2,4.4),(392,195.5,6.4,3.8),(498,176.5,6,2.4),(LOBBY[0],LOBBY[1]+11.4,9,4.0),(160.5,90.5,3.4,5.0),(226,96,4.6,3.4)): basin(ell(*q_))
+G(ell(262,150,18,18.8),("#2f7a45","#3f8f50"),(12,4),edge=.2,shadow=0)
+for q_ in (ell(262,150,8.6,8.8),ell(251.6,141,3.4,3.4),ell(272.6,141,3.4,3.4),ell(250.6,158.4,3.4,3.4),ell(273.4,158.4,3.4,3.4)): basin(q_)
+for a_,c_ in (((251.6,141),(262,150)),((272.6,141),(262,150)),((250.6,158.4),(262,150)),((273.4,158.4),(262,150))): basin(LineString([a_,c_]).buffer(.9),glow=None)
+# the survey ship's pad, with flower beds in rings all the way around it
+PDX,PDY=PAD; bed=ell(PDX,PDY,25.5,21.6).difference(ell(PDX,PDY,17.6,15.4)).difference(abyss.buffer(.2)); G(bed,("#2f7a45","#4a9a55"),(8,3),edge=.15,shadow=.2)
+G(ell(PDX,PDY,16.4,14.3),("#4a5866","#5a6977"),radial(PDX,PDY,[5,9,13,16.4],24),rim="#27c4ea",shadow=0)
+for r_ in (14.2,9.0): g.line([(PDX+r_*math.cos(a),PDY+r_*.875*math.sin(a)) for a in np.linspace(0,6.2832,80)],"#ffb14a" if r_>12 else "#e9f3f7",.5)
 # boats' channel, the raft river and the open stretch of rapids at the bottom of the canyon
 CH1=("#58b9c0","#2f97a8","#1d7488"); CH2=("#7fdcd8","#3fbcc4","#1f94a8")
 def chan(l,w,cols,rim): q=l.buffer(w/2+.7); G(q,(rim,)*2,None,edge=.2,shadow=.35); q=l.buffer(w/2); G(q,cols,None,(6,2),rim=None,edge=.35,shadow=0); g.wet[:]=np.where(g.mask(q)>127,255,g.wet)
@@ -49,7 +59,7 @@ def froth(l,w,n,lo=.3,hi=1.1):
         t=QR.uniform(0,l.length); a,c=l.interpolate(t),l.interpolate(min(l.length,t+.6)); dx,dy=c.x-a.x,c.y-a.y; d=math.hypot(dx,dy) or 1; o=QR.uniform(-.42,.42)*w; L_=QR.uniform(lo,hi)*1.6; x,y=a.x-dy/d*o,a.y+dx/d*o; g.line([(x,y),(x+dx/d*L_,y+dy/d*L_)],"#e9fbfa",QR.uniform(.14,.34))
 for x_,y_,a_,s_ in ((172,361.6,.35,1.0),(170.4,353.4,1.4,1.25)):   # churned up water where the boats land
     for _ in range(150): t=a_+QR.gauss(0,.62); r0=QR.uniform(.5,8.5)*s_; L_=QR.uniform(.5,1.7); g.line([(x_+r0*math.cos(t),y_+r0*math.sin(t)),(x_+(r0+L_)*math.cos(t+.1),y_+(r0+L_)*math.sin(t+.1))],"#d9f0f1" if QR.random()<.7 else "#a9d6da",QR.uniform(.16,.5))
-for x_,y_,r_ in ((262,290,3.2),(255.6,284.6,1.9),(268.8,285.4,1.9),(255,296,1.9),(268,297,1.9)):
+for x_,y_,r_ in [(q[0],q[1],3.4 if q[3]=="c" else 1.9 if q[3]=="r" else 1.35) for q in FNTS]:
     for k in range(int(r_*26)): t=QR.uniform(0,6.28); r0=r_*math.sqrt(QR.uniform(.1,1.5)); g.line([(x_+r0*math.cos(t),y_+r0*math.sin(t)*.9),(x_+r0*math.cos(t+.2),y_+r0*math.sin(t+.2)*.9)],"#cfe9ea",QR.uniform(.14,.34))
 chan(FLUME,5.6,("#3f7f80","#2c6870","#1d5360"),"#5d4228"); froth(FLUME,5,1.0)
 RIVER=LineString([(166+27*s_,248) if False else (166+x_,262+y_) for x_,y_ in curve([(-29,-14),(-25,2),(-12,15.4),(10,15.4),(24,4),(29,-14)],False,12)]); chan(RIVER,6.4,CH2,"#6f4a2c"); froth(RIVER,5.6,2.2); chan(RAPIDS,8.4,CH2,"#94552f"); froth(RAPIDS,7.6,5.0,.4,1.6)

@@ -79,25 +79,54 @@ def pship(x,y,yaw,S,z=0,sail="blks",body=("blkh","logk","pk1"),wreck=False,deck=
         [stick(b,(mx_*S,s*.3,mh2*.56*S),((mx_+d-1)*S,s*W*.97,.4*S),.06*S,"rope",4) for s in (-1,1) for d in (-2.4,-.9,.6)] if not wreck else None
     if not wreck: b.T=TT0@move(masts[1][0]*S,0,masts[1][1]*S-.5); flagp(b,0,0,0,3.4*S,3.4*S,190)
     b.T=None; f=footprint(b); b.done("pship"); return f
-# ── Blackwater Expedition. Most of the ride is inside these halls. The boats climb through the long covered bridge over the street to the stilt house, and that's the first drop
-b=B(); block(b,U([sbox(10,378,74,428)]).buffer(2),0,.45,"plkd","plkr"); b.done("platform"); solid.append(sbox(7,375,77,431))
-b=vhall(26,403,0,17,44,7.4,.45,.44,wall=None); b.box(16.4,40,.4,4.2,"plkd","plkr",cy=1.6); [b.box(17,.3,4.2,4.5,"logk","logk",cy=v) for v in (-22,)]; [b.box(.14,.14,4.5,5.6,"log","log",cx=u,cy=-21.6) for u in np.arange(-8.2,8.4,.9)]; b.box(17,.16,5.5,5.7,"log","log",cy=-21.6); b.box(11,.3,.5,3.6,"winlit","winlit",cy=-18.6); [b.box(.3,.4,.5,4.2,"logk","logk",cx=u,cy=-18.8) for u in np.linspace(-5.6,5.6,5)]; skull(b,0,-23.4,10.4,1.5); b.done("hall1")
-b=B(26,425.6); b.box(16.5,.4,7.2,9.4,"logk","logk",cy=.2); b.done("bx"); letter("BLACKWATER EXPEDITION",26,-425.8,7.7,.98,0,"woch",d=.14,font="rye")
-b=vhall(55,394,90,15,42,5.6,.45,.42,wall="plk",front=False); b.done("hall2")
-b=B(55,394,0); [tube(b,[(-9+dx,-1.6+k*.95+.5*j,11.9+.85*j),(5+dx,-1.6+k*.95+.5*j,11.9+.85*j)],.46,"log",7) for j,cnt in ((0,4),(1,3),(2,2)) for k in range(cnt) for dx in (PQ.uniform(-.4,.4),)]; b.done("logs")
-b=vhall(56,416,0,12,20,4.6,.45,.45,wall="plk"); b.done("hall3")
-# the captain's house on top, with a ship's mast through the roof
-b=vhall(40,393,0,12,14,5.0,9.0,.40,wall="plk",posts=False,over=1.3); b.box(15,17,8.7,9.1,"plkd","plkr"); [win(b,u,-7.5,10.4,1.4,2.0,"winlit","logk",0,True,None,True) for u in (-3.6,0,3.6)]; [b.box(.12,.12,9.1,10.3,"log","log",cx=u,cy=-8.4) for u in np.arange(-7.4,7.5,.95)]; b.box(15,.14,10.2,10.36,"log","log",cy=-8.4); b.done("captain")
-b=B(40,395); stick(b,(0,0,14),(0,0,37),.42,"logk",8); b.cyl(1.3,28,29.2,"plk","plkd",n=12,r1=1.7); [stick(b,(-7+q,0,z),(7-q,0,z+.6),.22,"logk",6) for q,z in ((0,32),(2.6,24))]; [stick(b,(s*(7-.3),0,32.3),(s*7.4,s*2,15.5),.05,"rope",4) for s in (-1,1)]; [stick(b,(0,0,35),(s*9,-6,13),.05,"rope",4) for s in (-1,1)]; [stick(b,(s*.8*(1-k/9),-.3-k*0,28-(13*(1-k/9))),( -s*.8*(1-k/9),-.3,28-(13*(1-k/9))),.05,"rope",4) for s in (1,) for k in range(9)]; flagp(b,0,0,35.5,5,4.2,0); b.done("mast")
-b=B(); [flagp(b,x,-y,z,h,w,a) for x,y,z,h,w,a in ((26,420,12.4,5.6,3.4,0),(72,394,9.4,5,2.8,0),(56,425,7.6,5,2.8,8),(16,383,10,5,2.6,0))]; [lampw(b,x,y,3.4,.4) for x,y in ((36,430),(16,430),(46,427),(66,427),(76,404),(76,418))]; barrels(b,42,427,5,.45); barrels(b,14,428,4,.45); barrels(b,70,425,5,.45); barrels(b,38,412,4,.45); b.done("fortbits")
-phouse(14.6,379.6,0,8,8,6.4,"plas2","rtil",None,0,1,"stn"); phouse(70,383.6,0,6.6,6.4,6.0,"plas","rtil2",None)
+# ── Blackwater Expedition. Most of the ride is inside these halls. Guests walk in through the grand entrance on the compass plaza, wait under the sails, and the boats leave from the dock right in front of them
+DECK=U([sbox(8,378,63,440.5),sbox(58,380,90,401)]).buffer(1.5).difference(U([FLUME.buffer(3.5),sbox(62,429,80,445),pirate.buffer(.2),PST.buffer(7)])); b=B(); block(b,DECK,0,.45,"plkd","plkr"); b.done("platform"); solid.append(U([sbox(5,376,64,442.5),sbox(58,378,91,401)]))
+b=vhall(24,402,0,16,44,7.4,.45,.44,wall=None); b.box(15.4,40,.4,4.2,"plkd","plkr",cy=1.6); b.box(16,.3,4.2,4.5,"logk","logk",cy=-22); [b.box(.14,.14,4.5,5.6,"log","log",cx=u,cy=-21.6) for u in np.arange(-7.6,7.8,.9)]; b.box(16,.16,5.5,5.7,"log","log",cy=-21.6); b.box(10,.3,.5,3.6,"winlit","winlit",cy=-18.6); [b.box(.3,.4,.5,4.2,"logk","logk",cx=u,cy=-18.8) for u in np.linspace(-5,5,5)]; skull(b,0,-23.4,10.2,1.3); b.done("hall1")
+b=vhall(49,391,90,14,34,5.6,.45,.42,wall="plk",front=False); b.done("hall2")
+b=B(49,391,0); [tube(b,[(-6+dx,-1.6+k*.95+.5*j,11.5+.85*j),(6+dx,-1.6+k*.95+.5*j,11.5+.85*j)],.46,"log",7) for j,cnt in ((0,4),(1,3),(2,2)) for k in range(cnt) for dx in (PQ.uniform(-.4,.4),)]; b.done("logs")
+b=vhall(38,392,0,12,14,5.0,9.0,.40,wall="plk",posts=False,over=1.3); b.box(15,17,8.7,9.1,"plkd","plkr"); [win(b,u,-7.5,10.4,1.4,2.0,"winlit","logk",0,True,None,True) for u in (-3.6,0,3.6)]; [b.box(.12,.12,9.1,10.3,"log","log",cx=u,cy=-8.4) for u in np.arange(-7.4,7.5,.95)]; b.box(15,.14,10.2,10.36,"log","log",cy=-8.4); b.done("captain")
+b=B(38,394); stick(b,(0,0,14),(0,0,36),.42,"logk",8); b.cyl(1.3,27.6,28.8,"plk","plkd",n=12,r1=1.7); [stick(b,(-7+q,0,z),(7-q,0,z+.6),.22,"logk",6) for q,z in ((0,31.6),(2.6,23.6))]; [stick(b,(s*(7-.3),0,31.9),(s*7.4,s*2,15.5),.05,"rope",4) for s in (-1,1)]; [stick(b,(0,0,34.6),(s*9,-6,13),.05,"rope",4) for s in (-1,1)]; flagp(b,0,0,35,5,4.2,0); b.done("mast")
+# the boarding dock: a long shed over the channel, boats lined up and leaving
+b=vhall(47,433.6,90,12,25,5.4,.45,.40,wall=None,deck=False,front=False); b.done("boarding")
+for x in (62.6,69.4,79.6): boat_(x,433.5 if x<75 else 432.8,0 if x<75 else 6,WL+.9)
+b=B(); [b.box(1.2,.22,3.2,3.9,"redc","goldh",cx=x,cy=-427.2) for x in (39,55)]; [b.cyl(.2,.45,4.6,"logk",cx=x,cy=-y,n=7) for x in (62,) for y in (429.4,437.8)]; b.done("dockbits")
+# ── the grand entrance: a hall with a giant plank arch, two stone turrets, two ship masts, and one enormous black sail with the skull on it
+GX,GY=77,400
+b=vhall(GX,GY-6.4,0,20,12.4,7.6,.45,.52,wall="plk",posts=False,front=False); b.box(12.6,.3,.45,7.4,"cavd","cavd",cy=-5.6); [b.box(.8,.9,.45,8.2,"logk","logk",cx=s*6.8,cy=-6.1) for s in (-1,1)]; b.box(15.6,1.0,7.6,8.6,"logk","logk",cy=-6.1); [stick(b,(s*6.6,-6.2,4.6),(s*3.6,-6.2,7.7),.24,"logk",6) for s in (-1,1)]
+[b.box(.5,.34,1.0,5.6,"winlit","logk",cx=u,cy=-5.75) for u in (-4.4,-2.2,0,2.2,4.4)]; [b.box(3.0,.4,.45+.0,3.4,"cavd","cavd",cx=u,cy=-5.9) for u in (-2.3,2.3)]; [b.box(20-2*k,.9,.1,.45-.1*k,"plk","plkr",cy=-6.9-.7*k) for k in range(3)]; b.done("grandhall")
+b=B(GX,GY)
+for s in (-1,1):   # stone turrets with tile caps
+    cx=s*12.2; b.cyl(3.0,0,9.2,"stn","stn",cx=cx,cy=2.4,n=18,r1=2.7); b.cyl(3.3,0,1.0,"stn","stn",cx=cx,cy=2.4,n=18); b.cyl(3.4,9.2,10.1,"stn","plkr",cx=cx,cy=2.4,n=18); [b.box(.8,.8,10.1,11.0,"stn","stn",cx=cx+3.0*math.cos(a),cy=2.4+3.0*math.sin(a)) for a in np.arange(0,6.2,.7854)]; b.cyl(2.3,10.1,12.2,"plas2","plk",cx=cx,cy=2.4,n=14); b.cyl(3.4,12.2,16.2,"rtil","rtil",cx=cx,cy=2.4,n=18,r1=.1); flagp(b,cx,2.4,16,3.6,2.4,0,"blks" if s<0 else "redc",True)
+    [win(b,cx,-.72,z,.9,1.6,"winlit","logk",0,True,None,True) for z in (2.8,6.2)]; b.cyl(.34,0,3.4,"iron2",cx=s*8.8,cy=-3.4,n=8); b.cyl(.7,3.4,4.0,"iron2","iron2",cx=s*8.8,cy=-3.4,n=10,r1=.95); [ball(b,s*8.8+PQ.uniform(-.2,.2),-3.4,4.3+q*.5,.5-.12*q,.45-.1*q,.6,"glowo",7,5) for q in range(3)]
+    stick(b,(s*8.8,-1.0,0),(s*8.8,-1.0,25),.42,"logk",9); b.cyl(1.0,20.8,21.7,"plk","plkd",cx=s*8.8,cy=-1.0,n=10,r1=1.35); [stick(b,(s*8.8,-1.0,20.6),(s*(8.8+q),4.4,9.8),.06,"rope",4) for q in (1.4,3.6)]; ball(b,s*8.8,-1.0,25.2,.5,.5,.6,"goldh",8,6)
+stick(b,(-11.4,-1.3,19.6),(11.4,-1.3,19.6),.36,"logk",8); stick(b,(-10.6,-1.3,11.6),(10.6,-1.3,11.6),.24,"logk",7); n=12
+for i in range(n):   # the sail, full of wind
+    for j in range(5):
+        P=lambda u,v:(-8.0+16.0*u,-1.5-2.3*math.sin(math.pi*u)**.7*math.sin(math.pi*(.12+.8*v)),19.4-7.6*v-(.5*abs(math.sin(u*9)) if v==1 else 0)); f=[P(i/n,(j+1)/5),P((i+1)/n,(j+1)/5),P((i+1)/n,j/5),P(i/n,j/5)]; b.face(f,"blks"); b.face(f[::-1],"blks")
+skull(b,0,-3.95,17.7,2.1); b.box(23.4,.5,7.7,11.1,"logk","logk",cy=-2.4); b.box(22.8,.56,7.95,10.85,"redc","redc",cy=-2.42); [stick(b,(u,-2.2,11.0),(u,-1.4,11.7),.1,"rope",4) for u in (-8.8,8.8)]; b.done("grandgate"); letter("BLACKWATER EXPEDITION",GX,-GY-2.78,8.55,1.42,0,"goldh",d=.18,font="rye")
+b=B()   # cannons looking out over the boats, an anchor on a stone, treasure by the door
+for x in (68.5,76,83.5): b.box(1.5,1.1,.1,.75,"plk","plkr",cx=x,cy=-422.6); tube(b,[(x,-421.6,1.1),(x,-424.6,1.35)],[.42,.30],"iron2",9); [ring(b,x+s*.62,-422.4,.45,.38,.11,"logk",axis="x",n=12,m=5) for s in (-1,1)]
+rails_(b,[(63.8,424.6),(70,425.6),(88,425.2),(93,421)],1.1,"log",1.6)
+ax,ay=66.4,412.5; b.cyl(1.5,0,.8,"stn","stn",cx=ax,cy=-ay,n=12); b.T=move(ax,-ay,.8,0,0,-10); stick(b,(0,0,.2),(0,0,4.6),.24,"iron2",7); stick(b,(-1.2,0,3.8),(1.2,0,3.8),.17,"logk",6); ring(b,0,0,4.95,.4,.1,"iron2",axis="y",n=12,m=5); tube(b,[(1.7*math.cos(t),0,1.9+1.7*math.sin(t)) for t in np.linspace(3.35,6.07,11)],[.1]+[.24]*9+[.1],"iron2",7); b.T=None
+for x,y in ((90.6,403.4),(65.4,402.8)): b.box(1.5,1.0,0,.9,"plk","goldh",cx=x,cy=-y); barrels(b,x+(1.2 if x<70 else -1.2),y+1.4,2)
+b.done("courtbits"); solid+= [Point(ax,ay).buffer(1.8),sbox(66,421,86,425)]
+b=B(); [flagp(b,x,-y,z,h,w,a) for x,y,z,h,w,a in ((24,419,12.2,5.2,3.2,0),(15,382,10,5,2.6,0),(37,433.6,8.4,4.6,2.6,0),(57,433.6,8.4,4.6,2.6,0))]; [lampw(b,x,y,3.4,.4) for x,y in ((14,430),(34,429),(61.4,427),(92,411),(66,419))]; barrels(b,12,428,4,.45); barrels(b,36,439.4,4,.45); barrels(b,16,436,5,.45); b.done("fortbits")
+phouse(13.6,379.6,0,8,8,6.4,"plas2","rtil",None,0,1,"stn")
 def sailc(x0,y0,x1,y1,z,m,sg=.8):   # a sheet of sailcloth stretched over the line for shade
     b=B(); n=6; P=lambda u,v:(x0+(x1-x0)*u,-(y0+(y1-y0)*v),z-sg*4*u*(1-u)*.5-sg*4*v*(1-v)*.5); [b.face([P(i/n,(j+1)/n),P((i+1)/n,(j+1)/n),P((i+1)/n,j/n),P(i/n,j/n)],m) for i in range(n) for j in range(n)]; [b.cyl(.15,.4,z+.2,"logk",cx=x,cy=-y,n=6) for x,y in ((x0,y0),(x1,y0),(x0,y1),(x1,y1))]; b.done("sailcloth")
-sailc(37,411,48.6,418,5.2,"canvw"); sailc(37,419.4,48.6,426,4.8,"redc"); b=B(); [b.cyl(.07,.45,1.35,"goldh",cx=x,cy=-y,n=5) for y in (412.6,415,417.4,420,422.6,425) for x in (38,41,44,47.6)]; [tube(b,[(38,-y,1.25),(47.6,-y,1.25)],.05,"rope",4,False) for y in (412.6,415,417.4,420,422.6,425)]
-for x,y in ((66,411),(70,415),(66,419.6),(71,422)): b.cyl(.8,.45,1.35,"plk","plkr",cx=x,cy=-y,n=11); [b.cyl(.28,.45,1.0,"pk1",cx=x+1.25*math.cos(a),cy=-y+1.25*math.sin(a),n=7) for a in (.4,1.97,3.5,5.1)]
-b.done("fortline"); TUBS=[(36,409.6),(50,428.4),(64.6,426.6),(75,409),(12,390),(12,408),(12,424),(49.4,404.4)]; b=B(); [b.cyl(1.0,.45,1.5,"plk","soil2",cx=x,cy=-y,n=12) for x,y in TUBS]; b.done("tubs")
+# the waiting area: rows of rope with people in them, half in the shade of old sails
+sailc(34.4,404,46.4,413.6,5.4,"canvw"); sailc(49.4,415.4,61.4,425,5.0,"redc"); b=B(); QY=np.arange(403.6,426.4,2.05)
+for k,y in enumerate(QY):
+    x0,x1=(36.4,61.2) if k%2 else (34.4,59.2); xs=np.linspace(x0,x1,9); [b.cyl(.08,.45,1.4,"goldh",cx=x,cy=-y,n=5) for x in xs]; [tube(b,[(u+(v-u)*t,-y,1.3-.2*4*t*(1-t)) for t in np.linspace(0,1,5)],.055,"rope",4,False) for u,v in zip(xs,xs[1:])]
+b.done("fortline"); b=B()
+for y in QY[:-1]:
+    x=35.6
+    while x<60:
+        x+=PQ.choice((.75,.8,.9,2.6)) if PQ.random()<.93 else 5
+        if PQ.random()<.80: yy=y+1.02+PQ.uniform(-.25,.25); b.cyl(.22,.45,1.55,PQ.choice(("blue","red","white","yellow","green","orange","teal")),cx=x,cy=-yy,n=6); ball(b,x,-yy,1.75,.19,.19,.22,PQ.choice(("peach","woodd","sandy","peach")),6,4)
+b.done("queue"); TUBS=[(33,416),(11.6,392),(11.6,408),(11.6,422),(92.4,418.6),(32.8,402)]; b=B(); [b.cyl(1.0,.45,1.5,"plk","soil2",cx=x,cy=-y,n=12) for x,y in TUBS]; b.done("tubs")
 # the covered bridge: from the halls, over the street, to the house on stilts
-HA,HB_=(70,389.5),(137.5,370.5); hl=math.dist(HA,HB_); hyaw=math.degrees(math.atan2(HB_[0]-HA[0],HB_[1]-HA[1])); mxh,myh=(HA[0]+HB_[0])/2,(HA[1]+HB_[1])/2
+HA,HB_=(83,388.4),(137.5,370.5); hl=math.dist(HA,HB_); hyaw=math.degrees(math.atan2(HB_[0]-HA[0],HB_[1]-HA[1])); mxh,myh=(HA[0]+HB_[0])/2,(HA[1]+HB_[1])/2
 b=B(mxh,myh,hyaw); w,L,z0=6.4,hl,6.2; r_=w/2+.8; b.box(w,L,z0-.35,z0+.2,"plkd","plkr"); ys=-L/2
 while ys<L/2:   # some stretches have a roof, some are open so you see the boats go by
     d_=PQ.uniform(.55,.85); q=(ys+L/2)/L
@@ -105,7 +134,7 @@ while ys<L/2:   # some stretches have a roof, some are open so you see the boats
         for i in range(9): a0,a1=math.pi*i/9,math.pi*(i+1)/9; dz=PQ.uniform(0,.13); p=lambda a,v:(-r_*math.cos(a),v,z0+2.7+dz+2.3*max(0,math.sin(a))**.9); b.face([p(a0,ys),p(a1,ys),p(a1,ys+d_*.94),p(a0,ys+d_*.94)],pkr())
     ys+=d_
 for s in (-1,1): b.box(.3,L,z0+.1,z0+1.1,"log","log",cx=s*w/2); tube(b,[(s*w/2,-L/2,z0+1.9),(s*w/2,L/2,z0+1.9)],.09,"log",5)
-b.box(3.0,L,z0+.2,z0+.34,"lakes","lakes"); b.done("covered"); b=B(); WALKU=prep(U([PST.buffer(4.7),PRM.buffer(.3),FLUME.buffer(3)])); hline=LineString([HA,HB_])
+b.box(3.0,L,z0+.2,z0+.34,"lakes","lakes"); b.done("covered"); b=B(); WALKU=prep(U([PST.buffer(5.5),PRM.buffer(.3),FLUME.buffer(3)])); hline=LineString([HA,HB_])
 for t in np.arange(2,hl-1,3.7):
     p=hline.interpolate(t); nx,ny=(HB_[1]-HA[1])/hl,-(HB_[0]-HA[0])/hl; pts=[(p.x+nx*s*3.0,p.y+ny*s*3.0) for s in (-1,1)]
     if any(WALKU.contains(Point(q)) for q in pts): 
@@ -163,26 +192,86 @@ for _ in range(110):   # coral in every color, sponges and fans
     else: [stick(b,(x,-y,WL),(x+math.cos(q)*1.0*s,-y+math.sin(q)*.5*s,WL+1.7*s),.09*s,c,4) for q in np.arange(0,6.2,.9)]
 for _ in range(46): a=PQ.uniform(0,6.28); boulder(b,RX+24*PQ.uniform(.96,1.14)*math.cos(a),RY+16.6*PQ.uniform(.96,1.14)*math.sin(a),PQ.uniform(.6,1.7),WL-.2,"slat2") if not(abs(RX+24*math.cos(a)-RX-6.4)<5 and math.sin(a)>0) else None
 b.done("coral")
-# ── the village: two rows of leaning houses that touch, looking at each other across the street
-VILG=[(6.6,7,6.4,"plk","pk"),(6.2,7,6.0,"plas","rtil"),(7.2,7.4,7.0,"plk","pk"),(6.0,7,6.2,"plas2","rtil2"),(6.8,7,6.6,"plk","pk"),(6.4,7,5.8,"plas","thc"),(7.0,7.4,7.2,"plas2","rtil"),(6.2,7,6.2,"plk","pk")]; VN={2:"GROG & GOLD",5:"SEA CHESTS",9:"THE RUSTY HOOK",12:"MAPS"}
-PO=[]; pbad=U([pirate.difference(PST.buffer(4.7)),PRM,ent,ell(167,450,20,13),hline.buffer(5.4),FLUME.buffer(4.2),sbox(7,375,79,431),canyon.buffer(1)]); cnt=0
-for sd in (1,-1):
-    t=5.0 if sd>0 else 6.0
-    while t<PST.length-4:
-        w,d_,H,wl,rf=VILG[(cnt*3+(1 if sd<0 else 0))%len(VILG)]; x,y,yw=stand(PST,t+w/2,sd*(4.6+1.1)); fp=aff.rotate(sbox(x-w/2-.1,y-d_,x+w/2+.1,y+.4),-yw,origin=(x,y))
-        if fp.buffer(-.3).intersects(pbad) or any(fp.buffer(-1.3).intersects(q) for q in PO): t+=.8; continue
-        phouse(x,y,yw,w,d_,H+PQ.uniform(-.4,.5),wl,rf,VN.get(cnt),0,1,PQ.choice(("stn","plk","stn")),PQ.uniform(.4,.8),PQ.random()<.35); PO.append(fp); cnt+=1; t+=w+.25
-print("village",cnt)
+# ── the village: thirteen buildings, no two alike, on the street and on Barrel Lane behind it
+def pkroof(b,w,d,cy,H,rh,o=.7,step=.62):   # a gable roof of loose planks
+    n=max(4,int((d+1.2)/step))
+    for s in (-1,1):
+        for k in range(n): y0=cy-(d+1.2)/2+(d+1.2)*k/n; dz=PQ.uniform(0,.14); ex=PQ.uniform(-.2,.35); e=(s*(w/2+o+ex),H-(o+ex)*rh/(w/2)+dz); t=(0,H+rh+dz); f=[(e[0],y0,e[1]),(e[0],y0+(d+1.2)/n*.95,e[1]),(t[0],y0+(d+1.2)/n*.95,t[1]),(t[0],y0,t[1])]; b.face(f if s>0 else f[::-1],pkr())
+    tube(b,[(0,cy-d/2-.7,H+rh+.1),(0,cy+d/2+.7,H+rh+.1)],.16,"logk",6)
+def endw(b,w,H,rh,v,m,front=True): f=[(-w/2,v,H),(w/2,v,H),(0,v,H+rh)]; b.face(f if front else f[::-1],m)
+def tag(name,x,y,yaw,z,h,off,ink="bone"): a=math.radians(yaw); letter(name,x+off*math.sin(a),-y-off*math.cos(a),z,h,a,ink,d=.09,font="rye")
+def door(b,u,v=-.08,m="logk",w=1.4,h=2.5): b.box(w,.18,.1,h,m,m,cx=u,cy=v); b.box(w-.35,.22,.1,h-.2,"woodd","woodd",cx=u,cy=v-.02)
+def fin(b,x,y,yaw,w,d,n): b.names=["logk" if q=="trim" else q for q in b.names]; b.done(n); fp=aff.rotate(sbox(x-w/2-.5,y-d-.5,x+w/2+.5,y+1.4),-yaw,origin=(x,y)); solid.append(fp); return fp
+def back(b,d,W_,frame="logk"):   # windows on the back wall too, since that's the side you see from some streets
+    b.T=move(0,d,0,180); [win(b,u,-.05,z,w_,h_,"winlit" if PQ.random()<.6 else "glassd",frame,0,True,None,True) for u,z,w_,h_ in W_]; b.T=None
+def tables(b,P):
+    for u,v in P: b.cyl(.62,0,1.0,"plk","plkr",cx=u,cy=v,n=10); [b.cyl(.27,0,.6,"pk1",cx=u+1.05*math.cos(a),cy=v+1.05*math.sin(a),n=7) for a in (.4,1.97,3.5,5.1)]
+def v_pine(x,y,yaw):   # The Pineapple Plank: the pineapple is the roof
+    w,d=10.4,8.6; M("pina","#eab02e",.7,.2,1.2,.4); M("pinad","#c98a1e",.7,.2,1.2,.4); b=B(x,y,yaw); b.box(w,d,0,3.9,"pk2","plkr",cy=d/2); b.box(w+.3,d+.3,0,.5,"stn","stn",cy=d/2); b.box(w+1.4,d+1.2,3.9,4.3,"logk","plkr",cy=d/2); [b.cyl(.2,0,3.9,"log",cx=s*(w/2+.4),cy=-.5,n=7) for s in (-1,1)]; b.box(w-1.6,.24,1.15,3.3,"winlit","winlit",cy=-.06); b.box(w-1.0,1.0,.1,1.15,"plk","plkr",cy=-.4); [b.box(.2,.3,1.1,3.4,"logk","logk",cx=u,cy=-.1) for u in np.linspace(-4.2,4.2,5)]; b.awning((-w/2+.2,-.1),(w/2-.2,-.1),3.7,2.0,.7,"fl2","white"); cy=d/2; R_,Z_c=3.7,8.0
+    ball(b,0,cy,Z_c,R_,R_*.96,4.2,"pina",20,13)
+    for j in range(9):
+        z=Z_c-3.2+j*.8; rr=R_*1.02*math.sqrt(max(.02,1-((z-Z_c)/4.26)**2)); [ball(b,rr*math.cos(a),cy+rr*.96*math.sin(a),z,.4,.4,.34,"pinad",5,3) for a in np.arange((j%2)*.24,6.28,.48)]
+    for k in range(26): t=k//9; a=k*.698+t*.35; l_=(3.4,2.5,1.4)[t]; q=(.7,.45,.2)[t]; up=(2.2,4.0,5.2)[t]; f=[(q*math.cos(a-.5),cy+q*math.sin(a-.5),Z_c+3.8),(q*math.cos(a+.5),cy+q*math.sin(a+.5),Z_c+3.8),(l_*.66*math.cos(a),cy+l_*.66*math.sin(a),Z_c+3.8+up)]; b.face(f,"leaf0"); b.face(f[::-1],"leaf2")
+    tables(b,((-3.4,-3.2),(3.4,-3.2))); return fin(b,x,y,yaw,w,d,"pineapple")
+def v_hook(x,y,yaw):   # The Rusty Hook: the tavern, half timbered, with a cross gable and a hook as big as a door
+    w,d=16,9.6; b=B(x,y,yaw); b.box(w,d,0,3.4,"stn","plkr",cy=d/2); b.box(w+1.0,d+1.0,3.4,7.0,"plas","plkr",cy=d/2); [b.box(.24,.16,3.4,7.0,"logk","logk",cx=u,cy=-.58) for u in np.linspace(-w/2-.4,w/2+.4,9)]; [b.box(w+1.1,.18,z,z+.26,"logk","logk",cy=-.6) for z in (3.35,6.85)]; [stick(b,(u,-.62,3.6),(u+1.9,-.62,6.8),.1,"logk",4) for u in (-8.2,-4.2,2.2,6.2)]
+    b.gable(w+1.0,d+1.0,7.0,5.2,"rtil","plas",0,d/2,axis="x",o=.9,th=.28); b.gable(6.4,5.4,7.0,4.6,"rtil","plas",0,1.6,axis="y",o=.7,th=.26); b.box(6.4,1.9,3.4,3.75,"logk","plkr",cy=-1.3); [b.box(.1,.1,3.7,4.8,"log","log",cx=u,cy=-2.15) for u in np.arange(-3.1,3.2,.62)]; b.box(6.4,.14,4.75,4.9,"log","log",cy=-2.15); [b.cyl(.2,0,3.4,"logk",cx=s*3.0,cy=-2.0,n=7) for s in (-1,1)]
+    door(b,0,-.1,w=2.0,h=2.8); [win(b,u,-.02,1.0,1.6,1.7,"winlit","logk",0,True,None,True) for u in (-6,-3.4,3.4,6)]; [win(b,u,-.62,4.4,1.2,1.7,"winlit","logk",0,True,None,True) for u in (-6.7,-3.8,3.8,6.7,-1.4,1.4)]; win(b,0,-1.16,8.0,1.2,1.4,"winlit","logk",0,True,None,True)
+    [(b.box(1.5,1.3,6,z,"stn","blk",cx=u,cy=v)) for u,v,z in ((-6.4,6.2,14.2),(6.9,3.6,12.8))]; [puff(b,-6.4,6.2,14.9,.30)]
+    b.box(9.4,.24,2.62,3.9,"logk","logk",cy=-2.3); hx_=w/2+1.6; stick(b,(w/2-.2,-.9,5.9),(hx_+.7,-.9,5.9),.16,"iron2",6); tube(b,[(hx_,-.9,5.8),(hx_,-.9,4.2)]+[(hx_-1.0+1.0*math.cos(t),-.9,4.1+1.15*math.sin(t)) for t in np.linspace(0,-3.7,12)],[.2]*13+[.05],"coprust" if "coprust" in MATS else "cop",7); tables(b,((-6.2,-3.0),(6.2,-3.0),(-3.4,-4.0),(3.4,-4.0))); fp=fin(b,x,y,yaw,w,d,"hook"); tag("THE RUSTY HOOK",x,y,yaw,2.9,.78,2.48); return fp
+def v_stern(x,y,yaw):   # somebody lives in the back half of a galleon
+    w,d=7.6,12.5; b=B(x,y,yaw)
+    for v0,v1 in ((0,d*.5),(d*.5,d)):
+        q=lambda v:1-.36*max(0,(v/d-.45)/.55)**2; pr=[(.40,0),(.52,1.6),(.55,4.2),(.47,7.6)]
+        for (a0,z0),(a1,z1) in zip(pr,pr[1:]):
+            m="blkh" if z1<=4.2 else "redc"
+            for s in (-1,1): f=[(s*w*a0*q(v0),v0,z0),(s*w*a0*q(v1),v1,z0),(s*w*a1*q(v1),v1,z1),(s*w*a1*q(v0),v0,z1)]; b.face(f if s>0 else f[::-1],m)
+        b.face([(-w*.47*q(v0),v0,7.0),(w*.47*q(v0),v0,7.0),(w*.47*q(v1),v1,7.0),(-w*.47*q(v1),v1,7.0)],"plkr")
+    b.face([(-w*.4,0,0),(w*.4,0,0),(w*.52,0,1.6),(w*.55,0,4.2),(w*.47,0,7.6),(0,0,8.7),(-w*.47,0,7.6),(-w*.55,0,4.2),(-w*.52,0,1.6)],"redc"); b.face([(-w*.47*.64,d,0),(w*.47*.64,d,0),(w*.47*.64,d,7.6),(-w*.47*.64,d,7.6)][::-1],"blkh")
+    for z in (3.0,5.6): b.box(w*1.04,.5,z-.55,z-.3,"goldh","goldh",cy=-.2); [win(b,u,-.1,z,1.0,1.5,"winlit","goldh",2,True,None,True) for u in (-2.6,-1.3,0,1.3,2.6)]
+    door(b,0,-.12,"goldh",1.5,2.3); tube(b,[(-w*.47,-.1,7.6),(-1.8,-.1,8.4),(0,-.1,8.8),(1.8,-.1,8.4),(w*.47,-.1,7.6)],.22,"goldh",6); [ball(b,u,-.4,9.0+(.8 if u==0 else 0),.42,.42,.6,"lamplit",7,5) for u in (-3,0,3)]; [tube(b,[(s*w*.47,0,7.8),(s*w*.44,d*.6,7.8)],.14,"goldh",5) for s in (-1,1)]; stick(b,(0,d*.6,7),(0,d*.6,17),.26,"logk",7); stick(b,(-2.8,d*.6,13),(2.8,d*.6,13),.14,"logk",5); stick(b,(0,d*.6,13.1),(0,d*.6,13.4),.3,"canvw",6); flagp(b,0,d*.6,16.4,2.8,2.2,0); return fin(b,x,y,yaw,w,d,"sternhouse")
+def v_tower(x,y,yaw):   # an old round watchtower. Maps are sold at the bottom
+    b=B(x,y,yaw); cy=3.8; b.cyl(4.0,0,1.0,"stn","stn",cy=cy,n=20); b.cyl(3.7,1.0,9.4,"stn","stn",cy=cy,n=20,r1=3.3); b.cyl(4.4,9.4,9.9,"logk","plkr",cy=cy,n=20); [b.cyl(.1,9.9,11.1,"log",cx=4.2*math.cos(a),cy=cy+4.2*math.sin(a),n=5) for a in np.arange(0,6.2,.45)]; ring(b,0,cy,11.1,4.2,.1,"log",n=24,m=5); b.cyl(2.5,9.9,12.4,"plas2","plk",cy=cy,n=14); b.cyl(3.7,12.2,17.0,"thc","thc",cy=cy,n=18,r1=.12); door(b,0,.0,w=1.5); [win(b,u,.06,z,.95,1.5,"winlit","logk",0,True,None,True) for u,z in ((-1.9,2.0),(1.9,4.0),(0,6.6))]; [b.box(.9,.2,10.4,11.8,"winlit","logk",cx=u,cy=cy-2.45) for u in (0,)]; b.box(2.8,.2,2.9,3.7,"logk","logk",cy=-.12); fp=fin(b,x,y,yaw,8,8,"tower"); tag("MAPS",x,y,yaw,3.02,.6,.26); return fp
+def v_loft(x,y,yaw):   # a tall skinny net loft with nets drying on it
+    w,d=5.6,7.4; b=B(x,y,yaw); b.box(w,d,0,9.6,"wtea","plkd",cy=d/2); pkroof(b,w,d,d/2,9.6,3.0); [endw(b,w,9.6,3.0,v,"wtea",f) for v,f in ((0,True),(d,False))]; door(b,-1.2); [win(b,u,-.05,z,1.0,1.4,"winlit","logk",0,True,None,True) for u,z in ((1.3,1.1),(-1.3,4.4),(1.3,7.0))]; b.box(1.6,.2,6.9,9.0,"logk","woodd",cx=-1.2,cy=-.06); stick(b,(0,.4,11.6),(0,-2.4,11.6),.18,"logk",6); stick(b,(0,-2.2,11.5),(0,-2.2,7.2),.05,"rope",4); b.box(.9,.9,6.3,7.2,"plk","plkd",cy=-2.2)
+    for k in range(9): stick(b,(-2.6+k*.38,-.5,6.4),(-2.6+k*.38-.3*math.sin(k),-.7,2.9),.03,"rope",3); 
+    [stick(b,(-2.6,-.6,z),(.5,-.6,z),.03,"rope",3) for z in np.arange(3.1,6.4,.42)]; [ball(b,-2.5+k*.6,-.75,3.0+.3*(k%3),.24,.24,.28,("redc","white","fl2","orange")[k%4],7,5) for k in range(6)]; [b.box(1.4,.26,k*.42,k*.42+.12,"plk","plk",cx=w/2+.8,cy=.6+k*.42) for k in range(12)]; tube(b,[(w/2+1.5,.4,1.0),(w/2+1.5,5.6,6.0)],.09,"log",5); back(b,d,[(-1.2,1.2,1.0,1.4),(1.3,3.8,1.0,1.4),(-1.2,6.6,1.0,1.4)]); return fin(b,x,y,yaw,w+1.4,d,"loft")
+def v_smith(x,y,yaw):   # the blacksmith: low, stone, wide open and glowing
+    w,d=9.6,7.6; b=B(x,y,yaw); [b.box(1.2,d,0,3.4,"stn","stn",cx=s*(w/2-.6),cy=d/2) for s in (-1,1)]; b.box(w,1.0,0,3.4,"stn","stn",cy=d-.5); b.box(w-2.4,.3,.05,2.9,"glowo","glowo",cy=d-1.3); b.box(w-2.4,.36,.05,2.0,"cavd","cavd",cx=2.6,cy=d-1.4) if False else None; b.box(w,.5,2.9,3.5,"logk","logk",cy=.2); b.gable(w,d,3.4,2.6,"slateb" if "slateb" in MATS else "shkd","stn",0,d/2,axis="x",o=.8,th=.26); b.box(2.2,2.0,0,8.8,"stn","blk",cx=-2.6,cy=d-1.6); puff(b,-2.6,d-1.6,9.5,.36); b.box(.9,.45,.7,1.1,"iron2","iron2",cx=1.2,cy=.6); b.cyl(.36,0,.7,"logk",cx=1.2,cy=.6,n=8); [stick(b,(3.4+.35*k,-.4,0),(3.4+.35*k,.1,2.4),.06,"iron2",4) for k in range(3)]; b.box(6.4,.24,3.3,4.4,"logk","logk",cy=-.75); ring(b,-3.9,-.9,1.0,.7,.14,"iron2",axis="y",n=16,m=5); fp=fin(b,x,y,yaw,w,d,"smith"); tag("IRON & ANCHOR",x,y,yaw,3.52,.6,.92); return fp
+def v_gov(x,y,yaw):   # the governor's house: cream walls, blue shutters, arches and a long balcony
+    w,d=13,8.6; b=B(x,y,yaw); b.box(w,d,0,7.4,"plas","plkr",cy=d/2); b.box(w+.3,.3,7.1,7.5,"bone","bone",cy=-.1); b.hip(w,d,7.4,3.6,"rtil",cy=d/2,o=.9,th=.26); b.box(w,2.4,3.5,3.8,"bone","plkr",cy=-1.2); [b.cyl(.26,0,3.5,"bone",cx=u,cy=-2.1,n=9) for u in np.linspace(-w/2+.4,w/2-.4,6)]; [tube(b,[(u0+1.22-1.22*math.cos(t),-2.1,2.5+1.0*math.sin(t)) for t in np.linspace(0,math.pi,9)],.16,"bone",5,False) for u0 in np.linspace(-w/2+.4,w/2-.4,6)[:-1]]; [b.box(.08,.08,3.8,4.8,"iron2","iron2",cx=u,cy=-2.3) for u in np.arange(-w/2+.1,w/2,.5)]; b.box(w,.12,4.78,4.92,"iron2","iron2",cy=-2.3)
+    [win(b,u,-.02,4.0,1.2,2.4,"winlit" if k%2 else "glassd","bone",2,False,None,True) or [b.box(.5,.16,4.0,6.4,"wblu","wblu",cx=u+s*.95,cy=-.08) for s in (-1,1)] for k,u in enumerate((-4.8,-1.6,1.6,4.8))]; door(b,0,-.1,"bone",1.7,2.8); [win(b,u,-.02,1.0,1.3,1.7,"winlit","bone",0,True,None,True) for u in (-4.4,4.4)]; b.cyl(1.4,10.2,12.0,"plas","bone",cy=d/2,n=8); b.cyl(1.9,12.0,13.4,"rtil","rtil",cy=d/2,n=8,r1=.1); flagp(b,0,d/2,13.2,2.8,2.2,0,"wblu",False); back(b,d,[(u,z,1.2,1.8) for u in (-4.8,-1.6,1.6,4.8) for z in (1.0,4.3)],"bone"); b.box(w+.3,.3,3.45,3.75,"bone","bone",cy=d+.1); return fin(b,x,y,yaw,w,d,"governor")
+def v_hut(x,y,yaw):   # a round thatched rum hut, open all the way around
+    b=B(x,y,yaw); cy=4.2; b.cyl(3.9,0,.3,"plk","plkr",cy=cy,n=20); b.cyl(2.7,.3,1.35,"pk0","plkr",cy=cy,n=16); [b.cyl(.16,0,3.0,"log",cx=3.6*math.cos(a),cy=cy+3.6*math.sin(a),n=6) for a in np.arange(.2,6.3,.7854)]; b.cyl(5.2,2.7,4.7,"thc","thc",cy=cy,n=22,r1=3.0); b.cyl(3.5,4.6,8.2,"thc","thc",cy=cy,n=18,r1=.12); [b.cyl(.26,.3,1.0,"redc",cx=3.35*math.cos(a),cy=cy+3.35*math.sin(a),n=7) for a in np.arange(3.5,6.2,.45)]; [b.cyl(.12,1.35,1.9,("fl2","leaf0","redc","goldh")[k%4],cx=2.3*math.cos(a),cy=cy+2.3*math.sin(a),n=6) for k,a in enumerate(np.arange(3.4,6.2,.3))]; b.box(3.4,.18,2.5,3.35,"logk","logk",cy=cy-5.0); fp=fin(b,x,y,yaw,10,8.6,"hut"); tag("GROG",x,y,yaw,2.64,.6,.98); return fp
+def v_boat(x,y,yaw):   # a shop under an overturned boat
+    w,d=7.0,12.0; b=B(x,y,yaw); b.box(w,d,0,3.3,"wcrm","plkd",cy=d/2); [b.cyl(.2,0,3.4,"logk",cx=s*w/2,cy=v,n=6) for s in (-1,1) for v in np.linspace(.2,d-.2,4)]; b.T=move(0,d/2,7.3,90,0,180); hull(b,7.6,4.1,4.2,(("redc",0,.34),("bone",.34,.42),("wgrn",.42,.9),("logk",.9,1)),"logk",n=20,m=10,sheer=.08,stern=.8); b.T=None; tube(b,[(0,-1.2,7.35),(0,d+.8,7.35)],.2,"logk",6); door(b,-1.5,-.1); win(b,1.4,-.05,1.0,2.0,1.5,"winlit","logk",0,True,None,True); [stick(b,(u,-.9,0),(u*.6,-.4,3.6),.07,"log",4) for u in (3.6,3.9)]; ring(b,2.9,-.3,2.6,.5,.15,"white",axis="y",n=14,m=6); back(b,d,[(-1.6,1.1,1.3,1.4),(1.6,1.1,1.3,1.4)]); return fin(b,x,y,yaw,8,d,"boathouse")
+def v_crook(x,y,yaw):   # three floors, each one put on a little crooked
+    b=B(x,y,yaw); z=0
+    for k,(w,d,h,m,yw) in enumerate(((6.4,6.8,3.1,"wblu",0),(7.4,7.6,2.9,"plas",3.5),(6.2,6.8,2.8,"wred",-4))):
+        b.T=move(0,3.6,0,yw,1.2*(-1)**k); b.box(w,d,z,z+h,m,"plkd"); b.box(w+.3,.2,z+h-.2,z+h+.1,"logk","logk",cy=-d/2-.05); [win(b,u,-d/2-.02,z+.8,1.1,1.5,"winlit","logk",0,True,None,True) for u in ((-1.8,1.8) if k else (1.6,))]; (door(b,-1.4,-d/2-.08) if k==0 else None); z+=h
+        if k==2: pkroof(b,w,d,0,z,4.6); [endw(b,w,z,4.6,v,m,f) for v,f in ((-d/2,True),(d/2,False))]
+    b.box(1.0,1.0,z-1,z+5.4,"stn","blk",cx=2.2,cy=1.4); b.T=None; return fin(b,x,y,yaw,7.6,7.6,"crooked")
+def v_barn(x,y,yaw):   # the sea chest warehouse, with a barn roof and a hoist
+    w,d=9.4,9.0; b=B(x,y,yaw); H=4.6; b.box(w,d,0,H,"redc","plkd",cy=d/2); pr=[(-w/2-.5,H-.1),(-w*.36,H+3.0),(0,H+4.6),(w*.36,H+3.0),(w/2+.5,H-.1)]
+    for (a0,z0),(a1,z1) in zip(pr,pr[1:]): b.face([(a0,-.8,z0),(a0,d+.8,z0),(a1,d+.8,z1),(a1,-.8,z1)][::-1],"shk"); b.face([(a0,-.8,z0-.2),(a0,d+.8,z0-.2),(a1,d+.8,z1-.2),(a1,-.8,z1-.2)],"shkd")
+    [b.face([(-w/2,v,H),(w/2,v,H),(w*.36,v,H+2.9),(0,v,H+4.4),(-w*.36,v,H+2.9)][::(1 if v==0 else -1)],"redc") for v in (0,d)]; [b.box(1.9,.2,.1,3.4,"bone","redc",cx=s*1.0,cy=-.06) for s in (-1,1)]; [stick(b,(s*.15,-.2,.3),(s*1.85,-.2,3.2),.09,"bone",4) for s in (-1,1)]; b.box(1.8,.2,H+.7,H+2.5,"bone","woodd",cy=-.06); stick(b,(0,.2,H+3.7),(0,-2.6,H+3.7),.2,"logk",6); stick(b,(0,-2.4,H+3.6),(0,-2.4,3.6),.05,"rope",4); b.box(1.3,1.0,2.6,3.6,"plk","goldh",cy=-2.4); [win(b,s*3.5,-.02,1.2,1.0,1.4,"winlit","bone",0,True,None,True) for s in (-1,1)]; b.box(6.4,.2,H-.7,H+.35,"logk","logk",cy=-.16); fp=fin(b,x,y,yaw,w,d,"barn"); tag("SEA CHESTS",x,y,yaw,H-.52,.62,.3); return fp
+def v_plain(w,d,H,wl,rf): return lambda x,y,yaw:(phouse(x,y,yaw,w,d,H,wl,rf,None,0,1,"stn",.6,True),aff.rotate(sbox(x-w/2-.6,y-d-.6,x+w/2+.6,y+1.2),-yaw,origin=(x,y)))[1]
+PO=[]; pbad=U([pirate,PRM,ent,hline.buffer(5.2),FLUME.buffer(3.8),DECK,canyon.buffer(1)]); VP={}
+VLIST=[("hook",v_hook,PST,27,-1,16,9.6),("pine",v_pine,PST,43,-1,10.4,8.6),   # the side of the street that faces you
+ ("gov",v_gov,PST,27.5,1,13,8.6),("boat",v_boat,PST,40.5,1,8,12),("loft",v_loft,PST,50.6,1,7,7.4),
+ ("crook",v_crook,LANE,29.0,1,7.6,7.6),("tower",v_tower,LANE,38.0,1,8,8),("smith",v_smith,ENT,113,-1,9.6,7.6),
+ ("barn",v_barn,LANE,16.5,-1,9.4,9),("stern",v_stern,LANE,27.6,-1,7.6,12.5),("hut",v_hut,LANE,39,-1,10,8.6),
+ ("up1",v_plain(6.8,7,6.4,"plas2","rtil2"),ENT,102.5,-1,6.8,7),("up2",v_plain(6.2,7,7.4,"wgrn","shkd"),PST,104.5,1,6.2,7)]
+for nm,fn,l,t,sd,w,d in VLIST:
+    best=None
+    for dt in (0,-1,1,-2,2,-3,3,-4,4,-5,5,-6,6):
+        x,y,yw=stand(l,t+dt,sd*((7.0 if l is PST and t<60 else 5.6 if l is PST else 9.2 if l is ENT else 3.9)+(2.9 if nm=="gov" else .9))); fp=aff.rotate(sbox(x-w/2-.2,y-d,x+w/2+.2,y+.3),-yw,origin=(x,y)); bad=fp.buffer(-.3).intersection(pbad).area+sum(fp.buffer(-.2).intersection(q).area for q in PO)
+        if best is None or bad<best[0]-.01: best=(bad,x,y,yw,fp,dt)
+        if bad<.05: break
+    bad,x,y,yw,fp,dt=best; fn(x,y,yw); PO.append(fp); VP[nm]=(round(x,1),round(y,1),round(yw)); print("  ",nm,VP[nm],"moved",dt,"clash",round(bad,1))
 # Blackwater Outfitters: the shop is the back end of an old ship
 ox,oy,ow,od=OUTF; b=B(ox,oy); b.box(ow,od-4,0,4.4,"plk","plkr",cy=1); b.box(ow+1.2,od-2.6,4.4,8.6,"redc","plkr",cy=.8); [b.box(ow+1.5,.3,z,z+.35,"goldh","goldh",cy=-od/2+1.9) for z in (4.3,8.5)]; b.gable(ow+1.0,od-2.6,8.7,4.4,"rtil2","plk",0,.8,axis="x",o=1.0,th=.3); [win(b,-ow/2+2.4+k*4.2,-od/2+2.05,5.5,2.2,2.2,"winlit","goldh",2,True,None,True) for k in range(7)]
 b.box(ow-1,.3,.5,3.6,"winlit","winlit",cy=-od/2+2.9); [b.box(.3,.5,.2,4.3,"logk","logk",cx=-ow/2+1+k*(ow-2)/8,cy=-od/2+2.7) for k in range(9)]; b.awning((-ow/2+.4,-od/2+2.6),(ow/2-.4,-od/2+2.6),4.1,2.4,.8,"blks","woch"); b.box(13,.4,8.9,10.9,"logk","logk",cy=-od/2+1.2); [ball(b,s*(ow/2+.8),-od/2+2,9.6,.6,.6,.9,"lamplit",8,6) for s in (-1,1)]; [b.cyl(.35,0,10.4,"logk",cx=s*(ow/2+.8),cy=-od/2+2,n=8) for s in (-1,1)]; flagp(b,ow/2-3,0,12.6,5,3.2,0); b.names=["logk" if q=="trim" else q for q in b.names]; b.done("outfitters"); letter("BLACKWATER OUTFITTERS",ox,-oy-od/2+.94,9.35,.92,0,"goldh",d=.12,font="rye"); solid.append(sbox(ox-ow/2-1.4,oy-od/2-1,ox+ow/2+1.4,oy+od/2+1))
-# The Pineapple Plank: a stand shaped like a giant pineapple
-plx,ply=211.5,383.6; b=B(plx,ply); b.box(6.4,4.6,0,1.1,"pk2","plkr"); [b.cyl(.16,1.1,3.2,"log",cx=u,cy=v,n=6) for u in (-2.9,2.9) for v in (-2,2)]; b.box(5.6,3.6,1.1,1.3,"plkr","plkr"); M("pina","#eab02e",.7,.2,1.2,.4); M("pinad","#c98a1e",.7,.2,1.2,.4)
-ball(b,0,0,5.7,2.9,2.7,3.1,"pina",18,12)
-for j in range(7):
-    z=3.5+j*.72; rr=2.95*math.sqrt(max(.02,1-((z-5.7)/3.15)**2)); [ball(b,rr*math.cos(a),rr*.93*math.sin(a),z,.34,.34,.3,"pinad",5,3) for a in np.arange((j%2)*.28,6.28,.56)]
-for k in range(16): a=k*.785+(k//8)*.4; l_=2.6 if k<8 else 1.8; q=.5 if k<8 else .2; f=[(q*math.cos(a-.5),q*math.sin(a-.5),8.4),(q*math.cos(a+.5),q*math.sin(a+.5),8.4),(l_*.62*math.cos(a),l_*.62*math.sin(a),8.4+(1.9 if k<8 else 3.4))]; b.face(f,"leaf0"); b.face(f[::-1],"leaf2")
-b.awning((-3.1,-2.2),(3.1,-2.2),3.3,1.3,.5,"fl2","white"); b.done("pineapple"); solid.append(Point(plx,ply).buffer(4.4))
 # ── the Captain's dock and his ship, a second jetty with rowboats
 def jetty(P_,w=5.0,z=.55,rail=True):
     l=LineString(P_); b=B(); n=int(l.length/.62)
@@ -194,30 +283,30 @@ def jetty(P_,w=5.0,z=.55,rail=True):
 jetty([(224.4,372.4),(223.4,367),(220.6,356),(219.4,349)],6.0); jetty([(208,352.6),(231,346.4)],4.6); pship(237.4,331.6,58,.74,WL+.1,"sailk"); b=B(237.4,331.6,58,WL+3.2); [skull(b,1.1*.74-1.2,0,14.0,2.0,-90+0) for _ in (0,)]; b.done("sailskull")
 b=B(); [lampw(b,x,y,3.4,.55) for x,y in ((226,370),(222.8,361),(210,354),(230,348))]; barrels(b,213,351,4,.55); barrels(b,221.8,365,3,.55); b.cyl(.2,.55,1.55,"blks",cx=218,cy=-357.6,n=7); b.cyl(.44,1.4,2.5,"redc",cx=218,cy=-357.6,n=9,r1=.5); ball(b,218,-357.6,2.8,.27,.27,.32,"peach",8,6); b.cyl(.66,2.98,3.06,"blks",cx=218,cy=-357.6,n=14); b.cyl(.32,3.05,3.36,"blks",cx=218,cy=-357.6,n=8,r1=.24); [b.cyl(.07,.55,1.5,"goldh",cx=x,cy=-y,n=5) for x,y in ((216.4,360),(219.6,359.4),(215.8,363),(219.6,362.4))]; b.done("captaindock")
 def rowb(x,y,yaw,z=WL,c="pk1"): b=B(x,y,yaw,z+.55); hull(b,2.2,.8,.7,(("logk",0,.6),(c,.6,1)),"plkd",n=10,m=5,sheer=.25,stern=.9); [b.box(.3,1.3,.0,.12,"plk","plk",cx=u) for u in (-.8,.4)]; b.done("rowb")
-jetty([(254,366.6),(243,352)],3.4) if False else None; [rowb(*q) for q in ((206,361,30),(214,345.6,-20),(196,366,70,WL,"redc"))]; boat_(168,373,185,WL+.1); boat_(126,391.4,145,WL+1.2) if False else None
+[rowb(*q) for q in ((17,433.4,24,.45,"redc"),(24.6,435.4,-10,.45,"wblu"),(27,429.4,70,.45))]; b=B(); barrels(b,20,428.6,5,.45); barrels(b,31,436.6,5,.45); [stick(b,(10.6+k*.7,-431.4,.6),(10.6+k*.7,-438.6,.6),.24,"log",6) for k in range(5)]; b.done("yard"); [rowb(*q) for q in ((206,361,30),(214,345.6,-20),(196,366,70,WL,"redc"))]; boat_(168,373,185,WL+.1); boat_(126,391.4,145,WL+1.2) if False else None
 # bridges where the street and the promenade cross the boats' channel
 def crossing(l,x,y,w,span=9.4,rise=1.0):
     t=l.project(Point(x,y)); a,c=l.interpolate(t-span/2),l.interpolate(t+span/2); archbridge(a.x,a.y,c.x,c.y,w,rise,.12,.12)
-cr1=FLUME.intersection(PST); crossing(PST,cr1.x,cr1.y,8.6); pmid=LG.buffer(8.8).exterior; cr2=FLUME.intersection(pmid); cr2=cr2 if cr2.geom_type=="Point" else list(cr2.geoms)[0]; pl_=LineString(list(pmid.coords)); crossing(pl_,cr2.x,cr2.y,9.0)
+cr1=FLUME.intersection(PST); crossing(PST,cr1.x,cr1.y,12.6); pmid=LG.buffer(8.8).exterior; cr2=FLUME.intersection(pmid); cr2=cr2 if cr2.geom_type=="Point" else list(cr2.geoms)[0]; pl_=LineString(list(pmid.coords)); crossing(pl_,cr2.x,cr2.y,9.0)
 b=B()
 for s in ("left","right"):
     q=FLUME.parallel_offset(3.1,s); tube(b,[(x,-y,.1) for x,y in q.coords],.34,"log",7); [b.cyl(.2,-.8,.8,"logk",cx=q.interpolate(t).x,cy=-q.interpolate(t).y,n=6) for t in np.arange(1,q.length,3)]
 b.done("flumewall"); boat_(*FLUME.interpolate(.62,normalized=True).coords[0],24,.12) if False else None; solid.append(FLUME.buffer(3.6))
 # lanterns, stalls and barrels along the street, and lookouts that climb the desert cliffs next door
-b=B(); l1,l2=PST.parallel_offset(4.4,"left"),PST.parallel_offset(4.4,"right"); PB=prep(pbad)
+b=B(); l1,l2=PST.parallel_offset(5.4,"left"),PST.parallel_offset(5.4,"right"); PB=prep(pbad)
 for k,t in enumerate(np.arange(4,PST.length,9)):
     for s,l in ((0,l1),(1,l2)): p=l.interpolate(min(l.length,t+s*4.5)); lampw(b,p.x,p.y,3.2); (barrels(b,p.x+1,p.y+.6,3) if (k+s)%3==0 else None)
 b.done("streetbits")
 def stall(x,y,yaw,c1,c2="bone"):
     b=B(x,y,yaw); b.box(3.4,1.6,0,1.0,"plk","plkr"); [b.cyl(.08,1,2.9,"log",cx=u,cy=v,n=5) for u in (-1.6,1.6) for v in (-.7,.7)]; [b.face([(-1.9+k*.633,-1.3,2.5),(-1.9+(k+1)*.633,-1.3,2.5),(-1.9+(k+1)*.633,1.0,3.3),(-1.9+k*.633,1.0,3.3)],c1 if k%2 else c2) for k in range(6)]; [ball(b,-1.2+k*.5,-.3+.3*(k%2),1.15,.2,.2,.2,PQ.choice(("fl2","fl4","fl6","leaf0")),6,4) for k in range(6)]; b.done("stall"); solid.append(Point(x,y).buffer(1.8))
-[stall(*q) for q in ((152,441,10,"redc"),(158.6,461.4,170,"snav"),(178.6,440.6,-8,"woch"),(182,456.8,0,"teal"))]
+[stall(*q) for q in ((146.6,456,60,"redc"),(183.6,441,-30,"woch"),(184.4,459.6,-60,"teal"))]
 for x,y,yw in SHK_:
     z=zrock(x,y)
     if z>2: phouse(x,y,yw,5.0,4.6,5.2,"plk","pk",None,0,1,"plk",.3,z=z-.4); solid.pop()
 
-# a handful of fountains in the middle of the lagoon, nothing like a show pool
+# the night show's fountains, out in the big lagoon
 b=B(); b.fine=True
-for x,y,h in ((262,290,9.5),(255.6,284.6,5.4),(268.8,285.4,5.4),(255,296,5.4),(268,297,5.4)):
-    b.cyl(.34,WL-.3,WL+.25,"iron2",cx=x,cy=-y,n=8); tube(b,[(x,-y,WL),(x,-y,WL+h*.6),(x,-y,WL+h)],[.34,.24,.06],"spw",7); n=9 if h>8 else 7
-    for k in range(n): a=k*6.2832/n; r=h*.24; tube(b,[(x+r*t*math.cos(a),-y+r*t*math.sin(a),WL+h*(.97-.25*t-.72*t**2.4)) for t in np.linspace(0,1,7)],[.07,.13,.15,.15,.13,.1,.05],"spw",5)
+for x,y,h,kd in FNTS:
+    s_=1.35 if kd=="c" else 1.0; b.cyl(.3,WL-.3,WL+.25,"iron2",cx=x,cy=-y,n=7); tube(b,[(x,-y,WL),(x,-y,WL+h*.6),(x,-y,WL+h)],[.32*s_,.22*s_,.06],"spw",6); n=9 if kd=="c" else 7 if kd=="r" else 5
+    for k in range(n): a=k*6.2832/n+x; r=h*(.24 if kd!="r" else .2); tube(b,[(x+r*t*math.cos(a),-y+r*t*math.sin(a),WL+h*(.97-.25*t-.72*t**2.4)) for t in np.linspace(0,1,6)],[.07,.13*s_,.15*s_,.13*s_,.1,.05],"spw",4)
 b.fine=False; b.done("fountains")

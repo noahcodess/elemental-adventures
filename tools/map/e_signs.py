@@ -52,7 +52,7 @@ def northsign(x,y,yaw,span):
     for s in (-1,1): T0=b.T; b.T=T0@move(s*(span/2+.5),-.62,7.5,0,0,90); b.cyl(1.15,-.1,.12,"icew","icew",n=20); P_=[(u*.95,v*.95,.16) for u,v in LEAF]; P_=P_ if PC([p[:2] for p in P_]).exterior.is_ccw else P_[::-1]; b.face(P_,"mred"); b.T=T0
     b.T=None; b.done("leafs")
 NL1,NL2=sc((577,253),(592,254),(612,255)),sc((662,259),(676,270),(681,288),(678,304),(679,314))
-northsign(*beside(NL1,590.6,254,6.4),10.6); northsign(*across(NL2,679.4,298),11.6); northsign(545.4,181.6,0,11.0)
+northsign(*beside(NL1,590.6,254,6.4),10.6); northsign(*across(NL2,679.4,298),11.6); northsign(538.6,181.6,0,11.0)
 # ── Paris: a wrought iron arch with a lit sign, like the old metro
 def parisarch(x,y,yaw,span,h=1.3):
     b=B(x,y); b.T=move(0,0,0,yaw)
@@ -92,4 +92,4 @@ def elemgate(t,x,y,yaw,span,water,h=1.35):
         if water: tube(b,[(s*(span/2+.6*math.sin(q*4)),0,1+q*7) for q in np.linspace(0,1,10)],[.95-.35*q for q in np.linspace(0,1,10)],"wv0",9); tube(b,[(s*(span/2+.6*math.sin(q*4+.5)),-.75,1+q*7) for q in np.linspace(0,1,10)],.22,"wv1",6); ring(b,s*(span/2-.8),0,8.5,1.1,.42,"wv1",axis="y",n=16,m=7)
         else: b.cyl(1.25,1,7.4,"fr0","fr0",cx=s*span/2,n=8,r1=.85); [b.box(.16,.1,1.6+k*1.3,2.5+k*1.3,"fr1","fr1",cx=s*span/2+(k%2-.5)*.6,cy=-1.12+k*.05) for k in range(4)]; b.cyl(1.4,7.4,7.9,"fr0","fr0",cx=s*span/2,n=8); [ball(b,s*span/2+o,0,8.5+q,.55-.12*q,.5-.1*q,.9,("fr1","fr2","fr1")[int(q)%3],7,5) for o,q in ((0,0),(-.4,.2),(.4,.3),(0,1.1))]
     b.box(max(w,span-1),.9,5.0,5.0+h+1.1,m0,m0); b.box(max(w,span-1)+.4,.6,4.8,5.0,m1,m1); b.box(max(w,span-1)+.4,.6,5.0+h+1.1,5.3+h+1.1,m1,m1); b.T=None; b.done("egate"); sletter(t,x,y,5.55,h,yaw,"icew" if water else "fr2",.12,.5); clear_(x,y,yaw,span,2.2)
-elemgate("ELEMENT WATER",*across(WGL,543.8,112),14.6,True,1.45); elemgate("ELEMENT FIRE",*across(FGL,926.2,112),14.6,False,1.45)
+elemgate("ELEMENT WATER",*across(WGL,543.8,112),21.6,True,1.7); elemgate("ELEMENT FIRE",*across(FGL,926.2,112),14.6,False,1.45)

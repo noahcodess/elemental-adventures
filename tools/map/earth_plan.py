@@ -14,7 +14,7 @@ def off(l,d):   # the line moved d meters to its right (screen right when walkin
 RI,RO=66,79; RINGP=Point(FX,FY).buffer(RO,64).difference(Point(FX,FY).buffer(RI,64)); SY=211
 WW=sc((664,474),(659,440),(656,405),(655,362),(653,334),(641,308),(616,289),(590,274),(574,252),(573,229),(583,215),(600,SY),(618,SY)); EW=sc((806,474),(812,440),(814,400),(815,362),(817,334),(829,308),(854,289),(880,274),(896,252),(897,229),(887,215),(870,SY),(852,SY))
 west,east=WW.buffer(6.2),EW.buffer(6.2)
-street=sbox(612,205,858,222.4); ave=sbox(724.5,215,745.5,306); capw=sbox(730.4,198,739.6,206); WGL=sc((573,227),(568.5,216),(564.5,204),(562,190),(556,170),(549,146),(544,112),(543,90)); FGL=sc((897,227),(901.5,216),(905.5,204),(908,190),(914,170),(921,146),(926,112),(927,90)); wgate,fgate=WGL.buffer(5.6),FGL.buffer(5.6)   # straight on from the tram crossing, so the walkway into Liberty Square is its own turn
+street=sbox(612,205,858,222.4); ave=sbox(724.5,215,745.5,306); capw=sbox(730.4,198,739.6,206); WGL=sc((573,227),(568.5,216),(564.5,204),(562,190),(556,170),(549,146),(544,112),(543,90)); FGL=sc((897,227),(901.5,216),(905.5,204),(908,190),(914,170),(921,146),(926,112),(927,90)); wgate,fgate=U([WGL.buffer(5.6),sc((563.6,199),(562,190),(556,170),(549.6,146),(545.6,112),(543,90),(541,70)).buffer(9.2),sc((576,268),(574,252),(572.6,238),(570.6,222),(565,204),(562.4,192)).buffer(8.6)]).buffer(6).buffer(-6),FGL.buffer(5.6)   # straight on from the tram crossing, so the walkway into Liberty Square is its own turn
 LK1,LK2=sc((655,352),(661.5,341),(669,328.5),(678,317),(690,311)),sc((815,352),(808.5,341),(801,328.5),(792,317),(780,311)); npl=sbox(684,302,786,319).buffer(-4).buffer(4); links=U([LK1.buffer(5.2),LK2.buffer(5.2)])   # they leave the big walkways at an angle, so you walk straight through the arches
 # ── the park tram: one track on the ground that circles the park, beside the walkways and behind the lands
 TR0=sc((420,223),(450,220),(500,219.4),(540,224),(574,229),(598,226),(616,219.5),(634,217.7),(660,217.7)); TR1=LineString([(660,217.7),(810,217.7)])
@@ -22,7 +22,7 @@ TR2=sc((810,217.7),(836,217.7),(854,219.5),(872,226),(896,229),(920,227.4),(960,
 TR3=LineString([(800,597.4),(622,597.4)]); TR4=sc((622,597.4),(604,598.6),(584,607),(566,624),(546,637),(526,640),(516,640)); TR5=LineString([(516,640),(474,640)]); TR6=sc((474,640),(440,644),(412,636),(400,612),(398,585),(397,520),(396,462),(389,430),(383,392),(381,330),(384,272),(396,238),(420,223))
 TRL=LineString(sum([list(q.coords)[(1 if k else 0):] for k,q in enumerate((TR0,TR1,TR2,TR2b,TR2c,TR3,TR4,TR5,TR6))],[])); TRW=2.5; tramw=TRL.buffer(TRW)
 STA={"main":(641,602.6,32,0),"liberty":(664,223.4,36,0),"tundra":(495,645.2,34,0),"wonder":(1075.6,378,30,90)}   # x, y of the platform, length, turn
-XING=[(735,597.4,30,0),(735,217.7,21,0),(573.4,229,12.4,-1),(896.6,229,12.4,1)]   # where the track crosses a walkway: x, y, how wide the walkway is, turn
+XING=[(735,597.4,30,0),(735,217.7,21,0),(572.2,229,17.4,-1),(896.6,229,12.4,1)]   # where the track crosses a walkway: x, y, how wide the walkway is, turn
 plat=U([sbox(623,599.9,720,605.2),sbox(643,220.2,686,226.4),sbox(476,642.5,514,648.6),sbox(1070.6,360,1078.5,396)])
 # ── the front: a long gate hall, and a plaza held by one smooth, curved ring of buildings
 HALL=sbox(674,686,796,713); GLOBE=(735,654,6.2); globew=Point(GLOBE[:2]).buffer(19,40)

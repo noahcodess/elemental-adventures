@@ -52,9 +52,9 @@ def mesas(reg,n,lo,hi,seed,size,far):
     return [z for z in o if not z[0].is_empty]
 GAPB=sbox(162.4,222,169.6,252)   # where the bridge to the loading island goes through the rim
 RAFTOPEN=[]; WST_=[]   # filled in by the desert file's plan
-DBLD=U([sbox(MINE[0]-20,MINE[1]-10,MINE[0]+20,MINE[1]+10),DST.buffer(5.2+12.4).intersection(sbox(96,196,250,262)),DST.buffer(8.6),desert.buffer(2.6),ell(120,272,12,20)])
-SPIRES=[(blob(x,y,r,r*.8,i+50,.2),h) for i,(x,y,r,h) in enumerate(((58,60,9,44),(86,40,7,41),(28,96,8,40),(118,42,6,38),(196,40,8,31),(222,110,8,24),(210,24,7,28),(46,214,7,40),(24,270,6,37)))]
-x0_,y0_,q_,Z_=heights(CANYON+mesas(canyon,30,10,30,7,(16,32),(40,40))+mesas(canyon,34,16,40,21,(6,14),(50,60))+SPIRES,[DBLD,PRM.buffer(3),POOL.buffer(2.4),RAPIDS.buffer(6.4),GAPB,pirate.buffer(4),abyss.buffer(3),LG.buffer(9)]); rockmesh(x0_,y0_,q_,Z_,"cany","canyon"); ZC=(x0_,y0_,q_,Z_)
+DBLD=U([sbox(MINE[0]-20,MINE[1]-10,MINE[0]+20,MINE[1]+10),DST.buffer(DSW+12.6).intersection(sbox(96,190,212,262)),DST.buffer(DSW+3.4),desert.buffer(2.6)])
+SPIRES=[(blob(x,y,r,r*.8,i+50,.2),h) for i,(x,y,r,h) in enumerate(((58,142,5.4,31),(96,121,4.6,27),(46,158,4.4,28),(172,136,5.4,28),(192,146,4.4,24),(46,232,4.6,27),(44,284,4.2,23),(124,124,4.2,24),(84,308,3.8,20)))]
+x0_,y0_,q_,Z_=heights(CANYON+mesas(canyon,13,9,20,7,(9,19),(70,130))+mesas(canyon,17,13,27,21,(4.5,9),(70,130))+SPIRES,[DBLD,PRM.buffer(3),POOL.buffer(2.4),RAPIDS.buffer(6.4),GAPB,pirate.buffer(4),abyss.buffer(3),LG.buffer(9)]); rockmesh(x0_,y0_,q_,Z_,"cany","canyon"); ZC=(x0_,y0_,q_,Z_)
 lo_=(Z_>1.2).astype(np.uint8); cs_,_=cv2.findContours(lo_,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE); ROCKF=U([PC([(x0_+p[0][0]/q_,y0_+p[0][1]/q_) for p in c]).buffer(.5) for c in cs_ if len(c)>4]); solid.append(ROCKF)
 # the dark rock: steep and jagged, taller at the back, with a cave high up where the boats come out
 RX,RY=ROCK; rp_=[(blob(RX,RY,22,15,3,.16),7),(blob(RX-1,RY-3,18,11.5,5,.16),14),(blob(RX-3,RY-5,13.4,8.4,8,.16),21),(blob(RX-4,RY-7,9.4,6,11,.2),28),(blob(RX-6,RY-8.6,4.6,3.4,2,.2),35),(blob(RX-12,RY-6,3.2,2.6,4,.2),27),(blob(RX+5.4,RY-8,2.6,2.2,4,.2),26)]
