@@ -1,4 +1,4 @@
-# ═════════ Abyssal Point: a research station that runs on water. Pressure Point plays in the round theater in the lagoon, under a roof of stars. Hydro Protocol has its own big building on the edge of the park
+# ═════════ Abyssal Point: a research station that runs on water. Pressure Point plays in the round theater in the lagoon, under a roof of stars, and a glass-roofed shopping center curves around it. Hydro Protocol has its own big building on the edge of the park
 AQ=random.Random(41)
 M("aw","#f3f6f8",.3,.04,.4,.08,spec=.7); M("awd","#cfd8df",.4,.06,.4,.12,spec=.6); M("agr","#8c9aa6",.45,.1,.5,.2,spec=.6,metal=.2); M("agd","#3b4a58",.5,.12,.5,.25,spec=.6); M("aglass","#1d5f86",.06,.2,.3,0,spec=1); M("aglow","#4fe0ff",.4,0,1,0,emit=1.5); M("aglow2","#1fa8e8",.4,0,1,0,emit=1.0); M("tankw","#3fc6ea",.08,.16,.45,.05,spec=1,emit=.32); M("tankl","#b9f3ff",.1,.05,1,0,emit=.8); M("hullm","#9aa8b2",.35,.1,.5,.2,"seam",.35,spec=.7,metal=.3); M("hulld","#5f707e",.4,.12,.5,.25,"seam",.5,spec=.6,metal=.3); M("wfall","#d8f6ff",.2,.06,.8,.1,emit=.35); M("orn","#ff9a3c",.4,.05,1,0,emit=.9)
 # the roof of stars, painted once: blue and violet clouds, a red glow, thousands of stars
@@ -40,7 +40,7 @@ for ell_,w_ in ((ell(*HYD,58.4,46.4),0),(ell(*HYD,50.6,40.6),1)):
 b=B(); [(b.cyl(.7,-2.4,.0,"awd","aw",cx=hx+r_*math.cos(a),cy=-(hy+r_*.8*math.sin(a)),n=10)) for r_ in (57,) for a in np.arange(0,6.28,.2)]; block(b,hring.difference(hring.buffer(-.7)),-.5,.12,"aw","aw"); [block(b,q.difference(q.buffer(-.5)).intersection(LG.buffer(4)),-.5,.12,"aw","aw") for q in BRG]; b.done("deckedge")
 for x0,y0,x1,y1 in [q.bounds for q in BRG]: [railg(p) for p in ((((x0,y0+.4),(x1,y0+.4)),((x0,y1-.4),(x1,y1-.4))) if x1-x0>y1-y0 else (((x0+.4,y0),(x0+.4,y1)),((x1-.4,y0),(x1-.4,y1))))]
 # ── Hydro Protocol: Mission Recovery. A full size show building on the edge of the park. Water runs down the middle of its roof and falls over the front door
-hx1,hy1,hw,hd=HYDRO; b=B(hx1,hy1); sq=lambda a_,c_,m_=72,e_=.42:[(a_*math.copysign(abs(math.cos(t_))**e_,math.cos(t_)),c_*math.copysign(abs(math.sin(t_))**e_,math.sin(t_))) for t_ in np.linspace(0,6.28319,m_+1)[:-1]]
+hx1,hy1,hd,hw=HYDRO; b=B(hx1,hy1,90); sq=lambda a_,c_,m_=72,e_=.42:[(a_*math.copysign(abs(math.cos(t_))**e_,math.cos(t_)),c_*math.copysign(abs(math.sin(t_))**e_,math.sin(t_))) for t_ in np.linspace(0,6.28319,m_+1)[:-1]]
 b.prism(sq(hw/2,hd/2),0,1.4,"agd","agd"); b.prism(sq(hw/2-.8,hd/2-.8),1.4,10.6,"awd","agr"); b.prism(sq(hw/2+.2,hd/2+.2),9.6,10.9,"aw","aw"); b.prism(sq(hw/2-.5,hd/2-.5),10.9,11.15,"aglow","agr"); b.prism(sq(hw/2-11,hd/2-10),11,15.2,"aw","awd"); b.prism(sq(hw/2-10.6,hd/2-9.6),14.4,15.5,"aw","aw"); b.prism(sq(hw/2-11.6,hd/2-10.6),15.5,15.7,"aglow","awd")
 for k in range(72):   # tall fins all along the wall
     p=sq(hw/2-.5,hd/2-.5)[k]; b.box(.7,.7,1.2,9.8,"aw","aw",cx=p[0],cy=p[1]) if k%2==0 else None
@@ -51,9 +51,21 @@ for s in (-1,1):
     for v in np.linspace(-26,26,6): b.box(3.6,4.4,11.15,12.8,"agr","agd",cx=s*(hw/2-5.4),cy=v); b.cyl(1.2,12.8,13.0,"agd","blk",cx=s*(hw/2-5.4),cy=v,n=14)
 b.box(11.4,hd-16,15.6,17.0,"aw","aw",cy=-4); b.box(9.6,hd-15,16.2,17.06,"tankw","tankw",cy=-4.6)   # the river down the roof
 for k in range(34): u=AQ.uniform(-4.2,4.2); v=AQ.uniform(-36,28); b.box(.18,AQ.uniform(1.2,3.6),17.06,17.12,"tankl","tankl",cx=u,cy=v)
-[tube(b,[(-6.6*math.cos(t),v,16.4+3.6*math.sin(t)) for t in np.linspace(0,math.pi,13)],.34,"aw",7,False) for v in np.linspace(-30,26,8)]; b.names=["aw" if q=="trim" else q for q in b.names]; b.done("hydrobldg"); solid.append(sbox(hx1-hw/2-1,hy1-hd/2-1,hx1+hw/2+1,hy1+hd/2+1))
-# the front: a curved glass hall, a white wing that sweeps out over the plaza, and the waterfall over the doors
-gx1,gy1=LOBBY; b=B(gx1,gy1); LW=64; dep=lambda u:15.5-9.0*(abs(u)/(LW/2))**2.2   # how far the hall comes forward
+[tube(b,[(-6.6*math.cos(t),v,16.4+3.6*math.sin(t)) for t in np.linspace(0,math.pi,13)],.34,"aw",7,False) for v in np.linspace(-30,26,8)]; b.names=["aw" if q=="trim" else q for q in b.names]; b.done("hydrobldg"); solid.append(sbox(hx1-hd/2-1,hy1-hw/2-1,hx1+hd/2+1,hy1+hw/2+1))
+# the odd-shaped part in between: the roof river runs across it and bends toward the front doors
+b=B(); block(b,QHALL,0,1.2,"agd","agd"); block(b,QHALL.buffer(-.5),1.2,10.2,"awd","agr"); block(b,QHALL.buffer(.35),9.3,10.7,"aw","aw"); block(b,QHALL.buffer(-.2),10.7,10.95,"aglow","agr"); q5=QHALL.buffer(-6.5,join_style=2); block(b,q5,10.9,13.4,"aw","awd"); block(b,q5.buffer(.3,join_style=2),12.7,13.7,"aw","aw"); block(b,q5.buffer(-.7,join_style=2),13.7,13.85,"aglow","awd"); q6=QHALL.exterior
+for t in np.arange(1.2,q6.length,2.6): p=q6.interpolate(t); b.box(.6,.6,1.0,9.6,"aw","aw",cx=p.x,cy=-p.y)
+for t in np.arange(6,q6.length,9.5):   # seams in the roof, running in from every edge
+    p=q6.interpolate(t); n_=nearest_points(q5.exterior,p)[0]; stick(b,(p.x,-p.y,11.0),(n_.x,-n_.y,11.0),.16,"aw",4)
+for x_,y_ in ((180,26),(188,75),(202,79),(219,48),(177,64),(192,63.5)):
+    if q5.buffer(-3.2).contains(Point(x_,y_)) and QRIV.distance(Point(x_,y_))>7.6: b.box(6,4.4,13.8,14.7,"aw","aw",cx=x_,cy=-y_); b.box(5.2,3.6,14.7,14.85,"aglass","aglass",cx=x_,cy=-y_); [b.box(.18,3.6,14.8,14.95,"aw","aw",cx=x_+q,cy=-y_) for q in (-1.3,0,1.3)]
+    elif QHALL.buffer(-2.6).contains(Point(x_,y_)) and QRIV.distance(Point(x_,y_))>7.6: b.box(3.4,3.0,10.9,12.4,"agr","agd",cx=x_,cy=-y_); b.cyl(1.0,12.4,12.6,"agd","blk",cx=x_,cy=-y_,n=12)
+block(b,QRIV.buffer(5.7,cap_style=2),12.6,17.0,"aw","aw"); block(b,QRIV.buffer(4.8,cap_style=2),16.2,17.06,"tankw","tankw")
+for k in range(46): t=AQ.uniform(1,QRIV.length-2); o=AQ.uniform(-4.2,4.2); a_,c_=QRIV.interpolate(t),QRIV.interpolate(t+AQ.uniform(1.0,2.6)); d_=math.hypot(c_.x-a_.x,c_.y-a_.y) or 1; nx,ny=-(c_.y-a_.y)/d_*o,(c_.x-a_.x)/d_*o; stick(b,(a_.x+nx,-(a_.y+ny),17.1),(c_.x+nx,-(c_.y+ny),17.1),.08,"tankl",4)
+for t in np.arange(24,QRIV.length-3,8.6): a_,c_=QRIV.interpolate(t),QRIV.interpolate(t+.5); d_=math.hypot(c_.x-a_.x,c_.y-a_.y); nx,ny=-(c_.y-a_.y)/d_,(c_.x-a_.x)/d_; tube(b,[(a_.x-nx*6.6*math.cos(q),-(a_.y-ny*6.6*math.cos(q)),16.4+3.6*math.sin(q)) for q in np.linspace(0,math.pi,13)],.34,"aw",7,False)
+b.names=["aw" if q=="trim" else q for q in b.names]; b.done("hydroline"); solid.append(QHALL.buffer(1))
+# the front: a curved glass hall turned toward the plaza, a white wing that sweeps out over it, and the waterfall over the doors
+gx1,gy1,gyw=LOBBY; ga=math.radians(gyw); GL=lambda u,v:(gx1+u*math.cos(ga)-v*math.sin(ga),gy1-u*math.sin(ga)-v*math.cos(ga)); b=B(gx1,gy1,gyw); LW=60; dep=lambda u:15.5-9.0*(abs(u)/(LW/2))**2.2   # how far the hall comes forward
 us=np.linspace(-LW/2,LW/2,33); fr=[(u,-(dep(u)-11)) for u in us]
 b.prism([(u,v) for u,v in fr]+[(LW/2,12),(-LW/2,12)],0,1.0,"agd","agd"); b.prism([(u*.985,v+.3) for u,v in fr]+[(LW/2-.5,12),(-LW/2+.5,12)],1.0,11.6,"aglass","awd")
 for (u0,v0),(u1,v1) in zip(fr,fr[1:]): b.face([(u0,v0+.22,1.2),(u1,v1+.22,1.2),(u1,v1+.22,6.0),(u0,v0+.22,6.0)],"tankl") if abs(u0+u1)/2<22 and int((u0+LW)/2)%3 else None
@@ -65,9 +77,9 @@ b.box(12.4,10,12.6,16.6,"aw","aw",cy=5); b.box(9.6,24,16.0,17.06,"tankw","tankw"
 for i in range(12): a0,a1=i/12,(i+1)/12; P=lambda q:(-4.8*q-1.2*q,17.06-16.4*q**1.9) if False else (vt+.4-1.4*math.sin(q*1.57),17.0-16.3*q**1.7); y0,z0=P(a0); y1,z1=P(a1); [b.face([(u0,y1,z1),(u1,y1,z1),(u1,y0,z0),(u0,y0,z0)],("wfall","tankl","tankw","wfall","tankl")[(k*3+(i//4 if k%4==1 else 0))%5]) for k,(u0,u1) in enumerate(zip(np.linspace(-4.8,4.8,10),np.linspace(-4.8,4.8,10)[1:]))]
 b.box(9.6,8,16.6,17.04,"tankw","tankw",cy=vt+4.2); [b.box(.8,8.6,16.0,17.6,"aw","aw",cx=s*5.2,cy=vt+4.0) for s in (-1,1)]
 for s in (-1,1): b.box(8.4,.34,.2,5.6,"cavd","cavd",cx=s*11.4,cy=vt+5.9); b.box(7.6,.4,.3,5.2,"aglow2","aglow2",cx=s*11.4,cy=vt+5.8); b.box(9.4,.8,5.4,6.2,"aw","aw",cx=s*11.4,cy=vt+5.6)
-b.names=["aw" if q=="trim" else q for q in b.names]; b.done("hydrofront"); yv=-gy1+vt; b=B(gx1,gy1); [b.box(24.6,.5,13.3,16.9,"agd","agd",cx=s*18.6,cy=vt+3.0) or b.box(24.9,.4,13.1,13.35,"aglow","aglow",cx=s*18.6,cy=vt+2.95) for s in (-1,1)]; b.done("hsign")
-letter("HYDRO PROTOCOL",gx1-18.6,yv+2.7,14.0,2.1,0,"tankl",d=.2); letter("MISSION RECOVERY",gx1+18.6,yv+2.7,14.15,1.75,0,"orn",d=.2); solid.append(U([sbox(gx1-LW/2-3,gy1-14,gx1+LW/2+3,gy1-1),ell(gx1,gy1-1,30,9)]))
-b=B(gx1,gy1); b.cyl(1,0,.01,"aw"); b.done("n_"); fallp=ell(gx1,gy1+10.6,9.5,3.4)
+b.names=["aw" if q=="trim" else q for q in b.names]; b.done("hydrofront"); b=B(gx1,gy1,gyw); [b.box(24.6,.5,13.3,16.9,"agd","agd",cx=s*18.6,cy=vt+3.0) or b.box(24.9,.4,13.1,13.35,"aglow","aglow",cx=s*18.6,cy=vt+2.95) for s in (-1,1)]; b.done("hsign")
+for t_,s_,h_,z_,m_ in (("HYDRO PROTOCOL",-1,2.1,14.0,"tankl"),("MISSION RECOVERY",1,1.75,14.15,"orn")): p_=GL(s_*18.6,vt+2.7); letter(t_,p_[0],-p_[1],z_,h_,ga,m_,d=.2)
+HFR=PC([GL(u,v) for u,v in ((-LW/2-3,2),(-16,-12),(16,-12),(LW/2+3,2),(LW/2+3,13),(-LW/2-3,13))]); solid.append(HFR); print("hydro front",[round(v,1) for v in GL(0,vt)])
 # ── Pressure Point's floating ball of water, in the middle of the plaza
 b=B(254,97); b.cyl(4.2,-.2,.7,"aw","agd",n=30); ring(b,0,0,.75,3.9,.16,"aglow",n=30,m=5); ball(b,0,0,4.4,2.5,2.5,2.4,"tankw",26,16); [ball(b,1.9*math.cos(a)*q,1.9*math.sin(a)*q-1.4,4.4+z,.22,.22,.22,"tankl",6,4) for a,q,z in ((.3,.5,1.2),(1.4,.8,.2),(2.9,.6,-.8),(4,.7,.8),(5.2,.8,-.4))]; [tube(b,[(3.6*math.cos(a),3.6*math.sin(a),.6),(3.9*math.cos(a+.5),3.9*math.sin(a+.5),4.2),(2.4*math.cos(a+1.1),2.4*math.sin(a+1.1),7.4)],[.42,.3,.12],"aw",7) for a in np.arange(0,6.2,2.0944)]; b.done("waterball"); solid.append(Point(254,97).buffer(4.6))
 # ── the walkways of light: white ribs, a glass roof, and a line of light that runs the whole way
@@ -83,28 +95,64 @@ def lightwalk(L_,w=8.8,h=5.0,step=3.6,side=0):
     for t in (math.pi*.5,): tube(b,[pt(k,t,.1,.22) for k in range(n+1)],.24,"aglow",5)
     for t in (math.pi*2/m,math.pi*(m-2)/m): tube(b,[pt(k,t,.1) for k in range(n+1)],.2,"aw",6); tube(b,[pt(k,t,.32,-.1) for k in range(n+1)],.1,"aglow",4)
     b.done("lightwalk")
-for L_ in WALKS: lightwalk(L_)
-MW=LineString([MEET.interpolate(t) for t in np.linspace(9,MEET.length-17,40)]); lightwalk(MW,11.0,5.6); WCOV=U([L_.buffer(5.4) for L_ in WALKS]+[MW.buffer(6.8)])
-# the meet and greet rooms: three low round rooms that open onto the walkway
-for k,(x,y,r_) in enumerate(PODS):
-    p=MW.interpolate(MW.project(Point(x,y))); yw=yaw_to(x,y,p.x,p.y); b=B(x,y); b.cyl(r_+.5,0,.6,"agd","aw",n=40); b.cyl(r_,.6,4.6,"aw","awd",n=44); b.cyl(r_+.06,1.7,3.6,"aglass","aglass",n=44); [b.box(.3,.3,.6,4.6,"aw","aw",cx=(r_+.05)*math.cos(a),cy=(r_+.05)*math.sin(a)) for a in np.arange(0,6.28,.3491)]; b.cyl(r_+.7,4.6,5.3,"aw","awd",n=44); ring(b,0,0,4.95,r_+.72,.14,"aglow",n=48,m=5); b.dome(r_-.6,5.3,1.9,"awd",n=40,k=5); b.cyl(r_*.42,6.7,7.4,"aw","aglass",n=28); ring(b,0,0,7.4,r_*.42,.12,"aglow",n=28,m=5)
-    T0=move(0,0,0,yw); b.T=T0; b.box(5.0,5.4,0,4.4,"aw","aw",cy=-r_-1.0); b.box(3.6,.3,.2,3.4,"tankl","tankl",cy=-r_-3.7); b.T=None
-    if k==0: b.box(11.6,.4,3.7,5.6,"agd","agd",cy=-r_-.5); b.box(11.8,.34,3.55,3.72,"aglow","aglow",cy=-r_-.5)
-    b.done("meetpod"); solid.append(Point(x,y).buffer(r_+.9)); (letter("MEET FATHOM",x,-y-r_-.76,4.15,1.02,0,"tankl",d=.12) if k==0 else None)
-# ── Station Nine Galley: a glass dome with a white shell folded over it, tables outside. Nebula Floats: a little saucer with a swirl on top
-gx_,gy_=GAL; b=B(gx_,gy_); b.cyl(13.4,0,1.0,"agr","awd",n=40); b.cyl(12.4,1.0,4.4,"aglass","aw",n=40); [b.box(.24,.24,1,4.4,"aw","aw",cx=12.5*math.cos(a),cy=12.5*math.sin(a)) for a in np.arange(0,6.28,.262)]; b.cyl(13.0,4.4,5.1,"aw","aw",n=40); ring(b,0,0,5.0,13.0,.16,"aglow",n=48,m=5); b.dome(12.2,5.1,7.6,"aglass",n=40,k=9)
-for k in range(10): a=k*.62832; tube(b,[(12.4*math.cos(t)*math.cos(a),12.4*math.cos(t)*math.sin(a),5.1+7.8*math.sin(t)) for t in np.linspace(0,1.5,11)],.17,"aw",5,False)
-for j in range(8):   # the shell on the far side
-    for i in range(16): a0,a1=.25+i*2.64/16,.25+(i+1)*2.64/16; t0,t1=j/8*1.35,(j+1)/8*1.35; f=lambda a,t:(13.2*math.cos(t)*math.cos(a),13.2*math.cos(t)*math.sin(a),5.2+8.6*math.sin(t)); b.face([f(a0,t0),f(a1,t0),f(a1,t1),f(a0,t1)],"aw" if (i//2)%2 else "awd",True)
-b.box(6,2.4,0,4.2,"aw","aw",cy=-12.4); b.box(4.6,.3,.2,3.5,"tankl","tankl",cy=-13.7); b.box(17,.4,4.3,6.1,"agd","agd",cy=-13.2); b.done("galley"); letter("STATION NINE GALLEY",gx_,-gy_-13.5,4.72,.92,0,"tankl",d=.12); solid.append(Point(gx_,gy_).buffer(14))
-b=B(*NEB); b.cyl(3.4,0,1.1,"aw","awd",n=24); b.cyl(2.6,1.1,3.2,"aglass","aw",n=20); b.cyl(5.2,3.2,3.9,"aw","aw",n=30,r1=4.4); ring(b,0,0,3.3,5.1,.15,"aglow",n=30,m=5); b.dome(4.3,3.9,1.0,"awd",n=28,k=3)
-for j in range(9): t=j/8; ring(b,0,0,5.0+j*.52,1.55*(1-t)+.12,.44*(1-t*.6),("chb1","fl5","chb3")[j%3] if "chb1" in MATS else "pinkl",n=18,m=7)
-b.done("nebula"); solid.append(Point(*NEB).buffer(4.6)); letter("NEBULA FLOATS",NEB[0],-NEB[1]-5.0,3.32,.46,0,"aglow2",d=.08) if False else None
-# Abyssal Station Supply: a long pod next to the ride, where the exit lets you out
+# ── the shopping center. The shops stand on the outside of the curve; the glass starts at the ground by the water, climbs over the walkway and ends on top of the shops
+M("gclr","#a6e3f5",.35,0,.5,0,spec=.35); 
+def clear_(m,tint,glow,k):   # clean see-through glass: a tint and a little glow, with no grain
+    t=MATS[m].node_tree; t.nodes.clear(); o=t.nodes.new("ShaderNodeOutputMaterial"); a=t.nodes.new("ShaderNodeAddShader"); q=t.nodes.new("ShaderNodeBsdfTransparent"); q.inputs[0].default_value=(*tint,1); g=t.nodes.new("ShaderNodeEmission"); g.inputs[0].default_value=(*glow,1); g.inputs[1].default_value=k; t.links.new(q.outputs[0],a.inputs[0]); t.links.new(g.outputs[0],a.inputs[1]); t.links.new(a.outputs[0],o.inputs[0])
+clear_("gclr",(.50,.80,.90),(.20,.62,.85),.16)
+for n_,c_ in dict(neb1="#6d28d9",neb2="#8b45e8",neb3="#b48cff",nebp="#e85fc4",nebb="#4c6fff",nebd="#3b1580").items(): M(n_,c_,.42,.10,.5,.12,spec=.6)
+M("nebg","#ff7ae0",.4,0,1,0,emit=1.2); M("nebv","#b07cff",.4,0,1,0,emit=1.0); M("cupc","#d9c8ff",.08,.05,.5,0,spec=1); _g=MATS["cupc"].node_tree.nodes["Principled BSDF"]; _g.inputs["Alpha"].default_value=.32
+nG=132; _q=[GALL.interpolate(k/nG,normalized=True) for k in range(nG+1)]; GFR=[]
+for k,p in enumerate(_q): a,c=_q[max(0,k-2)],_q[min(nG,k+2)]; d_=math.hypot(c.x-a.x,c.y-a.y); nx,ny=(c.y-a.y)/d_,-(c.x-a.x)/d_; s_=1 if (p.x-388)*nx+(p.y-107.5)*ny>0 else -1; GFR.append((p.x,p.y,nx*s_,ny*s_))
+gp=lambda f,o:(lambda q:(q[0]+q[2]*o,q[1]+q[3]*o))(GFR[int(round(max(0,min(1,f))*nG))]); gw3=lambda f,o,z:(lambda q:(q[0],-q[1],z))(gp(f,o)); band_=lambda f0,f1,o0,o1:PC([gp(f,o0) for f in np.linspace(f0,f1,18)]+[gp(f,o1) for f in np.linspace(f1,f0,18)]).buffer(0)
+MALL=[("DEEPWEAR",.17,"aglow2","fin",8.3,1.05),("MEET FATHOM",.21,"orn","lens",8.7,1.2),("STATION NINE GALLEY",.26,"tankl","dome",9.4,1.05),("THE DRONE DOCK",.18,"nebv","barrel",8.5,.95),("STARLIGHT AND SALT",.18,"nebg","fin",8.3,.85)]; f0=0; MPOS={}
+for nm,wf,col_,kd,H_,lh in MALL:
+    f1=f0+wf; e=.004; q=band_(f0+e,f1-e,6.2,19.6); b=B(); block(b,q,0,1.0,"agd","agd"); block(b,q.buffer(-.15),1.0,H_,"awd","agr"); block(b,q.buffer(.25),H_-.9,H_+.3,"aw","aw"); block(b,q.buffer(-.5),H_+.3,H_+.5,"aglow","agr"); block(b,q.buffer(-1.6),H_+.4,H_+.95,"awd","awd"); fm=(f0+f1)/2; cx,cy=gp(fm,13.2); inx,iny=-GFR[int(fm*nG)][2],-GFR[int(fm*nG)][3]; yw=math.degrees(math.atan2(inx,iny)); T0=move(cx,-cy,H_+.9,yw); wm=GALL.length*wf*1.1
+    n_=max(3,int(wm/3.4))   # lit shop windows behind the glass
+    for i in range(n_): u0,u1=f0+e+(wf-2*e)*(i+.12)/n_,f0+e+(wf-2*e)*(i+.88)/n_; f=[gw3(u0,6.05,.3),gw3(u1,6.05,.3),gw3(u1,6.05,4.9),gw3(u0,6.05,4.9)]; m_=col_ if i%2==0 else "tankl"; b.face(f,m_); b.face(f[::-1],m_)
+    f=[gw3(u,5.95,z) for u,z in ((f0+.01,5.2),(f1-.01,5.2),(f1-.01,5.6),(f0+.01,5.6))]; b.face(f,col_); b.face(f[::-1],col_); b.T=T0
+    if kd=="dome":
+        b.cyl(5.9,0,.8,"aw","aw",n=40); b.dome(5.5,.8,3.6,"aglass",n=36,k=8); [tube(b,[(5.6*math.cos(t)*math.cos(a),5.6*math.cos(t)*math.sin(a),.8+3.75*math.sin(t)) for t in np.linspace(0,1.5,9)],.13,"aw",5,False) for a in np.arange(0,6.28,.62832)]; ring(b,0,0,.85,5.8,.14,"aglow",n=44,m=5); [(b.cyl(1.7,0,.9,"aw","aglass",cx=s*9.2,cy=.6,n=22),ring(b,s*9.2,.6,.95,1.7,.1,"aglow",n=22,m=4)) for s in (-1,1)]
+    elif kd=="lens": [(b.cyl(r_,0,.7,"aw","aw",cx=u,cy=v,n=34),b.dome(r_-.5,.7,r_*.26,"aglass",cx=u,cy=v,n=30,k=5),ring(b,u,v,.75,r_-.15,.13,"orn",n=34,m=5)) for u,v,r_ in ((0,0,4.6),(-7.0,.8,2.3),(7.0,.8,2.3))]
+    elif kd=="barrel": b.box(wm-4.4,7.6,0,.5,"aw","aw"); vault(b,wm-4.8,7.0,.5,2.9,"aglass","aw",axis="x",n=14,over=0); [tube(b,[(u,-3.6*math.cos(t),.5+3.0*math.sin(t)) for t in np.linspace(0,math.pi,13)],.18,"aw",5,False) for u in np.linspace(-wm/2+2.4,wm/2-2.4,7)]
+    else:
+        for i in range(5): u=-wm/2+2.2+(wm-4.4)*i/4; tube(b,[(u,5.0,.1),(u+.4,2.4,1.5),(u+.6,-1.4,1.9),(u+.2,-5.2,.5)],[.2,.42,.42,.2],"aw",7); b.box((wm-4.4)/4-1.2,6.6,0,.35,"aglass","aglass",cx=u+(wm-4.4)/8,cy=0) if i<4 else None
+    b.T=None; ww=len(nm)*lh*.76+1.4; sx,sy=gp(fm,6.0); b2=B(sx,sy,yw); b2.box(ww,.5,H_+.5,H_+lh+1.5,"agd","agd"); b2.box(ww+.3,.4,H_+.34,H_+.52,col_,col_); [b2.box(.3,1.4,H_,H_+lh+1.2,"aw","aw",cx=s*ww*.38,cy=.8) for s in (-1,1)]; b2.names=["aw" if q_=="trim" else q_ for q_ in b2.names]; b2.done("msign"); a_=math.radians(yw); letter(nm,sx+.34*math.sin(a_),-sy-.34*math.cos(a_),H_+.95,lh,a_,"tankl" if col_ in ("aglow2","tankl") else col_,d=.12)
+    b.names=["aw" if q_=="trim" else q_ for q_ in b.names]; b.done("mall"); MPOS[nm]=(round(sx,1),round(sy,1)); f0=f1
+solid.append(band_(0,1,5.9,20.2)); print("mall",MPOS,"length",round(GALL.length))
+b=B(); prof=lambda s:(-4.5+10.8*s,.15+8.35*math.sin(s*math.pi/2)**.72); nS=9
+GS=6; nS=6
+for k in range(0,nG,GS):
+    for j in range(nS): (o0,z0),(o1,z1)=prof(j/nS),prof((j+1)/nS); f=[gw3(k/nG,o0,z0),gw3((k+GS)/nG,o0,z0),gw3((k+GS)/nG,o1,z1),gw3(k/nG,o1,z1)]; b.face(f,"gclr")
+b.done("mallglass"); b=B()
+for k in range(0,nG+1,GS): tube(b,[gw3(k/nG,*prof(s)) for s in np.linspace(0,1,15)],[.34-.12*s for s in np.linspace(0,1,15)],"aw",7)
+for s_,m_,r_ in ((.0,"aw",.34),(.52,"aw",.13),(1.0,"aw",.3)): tube(b,[(lambda q:gw3(k/nG,q[0],q[1]))(prof(s_)) for k in range(nG+1)],r_,m_,6)
+[tube(b,[gw3(k/nG,o_,.1) for k in range(nG+1)],.16,m_,4) for o_,m_ in ((-3.2,"aglow"),(3.0,"aglow"),(4.4,"nebv"))]
+tube(b,[gw3(k/nG,-4.9,.35) for k in range(nG+1)],.13,"aglow",5); tube(b,[gw3(k/nG,6.0,8.75) for k in range(nG+1)],.13,"aglow",5)
+for f in (0,1):   # a tall white arch at both ends
+    tube(b,[gw3(f,*(lambda q:(q[0]-.2,q[1]+.3))(prof(s))) for s in np.linspace(0,1,17)],.62,"aw",9); [tube(b,[gw3(f,o,0),gw3(f,o,prof((o+4.5)/10.8)[1])],.2,"aw",6) for o in (-1.6,3.4)]
+for k in range(5,nG-3,9):   # round planters with little palms down the middle, and people walking through
+    x_,y_=gp(k/nG,.6); b.cyl(1.0,0,.6,"aw","leaf0",cx=x_,cy=-y_,n=14); b.cyl(.12,.6,2.6,"trunk" if "trunk" in MATS else "wood",cx=x_,cy=-y_,n=5); [tube(b,[(x_,-y_,2.6),(x_+.7*math.cos(a),-y_+.7*math.sin(a),2.95),(x_+1.4*math.cos(a),-y_+1.4*math.sin(a),2.3)],[.05,.22,.03],"leaf1" if j%2 else "leaf0",4) for j,a in enumerate(np.arange(0,6.2,.785))]
+for _ in range(40): x_,y_=gp(AQ.random(),AQ.choice((-2.8,-1.8,2.4,3.6,4.6))+AQ.uniform(-.4,.4)); b.cyl(.22,0,1.1,AQ.choice(("blue","red","white","yellow","green","orange","teal")),cx=x_,cy=-y_,n=6); ball(b,x_,-y_,1.32,.19,.19,.22,AQ.choice(("peach","woodd","sandy")),6,4)
+b.done("mallribs"); WCOV=GALL.buffer(8.6)
+# ── Nebula Floats: a purple float shop with a giant slushie on the roof
+nx_,ny_=NEB; b=B(nx_,ny_); b.cyl(8.0,0,.5,"nebd","neb3",n=44); b.cyl(6.9,.5,4.5,"neb1","neb1",n=44); [b.box(2.5,.3,1.3,3.5,"nebg" if k%2 else "tankl","nebg",cx=6.9*math.sin(a),cy=-6.9*math.cos(a)) if False else None for k,a in ()]
+for k in range(12):   # serving windows all around
+    a=k*.5236; b.T=move(0,0,0,math.degrees(a)); b.box(2.3,.24,1.5,3.5,"nebg" if k%2 else "tankl","neb3",cy=-6.85); b.box(2.6,.8,1.2,1.4,"neb3","neb3",cy=-7.2); b.T=None
+b.cyl(8.9,4.4,5.0,"neb2","neb2",n=48,r1=8.6); ring(b,0,0,4.7,8.85,.2,"nebg",n=56,m=5); b.cyl(8.2,5.0,5.5,"neb3","neb1",n=44,r1=7.6); b.dome(6.4,5.5,1.5,"neb2",n=40,k=5); ring(b,0,0,5.6,6.5,.13,"nebv",n=44,m=5)
+for k in range(9): a=k*.698+.3; r_=5.0; z_=6.4; [b.face([(r_*math.cos(a)+q*.55*math.cos(t),r_*math.sin(a)+q*.55*math.sin(t),z_+.2) for q,t in [((1 if j%2==0 else .45),j*.6283) for j in range(10)]],"goldh" if "goldh" in MATS else "yellow")]   # little stars on the roof
+for j in range(18):   # the cup, filled with swirls of purple, blue and pink slush
+    t=j/18; z0=6.7+9.0*t; r0,r1=2.25+1.25*t,2.25+1.25*(j+1)/18; b.cyl(r0-.16,z0,z0+.5,("neb1","neb2","nebb","nebb","neb2","nebp")[j%6],("neb2",)*1 and "neb2",n=30,r1=r1-.16)
+b.cyl(2.3,6.6,15.9,"cupc","cupc",n=34,r1=3.62); b.cyl(3.85,15.8,16.4,"white","white",n=36); ring(b,0,0,16.1,3.85,.16,"nebg",n=36,m=5)
+for j in range(8): t=j/7; ring(b,0,0,16.6+t*2.7,2.7*(1-t)**.8+.12,.72*(1-t*.55),("neb3","nebp","nebb")[j%3],n=26,m=8)
+for j in range(9): z0=14.5+j*.95; q=lambda z:(.9+(z-14.5)*.18,.5); stick(b,(*q(z0),z0),(*q(z0+.95),z0+.95),.36,"white" if j%2 else "nebp",9)
+b.names=["neb3" if q=="trim" else q for q in b.names]; b.done("nebula"); b=B(nx_,ny_-0); b.box(12.6,.4,5.2,7.5,"nebd","nebd",cy=-8.5); b.box(12.9,.34,5.0,5.2,"nebg","nebg",cy=-8.5); b.done("nsign"); letter("NEBULA FLOATS",nx_,-ny_-8.8,5.7,1.18,0,"nebg",d=.14); solid.append(Point(nx_,ny_).buffer(9.4))
+b=B()
+for x_,y_ in ((433,210.5),(438.6,215.6),(446,217.4),(454,214.4),(458.6,207.6)): b.cyl(.7,.78,.88,"white","neb3",cx=x_,cy=-y_,n=12); b.cyl(.08,0,2.6,"white",cx=x_,cy=-y_,n=5); b.cyl(1.7,2.4,3.1,"neb2" if int(x_)%2 else "nebp","neb2",cx=x_,cy=-y_,n=10,r1=.1); [b.cyl(.24,0,.5,"neb3",cx=x_+1.1*math.cos(a),cy=-y_+1.1*math.sin(a),n=6) for a in (0,1.57,3.14,4.71)]
+b.done("ntables")
+# Abyssal Station Supply: attached to the end of the front hall, where the exit lets you out
 x,y,w,d=SHOPA; b=B(x,y); b.box(w,d-1,0,5.0,"aw","awd"); vault(b,w,d,5.0,3.4,"aw","awd",axis="x",n=14,over=.3); [tube(b,[(u,-(d/2+.4)*math.cos(t),5.1+3.55*math.sin(t)) for t in np.linspace(0,math.pi,13)],.2,"agr",5,False) for u in np.linspace(-w/2,w/2,8)]; b.box(w*.8,1.8,8.2,8.6,"aglow","aglow"); b.box(w-3,.3,.3,4.2,"tankl","tankl",cy=-d/2+.3); [b.box(.3,.5,.2,4.8,"aw","aw",cx=u,cy=-d/2+.2) for u in np.linspace(-w/2+1.2,w/2-1.2,9)]; b.box(w-6,.4,4.6,6.4,"agd","agd",cy=-d/2-.2); b.box(w-5.8,.34,4.45,4.62,"aglow","aglow",cy=-d/2-.2); b.names=["aw" if q=="trim" else q for q in b.names]; b.done("supplya"); letter("ABYSSAL STATION SUPPLY",x,-y-d/2-.46,4.92,1.3,0,"tankl",d=.12); solid.append(sbox(x-w/2-1,y-d/2-1,x+w/2+1,y+d/2+.9))
-# ── the research deck: Fathom the robot with two engineers, a sensor dish, and a little submarine tied up in the river
-rx_,ry_=392,194; b=B(rx_,ry_); b.cyl(3.0,0,.5,"aw","agd",n=28); ring(b,0,0,.52,2.8,.12,"aglow",n=28,m=5); X=0; [b.cyl(.24,.5,1.7,"aw","agd",cx=s*.34,n=9) for s in (-1,1)]; [ball(b,s*.34,-.12,.62,.3,.42,.16,"agd",8,5) for s in (-1,1)]; b.cyl(.55,1.7,2.9,"aw","aw",n=12,r1=.72); ball(b,0,0,2.9,.74,.5,.3,"aw",12,7); [tube(b,[(s*.75,0,2.8),(s*1.05,-.1,2.1),(s*.95,-.5,1.6)],.16,"agd",7) for s in (-1,1)]; ball(b,0,0,3.65,.42,.4,.46,"aw",12,8); b.box(.6,.2,3.55,3.8,"aglow","aglow",cy=-.34); b.cyl(.24,2.1,2.5,"aglow","aglow",cx=0,cy=-.5,n=10)
-[(b.cyl(.26,0,1.1,"orange",cx=u,cy=v,n=8),ball(b,u,v,1.45,.24,.24,.28,"peach",7,5),b.cyl(.28,1.55,1.75,"white",cx=u,cy=v,n=8)) for u,v in ((-3.9,-.6),(3.9,-.8))]; b.done("fathom"); solid.append(Point(rx_,ry_).buffer(4.4))
+# ── a little submarine tied up in the river
 def sub(x,y,yaw,s=1.0):
     b=B(x,y,yaw,WL); b.T=move(0,0,.4,0,0,0,s); ball(b,0,0,0,5.4,1.9,1.7,"rafty" if "rafty" in MATS else "yellow",26,14); b.cyl(1.0,1.2,2.9,"rafty" if "rafty" in MATS else "yellow","agd",cx=-.4,n=14); ring(b,-.4,0,2.8,1.0,.12,"aw",n=14,m=5); [ball(b,u,-1.72,.3,.46,.2,.46,"aglass",9,6) for u in (-2.6,0,2.4)]; ball(b,4.6,0,.2,1.1,1.0,1.0,"aglass",12,8); ring(b,-5.4,0,0,1.0,.14,"agd",axis="x",n=14,m=5); b.T=None; b.done("sub")
 sub(322,146,-72); sub(318,178,-52,.8) if False else None
@@ -145,13 +193,13 @@ for s in (-1,1):
 b=B(500,81.4); [b.box(.3,.3,0,3.2,"aw","aw",cx=u) for u in (-2.0,2.0)]; b.box(4.6,.34,3.0,4.3,"agd","agd"); b.box(4.7,.3,2.9,3.02,"orn","orn"); b.done("photosign"); letter("PHOTO SPOT",500,-81.62,3.3,.62,0,"tankl",d=.08); solid.append(Point(500,81.4).buffer(1.0)) if False else None
 # the water garden's pools and little jets
 b=B(); b.fine=True
-for x,y,h in [(262,150,5.2)]+[(262+5.4*math.cos(a),150+5.4*math.sin(a),2.6) for a in np.arange(0,6.28,1.0472)]+[(251.6,141,2.2),(272.6,141,2.2),(250.6,158.4,2.2),(273.4,158.4,2.2),(344,14,3.4),(182-2,97,.01)]:
+for x,y,h in [(262,150,5.2)]+[(262+5.4*math.cos(a),150+5.4*math.sin(a),2.6) for a in np.arange(0,6.28,1.0472)]+[(251.6,141,2.2),(272.6,141,2.2),(250.6,158.4,2.2),(273.4,158.4,2.2),(344,14,3.4),(392,195.5,4.4),(388.6,195.8,2.6),(395.4,195.8,2.6)]:
     if h<.1: continue
     b.cyl(.24,-.1,.3,"aw",cx=x,cy=-y,n=7); tube(b,[(x,-y,0),(x,-y,h*.6),(x,-y,h)],[.2,.14,.05],"spw",6); [tube(b,[(x+h*.24*t*math.cos(a),-y+h*.24*t*math.sin(a),h*(.97-.25*t-.7*t**2.4)) for t in np.linspace(0,1,6)],[.05,.09,.1,.09,.07,.04],"spw",4) for a in np.arange(0,6.2,1.2566)]
 b.fine=False; b.done("gjets")
 # seats and lights
 b=B()
-for x,y in [(x,y) for x,y in ((296,96),(300,84),(230,104),(276,104),(166,84),(214,103),(168,103),(382,199),(402,199),(486,170),(510,170),(500,100),(500,132))]:
+for x,y in [(x,y) for x,y in ((296,96),(300,84),(242,105),(276,104),(222,106),(382,199),(402,199),(462,212),(431,212),(470,236))]:
     if abyss.contains(Point(x,y)) and not any(q.contains(Point(x,y)) for q in solid): b.cyl(1.5,0,.55,"aw","agd",cx=x,cy=-y,n=18); ring(b,x,-y,.2,1.5,.1,"aglow",n=18,m=4); b.cyl(.7,.55,1.0,"leaf2","leaf0",cx=x,cy=-y,n=9)
 ALMP=[]
 for z_ in polys(abyss.buffer(-1.0)):

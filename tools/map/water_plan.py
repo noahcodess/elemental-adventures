@@ -37,24 +37,30 @@ BASIN=cv((112,254),(132,226),(166,214),(200,220),(230,250),(228,282),(214,304),(
 RIM0=cv((136,233),(158,228.5),(198,231),(206,240),(200,246),(188,241),(168,239),(146,241),(134,246),(130,240))
 BEDS=[ell(147,298.5,9,4.2,-14),ell(186,300,9.5,4.2,10),ell(212,276,4.4,8.6,18),ell(120,262,3.4,6.6,-6),ell(166,308,6.5,2.8)]   # raised beds with cactus and shade trees
 desert=U([DST.buffer(DSW),MYARD,PASS.buffer(5.6),BASIN,to(DST,(166,231),w=8)]).buffer(2).buffer(-2).difference(U([POOL.buffer(4.6).difference(sbox(160,222,172,254)),RIM0.buffer(1.6).difference(sbox(161.6,222,170.4,252))]+BEDS))
-TT=(296,392)   # the round sunken plaza
-STM=(324,340); TERR=sbox(290,357.5,361,370).buffer(2)
-copper=U([CST.buffer(5.6),CS2.buffer(4.4),to(CST,(392,356),w=11),to(CST,(356,372),w=9),to(CS2,(394,462),w=11),to(CS2,(494,442),w=5),ell(*TT,27,23),TERR,cv((346,374),(372,359),(400,358),(438,359),(456,370),(452,384),(400,392),(350,392),n=6),cv((352,462),(362,460),(436,460),(446,464),(430,480),(396,486),(366,478),n=6)]).buffer(1.5).buffer(-1.5)
+# Copper Harbor, on two levels. The upper plaza stands 5 meters up; wide stairs fan down from it, and the Steam Shack is tucked underneath
+UZ=5.0; CN=sc((345,251),(350,272),(359,298),(364,322)); FRW=sc((228,374),(250,397),(276,409),(312,411),(360,408))   # the way in from the north, and Foundry Row, the shopping street
+UPPER=PC([(393,313),(444,313),(444,360),(424,360),(424,371.4),(416,372.8),(407,372.2),(399.6,369.4),(394,364.4),(391,357),(389.6,346),(389.4,334),(391,322)])
+SEDGE=sc((392.6,315.5),(390.6,324),(389.4,334),(389.6,346),(391,357),(393.4,363.2)); NST=13; STEPS=[SEDGE.buffer(.86*(k+1),cap_style=2).difference(UPPER) for k in range(NST)]
+LOWP=cv((345,318),(362,312),(376,314),(382,330),(382,352),(388,368),(400,376),(424,376),(440,386),(449,402),(449,424),(438,440),(418,445),(398,440),(384,426),(368,420),(350,418),(349,394),(350,366),(349,340),n=6)
+TT=(418,416); TR_=(24.5,21.5)   # the sunken turntable
+copper=U([CN.buffer(6.4),FRW.buffer(7.6),ell(304,408,25,9.5),sbox(284,398,326,412),sbox(285,412,327,438),sbox(277,346,343,381),sbox(396,372,426,386),sbox(340,354.4,358,363.2),sbox(326.4,378,337.4,404),LOWP,UPPER,PC([(378,356),(394,360),(408,374),(396,382),(380,374)])]+STEPS).buffer(1.5).buffer(-1.5)
 HYD=(388,106); HRO=(59,47); HRI=(50,40)   # the station's deck out on the water
 hring=ell(*HYD,*HRO).difference(ell(*HYD,*HRI)); BRG=[sbox(298,86.5,334,97.5),sbox(386,150,398,190),sbox(442,104.5,482,115.5)]
 PAD=(500,58); GATEB=(344,-9)
-HYDRO=(186,27,112,84); LOBBY=(190,80)   # Hydro Protocol: a full size show building on the edge of the park, with its big front hall on the plaza
-SHOPA=(264,71,32,14)   # Abyssal Station Supply, where the ride lets you out
+HYDRO=(115,38,112,100); LOBBY=(222,77,38)   # Hydro Protocol: the ride is in the big straight building on the edge of the park, the front hall is turned toward the plaza, and the line runs through the odd-shaped part in between
+QHALL=PC([(168,18),(190,18),(203,33),(236,45),(243,55),(196,93),(182,95),(168,84)]); QRIV=LineString(curve([(166.6,38),(176,39.6),(190,45),(203,54.5),(211,63.6)],False,10))
+SHOPA=(260,64.5,38,14.4)   # Abyssal Station Supply, where the ride lets you out
 def arc(a0,a1,o=0,n=40): return LineString([(388+(88.8+o)*math.cos(t),107.5+(70.8+o)*math.sin(t)) for t in np.linspace(math.radians(a0),math.radians(a1),n)])
 TB=sc((344,40),(344,20),(344,-26)); TERM=U([sbox(284,-45,404,-24),sbox(318,-27,370,-14)]).buffer(3).buffer(-3); FING=[sbox(x-1.8,-60,x+1.8,-40) for x in (290,312,334,354,376,398)]   # the water taxi terminal and its docks
 GRD=ell(262,150,24,25).difference(ell(262,150,18.6,19.4)); GDN=U([GRD,buf([(262,126),(264,108)],6.5),buf([(285,152),(298,160)],6.5),buf([(262,174),(272,190),(284,196)],6.5)])   # the water garden's loop
-MEET=sc((426,188),(446,186),(464,198),(474,218),(478,250)); PODS=[(443.5,202.5,8.6),(456,214.5,8.0),(462.4,230,7.4)]   # the walkway with the meet and greet rooms
+MEET=sc((426,188),(446,186),(464,198),(474,218),(478,250)); NEB=(445,203)   # Nebula Floats has this corner to itself
 PADO=ell(*PAD,33,28)
-plazaA=U([PADO,buf([(478,84),(466,92)],15),buf([(500,82),(500,146)],10),buf([(494,120),(470,120)],8),ell(498,164,21,17),buf([(496,164),(458,152)],11),cv((158,80),(200,77),(300,74),(316,84),(316,100),(300,109),(262,111),(215,110),(182,107),(158,102),(152,90),n=6),sbox(322,-17,366,1),buf([(300,92),(316,94)],16),TB.buffer(10),ell(344,-24,34,12),MEET.buffer(6.4),ell(392,194,18,10),buf([(392,194),(428,188)],11),GDN]).buffer(0)
+plazaA=U([PADO,buf([(478,84),(466,92)],15),PC([(196,104),(206,90),(238,68),(282,71),(300,72),(316,84),(316,100),(300,109),(262,111),(226,112),(206,111)]).buffer(2).buffer(-1),ell(447,206,19,14.5),sbox(322,-17,366,1),buf([(300,92),(316,94)],16),TB.buffer(10),ell(344,-24,34,12),MEET.buffer(6.4),ell(392,194,18,10),buf([(392,194),(428,188)],11),GDN]).buffer(0)
 _ang=lambda p:math.degrees(math.atan2(p[1]-107.5,p[0]-388))%360
 def along(a0,a1):   # a stretch of the lagoon walk, by compass angle around the theater
     c=list(PRC.exterior.segmentize(2).coords)[:-1]; q=sorted([(_ang(p),p) for p in c if a0<=_ang(p)<=a1]); return LineString([p for _,p in q]).simplify(.4)
-WALKS=[along(203,232),along(249,322),along(17,35)]   # the covered walkways of light
+GALL=along(254,314)   # the shopping center: shops on the outside of the curve, a glass roof from their tops down to the water side
+GOUT=LineString([(388+(88.8+12.4)*math.cos(t),107.5+(70.8+12.4)*math.sin(t)) for t in np.radians(np.linspace(254,314,60))])
 abyss=U([farr,hring,plazaA]+BRG).buffer(3).buffer(-3).difference(PADO).union(PADO.difference(ell(*PAD,25.5,21.6)).union(ell(*PAD,17.6,15.4))).union(U([buf([(PAD[0]+27*math.cos(a),PAD[1]+23*math.sin(a)),(PAD[0]+14*math.cos(a),PAD[1]+12*math.sin(a))],5) for a in (1.571,2.6,0.54)]))
 abyss=abyss.difference(U([PRC.buffer(-4.6).difference(U([hring.buffer(2)]+BRG))])).union(U(BRG)).union(hring).difference(ell(262,150,18.6,19.4)).difference(SEA.buffer(1)).union(U([TERM])).difference(sbox(420,247,540,264))
 _in=PRC.buffer(4.6); fire=fire.difference(_in); copper=copper.difference(U([_in,fire])); pirate=pirate.difference(U([prom,_in])); desert=desert.difference(_in); abyss=abyss.difference(U([fire,prom]))
@@ -62,8 +68,7 @@ _in=PRC.buffer(4.6); fire=fire.difference(_in); copper=copper.difference(U([_in,
 FORT=(44,404); TOWER=(141,369); ROCK=(162,331); OUTF=(207,444,30,18); SHIPD=[(226,380),(224,358),(220,346)]; CAPT=(236,337,-24)
 RAFTB=sbox(12,157,88,215)   # where most of the raft ride is, inside the rock
 MINE=(92,196,34,16); GATEE=(165,473); GATEF=(490,248)
-CLIMB=(398,342,.95); AGE=(394,432); SUPPLY=(356,366,24,12)
-GAL=(498,160); NEB=(330,206)
+AGE=(306,445); SUPPLY=(436,372,24,24)
 def wob(p,a,s,sd=0):   # push an outline in and out, so no cliff runs straight
     q=p.exterior.segmentize(4); return PC([(x+a*(math.sin(y*s+sd)+.6*math.sin(y*s*2.3+x*s+sd*2)),y+a*.8*(math.sin(x*s+sd+1)+.6*math.sin(x*s*2.1-y*s+sd))) for x,y in q.coords[:-1]]).buffer(0)
 CANYON=[(RIM0,8),
@@ -76,7 +81,7 @@ paths=U([prom,pirate,desert,copper,abyss,fire,PRM])
 # ── the night show's fountains: a tall one in the middle, two rings, a line down the river, and a half circle around the round theater
 _f=[(262,283,17.0,"c")]+[(262+8.6*math.cos(t),283+7.6*math.sin(t),9.5,"r") for t in np.arange(0,6.28,.7854)]+[(262+17*math.cos(t),283+14.6*math.sin(t),5.6,"s") for t in np.arange(.2,6.28,.4488)]
 _l=sc((292,226),(306,206),(322,186),(336,172)); _f+=[(_l.interpolate(t).x,_l.interpolate(t).y,6.4+(k%2)*2.4,"s") for k,t in enumerate(np.arange(1,_l.length,7.4))]
-_f+=[(388+69.4*math.cos(t),108+54.6*math.sin(t),5.2+2.2*(k%2),"s") for k,t in enumerate(np.radians(np.arange(28,172,8.5)))]+[(197.5+4.6*math.cos(t),345.5+3.6*math.sin(t),5.0,"s") for t in np.arange(0,6.28,1.2566)]
+_f+=[(388+69.4*math.cos(t),108+54.6*math.sin(t),5.2+2.2*(k%2),"s") for k,t in enumerate(np.radians(np.arange(3,363,8.5)))]+[(197.5+4.6*math.cos(t),345.5+3.6*math.sin(t),5.0,"s") for t in np.arange(0,6.28,1.2566)]
 _b=U(BRG).buffer(3.2); FNTS=[q for q in _f if LG.buffer(-2.2).contains(Point(q[:2])) and not _b.contains(Point(q[:2])) and not hring.buffer(1.5).contains(Point(q[:2]))]
 water=U([LG,SEA])
 if __name__=="__main__":
@@ -89,6 +94,6 @@ if __name__=="__main__":
     d(canyon,(90,150,210)); d(water,(140,90,30)); d(FLUME.buffer(3),(180,120,50)); d(RAPIDS.buffer(4),(200,160,60)); d(POOL,(150,100,40))
     for g,c in ((prom,(150,200,220)),(pirate,(100,150,190)),(desert,(90,170,230)),(copper,(120,130,150)),(abyss,(230,225,215)),(fire,(180,210,225))): d(g,c)
     for q in FING: d(q,(200,200,190))
-    for x,y,w,h in (HYDRO,(400,342,110,40),(394,432,78,42),(324,340,60,32),OUTF,MINE,SUPPLY,SHOPA): d(sbox(x-w/2,y-h/2,x+w/2,y+h/2),(60,60,170))
-    for x,y,r_ in PODS: d(ell(x,y,r_,r_),(60,60,170))
+    for x,y,w,h in (HYDRO,SHOPA,OUTF,MINE,SUPPLY,(306,475,80,46),(418,301,20,18),(457,331,28,46),(458,299,11,10),(382,305,22,20)): d(sbox(x-w/2,y-h/2,x+w/2,y+h/2),(60,60,170))
+    d(QHALL,(90,60,190)); d(UPPER,(120,170,200)); [d(q,(90,110,130)) for q in STEPS[:1]]; d(ell(*TT,*TR_),(60,60,60)); d(GOUT.buffer(7,cap_style=2),(60,60,170)); d(aff.rotate(sbox(LOBBY[0]-30,LOBBY[1]-12,LOBBY[0]+30,LOBBY[1]+6),-LOBBY[2],origin=LOBBY[:2]),(40,40,220)); d(ell(*NEB,9,9),(160,60,120))
     d(ell(*HYD,43,34),(120,40,60)); d(ell(*ROCK,21,15),(70,70,60)); cv2.rectangle(im,tuple(f(VIEW[:2]).tolist()),tuple(f(VIEW[2:]).tolist()),(255,255,255),2); cv2.imwrite("/tmp/wplan.png",im)

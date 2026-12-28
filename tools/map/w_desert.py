@@ -161,14 +161,37 @@ def headframe(x,y,z,s=1.0):
     b.box(3.4,3.4,13,13.3,"logk","plkr"); [ring(b,sx*.6,0,14.6,1.3,.12,"iron2",axis="x",n=20,m=5) for sx in (-1,1)]; b.gable(3.6,3.6,15.9,1.0,"shkd","plk",axis="x",o=.3,th=.15); [b.cyl(.12,13.2,15.9,"logk",cx=sx*1.6,cy=sy*1.6,n=5) for sx in (-1,1) for sy in (-1,1)]; b.names=["logk" if q=="trim" else q for q in b.names]; b.T=None; b.done("headframe")
 hx_,hy_=70,204; onrock(headframe,120,170,1.1); solid.append(Point(120,170).buffer(3.6))
 HO=DSW+3.3; TRL_=TRACKW[-1].buffer(3.2)   # the fronts stand behind a boardwalk on the upper side of the street
-WLST=[(9.5,9,5.6,"wtan","wcrm","step","ASSAY",1,False,"wblu"),(9.0,9.5,5.2,"wlil","wcrm","flat","BATHS",1,False,"wlil"),(10.5,10,5.4,"wgrn","woch","gable","HATS",1,False,None),(11.6,10.5,8.4,"wblu","wred","step","SALOON",2,True,None),(9.4,10,5.8,"woch","wcrm","arch","GENERAL STORE",1,False,"wred"),(9.4,9.5,5.4,"wtan","wred","step","TELEGRAPH",1,False,None),(11.4,9.5,5.6,"wcrm","wred","flat","PRICKLY PEAR SWEETS",1,False,"wlil"),(9.6,10,7.8,"wtea","wcrm","step","HOTEL",2,True,None),(9,9,5.4,"wred","wcrm","arch","BARBER",1,False,"wblu"),(10,9.5,5.6,"wgrn","wcrm","step","TRADING POST",1,False,None),(9,9,5.2,"wblu","wcrm","gable","BAKERY",1,False,"wblu"),(9,9,5.4,"wtan","wred","arch","SHERIFF",1,False,None)]
-t_=12.0; WPOS={}; pathD=U([desert.difference(DST.buffer(DSW+.1)),PRM])
+# ── the heart of Tempest Ridge: one long connected block along the top of the street. The restaurants, the trading post and the restrooms all share a covered boardwalk
+HT0=DST.project(Point(130.6,227.5)); HT1=DST.project(Point(203.5,221)); HUB=[("TRADING POST",11.2,10,5.8,"wgrn","wcrm","step",1,"woch",.8),("TUMBLEWEED TACOS",11.0,9.5,5.2,"wtea","woch","arch",1,"wtea",.62),("DUST DEVIL SALOON",17.5,11.5,8.6,"wred","wcrm","step",2,"wred",.95),("PRICKLY PEAR SWEETS",12.6,9.5,5.6,"wlil","wcrm","flat",1,"wlil",.62),("RESTROOMS",9.6,9,5.0,"wtan","wblu","arch",1,"wblu",.78)]
+_tw=sum(u[1] for u in HUB); print("hub",round(HT0,1),round(HT1,1),"room",round(HT1-HT0,1),"used",round(_tw,1)); hs_=min(1.08,(HT1-HT0)*.965/_tw); t_=HT0+((HT1-HT0)-_tw*hs_)/2; HTA=t_; WPOS={}; HUBP={}
+dbn=lambda t0,t1,o0,o1,n=26:PC([stand(DST,t,o0)[:2] for t in np.linspace(t0,t1,n)]+[stand(DST,t,o1)[:2] for t in np.linspace(t1,t0,n)]).buffer(0); HTB=t_+_tw*hs_
+b=B(); q_=dbn(HTA+.5,HTB-.5,HO+1.0,HO+9.6); block(b,q_,0,4.5,"wtan","shkd"); block(b,q_.buffer(.35),4.5,4.8,"logk","shkd"); solid.append(q_); q_=dbn(HTA-.6,HTB+.6,HO-5.0,HO+.4); block(b,q_,-.1,.28,"plkd","plkr"); b.done("hubback")
+for nm,w,dd,H,wl,tr,fr,fl,aw,nh in HUB:
+    w*=hs_; x,y,yw=stand(DST,t_+w/2,HO); west(x,y,yw,w+.25,dd,H,wl,tr,fr,nm,fl,False,"shk" if fl==1 else "shkd",None,"wcrm" if tr!="wcrm" else "wred",nh*(hs_**.5),False); HUBP[nm]=(round(x,1),round(y,1)); a_=math.radians(yw); b=B(x,y,yw)
+    n=max(4,int(w/.85))   # the arcade roof changes color with every building, but it never stops
+    for k in range(n): u0,u1=-w/2+w*k/n,-w/2+w*(k+1)/n; b.face([(u0,-5.2,3.05),(u1,-5.2,3.05),(u1,-.1,4.15),(u0,-.1,4.15)],aw if k%2 else "wcrm"); b.face([(u0,-5.2,2.95),(u1,-5.2,2.95),(u1,-.1,4.05),(u0,-.1,4.05)][::-1],"plkd")
+    b.box(w,.2,2.8,3.1,tr,tr,cy=-5.05); [(b.cyl(.15,.28,2.9,tr,cx=u,cy=-4.9,n=7),stick(b,(u,-4.9,2.2),(u+.6,-4.9,2.85),.08,tr,4),stick(b,(u,-4.9,2.2),(u-.6,-4.9,2.85),.08,tr,4)) for u in np.linspace(-w/2,w/2,max(3,round(w/3.4)+1))]
+    if nm=="DUST DEVIL SALOON":   # the big one: a balcony over the arcade and a bell tower
+        b.box(w-1,2.3,4.15,4.4,"wcrm","plkr",cy=-1.2); b.box(w-1,.12,5.4,5.55,"wcrm","wcrm",cy=-2.3); [b.box(.1,.1,4.4,5.4,"wcrm","wcrm",cx=u,cy=-2.3) for u in np.arange(-w/2+.6,w/2-.4,.55)]; cy_=6.0; b.box(4.2,4.2,H,H+5.0,"wred","shk",cy=cy_); b.box(4.6,4.6,H+4.8,H+5.2,"wcrm","plkr",cy=cy_); [b.cyl(.17,H+5.2,H+8.0,"wcrm",cx=sx*1.8,cy=cy_+sy*1.8,n=6) for sx in (-1,1) for sy in (-1,1)]; b.cyl(.75,H+5.7,H+6.9,"goldh" if "goldh" in MATS else "brass",cy=cy_,n=12,r1=.3); b.hip(4.4,4.4,H+8.0,3.2,"shkd",cy=cy_,o=.5,th=.2); b.cyl(.06,H+11,H+12.6,"iron2",cy=cy_,n=4); win(b,0,cy_-2.12,H+1.2,1.4,2.2,"winlit","wcrm",0,True,None,True); [b.box(1.4,1.2,H-1,H+3.4,"cany","logk",cx=s_*(w/2-1.6),cy=8.6) for s_ in (-1,1)]
+    if nm=="TUMBLEWEED TACOS": b.box(w-3,.3,1.2,2.7,"winlit","winlit",cy=-.35); b.box(w-2.6,.9,1.0,1.2,"plk","plkr",cy=-.6)
+    if nm=="PRICKLY PEAR SWEETS": [ball(b,u,v,z,r_,r_*.6,r_*1.2,"cact",10,7) for u,v,z,r_ in ((0,3,8.6,1.5),(-1.4,3,10.2,1.0),(1.3,3,10.4,1.1))]; [ball(b,u,3,z,.36,.36,.5,"pinkl" if "pinkl" in MATS else "fl1",7,5) for u,z in ((-1.7,11.3),(-1.0,11.4),(1.1,11.7),(1.8,11.4),(.2,10.5))]
+    b.cyl(.45,.28,1.2,"plk","logk",cx=-w/2+1.2,cy=-1.2,n=9); b.box(1.9,.55,.7,.85,"plk","plk",cx=w/2-2.0,cy=-1.0); b.names=[tr if q=="trim" else q for q in b.names]; b.done("hubfront"); t_+=w
+solid.append(dbn(HTA,HTB,HO-.3,HO+11)); PRICKLY=HUBP["PRICKLY PEAR SWEETS"]
+b=B()   # strings of lights zigzag over the street in front of it
+_z=[]; ts_=np.arange(HTA+4,HTB-3,8.6)
+for k,t in enumerate(ts_): o=(-DSW+.7) if k%2 else (HO-5.0); x,y,_=stand(DST,t,o); _z.append((x,y)); (b.cyl(.16,0,5.6,"logk",cx=x,cy=-y,n=7) if k%2 else b.cyl(.1,3.0,5.6,"logk",cx=x,cy=-y,n=6))
+for (x0_,y0_),(x1_,y1_) in zip(_z,_z[1:]):
+    P_=[(x0_+(x1_-x0_)*t,-(y0_+(y1_-y0_)*t),5.5-1.5*4*t*(1-t)*.6) for t in np.linspace(0,1,9)]; tube(b,P_,.03,"iron2",3,False); [ball(b,*p,.36,.36,.4,"lamplit",6,4) for p in P_[1:-1]]
+b.done("lights")
+# the rest of the old town, on both ends
+WLST=[(9.5,9,5.6,"wtan","wcrm","step","ASSAY",1,False,"wblu"),(9.0,9.5,5.2,"wlil","wcrm","flat","BATHS",1,False,"wlil"),(10.5,10,5.4,"wgrn","woch","gable","HATS",1,False,None),(9.4,10,5.8,"woch","wcrm","arch","SADDLES",1,False,"wred"),(9.4,9.5,5.4,"wtan","wred","step","TELEGRAPH",1,False,None),(9.6,10,7.8,"wtea","wcrm","step","HOTEL",2,True,None),(9,9,5.4,"wred","wcrm","arch","BARBER",1,False,"wblu"),(9,9,5.2,"wblu","wcrm","gable","BANK",1,False,"wblu"),(9,9,5.4,"wtan","wred","arch","SHERIFF",1,False,None)]
+t_=12.0; pathD=U([desert.difference(DST.buffer(DSW+.1)),PRM,dbn(HTA-.5,HTB+.5,HO-2,HO+11)])
 for w,dd,H,wl,tr,fr,nm,fl,ba,aw in WLST:
     while t_<DST.length-3:
         x,y,yw=stand(DST,t_+w/2,HO); fp=aff.rotate(sbox(x-w/2-.2,y-dd,x+w/2+.2,y+2.6),-yw,origin=(x,y))
         if fp.intersects(TRL_) or fp.buffer(-.5).intersects(pathD) or any(fp.buffer(-1.4).intersects(q) for q in WPOS.values()): t_+=.8; continue
         west(x,y,yw,w,dd,H,wl,tr,fr,nm,fl,True,"shk" if fl==1 else "shkd",aw,"wcrm" if tr!="wcrm" else "wred",.8 if len(nm)<9 else .62 if len(nm)<14 else .46,ba); WPOS[nm]=fp; t_+=w+.5; break
-PRICKLY=WPOS["PRICKLY PEAR SWEETS"].centroid.coords[0]; print("town",list(WPOS),"candy",[round(v) for v in PRICKLY])
+print("town",list(WPOS),"hub",HUBP)
 # ── natural arches, and rocks that fell off the cliffs
 def rockarch(x,y,L,H,yaw):
     z=max(0,min(zrock(x+u*L/2*math.cos(math.radians(yaw)),y-u*L/2*math.sin(math.radians(yaw))) for u in (-1,1)))-.8; b=B(x,y,yaw,z); n=13
@@ -207,7 +230,7 @@ def ramada(x,y,yaw,w=7.4,d=5.6,m="wtan"):
 RAMS=[(200,291,-18),(131,284,16),(174.6,298.4,4),(208.6,257,-60),(97.4,217.6,0),(125,244,40)]
 for q in RAMS: ramada(*q)
 def ptab(b,x,y): b.box(2.2,.9,.78,.92,"plk","plkr",cx=x,cy=-y); [b.box(2.2,.32,.44,.54,"plk","plkr",cx=x,cy=-y+s*.92) for s in (-1,1)]; [b.box(.14,.86,0,.8,"logk","logk",cx=x+q,cy=-y) for q in (-.75,.75)]
-b=B(); [ptab(b,*q) for q in ((133,304),(158,300.4),(197,304),(214,294),(108,222),(91,223.4),(116,268))]; [lampw(b,x,y,3.8) for x,y in ((135,276),(150,304.6),(186,307.6),(205,284),(217,262),(112,212),(84,210),(140,315),(172,316),(204,312))]
+b=B(); [ptab(b,*q) for q in ((133,304),(158,300.4),(197,304),(214,294),(108,222),(91,223.4),(116,268),*[stand(DST,t,.6)[:2] for t in (HTA+18,HTA+24,HTA+30,HTA+36)])]; [lampw(b,x,y,3.8) for x,y in ((135,276),(150,304.6),(186,307.6),(205,284),(217,262),(112,212),(84,210),(140,315),(172,316),(204,312))]
 [lampw(b,*stand(PASS,t,o)[:2],3.8) for t in np.arange(14,PASS.length-8,15) for o in (5.0,)]; b.done("plazabits")
 for q in BEDS:   # a ring of red stones around every bed
     b=B(); [boulder(b,p.x,p.y,DQ.uniform(.45,.8),0,"cany") for t in np.arange(0,q.exterior.length,.85) for p in (q.exterior.interpolate(t),)]; b.done("bedrocks")

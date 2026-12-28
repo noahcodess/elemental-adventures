@@ -47,9 +47,11 @@ def zone(x,y):
     if y<112 and x>122 or 232<x<260 and y<236: return "abyss"
     if x<30 and y<372 or y<330 and x<236: return "edge"
     if x>250 and y<235+max(0,(330-x))*.25: return "abyss"
+    if x>236 and y>378 and y<446 or x>262 and y>330: return "copper"
     if (x>282 and y>252) or x>330: return "copper" if y>240 else "abyss"
     return "pirate"
-GROVE={"pirate":[PM,JGL,PM,BAN+PM,JGL+PM,PM],"desert":[ACA,CAC,ACA+CAC],"copper":[ELM,LIN,POP,TR,BIR,ELM+LIN],"abyss":[PM,JGL,FNP,JAC+JGL,PM+BAN],"edge":[TR,PM,JGL,PM,LIN]}
+PINE_=[fir(i) for i in range(5)]
+GROVE={"pirate":[PM,JGL,PM,BAN+PM,JGL+PM,PM],"desert":[ACA,CAC,ACA+CAC],"copper":[ELM,LIN,PINE_,TR,PINE_,ELM+PINE_],"abyss":[PM,JGL,FNP,JAC+JGL,PM+BAN],"edge":[TR,PM,JGL,PM,LIN]}
 SHZ={"pirate":SHR+BAN+FRN*3+BOU+FLS["fl4"]+FLS["fl2"],"desert":SCR*3+PPR+AGV*2,"copper":SHR*3+LAV+FLS["fl2"],"abyss":SHR+FRN*2+HYD*2+BAN+LAV,"edge":SHR*3+FRN*2+BOU}
 GAP={"pirate":4.5,"desert":8.0,"copper":4.9,"abyss":4.8,"edge":4.9}
 def add(k,x,y,s,d,z=0,rot=None): rem(x,y,d); put(R.choice(k) if isinstance(k,list) else k,x,y,s,R.uniform(0,6.28) if rot is None else rot,z,ix=1)
@@ -131,3 +133,4 @@ for _ in range(120000):
     if z=="desert" and R.random()<.82: continue
     add(SHZ[z],x,y,R.uniform(.8,1.3),1.5)
 print("plants",len(bpy.data.objects),flush=True)
+for q in (CTREES if "CTREES" in globals() else []): add(ELM,q[0],q[1],q[2],3,q[3] if len(q)>3 else .7)

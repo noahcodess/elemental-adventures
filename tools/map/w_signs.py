@@ -55,12 +55,12 @@ def glowsign(x,y,yaw,span,t="ABYSSAL POINT",h=1.05):   # a white fin that leans 
     tube(b,[(-span/2+2.2,0,8.4),(-span/5,0,9.2),(span/5,0,9.2),(span/2-2.2,0,8.4)],[.3,.42,.42,.3],"aw",9); b.box(w,.5,5.6,5.6+h+1.0,"agd","agd"); [b.box(w+.2,.4,z,z+.14,"aglow","aglow") for z in (5.46,6.6+h)]; [b.cyl(.09,6.6+h,9.1,"aw",cx=u,n=5) for u in (-w*.3,w*.3)]; b.T=None; b.done("glowsign"); sletter(t,x,y,6.1,h,yaw,"tankl",.12,.32); clear_(x,y,yaw,span,1.6)
 shipsign(*across(ENT,171.2,427),19.6); shipsign(*beside(PST,137,446,6.4),14.6,h=1.0) if False else None
 ranchsign(*across(DST,118.6,317),18.6); ranchsign(*across(DST,230,249.4),17.6); ranchsign(*across(PASS,221,134),13.4,"TEMPEST RIDGE",.95)
-ironsign(*across(CST,283,360),15.4); ironsign(*across(CST,478,270),15.4)
+ironsign(*across(CN,346,257),15.4); ironsign(*across(FRW,240,387),18.0)
 glowsign(*across(LineString(polys(PRC.buffer(0))[0].exterior.coords),272,206),14.6); glowsign(*across(LineString(polys(PRC.buffer(0))[0].exterior.coords),316,231),14.6); glowsign(498,146,0,12.4,"ABYSSAL POINT",.8) if False else None
 # ── restrooms in every land, each in that land's style
 def rest(x,y,yaw,wall,roof,trim,base="stn",ink="bone",font="rye"):
     b=B(x,y,yaw); b.box(12,6.4,0,3.6,wall,"roof2",cy=3.2); b.box(12.3,6.7,0,.6,base,base,cy=3.2); b.gable(12,6.4,3.6,2.6,roof,wall,0,3.2,axis="x",o=.7,th=.22) if roof!="aw" else vault(b,12,6.4,3.6,2.0,"aw","awd",cy=3.2,axis="x",n=12,over=.3); [b.box(1.8,.2,.2,2.8,"winlit" if roof!="aw" else "tankl",trim,cx=s*3.4,cy=-.1) for s in (-1,1)]; b.box(6.8,.24,2.9,3.8,trim,trim,cy=-.2); b.names=[trim if q=="trim" else q for q in b.names]; b.done("rest"); a=math.radians(yaw); letter("RESTROOMS",x+.4*math.sin(a),-y-.4*math.cos(a),3.05,.56,a,ink,d=.08,font=font); solid.append(aff.rotate(sbox(x-6.6,y-7.2,x+6.6,y+.9),-yaw,origin=(x,y)))
-WCS=[(122,471.6),(238,203),(497,447)]; rest(122,472,0,"plk","rtil","logk"); rest(236.4,203,-62,"wtan","shk","wcrm",ink="wred"); rest(499,449.6,-50,"bkA","slateb","iron","bk3")
+WCS=[(122,471.6),HUBP["RESTROOMS"],(365,282)]; rest(122,472,0,"plk","rtil","logk"); rest(362.6,283,-88,"bkA","slateb","iron","bk3")
 b=B()   # lanterns and benches along the promenade, with a rope rail on the water side
 RAIL=PRC.buffer(-4.1); bad_=U([q for q in solid if q.area<9000]+[abyss,hring,FLUME.buffer(4.5),LineString([(224.4,372.4),(219.4,349)]).buffer(4),desert.buffer(-1),WCOV,ell(262,150,19,20),LineString([(233,245),(307,263.4)]).buffer(6),SLATE.buffer(-30)])
 l=LineString(RAIL.exterior.coords).difference(bad_.buffer(.6)); RP=[z for z in getattr(l,"geoms",[l]) if z.length>4]

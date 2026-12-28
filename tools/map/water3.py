@@ -36,14 +36,14 @@ cx_,cy_,ca_,cb_=COURT   # a compass laid into the planks in front of the ride
 G(ell(cx_,cy_+1,12.4,9.4),("#8a6440","#99734c"),radial(cx_,cy_+1,[3,6,9,12.4],32),rim="#4f3a24",shadow=.1); G(ell(cx_,cy_+1,10.2,7.7),("#c9ac78","#d6bb88"),None,rim="#4f3a24",shadow=0)
 for k in range(16):
     a=k*.3927; q=(9.6,4.6,6.6,4.6)[k%4]; w_=.5; f_=[(cx_+q*math.cos(a),cy_+1+q*.76*math.sin(a)),(cx_+2.2*math.cos(a+w_),cy_+1+1.7*math.sin(a+w_)),(cx_,cy_+1),(cx_+2.2*math.cos(a-w_),cy_+1+1.7*math.sin(a-w_))]; G(PC(f_).buffer(0),(("#8c2f28","#9b3a31") if k%4==0 else ("#3a2c22","#4a392c") if k%2==0 else ("#a5834f","#b08f5a")),None,rim=None,shadow=0,edge=.05)
-COBB=("#8b8076","#9c9085","#ada196"); lay(copper,("#a89a80","#b9ab91","#c9bca3"),fans(2.2,60),rim="#5b4a40"); lay(TERR.intersection(copper),("#94614e","#a6705b"),herring(.8,55),rim="#4a3a34")
-for r_,c_ in ((26,("#7d5244","#8d6252")),(22.6,("#a89a80","#c0b298")),(19.4,("#7d5244","#8d6252")),(16.4,("#8d8378","#a0958a")),(13.6,("#2f3338","#3d4248")),(12.0,("#6a6c70","#7e8084"))): G(ell(*TT,r_,r_*.86),c_,herring(.9,60) if r_<13 else radial(*TT,[0,r_*.5,r_],40),rim="#4a3a34",shadow=.1,edge=.1)
+lay(copper,("#a89a80","#b9ab91","#c9bca3"),fans(2.2,60),rim="#5b4a40"); lay(UPPER,("#8b857d","#9d978e","#aea89e"),herring(1.0,60),rim="#5b4a40")
+for r_,c_,f_ in ((24.2,("#7d5244","#8d6252"),.877),(21.4,("#8d8378","#a0958a"),.877),(18.4,("#7d5244","#8d6252"),.90),(15.6,("#55595e","#666a70"),1),(14.0,("#3a3632","#4a453f"),1)): G(ell(*TT,r_,r_*f_),c_,herring(.9,60) if r_<15.7 else radial(*TT,[0,r_*.5,r_],40),rim="#4a3a34",shadow=.1,edge=.1)
 ABY=("#a5b4c2","#b7c4d0","#c9d4dd"); lay(abyss,ABY,grid(3.0,34),rim="#f2f7fa")
 for z_ in polys(abyss):   # thin lines of blue light set into the floor, one meter in from every edge
     for q_ in polys(z_.buffer(-1.25)): [g.line(list(c.coords),"#27c4ea",.34) for c in [q_.exterior]+list(q_.interiors) if c.length>14]
 G(U([z for z in BRG]),("#97a6b4","#a9b7c4"),grid(1.5,40),rim="#f2f7fa",shadow=0); G(hring.buffer(-1.6),("#97a6b4","#a9b7c4"),radial(*HYD,[40,44,48,52,56,60],72),rim=None,shadow=0,edge=0)
 def basin(q,cols=("#3aa9c4","#1f7f9f","#175f7f"),rim="#f2f7fa",glow="#27c4ea"): G(q.buffer(.9),(rim,)*2,None,edge=.15,shadow=.3); G(q,cols,None,(6,2),rim=None,edge=.35,shadow=0); g.wet[:]=np.where(g.mask(q)>127,255,g.wet); [g.line(list(z.buffer(1.7).exterior.coords),glow,.3) for z in polys(q)] if glow else None
-for q_ in ((254,97,8.5,5.0),(344,14,5.2,4.4),(392,195.5,6.4,3.8),(498,176.5,6,2.4),(LOBBY[0],LOBBY[1]+11.4,9,4.0),(160.5,90.5,3.4,5.0),(226,96,4.6,3.4)): basin(ell(*q_))
+for q_ in ((254,97,8.5,5.0),(344,14,5.2,4.4),(392,195.5,6.4,3.8),(LOBBY[0]+7.3,LOBBY[1]+9.3,9,3.8,-LOBBY[2])): basin(ell(*q_))
 G(ell(262,150,18,18.8),("#2f7a45","#3f8f50"),(12,4),edge=.2,shadow=0)
 for q_ in (ell(262,150,8.6,8.8),ell(251.6,141,3.4,3.4),ell(272.6,141,3.4,3.4),ell(250.6,158.4,3.4,3.4),ell(273.4,158.4,3.4,3.4)): basin(q_)
 for a_,c_ in (((251.6,141),(262,150)),((272.6,141),(262,150)),((250.6,158.4),(262,150)),((273.4,158.4),(262,150))): basin(LineString([a_,c_]).buffer(.9),glow=None)

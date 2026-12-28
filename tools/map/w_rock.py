@@ -52,7 +52,7 @@ def mesas(reg,n,lo,hi,seed,size,far):
     return [z for z in o if not z[0].is_empty]
 GAPB=sbox(162.4,222,169.6,252)   # where the bridge to the loading island goes through the rim
 RAFTOPEN=[]; WST_=[]   # filled in by the desert file's plan
-DBLD=U([sbox(MINE[0]-20,MINE[1]-10,MINE[0]+20,MINE[1]+10),DST.buffer(DSW+12.6).intersection(sbox(96,190,212,262)),DST.buffer(DSW+3.4),desert.buffer(2.6)])
+DBLD=U([sbox(MINE[0]-20,MINE[1]-10,MINE[0]+20,MINE[1]+10),DST.buffer(DSW+13.6).intersection(sbox(96,186,212,262)),DST.buffer(DSW+3.4),desert.buffer(2.6)])
 SPIRES=[(blob(x,y,r,r*.8,i+50,.2),h) for i,(x,y,r,h) in enumerate(((58,142,5.4,31),(96,121,4.6,27),(46,158,4.4,28),(172,136,5.4,28),(192,146,4.4,24),(46,232,4.6,27),(44,284,4.2,23),(124,124,4.2,24),(84,308,3.8,20)))]
 x0_,y0_,q_,Z_=heights(CANYON+mesas(canyon,13,9,20,7,(9,19),(70,130))+mesas(canyon,17,13,27,21,(4.5,9),(70,130))+SPIRES,[DBLD,PRM.buffer(3),POOL.buffer(2.4),RAPIDS.buffer(6.4),GAPB,pirate.buffer(4),abyss.buffer(3),LG.buffer(9)]); rockmesh(x0_,y0_,q_,Z_,"cany","canyon"); ZC=(x0_,y0_,q_,Z_)
 lo_=(Z_>1.2).astype(np.uint8); cs_,_=cv2.findContours(lo_,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE); ROCKF=U([PC([(x0_+p[0][0]/q_,y0_+p[0][1]/q_) for p in c]).buffer(.5) for c in cs_ if len(c)>4]); solid.append(ROCKF)
