@@ -13,7 +13,7 @@ for q_,c_,o_,b_ in ((U([city.buffer(6),sbox(50,150,176,430)]),"#54503a",.6,9),(U
 g.water(SEA)
 # ── old setts, dark and uneven, with soot in the joints
 QR=random.Random(12); CBA=("#6f665f","#80766d","#93887d"); CBB=("#5f5751","#6e655e","#7e746b")
-YDS=U([city.difference(DOCKW.buffer(7)).buffer(7).buffer(-6),sbox(4,290,96,312),sbox(52,150,100,212),sbox(50,240,102,272),sbox(12,334,97,362),sbox(50,356,97,374),sbox(118,262,156,303),ell(PLX,PLY,50,42).intersection(sbox(100,150,172,250)),sbox(116,398,132,434),sbox(3,238,24,274),ell(46,152,28,17),sbox(58,80,168,118),sbox(140,232,184,262)]).buffer(3).buffer(-3).difference(U([city,SEA.buffer(3)])).intersection(sbox(-4,60,300,434))
+YDS=U([city.difference(DOCKW.buffer(7)).buffer(7).buffer(-6),sbox(4,290,96,312),sbox(52,150,100,212),sbox(50,240,102,272),sbox(8,322,97,362),sbox(118,262,156,303),ell(PLX,PLY,50,42).intersection(sbox(100,150,172,250)),sbox(116,398,132,434),sbox(3,238,24,274),ell(46,152,28,17),sbox(58,80,168,118),sbox(140,232,184,262)]).buffer(3).buffer(-3).difference(U([city,SEA.buffer(3)])).intersection(sbox(-4,60,300,434))
 lay(YDS,("#6a4a40","#77544a","#845e52"),herring(1.5,60),rim="#33291f")
 lay(city,CBA,fans(1.9,95),rim="#3d3632")
 G(MAIN.buffer(3.0).intersection(city.buffer(-2)),CBB,herring(.95,90),rim="#4a413b",shadow=.05); G(WST.buffer(2.8).intersection(city.buffer(-2)).difference(MAIN.buffer(3.2)),CBB,herring(.95,90),rim="#4a413b",shadow=.05)
@@ -32,7 +32,7 @@ def flow(line,w=.62):
     for z in ([line] if line.geom_type=="LineString" else list(line.geoms)):
         if z.geom_type!="LineString" or z.length<3: continue
         c=list(z.coords); g.line(c,"#2a2320",w*1.35); g.line(c,"#b8431a",w*.62); g.line(c,"#f08a35",w*.24); FLOW.append(z)
-cin=city.buffer(-1.1).difference(U([sbox(-60,290,12,330),DOCKW.buffer(8)])); _off=lambda l,d:l.parallel_offset(abs(d),"left" if d>0 else "right"); _x=U([PLZ.buffer(-1),XSQ.buffer(-3)])
+cin=city.buffer(-1.1).difference(U([sbox(-60,290,12,330),DOCKW.buffer(8),sbox(46.4,316,61.2,330)])); _off=lambda l,d:l.parallel_offset(abs(d),"left" if d>0 else "right"); _x=U([PLZ.buffer(-1),XSQ.buffer(-3)])
 for l_,d_ in ((MAIN,4.6),(MAIN,-4.6),(WST,4.4),(WST,-4.4)): flow(_off(l_,d_).intersection(cin).difference(_x).difference(MAIN.buffer(4.2) if l_ is WST else WST.buffer(4.0)))
 flow(LineString(list(ell(px_,py_,28.5,22.6).exterior.coords)))
 # ── the light stone of the neighbors: up the widened walkway from Element Earth, and around the ring

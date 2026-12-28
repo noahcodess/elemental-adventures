@@ -19,13 +19,14 @@ WALK=sc((109.6,206),(109.6,190),(114,177),(127,167),(136,157),(134.6,146),(127,1
 DOCKW=sc((244,40),(244,62),(243,78),(234,97),(214,112),(190,120),(166,124),(140,125))   # from the boats to the hotel's front court
 HFC=cv((64,119),(92,115.5),(130,114.5),(164,115.5),(170,124),(160,135),(128,139),(92,134),(66,130),n=6)
 ALY=sc((110,276),(80,276),(52,275.6),(39,268),(33,256),(38,245.8),(54,243.6),(82,242.4))   # Cinder Alley
-SOT=sc((106,377),(74,377),(50,376.4),(34,368.6),(16,365.6),(7,352),(5.6,336),(7,318))   # Soot Lane
+LANE=LineString([(53.6,316),(53.8,366)])   # Soot Lane: straight across from the bakery, shops on both sides, down to the theater
+SQN=PC([(12,361.4),(98,361.4),(98,384),(80,386),(62,379),(40,386),(24,392),(14,384)])   # the square on the theater's north side
 PSQ=cv((114,250),(132,247),(146,243),(150,252),(146,263),(136,272),(122,279),(113,276),n=5)   # the small square in front of Project Phoenix
-XSQ=ell(103,336,16.5,15.5); YARD=ell(33,257,12.5,11); LSQ=PC([(62,303),(98,309),(104,330),(80,330),(56,322)]); FSQ=PC([(88,384),(104,384),(104,424),(86,424),(80,422),(92,414)])
+XSQ=ell(103,336,16.5,15.5); YARD=ell(33,257,12.5,11); LSQ=PC([(62,303),(98,309),(104,330),(80,330),(56,322)]); FSQ=PC([(84,378),(104,378),(104,427),(76,429),(74,421),(90,410)])
 FAL=sc((106,401.6),(140,401.6),(156,402)); FPT=sbox(141,372,166,399)   # beside and behind Forno Ashfall
 # ── the ring where Element Fire and Element Water meet
 RX,RY=-29,312; RING=ell(RX,RY,20,18.6); ISL=ell(RX,RY,6.6,6.0); WIN=sc((-80,312),(-40,312))
-city=U([PLZ,XSQ,YARD,HFC,LSQ,FSQ,PSQ,FPT,WST.buffer(7.4),WALK.buffer(6.2),ALY.buffer(5),SOT.buffer(4.4),FAL.buffer(3.2),MAIN.buffer(6.9)]).buffer(2).buffer(-4).buffer(2)
+city=U([PLZ,XSQ,YARD,HFC,LSQ,FSQ,PSQ,FPT,WST.buffer(7.4),WALK.buffer(6.2),ALY.buffer(5),LANE.buffer(7,cap_style=2),SQN,FAL.buffer(3.2),MAIN.buffer(6.9)]).buffer(2).buffer(-4).buffer(2)
 city=U([city,DOCKW.buffer(6.2).intersection(sbox(100,60,250,150))])
 RGW=U([RING,WIN.buffer(6),sbox(-20,304.6,-2,319.6)]).buffer(2).buffer(-2).difference(ISL)
 # ── the boat station: the same as Element Water's, moved here
@@ -50,7 +51,7 @@ ZONE=cv((124,440),(160,438),(200,446),(214,470),(214,505),(208,530),(180,536),(1
 HILLZ=cv((-6,440),(10,428),(40,430),(60,438),(64,456),(50,462),(4,462),(-6,454),n=6)
 # ── buildings: left, top, right, bottom
 HSHOW=(94,33,168,68); HOTEL=(98,66,162,112); GIFT=(62,84,95,115); KES=(22,211,70,239); VLT=(115.4,304,152,371.6); VSH=(152,307,234,367); FRN=(115.8,371.6,141,398)
-PDR=(157,247,13.2); PHX=(180,196,242,256); FTH=(72,401.4,19.6); CIN=(119.4,280,148,301); HRT=(36,290.6,72,303.4); RST=(50,357.6,84,371.6)
+PDR=(157,247,13.2); PHX=(180,196,242,256); FTE=(63,402,27.5,21.6); CIN=(119.4,280,148,301); HRT=(36,290.6,72,303.4); RST=(69,349,86,360)
 TK7=(-2,465.6,42,490.6); SPL=(72,493,104,515.6); STN=(120,497.6,148,510.4); QUE=PC([(106,511.6),(148,511.6),(146,525),(128,528),(112,524),(106,521)])
 # what this piece must cover where it lies on top of its neighbors, for the join
 CORE=U([sbox(5,-30,340,575),sbox(-4,416,6,497),ell(RX,RY,24.5,23.5),sbox(-52.6,287,-42,331),sbox(-12,298,6,328),U([labs,approach.intersection(sbox(-80,500,90,668)),approach.intersection(sbox(-60,640,60,674))]).buffer(3.4),sbox(*ew(112,462),*ew(222,481)).buffer(2),sbox(233,560,340,720)])
@@ -61,7 +62,7 @@ if __name__=="__main__":
     for g,c in ((SEA,(180,120,50)),(ZONE,(90,90,90)),(HILLZ,(90,100,90)),(city,(150,180,200)),(labs,(170,180,180)),(approach,(200,220,230)),(DCK,(190,190,200)),(RGW,(200,220,230)),(RAV,(40,40,40)),(BRI,(140,150,200)),(QUE,(160,200,160)),(FPT,(120,160,220))):
         for z in getattr(g,"geoms",[g]): cv2.fillPoly(im,[P(z.exterior.coords)],c); [cv2.fillPoly(im,[P(i.coords)],(60,110,60)) for i in z.interiors]
     for n in "HSHOW HOTEL GIFT KES VLT VSH FRN PHX CIN HRT RST TK7 SPL STN".split(): q=globals()[n]; p=P([(q[0],q[1]),(q[2],q[3])]); cv2.rectangle(im,tuple(map(int,p[0])),tuple(map(int,p[1])),(60,110,230),-1); cv2.putText(im,n,tuple(map(int,p[0]+[3,14])),0,.42,(0,0,0),1)
-    for q in (FTH,PDR): cv2.circle(im,tuple(map(int,P([q[:2]])[0])),int(q[2]*2),(220,110,160),-1)
+    for q in (PDR,(63,402,24)): cv2.circle(im,tuple(map(int,P([q[:2]])[0])),int(q[2]*2),(220,110,160),-1)
     for z in getattr(CORE,"geoms",[CORE]): cv2.polylines(im,[P(z.exterior.coords)],True,(0,0,255),1)
     [cv2.circle(im,tuple(map(int,P([arc(a)])[0])),2,(0,0,255),-1) for a in range(0,360,10)]; cv2.imwrite("/tmp/fp.png",im); print("walkable",round(paths.area))
     import json; json.dump([[list(map(lambda p:[round(p[0]+918,2),round(p[1]-82,2)],z.exterior.coords))] for z in getattr(CORE,"geoms",[CORE])],open("out/fire.json","w"))

@@ -501,7 +501,7 @@ shows: [
     desc: [
       "Firestarters is a 30-minute live talent show in Ashfall City where every act plays with fire: fire dancers, fire breathers, jugglers, poi spinners and a few surprises from Ashfall's own locals. A host runs it like a hometown talent night, and the crowd cheers each act on.",
       "In Ashfall City everything runs on fire, so the theater runs on a stronger one. A giant furnace hangs right above the 750-seat audience, and its flames travel through glowing pipes that wrap all the way around the theater, feeding the effects for every act. When an act hits its big moment, the whole room lights up and you can feel the heat.",
-      "The show opened with Ashfall City in late 2024. Because the furnace and fire pipes need constant checks, it has a long history of running late and gets delayed more than any other show at Elemental Lands. With only 750 seats, it fills up on busy days, so get there early."
+      "From the outside it looks like an ancient arena: rings of brick arches all the way around, with the old outer wall still standing two stories taller on one side. The show opened with Ashfall City in late 2024. Because the furnace and fire pipes need constant checks, it has a long history of running late and gets delayed more than any other show at Elemental Lands. With only 750 seats, it fills up on busy days, so get there early."
     ] },
   { id: "pressure-point", img: "images/pressure-point.jpg", name: "Pressure Point: Live from Abyssal Station", font: "Russo One", park: "lands", area: "water", land: "Abyssal Point",
     type: "Immersive multi-stage show", length: 40, seats: 1800, draw: .035, doors: 15, opened: "Mid 2025", first: 10, gap: 45, counts: [7, 8, 9, 10, 11],

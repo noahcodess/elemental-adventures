@@ -50,7 +50,50 @@ W1=[(165,-236.4),(181,-199),(181,-244),(168,-256.4)]; b.prism(W1[::-1],0,12,"ab0
 u0,u1=Vector((168,-256.4,0)),Vector((181,-244,0)); L_=(u1-u0).length; ya=math.degrees(math.atan2((u1-u0).y,(u1-u0).x)); b.T=move(u0.x,u0.y,0,ya); [win(b,L_*(q+.5)/5,-.05,2.4,2.0,5.4,"wfire" if q%2 else "wdk","apD",1) for q in range(5)]; b.box(L_,.4,8.6,9.1,"apD","apD",cx=L_/2); b.T=None; b.names=["beam" if q=="trim" else q for q in b.names]; b.done("turnwing"); solid.append(PC([(165,236),(181,199),(181,246),(168,258)]))
 showbox(*PHX,14.5,"ab0","mroof","apD",True,4,VQ)
 # ── Firestarters
-i=_o.index("fx,fy,fr=FTH"); exec(_o[i:_o.index("# ── Kessler")])
+fx,fy,fa,fb=FTE; b=B(fx,fy); CQ_=random.Random(80)
+# an old arena: two tiers of brick arches all the way around, and a third and fourth still standing on the left, where the wall didn't come down
+E_=lambda q,t:(fa*q*math.cos(math.radians(t)),-fb*q*math.sin(math.radians(t))); NB=52; TZ=(0.8,7.0,13.0,18.8,24.4)
+def tops(t):
+    t%=360
+    if 104<=t<=214: return 24.4
+    if 92<=t<104 or 214<t<=244: return 18.8
+    return 13.0
+def nrm(t): nx,ny=math.cos(math.radians(t))/fa,math.sin(math.radians(t))/fb; l=math.hypot(nx,ny); return nx/l,ny/l
+GT=40   # the way in: turned to the main street, right inside the gate from Ignition Labs
+for i in range(NB):
+    t0,t1=360*i/NB,360*(i+1)/NB; tm=(t0+t1)/2; H_=tops(tm); q=[E_(1,t0),E_(1,t1),E_(.93,t1),E_(.93,t0)][::-1]; b.prism(q,0,H_,"ab5" if H_<14 else "ab7","bst2")
+    nx,ny=nrm(tm); bw=math.dist(E_(1,t0),E_(1,t1))
+    if ny>-.35 and not abs((tm-GT+180)%360-180)<15:
+        x_,y_=E_(1,tm); b.T=move(x_,y_,0,math.degrees(math.atan2(nx,ny)))
+        for k in range(4):
+            if TZ[k+1]>H_+.1: break
+            z0,z1=TZ[k],TZ[k+1]; hh=z1-z0
+            if k<3:   # an arch with light stone around it
+                r_=bw*.30; za=z0+hh*.52; P_=[(-r_*math.cos(a),-.10,za+r_*math.sin(a)) for a in np.linspace(0,math.pi,11)]; u=CQ_.random(); b.face(P_+[(r_,-.10,z0+.5),(-r_,-.10,z0+.5)],"glow" if u<.20 else "wfire" if u<.42 else "coal"); tube(b,[(x*1.10,y-.06,z+.08) for x,y,z in P_],.24,"bst3",5,False); b.box(bw,.5,z0+.1,z0+.55,"bst2","bst3",cy=-.12)
+            else: b.box(1.0,.2,z0+2.0,z0+3.2,"coal","bst3",cy=-.06); [b.box(.3,.5,z1-1.3,z1-.8,"bst3","bst3",cx=v,cy=-.2) for v in (-bw*.3,0,bw*.3)]
+            b.box(.72,.62,z0,z1,"bst3" if k!=1 else "bst","bst3",cx=-bw/2,cy=-.18); b.box(bw+.3,.8,z1-.55,z1-.1,"bst3","bst3",cy=-.22)
+        b.T=None
+    if abs(tops(t1+.1)-H_)>1:   # the torn edge, stepping down in brick
+        lo,hi=sorted((tops(t1+.1),H_)); up=tops(t1+.1)>H_
+        for j in range(4): d_=(j+.5)*2.6/4; tt=t1-(d_ if up else -d_); f_=1-(j+.5)/4*(1) ; h_=lo+(hi-lo)*(1-(j+.6)/4.2)+CQ_.uniform(-.5,.5); x_,y_=E_(.965,tt); n2=nrm(tt); b.T=move(x_,y_,0,math.degrees(math.atan2(*n2))); b.box(.95,2.0,lo-.2,h_,"ab2" if j%2 else "ab0","soot"); b.T=None
+for t in range(0,360,3):   # the inside of the tall wall, scorched, seen over the roof
+    if tops(t+1.5)>14: q=[E_(.932,t),E_(.932,t+3)]; b.face([(*q[0],13),(*q[1],13),(*q[1],tops(t+1.5)-.2),(*q[0],tops(t+1.5)-.2)],"soot")
+[ (lambda p,z:brazier(b,p[0],p[1],z,.85,False))(E_(.965,t),tops(t)) for t in (112,128,144,160,176,192,206,222,238,262,60,75,-10,8,-30,-60) if not abs(t-GT)<16]
+# the slate roof, copper seams, and the furnace that runs the whole show
+rz=lambda q:13.1+8.6*(.93-q)/.60; NR=60
+for i in range(NR):
+    a0,a1=360*i/NR,360*(i+1)/NR
+    for q0,q1,m in ((.93,.72,"as0"),(.72,.52,"as1" if i%2 else "as0"),(.52,.33,"as0")): p=[E_(q0,a0),E_(q0,a1),E_(q1,a1),E_(q1,a0)]; b.face([(*p[0],rz(q0)),(*p[1],rz(q0)),(*p[2],rz(q1)),(*p[3],rz(q1))][::-1],m)
+    if i%4==0: tube(b,[(*E_(.92,a0),rz(.92)+.1),(*E_(.34,a0),rz(.34)+.1)],.2,"cobr",5)
+b.face([(*E_(.34,t),rz(.34)-.05) for t in range(0,360,8)][::-1],"iron2")
+_f=_o[_o.index("zf=rz(.42); "):_o.index("for k in range(3): z0_=3.0+3.1*k")]; rz0=rz; b.T=move(0,0,0,0,0,0,1.0); zf_=rz(.36); exec(_f.replace("zf=rz(.42)","zf=zf_")); b.T=None
+[ftank(b,*E_(.66,t),rz(.70),1.7,6.4,n=14,fl=1) for t in (18,70,112,150)]
+[gpipe(b,[(*E_(1.035,t),13.5) for t in np.linspace(a,c,9)],.30,2.2) for a,c in ((-36,20),(60,90))]; [gpipe(b,[(*E_(1.03,t),7.0) for t in np.linspace(a,c,12)],.26,2.2) for a,c in ((-30,18),(62,150))]
+# the front doors: three tall arches, the name over them, a fire bowl on each side
+nx,ny=nrm(GT); ya=math.degrees(math.atan2(nx,ny)); x_,y_=E_(1,GT); b.T=move(x_,y_,0,ya); b.box(17.4,5.0,0,15.4,"bst","bst3",cy=.4); b.box(18.2,5.6,0,.9,"bst2","bst3",cy=.3); b.box(18.2,5.8,14.9,15.6,"bst3","soot",cy=.4)
+for u in (-5.4,0,5.4): r_=2.1; za=5.6; P_=[(u-r_*math.cos(a),-2.2,za+r_*math.sin(a)) for a in np.linspace(0,math.pi,13)]; b.face(P_+[(u+r_,-2.2,.3),(u-r_,-2.2,.3)],"wfire"); tube(b,[(x,y-.08,z) for x,y,z in P_],.34,"bst3",6,False); [b.box(.16,.14,.3,za,"tb","tb",cx=u+q,cy=-2.3) for q in (-1,0,1)]
+[b.box(1.0,.8,.9,9.4,"bst3","bst3",cx=u,cy=-2.2) for u in (-8.1,-2.7,2.7,8.1)]; b.box(17.8,.9,9.2,9.9,"bst3","bst3",cy=-2.3); b.box(16.6,.5,10.3,13.6,"tb","tb",cy=-2.4); [b.box(17.0,.62,z,z+.2,"cobr","cobr",cy=-2.4) for z in (10.1,13.5)]; [ball(b,u,-2.72,z,.17,.17,.17,"flW",6,4) for u in np.linspace(-8.2,8.2,20) for z in (10.2,13.6)]; [brazier(b,s*7.6,.4,15.5,1.5,False) for s in (-1,1)]; b.box(11.6,3.2,8.0,8.5,"iron2","brz",cy=-3.8); [stick(b,(s*5.4,-5.2,0),(s*5.4,-5.2,8),.16,"iron2",6) for s in (-1,1)]; b.T=None
+b.names=["beam" if q=="trim" else q for q in b.names]; b.done("firestarters"); ar=math.radians(ya); sgn("FIRESTARTERS",fx+x_+2.72*math.sin(ar),fy-y_+2.72*math.cos(ar),11.05,1.9,ya); solid.append(ell(fx,fy,fa+1.6,fb+1.6)); solid.append(Point(fx+x_+1.5*math.sin(ar),fy-y_+1.5*math.cos(ar)).buffer(7))
 # ── Kessler's Rotisserie Hall: the old station hall. Its front, with the clock towers and the big arched window, looks straight at the Eternal Furnace
 x0,y0,x1,y1=KES; b=B((x0+x1)/2,y1); w,d=x1-x0,y1-y0; b.prism(b.rect(w,d,0,d/2),0,9,"ab2","soot"); b.box(w+.6,.6,0,1.2,"apD","apD"); b.box(w+.6,.6,8.3,9.1,"apD","apD")
 for k in range(9):   # the long side
