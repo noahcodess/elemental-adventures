@@ -13,6 +13,7 @@ Each piece is modeled in Blender, rendered from above with a slight lean, then g
     PART=meadow K=6 STRIPS=3 python3 espn.py 2638 18 emead   # the drive out to them (then strips.py)
     K=6 STRIPS=3 python3 hub.py 3116 18 hfin        # the double lot, its bridges and The Hub (then strips.py)
     K=6 STRIPS=3 python3 omni.py 1733 18 ofin       # Omni Stonegate Resort (then strips.py)
+    K=6 STRIPS=11 python3 water3.py 3621 18 waterg   # Element Water (then strips.py, saved as water.png)
     python3 ink.py final.exr final.png
     python3 base.py                          # the flat sketch of the whole resort (base.svg). shot.mjs turns it into base.png
 
@@ -23,6 +24,7 @@ Put the finished pictures in one folder as `harbor.png`, `harbor.json`, `west.pn
 Every piece uses the sketch board's own coordinates, so a new one only needs its left and top edge added to `PIECES` in `pins.py`. Pieces meet in open water and fade over a few meters. Where nothing is finished yet, the map shows the sketch, heavily blurred.
 
 - `west.py`: Ironworks and Azure Palms. `west_plan.py` is the floor plan (wings, canal, roads, lots, pools, raised ground); `west_iron.py`, `west_azure.py` and `west_plants.py` build each part. `steam.py` has the wings, gears, pipes and bridges; `azure.py` has the hip roofs, balconies, pavilions, daybeds and thatch.
+- `water3.py`: Element Water. `water_plan.py` is the floor plan from Noah's layout; `w_rock.py` makes the canyon and the dark rock, `w_desert.py`, `w_pirate.py`, `w_copper.py` and `w_abyss.py` are the four lands, then `w_signs.py` and `w_plants.py`. `tw.sh` renders a quick look at one part.
 - `harbor.py`: Elemental Harbor and The Mariner. It lists any building that overlaps another one, the water, the stands or a road; neighbors that share a wall show small numbers, which is fine.
 - `props.py`: ship, boats, buses, shelters and other things used in more than one piece.
 - `places.py`: one design for every restaurant, shop and hotel. `lineup.py` renders them all side by side.

@@ -139,7 +139,7 @@ rides: [
   kind: "family", opened: "Early 2024", ee: false, outdoor: true, water: true, wet: "mild", family: true,
   wind: 40, ltHold: 45, ltLead: 15, w5: 9, w8: 19, min: 5, max: 45, height: "Any height", duration: "8 min", thr: 2, fam: 5,
   desc: [
-    "Blackwater Expedition is a slow-moving pirate-themed boat ride located within Blackwater Bay. The attraction takes guests through cursed ports, hidden caverns, pirate villages, storm environments, and large-scale practical sets connected to the mythology of the bay.",
+    "Blackwater Expedition is a pirate-themed boat ride located within Blackwater Bay. It moves slowly for the most part, with two brief drops into the lagoon. The attraction takes guests through cursed ports, hidden caverns, pirate villages, storm environments, and large-scale practical sets connected to the mythology of the bay.",
     "The experience focuses heavily on environmental storytelling, practical scenery, atmospheric lighting, sound design, and large animatronic pirate sequences rather than thrill elements. The attraction acts as the emotional centerpiece of Blackwater Bay and is considered one of the resort’s most visually detailed family attractions.",
     "Large portions of the ride travel outdoors through highly landscaped waterways before transitioning into enclosed show scenes hidden within the rockwork and pirate structures surrounding the bay."
   ],
@@ -206,7 +206,7 @@ rides: [
   kind: "family", opened: "Early 2024", img: "images/tempest-rapids.jpg", ee: true, outdoor: true, water: true, wet: true, family: false, seasonal: "water",
   wind: 40, minTemp: 50, ltHold: 45, ltLead: 15, w5: 33, w8: 50, min: 5, max: 70, eeWd: 10, eeWe: 15, eeSummer: 10, height: "42 in", duration: "6 min", thr: 3.5, fam: 4,
   desc: [
-    "Tempest River Rapids is a large-scale raft ride attraction themed to dangerous floodwaters moving through unstable desert canyons. Guests board circular expedition rafts and travel through rushing rapids, collapsing structures, canyon waterfalls, and storm environments, with some dark ride parts.",
+    "Tempest River Rapids is a large-scale raft ride attraction themed to dangerous floodwaters moving through unstable desert canyons. Guests board circular expedition rafts and travel through rushing rapids, collapsing structures, canyon waterfalls, and storm environments. Most of the ride is indoors, inside the canyon, with a few outdoor stretches.",
     "Tempest River Rapids is considered one of the most physically intense water rides at the resort and is known for soaking riders during peak operating conditions."
   ],
   delay: { perWeek: 3, scenarios: [
@@ -586,13 +586,13 @@ lands: [
   { id: "wonder", park: "lands", area: "earth", name: "Wonder Gardens", match: ["Wonder Gardens"], scene: "earth", opened: "2021",
     desc: "A colorful family district of flower gardens and oversized whimsy, one of the busiest family areas in the park." },
   { id: "blackwater", park: "lands", area: "water", name: "Blackwater Bay", match: ["Blackwater Bay"], scene: "water", opened: "Early 2024",
-    desc: "Element Water's entrance: a pirate lagoon of docked ships, wooden bridges and coral reefs that glows with lanterns and fog at night." },
+    desc: "Element Water's entrance: a dark, natural lagoon with docked ships, plank halls, wooden bridges and coral, glowing with lanterns and fog at night." },
   { id: "copper", park: "lands", area: "water", name: "Copper Harbor", match: ["Copper Harbor"], scene: "water", opened: "Early 2024",
     desc: "A loud, steampunk shipping city of factories, cranes and energy towers across the lagoon, home to Copper Climb." },
   { id: "tempest", park: "lands", area: "water", name: "Tempest Ridge", match: ["Tempest Ridge"], scene: "radiator", opened: "Early 2024",
     desc: "A frontier mining town in orange desert canyons where water, survival and storms collide." },
   { id: "abyssal", park: "lands", area: "water", name: "Abyssal Point", match: ["Abyssal Point"], scene: "grid", opened: "Early 2024",
-    desc: "A futuristic ocean and space research station of glowing pathways and animated water, home to Hydro Protocol and Pressure Point." },
+    desc: "A futuristic ocean and space research station that runs on water, with glowing tanks and pathways, home to Hydro Protocol and Pressure Point." },
   { id: "ashfall", park: "lands", area: "fire", name: "Ashfall City", match: ["Ashfall City"], scene: "fire", opened: "Late 2024",
     desc: "A fire-damaged European city being restored, crowned by the abandoned Ember Grand Hotel. Rooftops burst with colored flames after dark." },
   { id: "ignition", park: "lands", area: "fire", name: "Ignition Labs", match: ["Ignition Labs"], scene: "fire", opened: "Late 2024",

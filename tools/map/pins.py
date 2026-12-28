@@ -3,9 +3,9 @@ Run after a render:  python3 pins.py <folder with the .png and .json files> <rep
 import json,sys,os,cv2,shutil,numpy as np,hashlib
 SRC,REPO=sys.argv[1],sys.argv[2]; S=3000/464      # pixels per meter
 # The world is the whole resort. BASE is the flat sketch of it (base.py), which gets blurred; the finished pieces go on top and fade softly into the blur
-WX,WY,WW,WH=-1620,-820,4220,3180; OX=60; DY=400   # DY: how far south Element Earth and Omni Stonegate moved, to leave real room for Element Water and Element Fire. OX: how far east Omni Stonegate moved
+WX,WY,WW,WH=-1620,-820,4220,3180; OX=60; DY=400; CANDY=(105,240)   # CANDY: where the candy shop ended up on the western street. DY: how far south Element Earth and Omni Stonegate moved, to leave real room for Element Water and Element Fire. OX: how far east Omni Stonegate moved
 # piece: file, where its left and top edges are, in meters. Pieces overlap a little and fade into each other over grass, sand or open water
-PIECES=[("harbor",110,-560),("west",110-3493/S,-560),("lunar",-140,-104),("eastlot",506,-520),("espn",-1196,448),("meadow",-356,474),("hub",-432,197),("omni",1092+OX,322+DY),("earth",374,92+DY)]
+PIECES=[("harbor",110,-560),("west",110-3493/S,-560),("lunar",-140,-104),("eastlot",506,-520),("espn",-1196,448),("meadow",-356,474),("hub",-432,197),("omni",1092+OX,322+DY),("water",360,-82),("earth",374,92+DY)]
 im={n:cv2.imread(f"{SRC}/{n}.png") for n,_,_ in PIECES}; AT={n:(x,y) for n,x,y in PIECES}; X0=min(x for _,x,_ in PIECES); Y0=min(y for _,_,y in PIECES); px=lambda x,y:(round((x-X0)*S),round((y-Y0)*S))
 W=max(px(x,y)[0]+im[n].shape[1] for n,x,y in PIECES); H=max(px(x,y)[1]+im[n].shape[0] for n,x,y in PIECES); full=np.zeros((H,W,3),np.uint8); have=np.zeros((H,W),np.uint8)
 ramp=lambda v,a,b:np.clip((v-a)/(b-a),0,1)
@@ -31,11 +31,20 @@ def hubw(X,Y):
     old=np.maximum(ramp(X,-119.9,-119.3)*(1-ramp(Y,310.2,310.9)),np.maximum(ramp(X-s3(Y),-.6,.6)*(1-ramp(Y,340.2,341)),ramp(X,30.9,31.4)))   # where the older picture stays
     return (1-old)*ramp(Y,208.5,212.5)*(1-ramp(Y-(481+27*ramp(X,-400,-394)+16*ramp(X,-199,-192)-27*ramp(X,-1.5,1.5)),-.5,np.where(X>-1.5,.6,3)))
 lay("hub",hubw); lay("omni")
+# Element Water: it meets the trees of Lunar Dunes on its left, the open lagoon on top and Element Earth's woods at the bottom
+sw=seam("water",361,377,-81,490); lay("water",lambda X,Y:np.where(X<378,ramp(X-sw(Y),-.7,.7),1)*ramp(Y,-82,-79))
+def hseam(n,x0,x1,y0,y1):   # the same idea sideways: the line across the overlap where the two pictures differ least
+    a,b=px(x0,y0); c,d=px(x1,y1); u=full[b:d,a:c]; (x,y)=px(*AT[n]); v=im[n][b-y:d-y,a-x:c-x]; k=4; f=(cv2.GaussianBlur(np.abs(u.astype(np.int16)-v).sum(2).astype(np.float32),(0,0),5)[::k,::k]+2).T; C=f.copy()
+    for i in range(1,len(C)): p=np.pad(C[i-1],1,constant_values=1e9); C[i]+=np.minimum(np.minimum(p[:-2],p[2:]),p[1:-1])
+    o=[int(C[-1].argmin())]
+    for i in range(len(C)-2,-1,-1): j=o[-1]; lo=max(0,j-1); o.append(lo+int(C[i][lo:j+2].argmin()))
+    ys=y0+np.array(o[::-1])*k/S; xs=x0+np.arange(len(ys))*k/S; return lambda X:np.interp(X,xs,ys)
+hx0,hx1,hy0,hy1=374,920,492.5,501.5; hs=hseam("earth",hx0,hx1,hy0,hy1); (qa,qb),(qc,qd)=px(hx0,492),px(hx1,503); KEEPW=full[qb:qd,qa:qc].copy()
 # Element Earth: the whole park
 P1E=[[(374,92+DY),(1090+OX,92+DY),(1090+OX,776+DY),(374,776+DY)]]
 (ex,ey),a=px(*AT["earth"]),im["earth"]; mk=np.zeros(a.shape[:2],np.uint8); [cv2.fillPoly(mk,[np.int32([((x-AT["earth"][0])*S,(y-AT["earth"][1])*S) for x,y in q])],255) for q in P1E]; mk=cv2.GaussianBlur(mk,(0,0),S*6); mk=((mk>127)*255).astype(np.uint8)
 c0=int((1034+OX-AT["earth"][0])*S); part=a[:,c0:]; yy_,xx_=np.mgrid[0:part.shape[0],0:part.shape[1]].astype(np.float32); sx_=np.clip(((xx_+c0)/S+AT["earth"][0]-1036-OX)/52,0,1); sy_=np.clip(1-(np.abs(yy_/S+AT["earth"][1]-674-DY)-14)/40,0,1); a[:,c0:]=cv2.remap(part.copy(),xx_,yy_-8*(sx_*sx_*(3-2*sx_))*(sy_*sy_*(3-2*sy_)),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); del xx_,yy_,sx_,sy_   # the main road eases down a meter at the east edge, so it meets the road from Omni Stonegate
-v=full[ey:ey+a.shape[0],ex:ex+a.shape[1]]; cv2.copyTo(a,mk,v); have[ey:ey+a.shape[0],ex:ex+a.shape[1]]|=mk; OMH=im["omni"].shape[0]; im.clear(); del a,mk   # the pieces are on the map now, so let go of them
+v=full[ey:ey+a.shape[0],ex:ex+a.shape[1]]; cv2.copyTo(a,mk,v); X_=np.arange(qa,qc)/S+X0; Y_=(np.arange(qb,qd)/S+Y0)[:,None]; t_=ramp(Y_-hs(X_)[None,:],-.7,.7)[...,None].astype(np.float32); full[qb:qd,qa:qc]=(KEEPW*(1-t_)+full[qb:qd,qa:qc]*t_+.5).astype(np.uint8); del KEEPW; have[ey:ey+a.shape[0],ex:ex+a.shape[1]]|=mk; OMH=im["omni"].shape[0]; im.clear(); del a,mk   # the pieces are on the map now, so let go of them
 # Element Earth and Omni Stonegate touch: fill the two meters between them with each side's own trees and road, mirrored and blended
 gx0,gx1=px(1090+OX,0)[0]-3,px(1092+OX,0)[0]+3; gw=gx1-gx0; oy0=px(0,AT["omni"][1])[1]+2; oy1=min(oy0+OMH,px(0,776+DY)[1])-2; L=full[oy0:oy1,gx0-gw:gx0][:,::-1].astype(np.float32); Rr=full[oy0:oy1,gx1:gx1+gw][:,::-1].astype(np.float32); w_=np.linspace(0,1,gw)[None,:,None]; full[oy0:oy1,gx0:gx1]=(L*(1-w_)+Rr*w_).astype(np.uint8); have[oy0:oy1,gx0:gx1]=255
 # the blurred surroundings, 0.4 pixels per meter. Just outside a finished piece its own colors carry on for a bit, so there is no line where it stops
@@ -125,6 +134,20 @@ spots.update({"ee-gate":["Element Earth Entrance","in","A long hall with a green
 "ee-water":["To Element Water","walk","The walkway out the back of Great North to Element Water.",EE],
 "ee-fire":["To Element Fire","walk","The walkway out the back of Fiesta Plaza to Element Fire.",EE],
 "wc-ee":["Restrooms & Lockers","wc","On the right side of the entrance plaza, by the gates. First aid is here too.",EE]})
+# Element Water: numbers from its own plan, which is the layout board's
+EW="Element Water"; fw=lambda x,y,z=0:f(x+380,y-18,z)
+pins+=[["ride",k,1]+fw(*v) for k,v in {"blackwater-expedition":(26,424,6),"copper-climb":(393,350,4),"age-of-industry":(402,457,5),"hydro-protocol":(388,112,18),"desert-runoff":(92,203,6),"tempest-rapids":(166,262,2)}.items()]
+pins+=[["show","pressure-point",1]+fw(276,72,8),["see","ew-lagoon",1]+fw(262,276),["meet","captain",2]+fw(218,358,3),["meet","fathom",2]+fw(392,194,4)]
+pins+=[["dine",k,n]+fw(*v) for k,n,v in (("pineapple-plank",2,(211.5,383.6,5)),("steam-shack",1,(324,350,9)),("copper-chippy",2,(353,331,6)),("prickly-pear",2,(CANDY[0],CANDY[1],6)),("station-nine",1,(498,166,7)),("nebula-floats",2,(330,206,5)))]
+pins+=[["shop",k,n]+fw(*v) for k,n,v in (("blackwater-outfitters",1,(200,452,7)),("copper-supply",2,(356,371,6)),("abyssal-supply",2,(500,126,5)))]
+pins+=[["spot","ew-gate",1]+fw(165,476,7),["spot","ew-help",2]+fw(193,474,4),["spot","ew-fire",1]+fw(490,248,5),["spot","ew-back",1]+fw(344,-14,7),["spot","ew-dock",1]+fw(344,-51,4),["wc","wc-ew1",2]+fw(122,472,3),["wc","wc-ew2",2]+fw(233,205.6,3),["wc","wc-ew3",2]+fw(499,449.6,3)]
+spots.update({"ew-lagoon":["The Big Lagoon","seat","Dark, natural water with reeds, lily pads and a few fountains in the middle. The walkway goes all the way around it, and Tidelight plays here at night.",EW],
+"ew-gate":["Element Water Entrance","in","The way in from Element Earth. Passes get scanned under the plank roofs, and Blackwater Bay starts right on the other side.",EW],
+"ew-help":["Guest Services","help","Right by the entrance. Accessibility help, lost and found, strollers and wheelchairs.",EW],
+"ew-fire":["To Element Fire","walk","The gate between Element Water and Element Fire. Have your pass ready, it gets scanned here too.",EW],
+"ew-back":["Element Water Back Entrance","in","For guests who come by water taxi from the hotels. It opens right into Abyssal Point.",EW],
+"ew-dock":["Element Water Boat Dock","boat","Water taxis to Lunar Dunes, Azure Palms, Ironworks and Elemental Harbor.",EW],
+"wc-ew1":["Restrooms","wc","In Blackwater Bay, behind the village and close to the entrance.",EW],"wc-ew2":["Restrooms","wc","In Tempest Ridge, at the river end of the western street.",EW],"wc-ew3":["Restrooms","wc","In Copper Harbor, on the far side of the factory street.",EW]})
 # the lands: a flag pin in the middle of each one, on the map whatever filter is picked. Name, what it is, the name data.js uses for everything inside it, and its color
 LANDS={"liberty":(["Liberty Square","Brick streets and classic American buildings, with the White House at one end and the Capitol at the other. White arches with the land's name stand at every way in.","America · Liberty Square","#1f4a9c"],(735,262,3)),
 "north":(["Great North","A Canadian forest in full fall color, with maples, birches, brooks and little waterfalls. Icebound plays in the old wooden hockey arena, and the pancake lodge looks out over the lake.","America · Great North","#c9352b"],(655,262)),
@@ -134,11 +157,16 @@ LANDS={"liberty":(["Liberty Square","Brick streets and classic American building
 "eldermore":(["Eldermore","Walk through the glowing tunnel at the end of the Paris street and you're in a village of crooked, lantern-lit houses that all lean on each other. The castle curves around the far end, and its back gate opens to Tundra Forest.","Europe · Eldermore","#7b3fc6"],(566,450,4)),
 "tundra":(["Tundra Forest","Northern timber country: pines, larches and birches, a river, and a snow-topped mountain with something living inside it.","Tundra Forest","#2c8049"],(503,550))}
 pins+=[["land",k,0]+fe(*v[1]) for k,v in LANDS.items()]
+WL_={"blackwater":(["Blackwater Bay","Plank halls with ship masts through the roof, crooked houses that lean over the street, and two ships in the lagoon. The boats drop into the water twice, once off the stilt house and once out of the dark rock.","Blackwater Bay","#17566b",EW],(112,424)),
+"tempest":(["Tempest Ridge","A canyon of layered orange rock that runs right into the pirate village. Rafts disappear into tunnels, a mine train rattles over everything on wooden trestles, and an old western street curves along the bottom.","Tempest Ridge","#c8641c",EW],(150,150,14)),
+"copper":(["Copper Harbor","Brick factories in steel frames, brass pipes, turning gears and smoke. Copper Climb's black tower stands over all of it.","Copper Harbor","#9a3b22",EW],(408,392)),
+"abyssal":(["Abyssal Point","A research station that runs on water, with glowing tanks everywhere and a spaceship on the landing pad. Hydro Protocol stands in the lagoon under a roof full of stars.","Abyssal Point","#0b78ad",EW],(296,120))}
+pins+=[["land",k,0]+fw(*v[1]) for k,v in WL_.items()]; LANDS.update(WL_)
 # every spot goes in one filter: Guest Amenities, Transportation, or something to see
 KIND={"help":"amen","pool":"amen","in":"amen","flag":"amen","bus":"tran","boat":"tran","car":"tran","park":"tran","walk":"tran","seat":"see","light":"see"}
 for p_ in pins:
     if p_[0]=="spot": p_[0]="see" if p_[1]=="az-stage" else KIND[spots[p_[1]][1]]
 q=lambda o:json.dumps(o,ensure_ascii=False)
-places=[[HB]+f(342,-240),["The Mariner"]+f(250,-430),["Ironworks Factory"]+f(-50,-330),["Azure Palms"]+f(-180,60),["Lunar Dunes"]+f(230,115),["Lunar Dunes"]+f(230,350),["ESPN Sports Resort"]+eh(-80,980),["ESPN Stadium"]+e(-352,860),["The Hub"]+f(-94,452),["Omni Stonegate"]+fe(1214+OX,470),["Element Earth"]+fe(735,560),["Liberty Square"]+fe(735,255),["1940s Paris"]+fe(560,350),["Tundra Forest"]+fe(520,540),["Eldermore"]+fe(500,430),["Great North"]+fe(560,240),["Fiesta Plaza"]+fe(950,270),["Wonder Gardens"]+fe(940,385)]
+places=[[HB]+f(342,-240),["The Mariner"]+f(250,-430),["Ironworks Factory"]+f(-50,-330),["Azure Palms"]+f(-180,60),["Lunar Dunes"]+f(230,115),["Lunar Dunes"]+f(230,350),["ESPN Sports Resort"]+eh(-80,980),["ESPN Stadium"]+e(-352,860),["The Hub"]+f(-94,452),["Omni Stonegate"]+fe(1214+OX,470),["Element Earth"]+fe(735,560),["Liberty Square"]+fe(735,255),["1940s Paris"]+fe(560,350),["Tundra Forest"]+fe(520,540),["Eldermore"]+fe(500,430),["Great North"]+fe(560,240),["Fiesta Plaza"]+fe(950,270),["Wonder Gardens"]+fe(940,385),["Element Water"]+fw(262,240),["Blackwater Bay"]+fw(130,420),["Tempest Ridge"]+fw(130,180),["Copper Harbor"]+fw(394,390),["Abyssal Point"]+fw(388,130)]
 D=f"images/map/{ver}/"; j=json.dumps
 open(f"{REPO}/maps.js","w").write('/* The resort map: the whole resort blurred (base), with the finished places on top cut into tiles at three sizes, and where the pins go (0 to 1 across and down).\n   Made by tools/map/pins.py after a render. Pin: [type, id, priority, x, y]. dine, shop and hotel ids match data.js. */\nwindow.EA_MAPS = {\n  resort: { name: "Elemental Jacksonville Resort", dir: '+j(D)+', base: '+j(D+"base.webp")+', thumb: '+j(D+"thumb.webp")+f', bg: "{bg}", tile: {T}, ppm: {S:.4f},\n    w: {round(WW*S)}, h: {round(WH*S)}, ox: {round((X0-WX)*S)}, oy: {round((Y0-WY)*S)}, fw: {W}, fh: {H},\n    tiles: '+j(tiles)+",\n    start: "+q(f(342,-245))+", wide: "+q(f(120,-60))+", wideW: 7644"+",\n    places: "+q(places)+",\n    pins: [\n      "+",\n      ".join(q(p) for p in pins)+"\n    ],\n    lands: "+q({k:v[0] for k,v in LANDS.items()})+",\n    spots: {\n      "+",\n      ".join(q(k)+": "+q(v) for k,v in spots.items())+"\n    } }\n};\n"); print(n,"tiles",len(pins),"pins",W,H,bg)
