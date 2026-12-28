@@ -5,7 +5,7 @@ SRC,REPO=sys.argv[1],sys.argv[2]; S=3000/464      # pixels per meter
 # The world is the whole resort. BASE is the flat sketch of it (base.py), which gets blurred; the finished pieces go on top and fade softly into the blur
 WX,WY,WW,WH=-1620,-820,4220,3180; OX=60; DY=400; PINE=(121.5,425); HOOK=(133,432)   # DY: how far south Element Earth and Omni Stonegate moved, to leave real room for Element Water and Element Fire. OX: how far east Omni Stonegate moved
 # piece: file, where its left and top edges are, in meters. Pieces overlap a little and fade into each other over grass, sand or open water
-PIECES=[("harbor",110,-560),("west",110-3493/S,-560),("lunar",-140,-104),("eastlot",506,-520),("espn",-1196,448),("meadow",-356,474),("hub",-432,197),("omni",1092+OX,322+DY),("water",360,-82),("earth",374,92+DY)]
+PIECES=[("harbor",110,-560),("west",110-3493/S,-560),("lunar",-140,-104),("eastlot",506,-520),("espn",-1196,448),("meadow",-356,474),("hub",-432,197),("omni",1092+OX,322+DY),("water",360,-82),("fire",904,-108),("earth",374,92+DY)]
 im={n:cv2.imread(f"{SRC}/{n}.png") for n,_,_ in PIECES}; AT={n:(x,y) for n,x,y in PIECES}; X0=min(x for _,x,_ in PIECES); Y0=min(y for _,_,y in PIECES); px=lambda x,y:(round((x-X0)*S),round((y-Y0)*S))
 W=max(px(x,y)[0]+im[n].shape[1] for n,x,y in PIECES); H=max(px(x,y)[1]+im[n].shape[0] for n,x,y in PIECES); full=np.zeros((H,W,3),np.uint8); have=np.zeros((H,W),np.uint8)
 ramp=lambda v,a,b:np.clip((v-a)/(b-a),0,1)
@@ -50,6 +50,8 @@ gx0,gx1=px(1090+OX,0)[0]-3,px(1092+OX,0)[0]+3; gw=gx1-gx0; oy0=px(0,AT["omni"][1
 # the lagoon carries on past Element Water's boat station, so the boats there stay sharp: the open water next to it, mirrored
 wx0,wx1,wy0,wy1=px(738,0)[0],px(920,0)[0],px(0,-108)[1],px(0,-81.4)[1]; cut=wx0+int(np.argmin(have[wy0+20,wx0:wx1]>0)) if have[wy0+20,wx0] else wx0; ww=wx1-cut; src=full[wy0:wy1,cut-ww:cut][:,::-1].copy(); new=have[wy0:wy1,cut:wx1]==0; full[wy0:wy1,cut:wx1][new]=src[new]; have[wy0:wy1,cut:wx1]=255; print("water",cut/S+X0)
 _w=full[wy1-26:wy1+8,cut:wx1].astype(np.float32); _r=np.linspace(0,1,34)[:,None,None]; _b=cv2.GaussianBlur(_w,(0,0),6); full[wy1-26:wy1+8,cut:wx1]=(_w*np.abs(_r*2-1)+_b*(1-np.abs(_r*2-1))).astype(np.uint8)
+# Element Fire: its woods meet Element Water's on the left and Element Earth's at the bottom, and its lagoon carries on from the strip above
+im["fire"]=cv2.imread(f"{SRC}/fire.png"); sf=seam("fire",904.6,919.4,-107.5,500); hf=hseam("fire",905,1149,493.5,516); lay("fire",lambda X,Y:np.minimum(1,np.where(X<921,ramp(X-sf(Y),-.7,.7),1)*np.maximum(1-ramp(Y-hf(X),-.7,.7),ramp(X,1140,1148)*(1-ramp(Y,511,516))+(X>1149.5)))); im.clear()
 # the blurred surroundings, 0.4 pixels per meter. Just outside a finished piece its own colors carry on for a bit, so there is no line where it stops
 B=.4; bw,bh=round(WW*B),round(WH*B); sk=cv2.resize(cv2.imread(f"{SRC}/base.png"),(bw,bh),interpolation=cv2.INTER_AREA); sk=cv2.GaussianBlur(sk,(0,0),10).astype(np.float32)
 gr=np.clip((sk[...,1]-np.maximum(sk[...,0],sk[...,2]))/45,0,1)[...,None]; sk=sk*(1-gr)+(sk*.62+np.float32([66,146,108])*.38)*gr   # the sketch's greens, moved toward the finished woods
@@ -166,11 +168,24 @@ WL_={"blackwater":(["Blackwater Bay","A pirate village where no two buildings ma
 "copper":(["Copper Harbor","Brick factories, brass pipes and smoke on two levels. An iron gate and a brick gatehouse bring you in from the lagoon. Wide steps climb to Copper Climb and the clock house, The Steam Shack hides underneath, and Foundry Row's shops lead over to Age of Industry.","Copper Harbor","#9a3b22",EW],(366,350)),
 "abyssal":(["Abyssal Point","A research station that runs on water, with a shopping center that curves along the lagoon under one big glass roof. Pressure Point plays in the round theater under a roof full of stars, and a waterfall pours over the front doors of Hydro Protocol.","Abyssal Point","#0b78ad",EW],(300,100))}
 pins+=[["land",k,0]+fw(*v[1]) for k,v in WL_.items()]; LANDS.update(WL_)
+# Element Fire: numbers from Noah's layout board
+EF="Element Fire"; ff=lambda x,y,z=0:f(x+918,y-82,z)
+pins+=[["ride",k,1]+ff(*v) for k,v in {"ember-grand":(126,137,40),"vault-recovery":(126.4,336.4,20),"project-phoenix":(184,268,9),"spin-test-x":(122,506,9)}.items()]
+pins+=[["show","firestarters",1]+ff(72,401.4,18),["see","ef-furnace",1]+ff(109,225.6,8),["see","ef-alley",2]+ff(33,257,6)]
+pins+=[["dine",k,n]+ff(*v) for k,n,v in (("forno-ashfall",1,(134.8,426,7)),("kessler-hall",1,(48.8,238,9)),("hearthstone",2,(54,303,6)),("test-kitchen-7",1,(35.5,496,7)))]
+pins+=[["shop",k,n]+ff(*v) for k,n,v in (("ember-gift-shop",1,(126.4,186,7)),("cinder-co",2,(133.7,300,9)))]
+pins+=[["wc","wc-ef",2]+ff(67,371,4)]
+spots.update({"ef-furnace":["The Eternal Furnace","light","The fire the whole city ran on, burning in a glass and iron tower in the middle of the main plaza. Everything in Ashfall City was lit, heated and powered from here.",EF],
+"ef-alley":["Cinder Alley","seat","The quiet way around the back of the crooked houses, with a tall tank of fire in a little courtyard. It comes out again by Kessler’s Rotisserie Hall.",EF],
+"wc-ef":["Restrooms","wc","In Ashfall City, inside the row of old houses on Soot Lane, right behind Firestarters.",EF]})
+FL_={"ashfall":(["Ashfall City","An old brick city that ran on nothing but fire. The houses are tall, crooked and lean on each other, fire burns in glass tanks on the streets and the rooftops, and the Ember Grand Hotel stands over all of it.","Ashfall City","#c2410c",EF],(107,262)),
+"ignition":(["Ignition Labs","Small, gray and loud. Fire gets tested here behind tall steel paddock walls, with floodlights, burn towers and the jungle growing in from every side, and Spin Test X runs right through the test yard.","Ignition Labs","#5b6670",EF],(72,506))}
+pins+=[["land",k,0]+ff(*v[1]) for k,v in FL_.items()]; LANDS.update(FL_)
 # every spot goes in one filter: Guest Amenities, Transportation, or something to see
 KIND={"help":"amen","pool":"amen","in":"amen","flag":"amen","bus":"tran","boat":"tran","car":"tran","park":"tran","walk":"tran","seat":"see","light":"see"}
 for p_ in pins:
     if p_[0]=="spot": p_[0]="see" if p_[1]=="az-stage" else KIND[spots[p_[1]][1]]
 q=lambda o:json.dumps(o,ensure_ascii=False)
-places=[[HB]+f(342,-240),["The Mariner"]+f(250,-430),["Ironworks Factory"]+f(-50,-330),["Azure Palms"]+f(-180,60),["Lunar Dunes"]+f(230,115),["Lunar Dunes"]+f(230,350),["ESPN Sports Resort"]+eh(-80,980),["ESPN Stadium"]+e(-352,860),["The Hub"]+f(-94,452),["Omni Stonegate"]+fe(1214+OX,470),["Element Earth"]+fe(735,560),["Liberty Square"]+fe(735,255),["1940s Paris"]+fe(560,350),["Tundra Forest"]+fe(520,540),["Eldermore"]+fe(500,430),["Great North"]+fe(560,240),["Fiesta Plaza"]+fe(950,270),["Wonder Gardens"]+fe(940,385),["Element Water"]+fw(262,240),["Blackwater Bay"]+fw(130,420),["Tempest Ridge"]+fw(130,180),["Copper Harbor"]+fw(380,370),["Abyssal Point"]+fw(388,130)]
+places=[[HB]+f(342,-240),["The Mariner"]+f(250,-430),["Ironworks Factory"]+f(-50,-330),["Azure Palms"]+f(-180,60),["Lunar Dunes"]+f(230,115),["Lunar Dunes"]+f(230,350),["ESPN Sports Resort"]+eh(-80,980),["ESPN Stadium"]+e(-352,860),["The Hub"]+f(-94,452),["Omni Stonegate"]+fe(1214+OX,470),["Element Earth"]+fe(735,560),["Liberty Square"]+fe(735,255),["1940s Paris"]+fe(560,350),["Tundra Forest"]+fe(520,540),["Eldermore"]+fe(500,430),["Great North"]+fe(560,240),["Fiesta Plaza"]+fe(950,270),["Wonder Gardens"]+fe(940,385),["Element Water"]+fw(262,240),["Blackwater Bay"]+fw(130,420),["Tempest Ridge"]+fw(130,180),["Copper Harbor"]+fw(380,370),["Abyssal Point"]+fw(388,130),["Element Fire"]+ff(120,300),["Ashfall City"]+ff(105,280),["Ignition Labs"]+ff(90,500)]
 D=f"images/map/{ver}/"; j=json.dumps
 open(f"{REPO}/maps.js","w").write('/* The resort map: the whole resort blurred (base), with the finished places on top cut into tiles at three sizes, and where the pins go (0 to 1 across and down).\n   Made by tools/map/pins.py after a render. Pin: [type, id, priority, x, y]. dine, shop and hotel ids match data.js. */\nwindow.EA_MAPS = {\n  resort: { name: "Elemental Jacksonville Resort", dir: '+j(D)+', base: '+j(D+"base.webp")+', thumb: '+j(D+"thumb.webp")+f', bg: "{bg}", tile: {T}, ppm: {S:.4f},\n    w: {round(WW*S)}, h: {round(WH*S)}, ox: {round((X0-WX)*S)}, oy: {round((Y0-WY)*S)}, fw: {W}, fh: {H},\n    tiles: '+j(tiles)+",\n    start: "+q(f(500,330))+", wide: "+q(f(480,330))+", wideW: 7644"+",\n    places: "+q(places)+",\n    pins: [\n      "+",\n      ".join(q(p) for p in pins)+"\n    ],\n    lands: "+q({k:v[0] for k,v in LANDS.items()})+",\n    spots: {\n      "+",\n      ".join(q(k)+": "+q(v) for k,v in spots.items())+"\n    } }\n};\n"); print(n,"tiles",len(pins),"pins",W,H,bg)
