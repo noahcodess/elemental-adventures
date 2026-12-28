@@ -157,8 +157,8 @@ if "front" in ONLY:
         t=math.radians(a); x,y=GLOBE[0]+17.4*math.cos(t),GLOBE[1]+17.4*math.sin(t)
         if can(x,y,.3,1.0,True) and abs(math.cos(t))>.42: put(TP,x,y,1.05,a,0,ix=1); rem(x,y,2.6)
     for x in (677,686,695,775,784,793): put(PM[int(x)%6],x,734.6,.85,x,0,ix=1)
-    for x,y in ((704,633.4),(709,634.6),(714,633.4)): put(UBC[1],x,y,.95,x,0)
-    for x,y in ((672.4,640),(676.4,636),(681,633.2),(670.6,645)): put(UBC[0],x,y,.95,x,0)
+    for x,y in ((702,635.2),(707.4,636.0),(712.6,635.0)): put(UBC[1],x,y,.95,x,0)
+    for x,y in ((681.4,648.4),(684.6,644.6),(677.8,650.6)): put(UBC[0],x,y,.95,x,0)
 # palms and shrubs down the middle of the main road
 for t in np.arange(4,MR.length-4,10):
     p=MR.interpolate(t)

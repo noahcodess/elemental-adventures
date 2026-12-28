@@ -105,7 +105,7 @@ M("nebg","#ff7ae0",.4,0,1,0,emit=1.2); M("nebv","#b07cff",.4,0,1,0,emit=1.0); M(
 nG=132; _q=[GALL.interpolate(k/nG,normalized=True) for k in range(nG+1)]; GFR=[]
 for k,p in enumerate(_q): a,c=_q[max(0,k-2)],_q[min(nG,k+2)]; d_=math.hypot(c.x-a.x,c.y-a.y); nx,ny=(c.y-a.y)/d_,-(c.x-a.x)/d_; s_=1 if (p.x-388)*nx+(p.y-107.5)*ny>0 else -1; GFR.append((p.x,p.y,nx*s_,ny*s_))
 gp=lambda f,o:(lambda q:(q[0]+q[2]*o,q[1]+q[3]*o))(GFR[int(round(max(0,min(1,f))*nG))]); gw3=lambda f,o,z:(lambda q:(q[0],-q[1],z))(gp(f,o)); band_=lambda f0,f1,o0,o1:PC([gp(f,o0) for f in np.linspace(f0,f1,18)]+[gp(f,o1) for f in np.linspace(f1,f0,18)]).buffer(0)
-MALL=[("DEEPWEAR",.17,"aglow2","fin",8.3,1.05),("MEET FATHOM",.21,"orn","lens",8.7,1.2),("STATION NINE GALLEY",.26,"tankl","dome",9.4,1.05),("THE DRONE DOCK",.18,"nebv","barrel",8.5,.95),("STARLIGHT AND SALT",.18,"nebg","fin",8.3,.85)]; f0=0; MPOS={}
+MALL=[("DEEPWEAR",.17,"aglow2","fin",8.3,1.05),("MEET FATHOM",.21,"orn","lens",8.7,1.2),("STATION NINE GALLEY",.26,"tankl","dome",9.4,1.05),("",.18,"tankl","barrel",8.5,.95),("STARLIGHT AND SALT",.18,"nebg","fin",8.3,.85)]; f0=0; MPOS={}
 for nm,wf,col_,kd,H_,lh in MALL:
     f1=f0+wf; e=.004; q=band_(f0+e,f1-e,6.2,19.6); b=B(); block(b,q,0,1.0,"agd","agd"); block(b,q.buffer(-.15),1.0,H_,"awd","agr"); block(b,q.buffer(.25),H_-.9,H_+.3,"aw","aw"); block(b,q.buffer(-.5),H_+.3,H_+.5,"aglow","agr"); block(b,q.buffer(-1.6),H_+.4,H_+.95,"awd","awd"); fm=(f0+f1)/2; cx,cy=gp(fm,13.2); inx,iny=-GFR[int(fm*nG)][2],-GFR[int(fm*nG)][3]; yw=math.degrees(math.atan2(inx,iny)); T0=move(cx,-cy,H_+.9,yw); wm=GALL.length*wf*1.1
     n_=max(3,int(wm/3.4))   # lit shop windows behind the glass
@@ -117,7 +117,8 @@ for nm,wf,col_,kd,H_,lh in MALL:
     elif kd=="barrel": b.box(wm-4.4,7.6,0,.5,"aw","aw"); vault(b,wm-4.8,7.0,.5,2.9,"aglass","aw",axis="x",n=14,over=0); [tube(b,[(u,-3.6*math.cos(t),.5+3.0*math.sin(t)) for t in np.linspace(0,math.pi,13)],.18,"aw",5,False) for u in np.linspace(-wm/2+2.4,wm/2-2.4,7)]
     else:
         for i in range(5): u=-wm/2+2.2+(wm-4.4)*i/4; tube(b,[(u,5.0,.1),(u+.4,2.4,1.5),(u+.6,-1.4,1.9),(u+.2,-5.2,.5)],[.2,.42,.42,.2],"aw",7); b.box((wm-4.4)/4-1.2,6.6,0,.35,"aglass","aglass",cx=u+(wm-4.4)/8,cy=0) if i<4 else None
-    b.T=None; ww=len(nm)*lh*.76+1.4; sx,sy=gp(fm,6.0); b2=B(sx,sy,yw); b2.box(ww,.5,H_+.5,H_+lh+1.5,"agd","agd"); b2.box(ww+.3,.4,H_+.34,H_+.52,col_,col_); [b2.box(.3,1.4,H_,H_+lh+1.2,"aw","aw",cx=s*ww*.38,cy=.8) for s in (-1,1)]; b2.names=["aw" if q_=="trim" else q_ for q_ in b2.names]; b2.done("msign"); a_=math.radians(yw); letter(nm,sx+.34*math.sin(a_),-sy-.34*math.cos(a_),H_+.95,lh,a_,"tankl" if col_ in ("aglow2","tankl") else col_,d=.12)
+    b.T=None; sx,sy=gp(fm,6.0)
+    if nm: ww=len(nm)*lh*.76+1.4; sx,sy=gp(fm,6.0); b2=B(sx,sy,yw); b2.box(ww,.5,H_+.5,H_+lh+1.5,"agd","agd"); b2.box(ww+.3,.4,H_+.34,H_+.52,col_,col_); [b2.box(.3,1.4,H_,H_+lh+1.2,"aw","aw",cx=s*ww*.38,cy=.8) for s in (-1,1)]; b2.names=["aw" if q_=="trim" else q_ for q_ in b2.names]; b2.done("msign"); a_=math.radians(yw); letter(nm,sx+.34*math.sin(a_),-sy-.34*math.cos(a_),H_+.95,lh,a_,"tankl" if col_ in ("aglow2","tankl") else col_,d=.12)
     b.names=["aw" if q_=="trim" else q_ for q_ in b.names]; b.done("mall"); MPOS[nm]=(round(sx,1),round(sy,1)); f0=f1
 solid.append(band_(0,1,5.9,20.2)); print("mall",MPOS,"length",round(GALL.length))
 b=B(); prof=lambda s:(-4.5+10.8*s,.15+8.35*math.sin(s*math.pi/2)**.72); nS=9

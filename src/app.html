@@ -75,6 +75,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mp.land{z-index:3}
 .mp.land i{left:-23px;top:-49px;width:46px;height:50px;border:0;border-radius:0;background:none;box-shadow:none;transform:none;filter:drop-shadow(0 3px 4px rgba(4,18,40,.4))}
 .mp.land i svg{position:static;display:block;width:46px;height:50px;transform:none}
+.mp.land i{transition:filter .2s,transform .56s var(--spring)}
+.mp.land.dot i{left:-18px;top:-43px;width:36px;height:36px;box-sizing:border-box;border:7px solid #fff;border-radius:50%;background:var(--mc);filter:none;box-shadow:-2px 3px 7px rgba(4,18,40,.4);transform:translateY(25px) scale(.42)}
+.mp.land.dot i svg{position:absolute;left:-12px;top:-14px;opacity:0;transform:scale(.3)}
 .mp.land b{font-size:14px;color:color-mix(in srgb,var(--mc) 72%,#0b1a2e)}
 .land-ic svg{display:block;width:62px;height:67px}
 .lsh{margin:20px 0 8px;font-size:17px;font-weight:700}
@@ -1557,9 +1560,9 @@ function mapMount(view){
   const min=()=>Math.min(W/M.w,H/M.h),MAX=1.15,clampS=s=>Math.max(min(),Math.min(MAX,s)),ax=(p,v,m)=>m<=v?(v-m)/2:Math.min(0,Math.max(v-m,p));
   const clamp=()=>{MP.s=clampS(MP.s);MP.x=ax(MP.x,W,M.w*MP.s);MP.y=ax(MP.y,H,M.h*MP.s)};
   const centre=(fx,fy)=>{MP.x=W/2-fx*M.w*MP.s;MP.y=H/2-fy*M.h*MP.s};
-  /* Pins: the important ones get a badge first; whatever would overlap folds into a dot until you zoom in. From far away everything is a dot, and the dots keep shrinking. Names wait for a close zoom */
+  /* Pins: the important ones get a badge first; whatever would overlap folds into a dot until you zoom in. From far away everything is a dot, and the dots keep shrinking. The flags of the lands hold on much longer than the rest, then they do the same. Names wait for a close zoom */
   function layout(){laid=MP.s;const s=MP.s,ppm=s*PPM,far=ppm<.95,k=ppm>=1.4?1:Math.max(.3,Math.pow(ppm/1.4,.5)),near=s>=MAX*.74,put=[],hit=r=>put.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]),P=M.pins.map((p,i)=>({i,p,x:p[3]*M.w*s,y:p[4]*M.h*s,on:MP.f[0]==="all"||p[0]==="land"||MP.f.includes(mapGrp(p[0]))})).sort((a,b)=>a.p[2]-b.p[2]||a.i-b.i),full=[];
-    P.forEach(o=>{const e=pins[o.i],was=e.classList.contains("dot"),g=was?2.5:-2.5;e.classList.toggle("off",!o.on);const L=o.p[0]==="land",q=L?Math.max(.52,k):k,hw=L?23*q:18,hh=L?50*q:44;e.style.transform="translate("+o.x.toFixed(1)+"px,"+o.y.toFixed(1)+"px)"+(q<1?" scale("+q.toFixed(3)+")":"");if(!o.on)return;const r=[o.x-hw-g,o.y-hh-g,o.x+hw+g,o.y-1+g];o.dot=!L&&(far||hit(r));if(o.dot!==was)e.classList.toggle("dot",o.dot);if(!o.dot){put.push([o.x-hw,o.y-hh,o.x+hw,o.y-1]);full.push(o)}});
+    P.forEach(o=>{const e=pins[o.i],was=e.classList.contains("dot"),g=was?2.5:-2.5;e.classList.toggle("off",!o.on);const L=o.p[0]==="land",ld=L&&ppm<(was?.32:.29),q=L?(ld?k*1.35:Math.max(.52,k)):k,hw=L?23*q:18,hh=L?50*q:44;e.style.transform="translate("+o.x.toFixed(1)+"px,"+o.y.toFixed(1)+"px)"+(q<1?" scale("+q.toFixed(3)+")":"");if(!o.on)return;const r=[o.x-hw-g,o.y-hh-g,o.x+hw+g,o.y-1+g];o.dot=L?ld:far||hit(r);if(o.dot!==was)e.classList.toggle("dot",o.dot);if(!o.dot){put.push([o.x-hw,o.y-hh,o.x+hw,o.y-1]);full.push(o)}});
     full.forEach(o=>{const w=lw[o.i]/2,r=[o.x-w,o.y+1,o.x+w,o.y+20],ok=(near||o.p[0]==="land"&&ppm>1.7)&&!hit(r);pins[o.i].classList.toggle("lb",ok);if(ok)put.push(r)});P.forEach(o=>{if(o.dot||!o.on)pins[o.i].classList.remove("lb")})}
   /* The name at the top follows whichever place is in the middle of the screen */
   function area(){const cx=(W/2-MP.x)/MP.s,cy=(H/2-MP.y)/MP.s;let b="Elemental Jacksonville",bd=230*PPM;if(MP.s*PPM>.55)M.places.forEach(p=>{const d=Math.hypot(cx-p[1]*M.w,cy-p[2]*M.h);if(d<bd){bd=d;b=p[0]}});if(b!==MP.area){MP.area=b;const e=$("#bs");if(e&&top().s==="map"){e.textContent=b;S.barKey="Resort Map|"+b;replay(e,"sw")}}}

@@ -1,5 +1,5 @@
 # ═════════ Copper Harbor, on two levels: the upper plaza with Copper Climb and the clock house, wide stairs down to the harbor, the Steam Shack underneath, a locomotive turntable, and Foundry Row with Age of Industry
-CQ=random.Random(22); AGEF=sbox(264,437,348,500); c_=open("coaster.py").read(); exec(c_[:c_.index("NOSUP=")]+"\nNOSUP=prep(U([CN.buffer(5),FRW.buffer(6.4),PRM,fire,U(STEPS),UPPER,sbox(394,372,424,392),ell(*TT,17,17),AGEF,Point(-999,0).buffer(1)]))\n"+c_[c_.index("def cat_"):])
+CQ=random.Random(22); AGEF=sbox(258,437,358,510); c_=open("coaster.py").read(); exec(c_[:c_.index("NOSUP=")]+"\nNOSUP=prep(U([CN.buffer(5),FRW.buffer(6.4),PRM,fire,U(STEPS),UPPER,sbox(394,372,424,392),ell(*TT,17,17),AGEF,Point(-999,0).buffer(1)]))\n"+c_[c_.index("def cat_"):])
 M("crd","#8f1f2c",.45,.1,.4,.05,spec=.55); M("crs","#6d1722",.5,.1,.4,.05,spec=.5); M("ltc","#23292e",.6,.12,.5,.2,spec=.4); M("ltl","#39434a",.6,.12,.5,.2,spec=.4); M("bkA","#94543f",.93,.18,.8,.35,"course",1.3); M("bkB","#7f4433",.93,.18,.8,.35,"course",1.3); M("bkC","#a7654b",.93,.18,.8,.35,"course",1.3); M("frm","#6d6a66",.7,.12,.5,.2); M("saw","#5e5f61",.8,.14,.5,.4,"seam",.7); M("brnz","#7a5236",.55,.2,.5,.4,"seam",1.4,spec=.5); M("dtile","#3c4046",.85,.12,.6,.4,"course",1.2); M("panew","#c9d6d6",.2,.2,.4,0,spec=.9); M("ltw","#ffd27a",.3,.08,.8,0,emit=.8); M("sign","#2b2522",.7,.1)
 BKS=("bkA","bkB","bkC","bk0","bk2","bk4")
 def xframe(b,w,z0,z1,y=0,n=None,m="frm"):   # steel frame on a brick wall: posts, beams and crosses
@@ -51,10 +51,10 @@ def ccar(b,k):
     if k==0: tube(b,[(1.0,0,.9),(2.4,0,.7)],[.9,.45],"cop",12); ring(b,1.3,0,.85,.92,.12,"brass",axis="x",n=14,m=5)
 def bigcrane(x,y,yaw,s=1.0):
     b=B(x,y,yaw); b.T=move(0,0,0,0,0,0,s); b.cyl(3.0,0,1.6,"concrete","iron",n=20); b.cyl(2.2,1.6,7.4,"cop2","iron",n=18); [b.cyl(2.35,z,z+.3,"iron","iron",n=18) for z in (2.4,4.4,6.4)]; b.box(5.4,4.4,7.4,11.4,"bkB","iron",cx=-1.4); b.box(3,.2,8.2,10.4,"glassw","glassw",cx=0,cy=-2.25); [stick(b,(1.2,v,9.4),(19,v*.3,20),.34,"iron",6) for v in (-1.3,1.3)]; [stick(b,(1.2+17.8*k/8,-1.3+(.9*k/8),9.4+10.6*k/8),(1.2+17.8*(k+1)/8,1.3-(.9*(k+1)/8),9.4+10.6*(k+1)/8),.13,"brass",4) for k in range(8)]; stick(b,(-3,0,11.4),(-2,0,18),.3,"iron",6); stick(b,(-2,0,18),(19,0,20),.09,"iron2",4); stick(b,(19,0,20),(19,0,8),.08,"iron2",4); b.box(3,3,5,8,"plk" if "plk" in MATS else "wood","woodd",cx=19); b.T=None; b.done("bigcrane"); solid.append(Point(x,y).buffer(3.4*s))
-def brow(x,y,yaw,w,d,H,wall,roof,name=None,k=0):   # a brick shop house, every one a bit different
+def brow(x,y,yaw,w,d,H,wall,roof,name=None,k=0,aw=None):   # a brick shop house, every one a bit different
     b=B(x,y,yaw); T0=move(0,0); b.T=T0; b.box(w,d,0,H,wall,"roof2",cy=d/2); fl=2 if H<9.6 else 3; [win(b,-w/2+w/3*(j+.5),0,4.4+f*(H-4.2)/(fl-1),1.2,1.9,"winlit" if CQ.random()<.5 else "whglass","stonew",1 if (j+k)%2 else 0,True,None,True) for f in range(fl-1) for j in range(3)]
     b.box(w-.5,.4,.2,3.6,"sign" if k%2 else "iron","iron",cy=-.15); [b.box(w*.34,.1,.7,3.0,"ltw","ltw",cx=s*w*.26,cy=-.4) for s in (-1,1)]; b.box(1.1,.12,.2,2.8,"woodd","woodd",cy=-.4)
-    if k%3!=2: b.awning((-w/2+.3,-.3),(w/2-.3,-.3),3.9,1.6,.7,("aw4","aw2","aw0")[k%3],"bone" if "bone" in MATS else "white")
+    if k%3!=2 or aw: b.awning((-w/2+.3,-.3),(w/2-.3,-.3),3.9,1.6 if not aw else 2.0,.7,aw or ("aw4","aw2","aw0")[k%3],"bone" if "bone" in MATS else "white")
     if roof=="flat": b.rim(b.rect(w,d,0,d/2),H,.6,1.0,wall); b.box(w+.5,.5,H+.7,H+1.2,"stonew","stonew",cy=0); tank2(b,w*.2,d*.6,H,1.5,2.6)
     elif roof=="step": b.box(w,d,H,H+.3,"roof2","roof2",cy=d/2); [b.box(w*(1-.24*q),.6,H+.9*q,H+.9*(q+1),wall,"stonew",cy=.2) for q in range(4)]; b.gable(w-.4,d-1,H,2.6,"slateb",wall,0,d/2+.4,axis="y",o=.1,th=.2)
     else: b.gable(w,d,H,w*.34,"slateb" if k%2 else "brnz",wall,0,d/2,axis="y",o=.5,th=.25)
@@ -167,7 +167,7 @@ b.done("tracklegs")
 b=B(449,464.6); works(b,11,9,9.0,0,0,"bkA","flat",win_=False); [ball(b,CQ.uniform(-4.6,4.6),CQ.uniform(-3.6,3.6),9.7+CQ.uniform(0,.8),CQ.uniform(.6,1.2),CQ.uniform(.6,1.0),.7,"coalr",6,4) for _ in range(46)]; b.rim(b.rect(11,9),9.0,.6,4.8,"bkA") if False else None; names_(b); b.done("coaltunnel"); solid.append(sbox(443,459.6,455,470))
 nc=lambda x,y,z:int(np.argmin(np.hypot(Pcc[:,0]-x,Pcc[:,1]-y)+abs(Pcc[:,2]-z)*.6)); cars_(Wc,Tc,Uc,Sc,nc(389,328,18),8,2.9,ccar); cars_(Wc,Tc,Uc,Sc,nc(517,368,12),8,2.9,ccar)
 # ── Foundry Row. Age of Industry: A Ride Through Time stands in the middle of it, on the forest side of the street, with its show building stretching back into the trees
-ax,ay=AGE; b=B(306,475); works(b,80,46,13.5,0,0,"bkC","saw",teeth=6,lit=.6); smoker(b,-33,8,13.5,14,1.8); smoker(b,-27.6,8,13.5,11.5,1.6); smoker(b,33,-7.3,13.5,13,1.7); smoker(b,27.6,-7.3,13.5,10.5,1.5); duct(b,[(35.6,15,13.6),(35.6,15,18.4),(35.6,-4,18.4),(35.6,-4,13.6)],.9); duct(b,[(-35.4,-2,13.6),(-35.4,-2,18.0),(-35.4,-18,18.0),(-35.4,-18,13.6)],.8,"cop"); [tank2(b,-6+q*4.6,-10.5,16.0,1.6,2.6,"cop") for q in range(3)]; names_(b); b.done("agehall"); b=B(251.6,480); works(b,26,30,10.5,0,0,"bkB","saw",teeth=3,lit=.6); names_(b); b.done("agehall2")
+ax,ay=AGE; b=B(308,480); works(b,94,56,13.5,0,0,"bkC","saw",teeth=7,lit=.6); smoker(b,-39,12,13.5,14,1.8); smoker(b,-33.6,12,13.5,11.5,1.6); smoker(b,39,-12,13.5,13,1.7); smoker(b,33.6,-12,13.5,10.5,1.5); duct(b,[(42.4,20,13.6),(42.4,20,18.4),(42.4,-2,18.4),(42.4,-2,13.6)],.9); duct(b,[(-42.2,-2,13.6),(-42.2,-2,18.0),(-42.2,-22,18.0),(-42.2,-22,13.6)],.8,"cop"); [tank2(b,-6+q*4.6,-15.5,16.0,1.6,2.6,"cop") for q in range(3)]; names_(b); b.done("agehall"); b=B(246.6,486); works(b,28,38,10.5,0,0,"bkB","saw",teeth=3,lit=.6); names_(b); b.done("agehall2")
 b=B(ax,ay,180); works(b,30,14,12.2,0,0,"bkA","flat",win_=False,frame=False); vault(b,27,13,12.4,7.6,"vlt","bkA",axis="y",n=22,over=.5); [tube(b,[(-(13.6)*math.cos(t),v,12.5+7.8*math.sin(t)) for t in np.linspace(0,math.pi,23)],.36,"brnz",6,False) for v in (-6.9,-2.3,2.3,6.6)]; yf=-7.25
 P_=[(-10.6*math.cos(t),yf,11.6+7.0*math.sin(t)) for t in np.linspace(0,math.pi,25)]; b.face(P_,"ltw"); b.face(P_[::-1],"ltw"); [tube(b,[(-10.6*r_*math.cos(t),yf-.15,11.6+7.0*r_*math.sin(t)) for t in np.linspace(0,math.pi,25)],q_,"iron",6,False) for r_,q_ in ((1.04,.42),(.68,.18),(.36,.18))]; [stick(b,(0,yf-.15,11.6),(-10.6*math.cos(t),yf-.15,11.6+7.0*math.sin(t)),.16,"iron",5) for t in np.linspace(.3,2.84,8)]; b.box(22,.5,11.9,12.3,"brass","brass",cy=yf-.1)
 for u in (-7.4,0,7.4): b.box(5.2,.4,.1,7.6,"iron","iron",cx=u,cy=yf); b.box(4.5,.46,.3,7.2,"ltw","ltw",cx=u,cy=yf-.03); [b.box(.16,.6,.3,7.2,"iron","iron",cx=u+q,cy=yf-.06) for q in (-1.1,0,1.1)]; b.box(4.5,.6,4.9,5.1,"iron","iron",cx=u,cy=yf-.06)
@@ -186,18 +186,22 @@ b=B()
 for q in (-1,1):
     for y in (425.4,433.0): u=ax+q*16.4; b.box(5.0,3.4,0,.8,"stonew","leaf0",cx=u,cy=-y); [ball(b,u+k*1.3,-y,1.1,.9,1.0,.75,"leaf0",8,6) for k in (-1,0,1)]; solid.append(sbox(u-2.6,y-1.8,u+2.6,y+1.8))
 b.done("ageplanters")
-solid+=[sbox(265,451,347,499.5),sbox(282,437,330,453),sbox(237,464,266,496)]
+solid+=[sbox(260,451,356,509.5),sbox(282,437,330,453),sbox(231.6,466,262,506)]
 ROWY=397.4
-def rowshop(x,w,H,wall,roof,name,aw,k,h=.8):   # a real shop on the row, with its name over the door
-    brow(x,ROWY,0,w,9.4,H,wall,roof,None,k); b=B(x,ROWY); b.box(w-.8,.36,4.05,5.4,"sign","sign",cy=-.3); [b.box(w-.6,.42,z,z+.16,"brass","brass",cy=-.3) for z in (3.95,5.4)]; b.awning((-w/2+.3,-.3),(w/2-.3,-.3),3.8,2.0,.7,aw,"bone" if "bone" in MATS else "white"); b.done("rowsign"); letter(name,x,-ROWY-.55,4.35,h,0,"bulbg",d=.1,font="limelight")
-rowshop(290.6,12.2,11.4,"bkB","step","THE CLOCKMAKER","aw4",4,.84); rowshop(304.0,14.0,9.6,"bk2","gable","COPPER CHIPPY","teal",7,1.0); rowshop(317.8,12.6,12.0,"bk4","flat","BRASS + BELLOWS","aw2",5,.84)
-b=B(304.0,ROWY); b.box(6.4,1.1,1.0,1.2,"brass","brass",cy=-.9); b.done("chipcounter")
-# a row of small shop fronts along the side of the show building, facing the lower plaza, all in one brick arcade
-for k,(y_,w_,H_,wl_,rf_) in enumerate(((349.6,8.6,8.4,"bk2","gable"),(368,9.2,8.2,"bk4","gable"),(377.4,9.0,10.0,"bkC","flat"),(386.6,8.8,8.6,"bkB","step"))): brow(351.6,y_,90,w_,7.6,H_,wl_,rf_,None,k*3+1)
+def bigsign(x,y,w,name,z,h,yaw=0):   # one long name board for a whole shop
+    b=B(x,y,yaw); b.box(w,.42,z,z+h*1.75,"sign","sign",cy=-.45); [b.box(w+.4,.55,q,q+.2,"brass","brass",cy=-.45) for q in (z-.1,z+h*1.75)]; b.done("rowsign"); a_=math.radians(yaw); letter(name,x+.72*math.sin(a_),-y-.72*math.cos(a_),z+h*.38,h,a_,"bulbg",d=.12,font="limelight")
+# Copper Chippy fills this side of Foundry Row: three brick houses joined into one shop, with a giant cone of chips on the roof
+brow(290.6,ROWY,0,12.2,9.4,11.4,"bkB","step",None,4,"teal"); brow(304.0,ROWY,0,14.0,9.4,9.8,"bk2","gable",None,7,"teal"); brow(317.8,ROWY,0,12.6,9.4,10.6,"bk4","flat",None,6,"teal"); bigsign(304,ROWY,17.6,"COPPER CHIPPY",5.0,1.5)
+b=B(314.6,393.6); K_=1.75; b.cyl(.35*K_,10.6,10.6+4*K_,"bone",n=22,r1=1.9*K_); [b.cyl((.36+1.55*q)*K_,10.6+4*q*K_,10.6+4*q*K_+.6,"teal",n=22,r1=(.36+1.55*q)*K_+.25) for q in (.3,.6)]
+for _ in range(30): a_=CQ.uniform(0,6.28); q=CQ.uniform(0,1.4)*K_; stick(b,(q*.6*math.cos(a_),q*.6*math.sin(a_),16.4),(q*1.2*math.cos(a_),q*1.2*math.sin(a_),CQ.uniform(19.4,22)),.46,"goldh" if "goldh" in MATS else "brass",4)
+b.done("chipcone")
+# Brass & Bellows is the long shop on the lower plaza, all in one brick arcade, with its name on the end wall
+for k,(y_,w_,H_,wl_,rf_) in enumerate(((349.6,8.6,8.4,"bk2","gable"),(368,9.2,8.2,"bk4","gable"),(377.4,9.0,10.0,"bkC","flat"),(386.6,8.8,9.4,"bkB","step"))): brow(351.6,y_,90,w_,7.6,H_,wl_,rf_,None,k*3+1,"aw2")
+bigsign(347.8,391.0,7.4,"BELLOWS",4.2,1.1); bigsign(347.8,391.0,7.4,"BRASS +",6.1,1.1); b=B(347.8,391.2); cog(b,0,-.3,10.2,1.5,13); b.done("bellgear")
 b=B(); q_=sbox(351.4,344.6,354.4,391.4); block(b,q_,3.7,4.0,"iron","brnz"); [b.cyl(.17,0,3.7,"iron2",cx=354.2,cy=-y,n=6) for y in np.arange(345,391.6,4.6)]; b.done("arcade")
 def cart(x,y,yaw,m,z=0):   # a little market cart with a striped roof
     b=B(x,y,yaw,z); b.box(2.6,1.4,.7,1.3,"woodd","wood"); [b.cyl(.06,1.3,2.7,"brass",cx=sx*1.2,cy=sy*.6,n=5) for sx in (-1,1) for sy in (-1,1)]; n=6; [b.face([(-1.6+3.2*i/n,-1.1,2.6),(-1.6+3.2*(i+1)/n,-1.1,2.6),(-1.6+3.2*(i+1)/n,0,3.2),(-1.6+3.2*i/n,0,3.2)],m if i%2 else "white") or b.face([(-1.6+3.2*(i+1)/n,1.1,2.6),(-1.6+3.2*i/n,1.1,2.6),(-1.6+3.2*i/n,0,3.2),(-1.6+3.2*(i+1)/n,0,3.2)],m if i%2 else "white") for i in range(n)]; [ring(b,s*.8,v*.8,.55,.5,.07,"iron2",axis="y",n=12,m=4) for s in (-1,1) for v in (-1,1)]; b.done("cart"); solid.append(Point(x,y).buffer(1.7))
-for q in ((365,336,10,"redc"),(362,372,-14,"teal"),(372,357,70,"orange"),(436,404,30,"redc"),(280,413,0,"teal"),(336,418,0,"redc"),(284.4,363,90,"orange")): cart(*q)
+for q in ((365,336,10,"redc"),(362,372,-14,"teal"),(372,357,70,"orange"),(436,404,30,"redc"),(280,413,0,"teal"),(336,418,0,"redc"),(288,366,90,"orange")): cart(*q)
 # dark rock and pines around the far side of the turntable
 b=B()
 for t in np.linspace(-.15,2.75,46):
@@ -215,18 +219,36 @@ for kd_,w,d_,H,wl,rf in (("g",13,12,6.6,"bkC",None),("h",9.4,11,11.4,"bkA","step
         else: dict(d=domed,g=garage_,w=workshop,p=pipeyard,t=gasyard)[kd_](*a,H,wl,kk); solid.append(aff.rotate(sbox(x-w/2-.4,y-d_-.4,x+w/2+.4,y+2.0),-yw,origin=(x,y)))
         BP.append(fp); kk+=1; t+=w+.5; break
 print("foundry row",kk)
-# the shopping courtyard behind Foundry Row, ringed with shops, with strings of lights over the tables
-for x_,w_,d_,H_,wl_,rf_ in ((283.4,11.4,10,9.4,"bkA","gable"),(294.6,10.6,11,12.2,"bkC","step"),(306.4,12.4,11,9.0,"bk4","flat"),(318.6,11.4,10,11.6,"bk2","gable"),(330.2,11.2,11,9.8,"bkB","step"),(340.6,9.0,10,8.4,"bkA","flat")): brow(x_,346.4,0,w_,d_,H_,wl_,rf_,None,int(x_)%7)
-for y_,w_,H_,wl_,rf_ in ((354,10.4,8.6,"bkB","gable"),(365,10.8,10.4,"bk4","step"),(376,10.0,8.0,"bkA","flat")): brow(277.4,y_,90,w_,9,H_,wl_,rf_,None,int(y_)%7)
+# the shopping courtyard behind Foundry Row. The Clockmaker is the whole row at the back of it, with a clock as tall as a person over the door
+for x_,w_,d_,H_,wl_,rf_ in ((290.2,12,10,9.4,"bkA","gable"),(301.7,11,11,11.4,"bkC","step"),(313.7,13,11.4,13.0,"bk4","flat"),(325.9,11.4,10,11.0,"bk2","gable"),(337.2,11.2,11,9.6,"bkB","step")): brow(x_,350.4,0,w_,d_,H_,wl_,rf_,None,int(x_)%7,"aw4")
+bigsign(313.7,350.4,16.6,"THE CLOCKMAKER",5.0,1.5)
+b=B(313.7,350.4); b.box(6.4,1.2,12.6,18.4,"bk4","stonew",cy=.4); b.gable(6.8,1.6,18.4,1.9,"slateb","bk4",0,.4,axis="y",o=.2,th=.2); ring(b,0,-.35,15.4,2.35,.26,"brass",axis="y",n=34,m=6); f=[(2.2*math.cos(a),-.32,15.4+2.2*math.sin(a)) for a in np.linspace(0,6.28,33)[:-1]]; b.face(f,"ltw"); b.face(f[::-1],"ltw"); [stick(b,(1.65*math.cos(a),-.42,15.4+1.65*math.sin(a)),(2.0*math.cos(a),-.42,15.4+2.0*math.sin(a)),.09,"iron2",4) for a in np.arange(0,6.2,.5236)]; stick(b,(0,-.46,15.4),(.9,-.46,16.2),.13,"iron2",4); stick(b,(0,-.46,15.4),(-.5,-.46,17.1),.1,"iron2",4); b.done("shopclock")
 b=B()
-for x_,y_ in ((292,356),(328,356),(292,372),(328,371.4)): b.cyl(2.1,0,.7,"stonew","leaf0",cx=x_,cy=-y_,n=20); solid.append(Point(x_,y_).buffer(2.2))
-PO=[(285,350.6),(310,350.6),(335.6,350.6),(285,377),(310,378),(335.6,376)]; [(b.cyl(.14,0,6.2,"iron2",cx=x_,cy=-y_,n=6),b.cyl(.34,0,.6,"iron2",cx=x_,cy=-y_,n=8)) for x_,y_ in PO]
+for x_,y_ in ((294,358),(332,358),(294,373),(332,372.6)): b.cyl(2.1,0,.7,"stonew","leaf0",cx=x_,cy=-y_,n=20); solid.append(Point(x_,y_).buffer(2.2))
+PO=[(287.4,354.2),(313,354.2),(338.6,354.2),(287.4,377.4),(313,378),(338.6,376)]; [(b.cyl(.14,0,6.2,"iron2",cx=x_,cy=-y_,n=6),b.cyl(.34,0,.6,"iron2",cx=x_,cy=-y_,n=8)) for x_,y_ in PO]
 for i_,j_ in ((0,1),(1,2),(3,4),(4,5),(0,3),(1,4),(2,5),(0,4),(2,4)):
     (xa,ya),(xb,yb_)=PO[i_],PO[j_]; q=[(xa+(xb-xa)*t,-(ya+(yb_-ya)*t),6.2-1.5*4*t*(1-t)) for t in np.linspace(0,1,10)]; tube(b,q,.03,"iron2",4,False); [ball(b,*p,.38,.38,.42,"lamplit",6,4) for p in q[1:-1]]
-b.done("courtlights"); [obj_tree(x_,y_,.62) for x_,y_ in ((292,356),(328,356),(292,372),(328,371.4))]; b=B(); [dtable(b,x_,y_,(x_*37)%40-20) for x_,y_ in ((300,357),(304.6,361.4),(315.4,357.6),(319.6,362),(301,368.6),(316.6,369.4),(321.4,373.6),(297.6,374.4))]; b.done("courttables")
-b=B(310,365.4); b.box(3.4,3.4,0,1.1,"stonew","stonew"); b.cyl(1.25,1.1,3.0,"brnz","brnz",n=16); b.cyl(1.7,3.0,3.3,"brass","brass",n=16); b.box(1.7,1.7,3.3,7.0,"cop2","brnz"); [ring(b,0,q*.9,5.6,.66,.1,"brass",axis="y",n=16,m=4) for q in (-1,1)]; f=[(.6*math.cos(a),-.92,5.6+.6*math.sin(a)) for a in np.linspace(0,6.28,19)[:-1]]; b.face(f,"bone"); b.face(f[::-1],"bone"); stick(b,(0,-.98,5.6),(.3,-.98,5.95),.06,"iron2",4); stick(b,(0,-.98,5.6),(-.1,-.98,5.15),.05,"iron2",4); b.box(2.2,2.2,7.0,7.3,"brass","brass"); [b.cyl(.16,7.3,8.3+.4*k,"brass",cx=-.6+.4*k,n=6) for k in range(4)]; puff(b,0,0,9.6,.3); b.done("steamclock"); solid.append(Point(310,365.4).buffer(2.6))
+b.done("courtlights"); [obj_tree(x_,y_,.62) for x_,y_ in ((294,358),(332,358),(294,373),(332,372.6))]; b=B(); [dtable(b,x_,y_,(x_*37)%40-20) for x_,y_ in ((302,359),(306,363.4),(319.4,359.2),(323.6,364),(303,370.6),(320.6,370.6),(325.4,375),(300,376))]; b.done("courttables")
+b=B(313,367.4); b.box(3.4,3.4,0,1.1,"stonew","stonew"); b.cyl(1.25,1.1,3.0,"brnz","brnz",n=16); b.cyl(1.7,3.0,3.3,"brass","brass",n=16); b.box(1.7,1.7,3.3,7.0,"cop2","brnz"); [ring(b,0,q*.9,5.6,.66,.1,"brass",axis="y",n=16,m=4) for q in (-1,1)]; f=[(.6*math.cos(a),-.92,5.6+.6*math.sin(a)) for a in np.linspace(0,6.28,19)[:-1]]; b.face(f,"bone"); b.face(f[::-1],"bone"); stick(b,(0,-.98,5.6),(.3,-.98,5.95),.06,"iron2",4); stick(b,(0,-.98,5.6),(-.1,-.98,5.15),.05,"iron2",4); b.box(2.2,2.2,7.0,7.3,"brass","brass"); [b.cyl(.16,7.3,8.3+.4*k,"brass",cx=-.6+.4*k,n=6) for k in range(4)]; puff(b,0,0,9.6,.3); b.done("steamclock"); solid.append(Point(313,367.4).buffer(2.6))
 b=B(331.9,389); [b.box(1.3,1.6,0,5.4,"bkA","stonew",cx=q*5.0) for q in (-1,1)]; [tube(b,[(-4.6*math.cos(t),0,4.6+h*math.sin(t)) for t in np.linspace(0,math.pi,15)],.15,"iron2",5,False) for h in (1.5,2.4)]; cog(b,0,0,7.0,1.4,12); b.done("courtgate"); solid+=[Point(331.9+q*5,389).buffer(1.2) for q in (-1,1)]
-for a in ((349.8,302.4,70,11,11,10.4,"bkA","step",None,3),(345.0,289.2,72,10,10.4,8.6,"bkC","gable",None,6)): brow(*a)   # two houses by the way in from the north
+# the way in from the lagoon: the Gatehouse. One brick and copper building joined onto the machine works, with an iron gate that spans the street
+GX,GY,GA=369.2,280.6,-71; b=B(GX,GY,GA); works(b,28,15,10.6,0,0,"bkA","flat",lit=.8); vault(b,19,9,11.0,4.0,"brnz","bkA",cx=2.6,axis="x",n=14,over=.4); [tube(b,[(u,-(4.7)*math.cos(t),11.05+4.15*math.sin(t)) for t in np.linspace(0,math.pi,15)],.2,"brass",5,False) for u in np.linspace(-6.4,11.6,6)]
+[tank2(b,-9.4+q*3.2,4.6,10.9,1.25,3.0,"cop") for q in range(2)]; smoker(b,11.6,5.6,10.9,8,1.0,"brnz",.4)
+for u in (-7.2,-1.6,4.0,9.6): b.awning((u-2.1,-7.9),(u+2.1,-7.9),4.4,2.2,.8,"aw2","bone" if "bone" in MATS else "white"); b.box(2.0,.3,.2,3.2,"woodd","woodd",cx=u,cy=-7.75); b.box(1.5,.34,.5,2.9,"ltw","ltw",cx=u,cy=-7.77)
+duct(b,[(-12.4,-8.8,.4),(-12.4,-8.8,7.0),(12.6,-8.8,7.0),(12.6,-8.8,3.4)],.42,"cop"); names_(b); b.done("gatehouse")
+b=B(); duct(b,[(374,-291,11.0),(374,-291,16.4),(378.5,-300,16.4),(378.5,-300,11.6)],1.0); b.done("gatepipe"); solid.append(aff.rotate(sbox(GX-14.6,GY-8,GX+14.6,GY+9.6),-GA,origin=(GX,GY))); solid.append(sbox(370,288,384,300))
+def way(l,x,y): t=l.project(Point(x,y)); a,c=l.interpolate(max(0,t-1.5)),l.interpolate(min(l.length,t+1.5)); m=l.interpolate(t); d=math.hypot(c.x-a.x,c.y-a.y); return m.x,m.y,(c.x-a.x)/d,(c.y-a.y)/d
+def across(l,x,y): X,Y,dx,dy=way(l,x,y); px_,py_=-dy,dx; s_=1 if px_>=0 else -1; return X,Y,math.degrees(math.atan2(-py_*s_,px_*s_))
+gx_,gy_,ga_=across(CN,346,257); gc=math.cos(math.radians(ga_)); gs=math.sin(math.radians(ga_)); b=B(gx_,gy_,ga_)   # local x runs across the street
+for q,w_,h_ in ((1,6.4,15.0),(-1,5.2,11.6)):   # a tall brick tower on the building's side, a shorter one on the other
+    u=q*(7.5+w_/2); b.box(w_,w_,0,h_,"bkA","roof2",cx=u); b.box(w_+.6,w_+.6,0,1.2,"stonew","stonew",cx=u); [b.box(w_+.3,w_+.3,z,z+.4,"stonew","stonew",cx=u) for z in (5.6,h_-.5)]; [b.box(.5,w_+.24,1.2,h_-.5,"iron","iron",cx=u+k*(w_/2-.3)) for k in (-1,1)]; win(b,u,-w_/2-.06,1.8,1.8,2.9,"winlit","stonew",1,True,None,True); win(b,u,-w_/2-.06,7.2,1.6,2.6,"winlit","stonew",1,True,None,True)
+    [b.box(w_*(1.12-.2*k),w_*(1.12-.2*k),h_+k*1.1,h_+(k+1)*1.1,"copg2" if k%2 else "copg","copg2",cx=u) for k in range(4)]; b.cyl(.5,h_+4.4,h_+6.0,"brass",cx=u,n=10); ball(b,u,0,h_+6.4,.75,.75,.75,"lamplit",10,7)
+for y_ in (-1.0,1.0):   # the iron span
+    tube(b,[(-7.8*math.cos(t),y_,5.6+4.4*math.sin(t)) for t in np.linspace(0,math.pi,23)],.26,"iron2",7,False); tube(b,[(-7.8,y_,10.6),(7.8,y_,10.6)],.26,"iron2",7); [stick(b,(-7.8*math.cos(t),y_,5.6+4.4*math.sin(t)),(-7.8*math.cos(t),y_,10.6),.13,"iron2",5) for t in np.linspace(.35,2.8,11)]
+b.box(15.8,1.9,10.6,10.9,"iron","brnz"); b.box(14.2,.5,11.0,14.0,"sign","sign",cy=-1.3); [b.box(14.5,.65,z,z+.26,"brass","brass",cy=-1.3) for z in (10.9,14.0)]; cog(b,0,-.4,16.0,3.0,18); cog(b,3.9,-.3,14.9,1.7,11,"cop2",.2); cog(b,-3.9,-.3,14.9,1.7,11,"cop2",.1); tube(b,[(-7.6,.7,13.0),(-7.6,.7,15.0),(7.6,.7,15.0),(7.6,.7,13.0)],.34,"cop",7)
+[(stick(b,(u,0,6.0+3.6*math.sqrt(max(0,1-(u/7.8)**2))),(u,0,7.0),.06,"iron2",4),b.cyl(.42,6.0,7.0,"lamplit",cx=u,n=8,r1=.3),b.cyl(.55,7.0,7.25,"iron2",cx=u,n=8,r1=.12)) for u in (-4.6,0,4.6)]; names_(b); b.done("gatespan")
+a_=math.radians(ga_); letter("COPPER HARBOR",gx_+1.64*math.sin(a_),-gy_-1.64*math.cos(a_),11.75,1.32,a_,"bulbg",d=.16,font="limelight")
+solid+=[Point(gx_+q*9.4*gc,gy_-q*9.4*gs).buffer(4.2) for q in (-1,1)]; print("gate",round(gx_,1),round(gy_,1),round(ga_,1))
 bigcrane(253,374,140,.95)
 # ── lamps, benches, crates, small things
 UD=[(396,319),(408,318),(424,318),(438,318),(396.4,356),(406,365.6),(415,360),(422,350)]; LD=[(366,326),(356,336),(371,346),(356,360),(383,372),(366,384),(357,404),(376,400),(392,392),(444,394),(446.6,420),(392,430),(430,391.6),(412,374.6)]+[stand(FRW,t,o)[:2] for t,o in ((14,6.4),(30,-6.4),(46,6.4),(62,-6.4),(92,-6.4),(106,6.4),(120,-6.4))]+[stand(CN,t,o)[:2] for t,o in ((16,5.4),(34,-5.4),(52,5.4))]
@@ -234,15 +256,15 @@ UD=[(396,319),(408,318),(424,318),(438,318),(396.4,356),(406,365.6),(415,360),(4
 b=B()
 def cbench(b,x,y,yaw,z=0): b.T=move(x,-y,z,yaw); b.box(2.6,.8,.42,.56,"wood","wood"); b.box(2.6,.14,.5,1.2,"wood","wood",cy=.42); [b.box(.12,.8,0,.5,"iron2","iron2",cx=s*1.1) for s in (-1,1)]; b.T=None
 for x,y,yw,z in ((401,316,0,UZ),(429,316,0,UZ),(410,352,0,UZ),(432,346,-90,UZ),(353,330,90,0),(353,352,90,0),(354,386,90,0),(376,424,20,0),(440,437,-30,0),(395,438,30,0),(286,416,0,0),(322,417.5,0,0)): cbench(b,x,y,yw,z)
-[cbench(b,x,y,0) for x,y in ((292,360.4),(328,360.4),(310,371.6))]
+[cbench(b,x,y,0) for x,y in ((294,362.4),(332,362.4),(313,373.4))]
 for x,y,z in ((398.6,315.6,UZ),(371,316.6,0),(352.4,343,0),(388,388,0),(446.4,430,0)): b.box(1.5,1.2,z,z+1.0,"wood","woodd",cx=x,cy=-y); b.box(1.0,.9,z+1.0,z+1.8,"wood","woodd",cx=x+.1,cy=-y); b.cyl(.45,z,z+1.1,"woodd","wood",cx=x+1.6,cy=-y-.2,n=9)
 for x,y,z in ((411,333,UZ),(361,346,0)): b.cyl(3.0,z,z+.55,"stonew","soil2" if "soil2" in MATS else "leaf0",cx=x,cy=-y,n=26); b.cyl(2.5,z+.5,z+.75,"leaf0","leaf0",cx=x,cy=-y,n=22)
 [ (b.box(4.2,4.2,UZ,UZ+.8,"stonew","leaf0",cx=x,cy=-y),solid.append(sbox(x-2.2,y-2.2,x+2.2,y+2.2)),CTREES.append((x,y,.55,UZ+.6))) for x,y in ((400.4,327),(424.6,326),(424.6,341.4),(401.6,344.6))]
 b.done("copperbits"); cart(415.4,324,0,"redc",UZ); cart(436.6,322.6,90,"teal",UZ); cart(409.6,358,20,"orange",UZ); b=B(411,333); b.box(2.0,2.0,UZ+.6,UZ+2.8,"stonew","stonew"); b.T=move(0,0,UZ+5.2,0,0,0); ring(b,0,0,0,2.2,.16,"brass",axis="y",n=28,m=6); ring(b,0,0,0,2.0,.14,"cop2",axis="x",n=28,m=6); ball(b,0,0,0,.95,.95,.95,"copg2",16,10); b.T=None; b.cyl(.2,UZ+2.8,UZ+3.2,"brass",n=8); b.done("orrery"); solid.append(Point(411,333).buffer(3.2)); solid.append(Point(361,346).buffer(3.1)); b=B(361,346); cog(b,0,0,3.4,2.6,16); b.box(1.0,1.0,.6,1.4,"stonew","iron"); b.done("gearplanter")
-for _x,_y,_z,_n in ((310,364,0,60),(416,340,UZ,58),(364,352,0,64),(410,383,0,26),(310,411,0,64)):   # people
+for _x,_y,_z,_n in ((313,365,0,52),(416,340,UZ,58),(364,352,0,64),(410,383,0,26),(310,411,0,64)):   # people
     b=B()
     for _ in range(_n):
-        x,y=_x+CQ.gauss(0,(17 if _y==411 else 13 if _y==364 else 7)),_y+CQ.gauss(0,(3 if _x in(310,410) and _y!=364 else 6 if _y==364 else 12)); p=Point(x,y); ok=UPPER.buffer(-1).contains(p) if _z else (copper.difference(U([UPPER,U(STEPS)]).buffer(1)).contains(p))
+        x,y=_x+CQ.gauss(0,(17 if _y==411 else 13 if _y==365 else 7)),_y+CQ.gauss(0,(3 if _x in(310,410,313) and _y!=365 else 6 if _y==365 else 12)); p=Point(x,y); ok=UPPER.buffer(-1).contains(p) if _z else (copper.difference(U([UPPER,U(STEPS)]).buffer(1)).contains(p))
         if ok and not any(q.contains(p) for q in solid): b.cyl(.22,_z,_z+1.15,CQ.choice(("blue","red","white","yellow","green","orange","teal")),cx=x,cy=-y,n=6); ball(b,x,-y,_z+1.36,.19,.19,.22,CQ.choice(("peach","woodd","sandy")),6,4)
     b.done("people")
 solid.append(UPPER); solid.append(U(STEPS))
