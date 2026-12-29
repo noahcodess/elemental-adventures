@@ -22,7 +22,7 @@ apron=unary_union([q.buffer(2.3) for q in BP])
 arcW=max((lambda q:list(q.geoms) if hasattr(q,"geoms") else [q])(ringW3.intersection(sbox(121,214,339,400))),key=lambda q:q.length)
 P5=[(ringW,5),(arcW,5),(wkS[0],5),(wkS[1],5),(LineString([(230,286),(230,168)]),8),(LineString([(230,58),(230,-32)]),6),(LineString([(112,114),(204,114)]),5),(LineString([(256,114),(340,114)]),4),(LineString([(150,3),(207,69)]),5),(LineString([(300,17),(253,66)]),3.4),
  (sc((142,-32),(160,-36),(200,-36),(230,-31)),3.4),(LineString([(142,-30),(142,-46)]),5),(LineString([(112,302),(112,14)]),3),(LineString([(230,349),(230,374)]),6),(sc((162,341),(176,341),(196,346),(204,351)),4),(sc((298,341),(284,341),(264,346),(256,351)),4),(LineString([(162,400),(208,400)]),4),(LineString([(252,400),(298,400)]),4),
- (sc((121.5,250),(116,252),(112,254)),3),(LineString([(162,458),(298,458)]),3.4),(LineString([(230,440),(230,458)]),4),(sc((44,318.4),(104,319.4),(136,326),(150,334),(162,342)),3)]+[(l,3.4) for l in SPUR]
+ (sc((121.5,250),(116,252),(112,254)),3),(LineString([(162,458),(298,458)]),3.4),(LineString([(230,440),(230,458)]),4),(sc((44,318.4),(104,319.4),(136,326),(150,334),(162,342)),3)]+[(l,3.4) for l in SPUR]+[(LineString([(88,319.4),(88,334)]),3.2),(sc((118,455),(128,459),(142,461.5),(164,458)),3.2)]
 walks=dry(unary_union([l.buffer(w/2) for l,w in P5]).buffer(3).buffer(-3))
 gwalk=unary_union([GW.buffer(1.5),LineString([(-5.5,66),(4,66)]).buffer(2.4),LineString([(-20,13),(-5.5,13)]).buffer(2.5),LineString([(-20,68),(-5.5,68)]).buffer(2.5),LineString([(-20,131),(-5.5,131)]).buffer(2.5),LineString([(-40,181.8),(20,181.8)]).buffer(1.6),LineString([(-36,211),(-36,217)]).buffer(1.6)]).difference(rd.buffer(.3))
 beds=unary_union([court,between]).difference(unary_union([apron,bldU,rd.buffer(1)]))
@@ -34,7 +34,7 @@ for q in (l1i.buffer(-1.4),t2i.buffer(-1),rbC.buffer(10)): g.lay(q,("#e0c79f","#
 # ═════════ roads and the lot below the infinity pool
 g.lay(rd,("#6f7278","#7d8086"),(18,4),edge=.12,rim="#cfcabd"); g.lay(lotp,("#767a80","#868a8f"),(22,4),edge=.08,rim="#d6d3c8")
 for q in med: g.lay(q,("#7fa84f","#9bbf66"),edge=.2,rim="#e2dfd4",shadow=.2)
-jx=unary_union([rbC.buffer(26),Point(70,310).buffer(9),Point(104,310).buffer(9),Point(104,60).buffer(8),Point(-60,190).buffer(8),T2.buffer(16),L1.buffer(21),lotp.buffer(3),sbox(-14,290,8,320),sbox(4,320,36,344),GAR]); [stripe(LineString([(a,310),(b,310)]),Y_,.18) for a,b in ()]
+jx=unary_union([rbC.buffer(26),Point(70,310).buffer(9),Point(104,310).buffer(9),Point(104,60).buffer(8),Point(-60,190).buffer(8),T2.buffer(16),L1.buffer(21),lotp.buffer(3),sbox(-14,290,8,320),sbox(4,320,36,344),GAR,sbox(28.8,446,49,462),Point(70,318).buffer(6)]); [stripe(par(l,d),Y_,.18) for l in LLK for d in (-.26,.26)]; [stripe(LineString([(a,310),(b,310)]),Y_,.18) for a,b in ()]
 for l in (mW,mE,sW,sE): stripe(l,W_,.22,(3,4)); [stripe(par(l,d),W_,.2) for d in (-3.9,3.9)]
 for l,w in roads2: [stripe(par(l,d),Y_,.18) for d in (-.26,.26)]
 stripe(LineString(L1.buffer(11.8).exterior.coords),W_,.2,(2.4,2.6),None); stripe(LineString(rbC.buffer(16).exterior.coords),W_,.2,(2,2.4),None)
@@ -42,7 +42,7 @@ for a in ((-100,295.2,180),(-100,299.4,180),(-60,308.6,0),(-60,313,0),(11,350,90
 for a in ((104,20,7.4,"x"),(230,344.8,8.4,"y"),(26.8,336,7,"x"),(13.2,336,7,"x"),(-60,216,7,"x"),(-5.5,190,8.4,"y")): zebra(*a) if a[2]>1 else None
 word("BUS",247,345.2,2.0)
 for x in (208,220): g.line([(x-5.6,344.4),(x+5.6,344.4),(x+5.6,348.4)],Y_,.22); g.line([(x-5.6,344.4),(x-5.6,348.4)],Y_,.22)
-lot(lotS,(-36,20),lambda x,y,s:y<228 and -52<x<-20)
+lot(lotS,(-36,20),lambda x,y,s:y<228 and -52<x<-20); lot(LLOT,(88,),lambda x,y,s:y<345 and 74<x<102); arrow(67.8,326,90); arrow(72.2,326,-90); arrow(40,451.8,180,.9); arrow(42,456.2,0,.9); zebra(38,454,8.6,'y'); zebra(70,320.0,8.6,'x')
 g.water(water,wall="#8a7a58",wallh=0,deep=24); g.save("/tmp/"+GN); print("ground",round(time.process_time())); g._im=None; del g.wet
 bpy.ops.wm.read_factory_settings(use_empty=True); basics(); more(); metals(); tropics(); space(); lunar2(); canal=Point(-999,-999).buffer(1); CUTS=[]
 exec(open("common_terrain.py").read()); solid=[bldU.buffer(.6),LP1.buffer(1.5),LP2.buffer(1.5)]
@@ -160,7 +160,7 @@ for a in np.arange(0,6.28,.524): put(AG[0] if int(a*2)%2 else SG[0],20+8.2*math.
 for i in range(9): put(PM[i%5],GC[0],-GC[1]-42+i*10.5,.62,i,GH_+1,ix=1); [put(R.choice(SG),GC[0]+u,-GC[1]-37+i*10.5,.9,i,GH_+1,ix=1) for u in (-2,0,2)]
 for q in med: a,b_,c,d=q.bounds; L_=LineString([((a+c)/2,b_+3),((a+c)/2,d-3)]) if d-b_>c-a else LineString([(a+3,(b_+d)/2),(c-3,(b_+d)/2)]); [(put(R.choice(PM),L_.interpolate(t).x,L_.interpolate(t).y,.95,R.uniform(0,6),0,ix=1),[put(R.choice(SG),L_.interpolate(t+u).x,L_.interpolate(t+u).y,.8,u,0,ix=1) for u in (3,6)]) for t in np.arange(2,L_.length-7,10) if not bldU.buffer(8).contains(L_.interpolate(t))]
 for q in GREEN: c=q.centroid; put(R.choice(PM),c.x,c.y-1.6,.72,R.uniform(0,6),ix=1); [put(R.choice(SHR),c.x,c.y+u,.8,R.uniform(0,6),ix=1) for u in (1.6,3)]
-for l_,k_ in ((lotS,PM),(GAR,PM)): row(LineString(l_.buffer(3.2).exterior.coords),0,1.8,SHR,1.05,1.3,1.2,.8); row(LineString(l_.buffer(6.2).exterior.coords),0,12,k_,.85,6,4,1.6)
+for l_,k_ in ((lotS,PM),(GAR,PM),(LLOT,PM)): row(LineString(l_.buffer(3.2).exterior.coords),0,1.8,SHR,1.05,1.3,1.2,.8); row(LineString(l_.buffer(6.2).exterior.coords),0,12,k_,.85,6,4,1.6)
 nb=0
 for j,y in enumerate(np.arange(-36,466,4.4)):
     for i,x in enumerate(np.arange(-136,356,5.0)):
@@ -185,7 +185,7 @@ for _ in range(30000):   # past the edge of the resort it is all trees
 b=B(); LP=[]
 def lamp(x,y):
     if can(x,y,.05,1) and all((x-u)**2+(y-v)**2>90 for u,v in LP): LP.append((x,y)); b.cyl(.13,0,4.6,"shw",cx=x,cy=-y,n=5); b.cyl(.9,4.6,4.85,"shw","warm2",cx=x,cy=-y,n=12)
-for l,w in P5[:22]: [lamp(q.interpolate(t).x,q.interpolate(t).y) for q in (par(l,w/2+.6),) for t in np.arange(5,q.length,15)]
+for l,w in P5[:22]+P5[-2:]: [lamp(q.interpolate(t).x,q.interpolate(t).y) for q in (par(l,w/2+.6),) for t in np.arange(5,q.length,15)]
 b.done("lamps"); Hr=math.pi/2
 for x,y,bl in STALL:
     if R.random()<(.4 if bl else .74): put(R.choice(CR),x,y,1,0 if R.random()<.5 else math.pi)

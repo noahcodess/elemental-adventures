@@ -79,30 +79,40 @@ for t,L_ in ((-62,13),(62,13)):   # bus stop on one side, rideshare on the other
 b.done("arrive"); [put(HQ.choice(CR),LX+(LA_-.4+1.6*s)*math.cos(math.radians(t)),LY+(LB_-.4+1.6*s)*math.sin(math.radians(t)),1,math.radians(-t)) for t,s in ((160,1),(182,1),(205,1),(60,-1),(118,-1),(330,-1))]; a=math.radians(-66); bus(LX+(LA_+1.6)*math.cos(a),LY+(LB_+1.6)*math.sin(a),-math.degrees(math.atan2(LB_*math.cos(a),-LA_*math.sin(a))),"teal")
 for x,y,bl in HST:
     if HQ.random()<(.4 if bl else .66): put(HQ.choice(CR),x,y,1,0 if HQ.random()<.5 else math.pi)
-# ── the bridge: wide at both ends, narrow over the water, with a round lookout in the middle
-b=B(); X_=np.linspace(PX0,BX+2,54); xb0=351.0; PR_=[(PX0-2,351.5),(351.5,391.0),(391.0,BX+3)]
-S_=lambda x,s,o=0:(x,-(HY+s*(BWD(x)+o)),BZ(x)+.08)
+# ── the bridge: wide at both ends, narrow over the water, with a round lookout in the middle, all of it along one long curve
+b=B(); X_=np.linspace(0,BLN,60); PR_=[(-.5,BCL.project(Point(375.5,158.4))),(BCL.project(Point(375.5,158.4)),BCL.project(Point(408,160))),(BCL.project(Point(408,160)),BLN)]
+S_=lambda t,s,o=0,z=.08:(lambda p:(p[0],-p[1],BZ(t)+z))(bpt(t,s*(BWD(t)+o))); Q2=lambda t,q,z:(lambda p:(p[0],-p[1],z))(bpt(min(BLN,max(0,t)),q))
 for u,v in zip(X_,X_[1:]):
-    b.face([S_(u,1),S_(v,1),S_(v,-1),S_(u,-1)],"lime1"); 
-    for q0,q1,m in ((-.80,-.70,"tealm"),(.70,.80,"tealm"),(-.09,.09,"bdo1"),(-.13,-.09,"cgold"),(.09,.13,"cgold")): b.face([(u,-(HY+q0*BWD(u)*-1),BZ(u)+.12),(u,-(HY+q1*BWD(u)*-1),BZ(u)+.12),(v,-(HY+q1*BWD(v)*-1),BZ(v)+.12),(v,-(HY+q0*BWD(v)*-1),BZ(v)+.12)][::-1],m)
-    for s in (-1,1): b.face([S_(u,s),S_(v,s),(v,S_(v,s)[1],BZ(v)-.9),(u,S_(u,s)[1],BZ(u)-.9)][::(1 if s<0 else -1)],"trimw")
+    b.face([S_(u,1),S_(v,1),S_(v,-1),S_(u,-1)],"lime1")
+    for q0,q1,m in ((-.80,-.70,"tealm"),(.70,.80,"tealm"),(-.09,.09,"bdo1"),(-.13,-.09,"cgold"),(.09,.13,"cgold")): b.face([Q2(u,q1*BWD(u),BZ(u)+.12),Q2(v,q1*BWD(v),BZ(v)+.12),Q2(v,q0*BWD(v),BZ(v)+.12),Q2(u,q0*BWD(u),BZ(u)+.12)],m)
+    for s in (-1,1): b.face([S_(u,s),S_(v,s),S_(v,s,0,-.9),S_(u,s,0,-.9)][::(1 if s<0 else -1)],"trimw")
 for (xa,xb) in PR_:   # stone arches under it
-    n_=22
+    n_=22; za=lambda x:WL-.3+(max(.2,BZ((xa+xb)/2)-1.5)-WL)*math.sin(math.pi*min(1,max(0,(x-xa-1.1)/(xb-xa-2.2))))**.55 if xa+1.1<x<xb-1.1 else WL-.3
     for i in range(n_):
-        u,v=xa+(xb-xa)*i/n_,xa+(xb-xa)*(i+1)/n_; za=lambda x:WL-.3+(max(.2,BZ((xa+xb)/2)-1.5)-WL)*math.sin(math.pi*min(1,max(0,(x-xa-1.1)/(xb-xa-2.2))))**.55 if xa+1.1<x<xb-1.1 else WL-.3
+        u,v=xa+(xb-xa)*i/n_,xa+(xb-xa)*(i+1)/n_
         for s in (-1,1):
-            yq=lambda x:-(HY+s*(BWD(x)-.35)); q=[(u,yq(u),min(za(u),BZ(u)-.85)),(v,yq(v),min(za(v),BZ(v)-.85)),(v,yq(v),BZ(v)-.8),(u,yq(u),BZ(u)-.8)]; b.face(q if s>0 else q[::-1],"lime1"); 
-            with Fine(b): tube(b,[(u,yq(u)-s*.06,min(za(u),BZ(u)-.85)),(v,yq(v)-s*.06,min(za(v),BZ(v)-.85))],.16,"trimw",4,False)
+            w_=lambda x:s*(BWD(max(0,x))-.35); q=[Q2(u,w_(u),min(za(u),BZ(u)-.85)),Q2(v,w_(v),min(za(v),BZ(v)-.85)),Q2(v,w_(v),BZ(v)-.8),Q2(u,w_(u),BZ(u)-.8)]; b.face(q if s>0 else q[::-1],"lime1")
+            with Fine(b): tube(b,[Q2(u,w_(u)+s*.06,min(za(u),BZ(u)-.85)),Q2(v,w_(v)+s*.06,min(za(v),BZ(v)-.85))],.16,"trimw",4,False)
 with Fine(b):
     for s in (-1,1):   # the curving rail: white posts, a wavy gold line and a thick white top
-        R_=[S_(x,s,-.25) for x in np.linspace(PX0,BX+2,108)]; tube(b,[(x,y,z+1.15) for x,y,z in R_],.17,"trimw",6,False); tube(b,[(x,y,z+.62+.26*math.sin(i*.7)) for i,(x,y,z) in enumerate(R_)],.07,"cgold",4,False); [b.box(.2,.2,z,z+1.15,"trimw","trimw",cx=x,cy=y) for x,y,z in R_[::2]]
-for x in (PX0+1.4,340,353.5,366,386,399.5,411,BX+.6):
-    for s in (-1,1): q=S_(x,s,-.1); b.box(.9,.9,q[2]-.1,q[2]+1.7,"trimw","trimw",cx=x,cy=q[1]); b.cyl(.09,q[2]+1.7,q[2]+4.0,"cirn",cx=x,cy=q[1],n=6); ball(b,x,q[1],q[2]+4.5,.5,.5,.5,"orb",10,7); ring(b,x,q[1],q[2]+4.5,.76,.07,"cgold",axis="y",n=16,m=4)
-zc=BZ(CRX)+.16; b.cyl(4.6,zc,zc+.03,"bdo1","bdo1",cx=CRX,cy=-HY,n=40); ring(b,CRX,-HY,zc+.05,4.6,.16,"cgold",n=44,m=4); star3(b,CRX,-HY,zc+.08,4.0,.08,"gdo2",flat=True,k=8,q=.45)
-[(b.cyl(1.0,BZ(x),BZ(x)+.9,"lime1","soil2",cx=x,cy=-(HY+s*(BWD(x)-1.6)),n=12)) for x in (345,407) for s in (-1,1)]; b.done("bridge"); b=B(); [ball(b,x+HQ.uniform(-.7,.7),-(HY+s*(BWD(x)-1.6))+HQ.uniform(-.7,.7),BZ(x)+1.15+HQ.uniform(0,.4),.42,.42,.4,m,7,5) for x in (345,407) for s in (-1,1) for m in ('fl1','fl6','leaf0','fl3','fl0','leaf1','fl1')]; b.done('bfl')
+        R_=[S_(x,s,-.25) for x in np.linspace(0,BLN,112)]; tube(b,[(x,y,z+1.15) for x,y,z in R_],.17,"trimw",6,False); tube(b,[(x,y,z+.62+.26*math.sin(i*.7)) for i,(x,y,z) in enumerate(R_)],.07,"cgold",4,False); [b.box(.2,.2,z,z+1.15,"trimw","trimw",cx=x,cy=y) for x,y,z in R_[::2]]
+for t in np.linspace(1.2,BLN-1.4,8):
+    for s in (-1,1): q=S_(t,s,-.1); b.box(.9,.9,q[2]-.1,q[2]+1.7,"trimw","trimw",cx=q[0],cy=q[1]); b.cyl(.09,q[2]+1.7,q[2]+4.0,"cirn",cx=q[0],cy=q[1],n=6); ball(b,q[0],q[1],q[2]+4.5,.5,.5,.5,"orb",10,7); ring(b,q[0],q[1],q[2]+4.5,.76,.07,"cgold",axis="y",n=16,m=4)
+xc,yc,zc=Q2(TC,0,BZ(TC)+.16); b.cyl(4.6,zc,zc+.03,"bdo1","bdo1",cx=xc,cy=yc,n=40); ring(b,xc,yc,zc+.05,4.6,.16,"cgold",n=44,m=4); star3(b,xc,yc,zc+.08,4.0,.08,"gdo2",flat=True,k=8,q=.45)
+PLB=[Q2(t,s*(BWD(t)-1.6),BZ(t)) for t in (20,BLN-24) for s in (-1,1)]; [b.cyl(1.0,z,z+.9,"lime1","soil2",cx=x,cy=y,n=12) for x,y,z in PLB]; b.done("bridge"); b=B(); [ball(b,x+HQ.uniform(-.7,.7),y+HQ.uniform(-.7,.7),z+1.15+HQ.uniform(0,.4),.42,.42,.4,m,7,5) for x,y,z in PLB for m in ('fl1','fl6','leaf0','fl3','fl0','leaf1','fl1')]; b.done('bfl')
 b=B(); Q_=random.Random(6)   # people on the bridge, at the right height
-for _ in range(34): x=Q_.uniform(PX0+3,BX); y=-(HY+Q_.uniform(-.8,.8)*(BWD(x)-1)); z=BZ(x)+.1; b.cyl(.22,z,z+1.15,Q_.choice(("blue","red","white","yellow","green","orange","teal")),cx=x,cy=y,n=6); ball(b,x,y,z+1.36,.19,.19,.22,Q_.choice(("peach","woodd","sandy")),6,4)
+for _ in range(40): t=Q_.uniform(2,BLN-2); x,y,z=Q2(t,Q_.uniform(-.8,.8)*(BWD(t)-1),BZ(t)+.1); b.cyl(.22,z,z+1.15,Q_.choice(("blue","red","white","yellow","green","orange","teal")),cx=x,cy=y,n=6); ball(b,x,y,z+1.36,.19,.19,.22,Q_.choice(("peach","woodd","sandy")),6,4)
 b.done("bpeople"); solid+=[BRG.buffer(1.0)]
+# ── the park gate: tickets are scanned here, before anybody steps on the bridge. Two small towers with gold domes, five lanes under one long blue sign, and a rail to both sides
+b=B(GTX,GTY)
+for s in (-1,1):
+    x=s*9.2; b.cyl(2.7,0,.5,"lime2","trimw",cx=x,cy=0,n=8); b.cyl(2.4,.5,6.0,"lime1","trimw",cx=x,cy=0,n=8); [b.face([(x+2.42*math.cos(a-.2),2.42*math.sin(a-.2),1.3),(x+2.42*math.cos(a+.2),2.42*math.sin(a+.2),1.3),(x+2.42*math.cos(a+.2),2.42*math.sin(a+.2),4.4),(x+2.42*math.cos(a-.2),2.42*math.sin(a-.2),4.4)],"glsw") for a in np.arange(.3927,6.4,.7854)]; b.cyl(3.1,6.0,6.6,"trimw","trimw",cx=x,cy=0,n=24); ring(b,x,0,6.3,3.1,.14,"cgold",n=24,m=4); bdome(b,x,0,2.5,6.5,2.9,n=14,k=6,drum=.7,legs=False,pal=GOLDP,gold="gdo3")
+b.box(14.6,2.6,4.6,7.3,"bdo1","tealm"); b.box(14.8,2.7,7.3,7.6,"trimw","teals"); b.box(14.8,2.9,4.45,4.65,"cgold","cgold")
+[(b.box(.5,2.4,0,1.15,"cirn","cbrs",cx=q),ball(b,q,-1.4,1.42,.2,.2,.2,"cblue",6,4)) for q in (-5.6,-3.4,-1.15,1.15,3.4,5.6)]; b.done("pgate"); sgn("CELESTIAL PARK",GTX,GTY+1.4,5.35,1.25,0,"orb","cinzel",.12)
+b=B()
+for xa,xb in ((410.2,GTX-11.6),(GTX+11.6,443.5)):
+    X9=np.arange(xa,xb+.1,1.6); [b.box(.4,.4,0,1.8,"trimw","cgold",cx=x,cy=-GTY) for x in X9[::2]]; [tube(b,[(xa,-GTY,z),(X9[-1],-GTY,z)],.07,m,5) for z,m in ((1.5,"cgold"),(.4,"cirn"))]; [b.cyl(.04,.3,1.5,"cirn",cx=x,cy=-GTY,n=4) for x in np.arange(xa,X9[-1],.5)]
+b.done("pfence"); solid+=[sbox(GTX-12,GTY-3.4,GTX+12,GTY+2.6)]; people(GTX,GTY+8,8,5,16,GATEP)
 boat(372,236,90,.78,"white","teal",z=WL); boat(386,316,70,.78,"white","navy",z=WL)
 # ── the pool garden
 px,py=PBAR.x,PBAR.y; b=B(px,py); PR=6.6 if HL!=2 else 5.4

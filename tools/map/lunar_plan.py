@@ -32,7 +32,8 @@ rbC=Point(RB); rbO=rbC.buffer(21).difference(rbC.buffer(11)); roads2=[(drive,10.
 app=[PC([(-12,MY-11.2),(-12,MY+11.2),(6,MY+17),(6,MY-9)]),PC([(20-11.2,342),(20+11.2,342),(20+10,322),(20-10,322)])]
 raw=unary_union([l.buffer(4.4) for l in (mW,mE,sW,sE)]+[l.buffer(w/2) for l,w in roads2]+[rbO,l1o,t2o]+app)
 med=[sbox(-260,MY-2.4,-16,MY+2.4).buffer(-1.8).buffer(1.8),sbox(20-2.4,346,20+2.4,560).buffer(-1.8).buffer(1.8)]
-lotp=lotS.buffer(1.5); rd=raw.buffer(8).buffer(-8).difference(unary_union([l1i,t2i,rbC.buffer(11),lotp]+med))
+LLOT=sbox(47,333,119,472); LLK=[LineString([(70,310),(70,334)]),LineString([(26.8,454),(48,454)])]; raw=unary_union([raw]+[l.buffer(4.25) for l in LLK])   # the lot west of the south buildings: one way in from the resort's drive, one straight across from The Hub
+lotp=unary_union([lotS.buffer(1.5),LLOT.buffer(1.5)]); rd=raw.buffer(8).buffer(-8).difference(unary_union([l1i,t2i,rbC.buffer(11),lotp]+med))
 # ── pools
 CRA=cv((206,64),(228,54),(252,62),(262,82),(256,104),(262,122),(246,134),(228,128),(212,134),(200,118),(206,100),(198,84)); MOON=cv((206,152),(218,158),(232,160),(246,158),(256,151),(258,162),(246,172),(230,175),(214,172),(203,163)); SP=cv((230,376),(248,379),(256,392),(249,406),(256,421),(247,435),(230,439),(213,435),(204,421),(211,406),(204,392),(212,379)); TUBS=[(196,146),(264,146),(201,406),(259,406)]
 CRA,MOON,SP=[q.buffer(-5).buffer(9).buffer(-4) for q in (CRA,MOON,SP)]; POOLS=[CRA,MOON,SP]

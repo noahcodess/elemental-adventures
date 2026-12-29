@@ -1549,15 +1549,16 @@ function mapMount(view){
   /* The whole resort sits underneath, blurred. Finished places are laid on top in square tiles at three sizes; only the ones on screen are loaded, at the size this zoom needs */
   const PPM=M.ppm,TS=M.tile,have=new Map(),listed=M.tiles.map(l=>new Map(l.map(k=>k.split("-")))),base=new Image(),ZONES=(M.zones||[]).map(z=>{const p=new Path2D();for(let i=0;i<z[1].length;i+=2)p[i?"lineTo":"moveTo"](z[1][i]*M.w,z[1][i+1]*M.h);p.closePath();return [z[0],p]});let DPR=1,tint=false;
   const fit=()=>{DPR=Math.min(W>900?2:3,window.devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR)};
-  const get=(z,x,y)=>{const id=z+"/"+x+"_"+y;let t=have.get(id);if(t){have.delete(id);have.set(id,t);return t}if(!listed[z].has(x+"_"+y))return null;
-    t={im:new Image(),ok:0,z,x,y};t.im.src=M.dir+id+"-"+listed[z].get(x+"_"+y)+".webp";(t.im.decode?t.im.decode():new Promise((r,j)=>{t.im.onload=r;t.im.onerror=j})).then(()=>{t.ok=performance.now();go_()},()=>{have.delete(id)});have.set(id,t);
+  const COL=(z,x)=>{x-=(M.tx||[0,0,0])[z];return x<0?"w"+-x:""+x};   /* columns added on the west side are called w1, w2 and so on, so the tiles that were already there keep their names */
+  const get=(z,x,y)=>{const c=COL(z,x)+"_"+y,id=z+"/"+c;let t=have.get(id);if(t){have.delete(id);have.set(id,t);return t}if(!listed[z].has(c))return null;
+    t={im:new Image(),ok:0,z,x,y};t.im.src=M.dir+id+"-"+listed[z].get(c)+".webp";(t.im.decode?t.im.decode():new Promise((r,j)=>{t.im.onload=r;t.im.onerror=j})).then(()=>{t.ok=performance.now();go_()},()=>{have.delete(id)});have.set(id,t);
     if(have.size>64)for(const [k,v] of have){if(have.size<=52)break;if(v.z<2)have.delete(k)}return t};
   base.onload=()=>go_();base.src=M.base;
   function paint(){const s=MP.s*DPR,ox=MP.x*DPR,oy=MP.y*DPR,X=ox+M.ox*s,Y=oy+M.oy*s;g.setTransform(1,0,0,1,0,0);g.fillStyle=M.bg;g.fillRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
     if(base.complete&&base.naturalWidth)g.drawImage(base,ox,oy,M.w*s,M.h*s);
     const want=s>.56?0:s>.28?1:2,now=performance.now();let more=false;
     for(let z=2;z>=want;z--){const q=TS<<z,x0=Math.max(0,Math.floor(-X/s/q)),y0=Math.max(0,Math.floor(-Y/s/q)),x1=Math.min(Math.ceil(M.fw/q)-1,Math.floor((cv.width-X)/s/q)),y1=Math.min(Math.ceil(M.fh/q)-1,Math.floor((cv.height-Y)/s/q));
-      for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const t=z===want||z===2?get(z,x,y):have.get(z+"/"+x+"_"+y);if(!t||!t.ok)continue;const a=quiet||z===2?1:Math.min(1,(now-t.ok)/220);if(a<1){more=true;g.globalAlpha=a}
+      for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const t=z===want||z===2?get(z,x,y):have.get(z+"/"+COL(z,x)+"_"+y);if(!t||!t.ok)continue;const a=quiet||z===2?1:Math.min(1,(now-t.ok)/220);if(a<1){more=true;g.globalAlpha=a}
         const l=Math.round(X+x*q*s),u=Math.round(Y+y*q*s),r=Math.round(X+Math.min(M.fw,(x+1)*q)*s),b=Math.round(Y+Math.min(M.fh,(y+1)*q)*s),k=1<<z,sw=Math.min(TS,(M.fw-x*q)/k),sh=Math.min(TS,(M.fh-y*q)/k);g.drawImage(t.im,0,0,Math.min(sw,t.im.naturalWidth),Math.min(sh,t.im.naturalHeight),l,u,r-l,b-u);g.globalAlpha=1}}
     /* Far enough out that the flags of the lands turn into dots, every park gets its own color. It switches at that exact point, it doesn't fade */
     const pm=MP.s*PPM;tint=pm<(tint?.32:.29);if(tint){g.setTransform(s,0,0,s,ox,oy);g.lineJoin="round";g.lineWidth=1.4*DPR/s;ZONES.forEach(z=>{g.fillStyle=g.strokeStyle=z[0];g.globalAlpha=.3;g.fill(z[1]);g.globalAlpha=.75;g.stroke(z[1])});g.globalAlpha=1;g.setTransform(1,0,0,1,0,0)}

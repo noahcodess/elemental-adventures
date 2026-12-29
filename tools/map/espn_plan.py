@@ -7,7 +7,7 @@ import shapely.affinity as aff
 from props import curve
 PC=Polygon; sc=lambda *p,n=10:LineString(curve(list(p),False,n)); cv=lambda *p,n=8:PC(curve(list(p),n=n)); WL=-1.2; bx=lambda x,y,w,d:sbox(x,y,x+w,y+d)
 PART=os.environ.get("PART","main"); MAIN=PART=="main"
-VIEW={"main":(-1196,448,-205,1325),"meadow":(-356,474,52,1130)}[PART]; G0={"main":(-1246,408,-150,1375),"meadow":(-406,430,100,1180)}[PART]
+VIEW={"main":(-1320,305,-205,1345),"meadow":(-356,474,52,1130)}[PART]; G0={"main":(-1350,275,-150,1385),"meadow":(-406,430,100,1180)}[PART]
 # ── frames
 DS=(-518,-92); FS=[1,0,0,1,*DS]; MR=(-285,1010); TH=math.radians(30); ct,st=math.cos(TH),math.sin(TH); HX,HL,HD,HY,FY=-80,150,22,944,1104
 PRX,PRY=MR[0]-125*ct,MR[1]+125*st; FH=[ct,st,-st,ct,PRX-ct*HX-st*FY,PRY+st*HX-ct*FY]; toS=lambda q:aff.affine_transform(q,FS); toH=lambda q:aff.affine_transform(q,FH)
@@ -33,15 +33,31 @@ arc=lambda cx,cy,r,a0,a1,n=8:[(cx+r*math.cos(math.radians(a0+(a1-a0)*i/n)),cy+r*
 srd2=toS(LineString([(-370,566),(WX+20,566)]+arc(WX+20,586,20,270,180)[1:]+[(WX,FY-22)]))
 pinkS=LineString([(WX,826)]+arc(-506,806,20,90,0)+arc(-466,701,20,180,270)+[(-306,681)]+[(x,y) for x,y in curve([(-290,681),(-262,676),(-242,656),(-236,630),(-236,600)],False,8)]+[(-236,566)]); pink=toS(pinkS)
 GDRS=sc((-236,634),(-222,642),(-205,658),(-190,684),(-183,712),(-181,730),(-184,742),(-196,747)); gdr=toS(GDRS)   # into the garage
-PITCH=19.6; GY=1142+3.5+3*PITCH; hdr=toH(LineString([(-212,FY),(-212,1010)])); gw=toS(LineString([(WX,FY+18)]+[(WX,FY+40),(WX,GY-16)]+arc(WX+16,GY-16,16,180,90)+[(-618,GY)])); ge=toS(LineString([(-231,GY),(-131,GY)])); east=sc((42,640),(70,642),(110,655),(160,672))
-mS=[LineString([(20+s*6.8,a),(20+s*6.8,b)]) for s in (-1,1) for a,b in ((400,512),(552,618))]; TWO=[srd,srd2,pink,gdr,hdr,spur,east,gw,ge]; RND=[RN,RB,MR,W2]
+PITCH=19.6; GY=1142+3.5+3*PITCH; hdr=toH(LineString([(-212,FY),(-212,1066)])); GY2=1280+3.5+3*PITCH; gw2=toS(LineString([(WX,GY-30),(WX,GY2-16)]+arc(WX+16,GY2-16,16,180,90)+[(-618,GY2)])); ge2=toS(LineString([(-200,GY),(-200,1284)])); gw=toS(LineString([(WX,FY+18)]+[(WX,FY+40),(WX,GY-16)]+arc(WX+16,GY-16,16,180,90)+[(-618,GY)])); ge=toS(LineString([(-231,GY),(-131,GY)])); east=sc((42,640),(70,642),(110,655),(160,672))
+mS=[LineString([(20+s*6.8,a),(20+s*6.8,b)]) for s in (-1,1) for a,b in ((400,512),(552,618))]; TWO=[srd,srd2,pink,gdr,hdr,spur,east,gw,ge,gw2,ge2]; RND=[RN,RB,MR,W2]
 blv=[l.parallel_offset(OFF,s) for l in DUAL for s in ("left","right")]
 GL=(HX,1010); LPR=27.5; loopH=Point(GL).buffer(LPR+5.6,40).difference(Point(GL).buffer(LPR-5.6,40)); linH=[sc((HX-32,1096),(HX-30,1060),(HX-23,1034)),sc((HX+32,1096),(HX+30,1060),(HX+23,1034))]
 # ── parking
 PITCH=19.6; lotb=lambda x0,x1,y,n:sbox(x0,y,x1,y+7+n*PITCH)
-LOTH=[lotb(HX-215,HX+45,1131,5),lotb(-270,-196,948,3),lotb(32,104,859.4,10)]   # only for hotel guests: the big one below the hotel, a small one beside it, and a tall one on the right
-LOTN=[lotb(-486,-252,586,4)]; LOTW=[lotb(-622,-502,592+95.6*k,4) for k in (0,1,3,4)]; LOTG=[lotb(-622,-364,1142,6),lotb(-340,-227,1142,6)]; LOTSS=LOTN+LOTW+LOTG; lotU=unary_union([toH(l) for l in LOTH]+[toS(l) for l in LOTSS])   # LOTG: the big lot south of the boulevard, with a garden walk through it
-lkS=[LineString(p) for p in [((-390,589),(-390,564)),((-300,589),(-300,564)),((-410,668),(-410,683)),((-320,668),(-320,683)),((-505,730.4),(-486,730.4))]+[((-618,634.7+95.6*k),(WX-2,634.7+95.6*k)) for k in (0,1,3,4)]]; lkS+=[LineString([(-368,GY),(-336,GY)])]; lkH=[LineString([(x,FY+6),(x,1134)]) for x in (HX-32,HX+32,-212)]+[LineString([(45,1088),(45,1060)])]
+_bl=sc((MR[0]-22*ct,MR[1]+22*st),wH(HX+60,FY),wH(HX,FY),wH(HX-70,FY),wH(-215,FY),(-562,1156),(-622,1136),(-666,1084),(-706,1036),(-764,1013),(-840,1012))
+_prom=sc(wS(-140,1000),(-628,926),(-592,958),wH(-180,960))     # the same promenade as below
+LOBA=unH(sbox(-900,700,-300,1300)).intersection(sbox(-520,900,-193,1080)).difference(unH(_bl.buffer(29))).difference(unH(toS(sbox(-300,700,-138,1090)).buffer(7))).difference(unH(_prom.buffer(11.5)).union(unH(Point(_prom.interpolate(.5,normalized=True)).buffer(19))))
+LOBA=min(getattr(LOBA,"geoms",[LOBA]),key=lambda z:z.distance(Point(-233,985)))
+def fitrows(P,y0,n,x1,mn=34):   # a parking lot that follows the shape of the land: every row as long as it can be
+    R_=[]
+    for r in range(n):
+        y=y0+r*PITCH; q=P.intersection(LineString([(-900,y+k),(900,y+k)]) if 0 else sbox(-900,y,900,y+PITCH+7)); xs=[]
+        for k in np.arange(.2,PITCH+7,1.5):
+            z=P.intersection(LineString([(-900,y+k),(900,y+k)])); z=[w for w in getattr(z,"geoms",[z]) if w.length>5]
+            if not z: xs=[]; break
+            w=max(z,key=lambda w:w.bounds[2]); xs.append((w.bounds[0],w.bounds[2]))
+        if xs and min(x1,min(b for a,b in xs))-max(a for a,b in xs)>mn: R_.append(sbox(max(a for a,b in xs),y,min(x1,min(b for a,b in xs)),y+PITCH+7))
+    return unary_union(R_)
+_best=max(((fitrows(LOBA,y0,n,-196),y0,n) for n in range(3,9) for y0 in np.arange(905,960,3) if y0+7+n*PITCH<=1080.5),key=lambda v:v[0].area); LOBR=_best[0]; LOBY=_best[1]; LOBL=LOBR.convex_hull.intersection(LOBA).buffer(-3).buffer(3)
+LOTH=[lotb(HX-215,HX+45,1131,5),LOBL,lotb(32,104,859.4,10)]   # only for hotel guests: the big one below the hotel, a small one beside it, and a tall one on the right
+LOTN=[lotb(-486,-252,586,4)]; LOTW=[lotb(-622,-502,592+95.6*k,4) for k in (0,1,3,4)]; LOTG=[lotb(-622,-364,1142,6),lotb(-340,-227,1142,6)]; LOTX=[lotb(-754,-664,592+95.6*k,4) for k in (0,1,3,4)]+[lotb(-766,-676,1070,4),lotb(-754,-664,1165.6,4),lotb(-754,-664,1261.2,6)]+[lotb(-622,-502,443,5),lotb(-486,-219,443,5)]+[lotb(-622,-364,1280,5),lotb(-340,-180,1280,5)]   # what was added at the end of 2026: across the road on the north and west, and a second set on the south
+LOTSS=LOTN+LOTW+LOTG+LOTX; lotU=unary_union([toH(l) for l in LOTH]+[toS(l) for l in LOTSS])   # LOTG: the big lot south of the boulevard, with a garden walk through it
+lkS=[LineString(p) for p in [((-390,589),(-390,564)),((-300,589),(-300,564)),((-410,668),(-410,683)),((-320,668),(-320,683)),((-505,730.4),(-486,730.4))]+[((-618,634.7+95.6*k),(WX-2,634.7+95.6*k)) for k in (0,1,3,4)]]; lkS+=[LineString([(-368,GY),(-336,GY)]),LineString([(-368,GY2),(-336,GY2)])]+[LineString([(-668,q.bounds[1]+42.7),(WX-2,q.bounds[1]+42.7)]) for q in LOTX[:4]+[LOTX[5]]]+[LineString([(-668,1261.2+3.5+3*PITCH),(WX-2,1261.2+3.5+3*PITCH)]),LineString([(-680,FY),(WX-20,FY)])]+[LineString([(x,544),(x,564)]) for x in (-390,-300,-580)]; lkH=[LineString([(x,FY+6),(x,1134)]) for x in (HX-32,HX+32,-212)]+[LineString([(45,1088),(45,1060)])]
 links=[toS(l) for l in lkS]+[toH(l) for l in lkH]
 # a few spaces along the new road, in small pockets between the gardens: x, y, which way the car points
 POCKS=[(u+1.45+i*2.9,826+s*7.2,0) for s,U in ((-1,(-612,-566,-528)),(1,(-590,-546))) for u in U for i in range(5)]+[(-493.2,u+1.45+i*2.9,1) for u in (745,772) for i in range(5)]+[(u+1.45+i*2.9,681-7.2,0) for u in ( ) for i in range(5)]
@@ -67,7 +83,7 @@ rr=lambda x0,y0,x1,y1,r=4:sbox(x0,y0,x1,y1).buffer(-r).buffer(r); FLAG=bx(-322,1
 MINI=cv((-214,962),(-196,954),(-180,964),(-178,990),(-186,1010),(-180,1026),(-196,1034),(-214,1026),(-218,1004),(-212,984)); CAGE=[bx(-216,1042,42,6),bx(-216,1050,42,6),bx(-216,1058,42,6)]; KO=(54,146); SKATE=aff.translate(cv((-228,806),(-206,800),(-196,812),(-197,846),(-204,860),(-222,856),(-226,838)),*KO)
 TG=(-458,712); TGR=17   # the trophy garden
 # ── two walking bridges over the boulevard, S frame: x, width. The wide one lands on the main walkway
-BRG=[(SX,12),(-487,6)]; BY0,BY1=1087,1121; GPR=sbox(SX-7,1121,SX+7,1142+7+6*PITCH-4); BPT=[LineString([(-487,1080),(-487,969)]),LineString([(-487,1128),(-487,1146)])]
+BRG=[(SX,12),(-487,6)]; BY0,BY1=1087,1121; GPR=sbox(SX-7,1121,SX+7,1280+7+5*PITCH-4); BPT=[LineString([(-487,1080),(-487,969)]),LineString([(-487,1128),(-487,1146)])]
 # ── hotel grounds, H frame
 campH=sbox(-180,936,20,1084).buffer(-4).buffer(4).difference(rdH.buffer(1.4)).difference(lotUH.buffer(3)); COURTF=[bx(-166,1039,18,34),bx(-143,1039,18,34)]; TENNF=[bx(-38,1044,15,34)]; PICKF=[bx(x,y,8.6,15.4) for x in (-17,-5.6) for y in (1044,1062.6)]
 DGAR=cv((HX-17,1050),(HX,1045),(HX+17,1050),(HX+20,1068),(HX+18,1080),(HX,1083),(HX-18,1080),(HX-20,1068)); H_=HX+593; YARD=sbox(-690+H_,790,-494+H_,884).buffer(-10).buffer(10); COURTH=[bx(-672+H_,808,32,19),bx(-672+H_,836,32,19)]
