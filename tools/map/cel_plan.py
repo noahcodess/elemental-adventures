@@ -74,12 +74,16 @@ walks=U([MLE.difference(U(MLT)),SLE.difference(U(SLT)),GRL.difference(U(GRT))])
 PARK=U([LOOP.buffer(18),sbox(46,296,350,352).buffer(4),U([WW,EW]).buffer(13),Point(C0).buffer(C0R+15),PROM.buffer(24),sbox(20,170,60,206).buffer(6),HG.buffer(12),RWK.buffer(14),SPINE_.buffer(12.6,cap_style=2),BLO.buffer(5),sbox(36,-20,112,30),link(12,(90,1),(106,5),(117,14),(121,27)),sbox(126,4,176,54)]).buffer(14).buffer(-14)
 GARD=U([PARK,RIV.buffer(17)]).buffer(20).buffer(-20).difference(U([lots]))
 FIELD=PC([(-260,-120),(-4,-120),(20,-60),(8,0),(6,130),(30,150),(18,240),(34,300),(30,372),(-260,372)])     # open grass with trees, like the land around the Harbor
+import os
+if os.environ.get("LOTS"): exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"lot_plan.py")).read())
+if os.environ.get("HOTEL"): exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"hot_plan.py")).read())
 if __name__=="__main__":
     import cv2; k=2.4; f=lambda p:[int((p[0]-VIEW[0])*k),int((p[1]-VIEW[1])*k)]; im=np.full((int((VIEW[3]-VIEW[1])*k),int((VIEW[2]-VIEW[0])*k),3),(80,130,70),np.uint8)
     def fl(q,c):
         for z in getattr(q,"geoms",[q]):
             if z.geom_type=="Polygon": m=np.zeros(im.shape[:2],np.uint8); cv2.fillPoly(m,[np.int32([f(p) for p in z.exterior.coords])],255); [cv2.fillPoly(m,[np.int32([f(p) for p in h.coords])],0) for h in z.interiors]; im[m>0]=c
     fl(FIELD,(100,170,110)); fl(GARD,(110,190,130)); fl(rd,(120,115,110)); fl(lots,(150,145,140)); fl(paths,(215,225,230)); fl(walks,(200,215,220)); [fl(t,(90,210,110)) for t in MLT+SLT+GRT]; fl(SEA,(200,120,40)); [fl(p,(210,130,30)) for p in POOLS]; fl(Point(OR).buffer(ORT),(120,190,140)); fl(Point(OR).buffer(ORB),(210,130,30)); fl(CRES,(210,130,30)); fl(Point(SPL[:2]).buffer(SPL[2]),(230,200,150)); fl(WW,(150,180,210)); fl(EW,(150,180,210)); fl(PZB,(150,120,160)); fl(Point(EC).buffer(ECR,3),(120,200,230))
+    if os.environ.get("HOTEL"): fl(HPOOL,(210,130,30)); fl(HOT,(150,180,210)); [fl(z.exterior.buffer(.4),(60,60,60)) for z,_,_ in HWG]; fl(BRG,(240,240,250)); print(NAME,"rooms, park view, meters away",views(),"hotel m",round(sum(w.length for w in WNG)))
     for b in (MKT,RR1,RR2): fl(sbox(*b),(70,70,230))
     for x in range(-150,440,50): cv2.putText(im,str(x),(f((x,0))[0],12),0,.4,(0,0,0),1); cv2.line(im,tuple(f((x,-60))),tuple(f((x,424))),(0,0,0),1) if 0 else None
     for y in range(-50,420,50): cv2.putText(im,str(y),(2,f((0,y))[1]),0,.4,(0,0,0),1)

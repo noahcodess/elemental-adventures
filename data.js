@@ -539,10 +539,10 @@ hotels: [
       "The resort is widely recognized for its balanced approach between atmosphere, location, and operational quality, with many guests describing it as one of the most consistently reliable hotels at Elemental Jacksonville Resort despite not being considered the resort’s flagship luxury property."
     ] },
   { id: "celestial", gate: "water", scene: "celestial", name: "Celestia Gardens Resort", font: "Cinzel:700", tier: "Deluxe", rooms: "About 750", opened: "Mid 2019",
-    perk: "Walk across the river bridge to Element Water and Element Fire",
+    perk: "Your own bridge over the river, straight into Celestial Park",
     desc: [
-      "Celestia Gardens Resort is the celestial-themed hotel that opened with Celestial Park in the summer of 2019, on the park's outer corner closest to Elemental Lands. Its towers of pale stone, brass star maps and glass domes look out over the park's lawns and fountains, and the lobby ceiling slowly turns through the night sky.",
-      "It sits right across the river from Element Water and Element Fire: guests cross a footbridge and they're at the back entrance of both, though they have to walk through them to reach Element Earth. That's why most of its rope droppers hit Element Water first.",
+      "Celestia Gardens Resort is the celestial-themed hotel that opened with Celestial Park in the summer of 2019, right across the river from the park. It's one long, gentle curve of cream stone and teal glass that faces the park, so about 340 of its rooms look straight at the Orrery Fountain. The round lobby in the middle has three floors of glass, a ceiling that slowly turns through the night sky, and a rooftop bar under a great gold dome with views all the way around.",
+      "Tickets get scanned inside the lobby, so guests just walk out onto the bridge and they're in Celestial Park. It's wide at both ends with curving white rails, and it's high enough for the boats to pass underneath. Behind the hotel there's a winding pool with a round pool bar and cabanas all the way around. The hotel's own boat dock has water taxis across the lagoon to the back entrances of Element Water and Element Fire, which is why most of its rope droppers hit Element Water first.",
       "It's a smaller, more grounded take on the celestial style Elemental later used at Omni's Celestia Grand in L.A., and Elemental has kept its gardens looking brand new since the day it opened."
     ] },
   { id: "mariner", occAdj: -.03, name: "The Mariner", font: "Cinzel:700", tier: "Moderate", rooms: "About 800", opened: "Mid 2025",

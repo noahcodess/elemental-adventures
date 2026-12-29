@@ -34,11 +34,11 @@ for x,y,bl in STALL:
     if AQ.random()<(.4 if bl else .72): put(AQ.choice(CR),x,y,1,0 if AQ.random()<.5 else math.pi)
 b=B()   # tall lights in the lot
 for y in (-28,-10.4,7.2,52,69.6,87.2):
-    for x in (-104,-76,-48): b.cyl(.16,0,8.4,"cirn",cx=x,cy=-y,n=6); [b.box(1.5,.36,8.3,8.6,"cirn","cirn",cx=x+s*.9,cy=-y) for s in (-1,1)]
+    for x in [q-d_ for d_ in ((0,)+SH if LOTS else (0,)) for q in (-104,-76,-48)]: b.cyl(.16,0,8.4,"cirn",cx=x,cy=-y,n=6); [b.box(1.5,.36,8.3,8.6,"cirn","cirn",cx=x+s*.9,cy=-y) for s in (-1,1)]
 b.done("lights")
 # the long walk: lamps in pairs, benches, and tall banner poles every few steps
 b=B()
-for i,x in enumerate(np.arange(-122,130,12)):
+for i,x in enumerate(list(np.arange(-122,130,12))+([x-d_ for d_ in SH for x in np.arange(-122,-16,12)] if LOTS else [])):
     w_=5.6 if x<-10 else 8.8; yc=30 if x<-10 else 30+4*(x+12)/178
     for s in (-1,1):
         p=Point(x,yc+s*w_)
@@ -48,7 +48,7 @@ for i,x in enumerate(np.arange(-122,130,12)):
 for i,x in enumerate((-2.5+14.5,43.5,76.5,109.5)):
     for s in (-1,1): y=30+4*(x+12)/178+s*6.9; b.cyl(.11,0,8.2,"trimw",cx=x,cy=-y,n=6); ball(b,x,-y,8.5,.3,.3,.3,"cgold",8,6); b.box(1.5,.08,3.6,7.8,("bdo1","tealm","cviole","bdo1")[i],None,cx=x+.9,cy=-y); star3(b,x+.9,-y-.08,6.4,.5,.06)
 b.done("walk")
-for x in np.arange(-150,16,14): mlamp(x,108.0,0,4.4) if not rd.buffer(1.4).contains(Point(x,108)) and not lots.buffer(1).contains(Point(x,108)) else None
+for x in np.arange(-430 if LOTS else -150,16,14): mlamp(x,108.0,0,4.4) if not rd.buffer(1.4).contains(Point(x,108)) and not lots.buffer(1).contains(Point(x,108)) else None
 # ── the water taxi gate: a small domed ticket booth and three lanes, with a railing so nobody slips around it
 b=B(200,TGY); 
 for s in (-1,1): b.box(1.7,2.6,0,5.4,"lime1","trimw",cx=s*6.9); b.box(2.1,3.0,5.4,5.9,"tealm","trimw",cx=s*6.9); ball(b,s*6.9,0,6.7,.75,.75,.75,"orb",12,8)
@@ -66,5 +66,7 @@ for x in (-20,0,20): b.box(3.4,18,WL-.2,.12,"wood","deck",cx=x,cy=-18); [b.cyl(.
 b.box(63,2.6,WL,.14,"lime2","trimw",cy=-9.4)
 for s in (-1,1): [b.cyl(.15,0,3.6,"trimw",cx=s*19+dx,cy=dy,n=7) for dx in (-7,7) for dy in (-2,2.4)]; vault(b,17,6.4,3.6,1.7,"teals","trimw",s*19,.2,axis="x",n=10,over=.3); [cbench(b,s*19+q,-.6,0,2.6) for q in (-4.4,0,4.4)]
 b.done("dock"); signb(b,200,358.4,13,"WATER TAXI",2.6,1.05,m="bdo1"); solid+=[sbox(173,345,189,351),sbox(211,345,227,351)]; [boat(200+x,370+y,90,.78,c_,t_,z=WL) for x,y,c_,t_ in ((-25.2,0,"white","navy"),(-14.8,1,"white","teal"),(5.2,.6,"white","navy"),(25.2,0,"white","orange"))]; boat(60,392,4,1.05,"white","teal",z=WL); boat(300,388,184,1.05,"white","red",z=WL)
-# ── the arch where the path to the hotel begins. The hotel has its own ticket scan inside, so there is no booth here
-b=B(334.6,106.4,62); [(b.box(1.9,1.9,0,5.4,"lime1","trimw",cx=s*5.8),b.box(2.4,2.4,5.4,5.9,"tealm","trimw",cx=s*5.8),ball(b,s*5.8,0,6.7,.8,.8,.8,"orb",12,8)) for s in (-1,1)]; tube(b,[(5.4*math.cos(t),0,5.0+3.4*math.sin(t)) for t in np.linspace(0,math.pi,21)],.3,"cgold",7,False); star3(b,0,0,8.9,1.0,.25); b.done("hgate"); solid+=[Point(334.6+s*5.8*math.cos(math.radians(62)),106.4-s*5.8*math.sin(math.radians(62))).buffer(1.6) for s in (-1,1)]
+if HOTEL: pass
+else:
+  # ── the arch where the path to the hotel begins. The hotel has its own ticket scan inside, so there is no booth here
+  b=B(334.6,106.4,62); [(b.box(1.9,1.9,0,5.4,"lime1","trimw",cx=s*5.8),b.box(2.4,2.4,5.4,5.9,"tealm","trimw",cx=s*5.8),ball(b,s*5.8,0,6.7,.8,.8,.8,"orb",12,8)) for s in (-1,1)]; tube(b,[(5.4*math.cos(t),0,5.0+3.4*math.sin(t)) for t in np.linspace(0,math.pi,21)],.3,"cgold",7,False); star3(b,0,0,8.9,1.0,.25); b.done("hgate"); solid+=[Point(334.6+s*5.8*math.cos(math.radians(62)),106.4-s*5.8*math.sin(math.radians(62))).buffer(1.6) for s in (-1,1)]
