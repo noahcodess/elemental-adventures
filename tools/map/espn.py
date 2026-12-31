@@ -151,6 +151,7 @@ if MAIN:
     for d in (1.7,3.4): g.line(list(TRACK.buffer(-d).exterior.coords),"#ffffff",.16)
     deck=unary_union([POOLF.buffer(7.5),sbox(-545+H_,818,-522+H_,854)]).buffer(4).buffer(-4); lay(deck,("#cfc6b6","#ddd5c7","#e9e3d7"),grid(1.8,24),rim="#b3a893")
     g.lay(Point(GL).buffer(LPR-5.7,40),("#6fa444","#86b956"),edge=.15,rim="#e0463f")
+if HQP: exec(open("espn_hq.py").read().split("#@@@")[0])
 frame(None)
 # ═════════ flower beds along the drive, in long curved pieces
 BEDS=[]
@@ -357,8 +358,9 @@ if MAIN:
     b=B(); LP=[]; [lamp(b,x,y) for x in range(-172,20,24) for y in (978,1039.5)]; [lamp(b,q.interpolate(t).x,q.interpolate(t).y) for l in YP[:3] for q in (par(l,2.2),) for t in np.arange(5,q.length,17)]; b.done("lamps")
     solH=list(solid); finish(FH); print("hotel",round(time.process_time()),len(bpy.data.objects))
 else: solS=[]; solH=[]
+if HQP: exec(open("espn_hq.py").read().split("#@@@")[1])
 # ═════════ the drive and everything between, on the map itself
-solid=[toS(q) for q in solS]+[toH(q) for q in solH]+[Point(-9000,0).buffer(1)]; hardW=unary_union([wW_]+([toS(hardS),toS(wS_),toH(plazaH),toH(wH_),toH(TRACK.difference(TRACK.buffer(-5)))] if MAIN else [])); b=B()
+solid=[toS(q) for q in solS]+[toH(q) for q in solH]+[Point(-9000,0).buffer(1)]; hardW=unary_union([wW_]+([toS(hardS),toS(wS_),toH(plazaH),toH(wH_),toH(TRACK.difference(TRACK.buffer(-5)))] if MAIN else [toS(hdQ)] if HQP else [])); b=B()
 SG9=[(-36,598),(-40,562)]   # black signs where you turn, so nobody gets lost
 for x,y in SG9: b.box(20,1.8,0,8.4,"eblk","eblk",cx=x,cy=-y); b.box(20.4,2.1,0,.5,"ledr","ledr",cx=x,cy=-y); b.box(20.3,2.1,8.3,8.7,"ledr","ledr",cx=x,cy=-y); flatsign("stad" if y==562 else "road",x,y+1,19.4,.7,8.2,.5); solid.append(sbox(x-12,y-3,x+12,y+4))
 FO=list(RND)
@@ -399,7 +401,7 @@ for l in (srd,srd2,hdr,spur,east):
     for s in (-1,1): row(l,s*8,13,TR if s>0 else PM,.95,5,2.4,1.2)
 [row(l,-4,30,TR,.85,6,2.5) for l in TRL]; [row(GWALK,s*4.6,8,PM,.92,5,2.4,.8) for s in (-1,1)]; [row(GWALK,s*3.1,1.5,FLW[0]+FLW[1]+SHR,.78,1.2,1,.5) for s in (-1,1)]; [row(PROM,s*6.4,1.5,FLW[0]+FLW[1]+SHR,.8,1.2,1.2,.5) for s in (-1,1)]
 SRc=np.array(srd.coords); SR9=lambda x:float(np.interp(-x,-SRc[:,0],SRc[:,1])); BLc=np.array([c for c in BLV.coords]); o9=np.argsort(BLc[:,0]); BL9=lambda x:float(np.interp(x,BLc[o9,0],BLc[o9,1]))
-drv=prep(ALLW.buffer(34)); cp=prep(unary_union([toS(campS).buffer(4),toH(campH).buffer(4),toH(YARD).buffer(2),lotU.buffer(5),toS(sbox(-626,672,-150,1088)),PROM.buffer(12)])); nt=0; SEAMX=lambda y:-330 if y<790 else (-322+(y-790)*.6 if y<950 else -226)
+drv=prep(ALLW.buffer(34)); cp=prep(unary_union([toS(campS).buffer(4),toH(campH).buffer(4),toH(YARD).buffer(2),lotU.buffer(5),toS(sbox(-626,672,-150,1088)),PROM.buffer(12)]+([toS(campQ).buffer(1)]+[toS(aff.translate(l[0] if isinstance(l,tuple) else l,0,6)).buffer(4) for l in LOTQ] if HQP else []))); nt=0; SEAMX=lambda y:-330 if y<790 else (-322+(y-790)*.6 if y<950 else -226)
 def openland(x,y):   # what stays grass
     if x>34 or y<SR9(x)+12+5*math.sin(x*.05): return False
     if x>-285: return y<1098+6*math.sin(x*.05)

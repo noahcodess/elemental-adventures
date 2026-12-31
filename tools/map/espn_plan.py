@@ -6,8 +6,8 @@ from shapely.ops import unary_union
 import shapely.affinity as aff
 from props import curve
 PC=Polygon; sc=lambda *p,n=10:LineString(curve(list(p),False,n)); cv=lambda *p,n=8:PC(curve(list(p),n=n)); WL=-1.2; bx=lambda x,y,w,d:sbox(x,y,x+w,y+d)
-PART=os.environ.get("PART","main"); MAIN=PART=="main"
-VIEW={"main":(-1320,305,-205,1345),"meadow":(-356,474,52,1130)}[PART]; G0={"main":(-1350,275,-150,1385),"meadow":(-406,430,100,1180)}[PART]
+PART=os.environ.get("PART","main"); MAIN=PART=="main"; HQP=PART=="hq"
+VIEW={"main":(-1320,305,-205,1345),"meadow":(-356,474,52,1130),"hq":(-1495,162,-985,520)}[PART]; G0={"main":(-1350,275,-150,1385),"meadow":(-406,430,100,1180),"hq":(-1530,120,-950,580)}[PART]
 # ── frames
 DS=(-518,-92); FS=[1,0,0,1,*DS]; MR=(-285,1010); TH=math.radians(30); ct,st=math.cos(TH),math.sin(TH); HX,HL,HD,HY,FY=-80,150,22,944,1104
 PRX,PRY=MR[0]-125*ct,MR[1]+125*st; FH=[ct,st,-st,ct,PRX-ct*HX-st*FY,PRY+st*HX-ct*FY]; toS=lambda q:aff.affine_transform(q,FS); toH=lambda q:aff.affine_transform(q,FH)
@@ -34,7 +34,9 @@ srd2=toS(LineString([(-370,566),(WX+20,566)]+arc(WX+20,586,20,270,180)[1:]+[(WX,
 pinkS=LineString([(WX,826)]+arc(-506,806,20,90,0)+arc(-466,701,20,180,270)+[(-306,681)]+[(x,y) for x,y in curve([(-290,681),(-262,676),(-242,656),(-236,630),(-236,600)],False,8)]+[(-236,566)]); pink=toS(pinkS)
 GDRS=sc((-236,634),(-222,642),(-205,658),(-190,684),(-183,712),(-181,730),(-184,742),(-196,747)); gdr=toS(GDRS)   # into the garage
 PITCH=19.6; GY=1142+3.5+3*PITCH; hdr=toH(LineString([(-212,FY),(-212,1066)])); GY2=1280+3.5+3*PITCH; gw2=toS(LineString([(WX,GY-30),(WX,GY2-16)]+arc(WX+16,GY2-16,16,180,90)+[(-618,GY2)])); ge2=toS(LineString([(-200,GY),(-200,1284)])); gw=toS(LineString([(WX,FY+18)]+[(WX,FY+40),(WX,GY-16)]+arc(WX+16,GY-16,16,180,90)+[(-618,GY)])); ge=toS(LineString([(-231,GY),(-131,GY)])); east=sc((42,640),(70,642),(110,655),(160,672))
-mS=[LineString([(20+s*6.8,a),(20+s*6.8,b)]) for s in (-1,1) for a,b in ((400,512),(552,618))]; TWO=[srd,srd2,pink,gdr,hdr,spur,east,gw,ge,gw2,ge2]; RND=[RN,RB,MR,W2]
+mS=[LineString([(20+s*6.8,a),(20+s*6.8,b)]) for s in (-1,1) for a,b in ((400,512),(552,618))]; # the ESPN headquarters and members' lounge, northwest of the stadium (New Year's Eve 2026): a road around it, a loop at the door, parking above it and beside it
+rqa=LineString([(-1156,484),(-1336,484)]+arc(-1336,472,12,90,180)[1:]+[(-1348,314)]+arc(-1336,314,12,180,270)[1:]+[(-1112,302)]+arc(-1112,314,12,270,360)[1:]+[(-1100,357)]); rqb=LineString([(-1348,316),(-1348,246)]); rql=sc((-1287,484),(-1284,464),(-1270,449),(-1250,444),(-1230,449),(-1216,464),(-1213,484))
+TWO=[rqa,rqb,srd,srd2,pink,gdr,hdr,spur,east,gw,ge,gw2,ge2]; RND=[RN,RB,MR,W2]
 blv=[l.parallel_offset(OFF,s) for l in DUAL for s in ("left","right")]
 GL=(HX,1010); LPR=27.5; loopH=Point(GL).buffer(LPR+5.6,40).difference(Point(GL).buffer(LPR-5.6,40)); linH=[sc((HX-32,1096),(HX-30,1060),(HX-23,1034)),sc((HX+32,1096),(HX+30,1060),(HX+23,1034))]
 # ── parking
@@ -56,14 +58,15 @@ def fitrows(P,y0,n,x1,mn=34):   # a parking lot that follows the shape of the la
 _best=max(((fitrows(LOBA,y0,n,-196),y0,n) for n in range(3,9) for y0 in np.arange(905,960,3) if y0+7+n*PITCH<=1080.5),key=lambda v:v[0].area); LOBR=_best[0]; LOBY=_best[1]; LOBL=LOBR.convex_hull.intersection(LOBA).buffer(-3).buffer(3)
 LOTH=[lotb(HX-215,HX+45,1131,5),LOBL,lotb(32,104,859.4,10)]   # only for hotel guests: the big one below the hotel, a small one beside it, and a tall one on the right
 LOTN=[lotb(-486,-252,586,4)]; LOTW=[lotb(-622,-502,592+95.6*k,4) for k in (0,1,3,4)]; LOTG=[lotb(-622,-364,1142,6),lotb(-340,-227,1142,6)]; LOTX=[lotb(-754,-664,592+95.6*k,4) for k in (0,1,3,4)]+[lotb(-766,-676,1070,4),lotb(-754,-664,1165.6,4),lotb(-754,-664,1261.2,6)]+[lotb(-622,-502,443,5),lotb(-486,-219,443,5)]+[lotb(-622,-364,1280,5),lotb(-340,-180,1280,5)]   # what was added at the end of 2026: across the road on the north and west, and a second set on the south
-LOTSS=LOTN+LOTW+LOTG+LOTX; lotU=unary_union([toH(l) for l in LOTH]+[toS(l) for l in LOTSS])   # LOTG: the big lot south of the boulevard, with a garden walk through it
-lkS=[LineString(p) for p in [((-390,589),(-390,564)),((-300,589),(-300,564)),((-410,668),(-410,683)),((-320,668),(-320,683)),((-505,730.4),(-486,730.4))]+[((-618,634.7+95.6*k),(WX-2,634.7+95.6*k)) for k in (0,1,3,4)]]; lkS+=[LineString([(-368,GY),(-336,GY)]),LineString([(-368,GY2),(-336,GY2)])]+[LineString([(-668,q.bounds[1]+42.7),(WX-2,q.bounds[1]+42.7)]) for q in LOTX[:4]+[LOTX[5]]]+[LineString([(-668,1261.2+3.5+3*PITCH),(WX-2,1261.2+3.5+3*PITCH)]),LineString([(-680,FY),(WX-20,FY)])]+[LineString([(x,544),(x,564)]) for x in (-390,-300,-580)]; lkH=[LineString([(x,FY+6),(x,1134)]) for x in (HX-32,HX+32,-212)]+[LineString([(45,1088),(45,1060)])]
+LOTQ=[lotb(-824,-602,298,4)]+[lotb(-934,-844,298+95.6*k,4) for k in range(3)]
+LOTSS=LOTN+LOTW+LOTG+LOTX+LOTQ; lotU=unary_union([toH(l) for l in LOTH]+[toS(l) for l in LOTSS])   # LOTG: the big lot south of the boulevard, with a garden walk through it
+lkS=[LineString(p) for p in [((-390,589),(-390,564)),((-300,589),(-300,564)),((-410,668),(-410,683)),((-320,668),(-320,683)),((-505,730.4),(-486,730.4))]+[((-618,634.7+95.6*k),(WX-2,634.7+95.6*k)) for k in (0,1,3,4)]]; lkS+=[LineString([(-368,GY),(-336,GY)]),LineString([(-368,GY2),(-336,GY2)])]+[LineString([(-668,q.bounds[1]+42.7),(WX-2,q.bounds[1]+42.7)]) for q in LOTX[:4]+[LOTX[5]]]+[LineString([(-668,1261.2+3.5+3*PITCH),(WX-2,1261.2+3.5+3*PITCH)]),LineString([(-680,FY),(WX-20,FY)])]+[LineString([(x,544),(x,564)]) for x in (-390,-300,-580)]; lkS+=[LineString([(-847,y),(-832,y)]) for y in (340.7,436.3,531.9)]+[LineString([(-829,340.7),(-820,340.7)])]+[LineString([(x,382),(x,392)]) for x in (-790,-690)]; lkH=[LineString([(x,FY+6),(x,1134)]) for x in (HX-32,HX+32,-212)]+[LineString([(45,1088),(45,1060)])]
 links=[toS(l) for l in lkS]+[toH(l) for l in lkH]
 # a few spaces along the new road, in small pockets between the gardens: x, y, which way the car points
 POCKS=[(u+1.45+i*2.9,826+s*7.2,0) for s,U in ((-1,(-612,-566,-528)),(1,(-590,-546))) for u in U for i in range(5)]+[(-493.2,u+1.45+i*2.9,1) for u in (745,772) for i in range(5)]+[(u+1.45+i*2.9,681-7.2,0) for u in ( ) for i in range(5)]
 pocS=[sbox(x-1.45,y-2.6,x+1.45,y+2.6) if not r else sbox(x-2.6,y-1.45,x+2.6,y+1.45) for x,y,r in POCKS]; pocU=toS(unary_union(pocS).buffer(.3))
 OPH=[sbox(HX-42,1084,HX-22,1124),sbox(HX+22,1084,HX+42,1124),sbox(-222,1084,-202,1124)]; OPEN=[toH(q) for q in OPH]   # gaps in the median
-raw=[l.buffer(4.4) for l in mS+blv]+[Point(p).buffer(22) for p in RND]+[l.buffer(4.6) for l in TWO]+[l.buffer(4.3) for l in links]+[l.buffer(5,cap_style=2).intersection(q) for l in DUAL for q in OPEN]+[pocU]+[l.buffer(7) for l in hwc]
+raw=[l.buffer(4.4) for l in mS+blv]+[Point(p).buffer(22) for p in RND]+[l.buffer(4.6) for l in TWO]+[l.buffer(4.3) for l in links]+[l.buffer(5,cap_style=2).intersection(q) for l in DUAL for q in OPEN]+[pocU]+[l.buffer(7) for l in hwc]+[rql.buffer(4.2)]
 for l in DUAL:   # both sides of the boulevard run into the roundabout together
     for a,b in ((l.coords[0],l.coords[4]),(l.coords[-1],l.coords[-5])):
         if any(math.dist(a,p)<34 for p in RND): raw.append(LineString([a,b]).buffer(13))
@@ -82,6 +85,17 @@ COURT=[bx(-477,1000,19,32),bx(-453,1000,19,32)]; TENN=[bx(-444,1045,15,34),bx(-4
 rr=lambda x0,y0,x1,y1,r=4:sbox(x0,y0,x1,y1).buffer(-r).buffer(r); FLAG=bx(-322,1040,66,34); LAWN=[rr(-424,984,-382,1033),rr(-322,984,-280,1033),rr(-218,896,-184,938),rr(-178,896,-148,938)]; PITCHF=sbox(-271,1002,-229,1031); BEER=cv((-290,918),(-262,898),(-240,906),(-233,938),(-238,974),(-262,980),(-282,960)); SCRL=cv((-474,912),(-452,906),(-436,924),(-424,948),(-430,968),(-458,972),(-474,954))
 MINI=cv((-214,962),(-196,954),(-180,964),(-178,990),(-186,1010),(-180,1026),(-196,1034),(-214,1026),(-218,1004),(-212,984)); CAGE=[bx(-216,1042,42,6),bx(-216,1050,42,6),bx(-216,1058,42,6)]; KO=(54,146); SKATE=aff.translate(cv((-228,806),(-206,800),(-196,812),(-197,846),(-204,860),(-222,856),(-226,838)),*KO)
 TG=(-458,712); TGR=17   # the trophy garden
+# ── the headquarters, S frame: four wings that cross like an X, with a round glass lobby in the middle
+QX,QY=-732.,473.; QA={"nw":(210,24.6),"ne":(-30,20.9),"sw":(150,16.2),"se":(30,16.2)}   # which way each wing points, and how high it is
+def qarm(k,r0=12,r1=80,w=25): a=math.radians(QA[k][0]); c,s=math.cos(a),math.sin(a); return LineString([(QX+c*r0,QY+s*r0),(QX+c*r1,QY+s*r1)]).buffer(w/2,cap_style=2)
+QARM={k:qarm(k) for k in QA}; QDR=Point(QX,QY).buffer(20,48); QB=unary_union(list(QARM.values())+[QDR])
+campQ=sbox(-823.6,401,-626.6,572).buffer(-7).buffer(7).difference(rdS.buffer(1.5)).difference(lotUS.buffer(3)); campQ=max(getattr(campQ,"geoms",[campQ]),key=lambda z:z.area)
+def QV(x0,x1,m):   # the open ground between two wings, m meters in from each wing's middle line
+    h=lambda x:max(.05,abs(x)*.5774-m); return PC([(QX+x0,QY-h(x0)),(QX+x1,QY-h(x1)),(QX+x1,QY+h(x1)),(QX+x0,QY+h(x0))]).buffer(0)
+QCOURT=PC([(QX-46,QY+44),(QX-20,QY+22),(QX+20,QY+22),(QX+46,QY+44),(QX+44,QY+64),(QX-44,QY+64)]).buffer(-3).buffer(3); QDECK=QV(40,86,17).union(sbox(QX+84,QY-31,QX+97,QY+31)).buffer(-4).buffer(4); QPOOL=sbox(QX+60,QY-7,QX+92,QY+6).buffer(-2).buffer(2); QAMP=(QX-50,QY)
+QISL=PC([(x+518,y+92) for x,y in rql.coords]).buffer(-6)
+QW=[sc((-493,555.4),(-560,555.4),(-631,555.4),(-662,546),(-690,541)),sc((-631,556),(-631,500),(-631,440),(-633,401)),sc((-732,401),(-732,430),(-732,456)),sc((-633,416),(-690,412),(-732,414),(-776,412),(-808,420),(-816,473),(-814,522),(-796,547),(-776,543)),sc((-825,484.1),(-814,482)),sc((-816,473),(-800,473)),sc((-838.5,388.6),(-838.5,412),(-834,415.5)),sc((-825,415.5),(-812,418)),LineString([(-732,383),(-732,390)]),LineString([(-838.5,480),(-834,484.1)]),sc((-631,473),(-640,473)),LineString([(-934,388.6),(-838.5,388.6)]),LineString([(-934,484.1),(-835,484.1)]),sc((-732,396),(-732,404))]
+QXW=[(-732,394,"y"),(-830,484.1,"x"),(-580,555.4,"x"),(-830,415.5,"x")]
 # ── two walking bridges over the boulevard, S frame: x, width. The wide one lands on the main walkway
 BRG=[(SX,12),(-487,6)]; BY0,BY1=1087,1121; GPR=sbox(SX-7,1121,SX+7,1280+7+5*PITCH-4); BPT=[LineString([(-487,1080),(-487,969)]),LineString([(-487,1128),(-487,1146)])]
 # ── hotel grounds, H frame
