@@ -1,6 +1,6 @@
 """Joins the finished pieces into one resort map: cuts it into tiles and writes maps.js with every pin.
 Run after a render:  python3 pins.py <folder with the .png and .json files> <repo folder>"""
-import json,sys,os,cv2,shutil,numpy as np,hashlib
+import json,sys,os,math,cv2,shutil,numpy as np,hashlib
 SRC,REPO=sys.argv[1],sys.argv[2]; S=3000/464      # pixels per meter
 # The world is the whole resort. BASE is the flat sketch of it (base.py), which gets blurred; the finished pieces go on top and fade softly into the blur
 WX,WY,WW,WH=-1620,-820,4220,3180; OX=60; DY=400; PINE=(121.5,425); HOOK=(133,432)   # DY: how far south Element Earth and Omni Stonegate moved, to leave real room for Element Water and Element Fire. OX: how far east Omni Stonegate moved
@@ -8,7 +8,7 @@ WX,WY,WW,WH=-1620,-820,4220,3180; OX=60; DY=400; PINE=(121.5,425); HOOK=(133,432
 PIECES=[("harbor",110,-560),("west",110-3493/S,-560),("lunar",-140,-104),("eastlot",506,-520),("espn",-1196,448),("meadow",-356,474),("hub",-432,197),("omni",1092+OX,322+DY),("water",360,-82),("celestial",728,-560),("lots",470,-560),("hotel",1196,-560),("fire",855,-108),("earth",374,92+DY)]
 im={n:cv2.imread(f"{SRC}/{n}.png") for n,_,_ in PIECES}; AT={n:(x,y) for n,x,y in PIECES}; SHIFT=(4,2,1); X0=min(x for _,x,_ in PIECES)-1024*SHIFT[0]/S   # the map grew to the west: four more columns of tiles, so the old ones keep their place and their names
 Y0=min(y for _,_,y in PIECES); px=lambda x,y:(round((x-X0)*S),round((y-Y0)*S))
-W=max(px(x,y)[0]+im[n].shape[1] for n,x,y in PIECES); H=max(px(x,y)[1]+im[n].shape[0] for n,x,y in PIECES); H=max(H,px(0,1340)[1]); full=np.zeros((H,W,3),np.uint8); have=np.zeros((H,W),np.uint8)
+W=max(max(px(x,y)[0]+im[n].shape[1] for n,x,y in PIECES),px(1208,0)[0]+7267); H=max(px(x,y)[1]+im[n].shape[0] for n,x,y in PIECES); H=max(H,px(0,1340)[1]); full=np.zeros((H,W,3),np.uint8); have=np.zeros((H,W),np.uint8)
 ramp=lambda v,a,b:np.clip((v-a)/(b-a),0,1)
 def lay(n,weight=None):
     """puts a piece on the map. weight(x,y) says how much of it shows where something is already there; empty ground always takes it whole"""
@@ -100,6 +100,19 @@ patch("lun2",24,292,[R4(42,328,124,476),R4(30,446,44,462),R4(62,306,98,330),R4(8
 patch("bridge2",1200,-416,[[[1219,-352],[1296,-356],[1300,-396],[1322,-398],[1340,-352],[1342,-300],[1326,-268],[1312,-262],[1222,-274]]])
 # New Year's Eve 2026: the ESPN headquarters and members' lounge, with its own parking above it and beside it
 im["xq"]=cv2.imread(f"{SRC}/xq.png"); AT["xq"]=(-1495,162); patch("xq",-1495,162,[R4(-1470,190,-1090,489),R4(-1100,340,-1018.6,470),R4(-1030,459,-1010.5,468),R4(-1092,295,-988,316)])
+# Vallee Reserve: the golf club and both courses (golf.py), from Noah's own board. It was rendered in eight parts that overlap by 16 m; here they become one again
+GX,GY=1208,-310; _G=np.zeros((round(1050*S),7267,3),np.uint8)
+for r_,(b0,b1) in enumerate(((-250,21),(5,281),(265,541),(525,800))):
+    for c_,(a0,a1) in enumerate(((-42,528),(512,1082))):
+        a=cv2.imread(f"{SRC}/g{r_}{c_}.png"); u_,v_=round((a0+42)*S),round((b0+250)*S); cu,cv_=(round(8*S) if c_ else 0),(round(8*S) if r_ else 0); a=a[cv_:,cu:]; t=_G[v_+cv_:v_+cv_+a.shape[0],u_+cu:u_+cu+a.shape[1]]; t[:]=a[:t.shape[0],:t.shape[1]]
+del a; im["gsw"]=cv2.imread(f"{SRC}/gsw.png"); AT["gsw"]=(1136,580); patch("gsw",1136,580,[R4(1147,604,1262,725.5)])
+im["golf"]=_G; AT["golf"]=(GX,GY); lay("golf",lambda X,Y:ramp(Y,-92,-83)*(1-ramp(X,1535,1540))*(1-ramp(Y,-50,-46))*ramp(X,1219.6,1229.6))   # the lagoon: open water melts into open water
+def part(n,x0_,y0_,x1_,y1_,core,keep=()): a,b=px(x0_,y0_); u,v=px(GX,GY); cv2.imwrite(f"{SRC}/{n}.png",_G[b-v:b-v+round((y1_-y0_)*S),a-u:a-u+round((x1_-x0_)*S)]); json.dump({"core":[core],"keep":list(keep)},open(f"{SRC}/{n}.json","w")); graft(n,x0_,y0_)
+part("golfa",1209,-60,1262,722,[R4(1226,-46,1262,722),R4(1222,-60,1262,-46)])                         # Element Fire's trees on the left
+part("golfb",1500,-309,1640,-60,[R4(1567,-300,1640,-60),R4(1500,-85,1640,-60)])                    # the hotel's woods on the north
+part("golfc",1209,680,1440,739,[R4(1209,680,1440,727),R4(1421,680,1440,739)])                       # Omni Stonegate, where the two roads meet
+im.pop("golf",None); del _G
+_a=cv2.imread(f"{SRC}/groad.png")[round(1*S):]; im["groad"]=_a; AT["groad"]=(1540,-560); patch("groad",1540,-560,[R4(1583,-556,1668,-330),R4(1574,-334,1668,-296)]); del _a
 # the blurred surroundings, 0.4 pixels per meter. Just outside a finished piece its own colors carry on for a bit, so there is no line where it stops
 B=.4; bw,bh=round(WW*B),round(WH*B); sk=cv2.resize(cv2.imread(f"{SRC}/base.png"),(bw,bh),interpolation=cv2.INTER_AREA); sk=cv2.GaussianBlur(sk,(0,0),10).astype(np.float32)
 gr=np.clip((sk[...,1]-np.maximum(sk[...,0],sk[...,2]))/45,0,1)[...,None]; sk=sk*(1-gr)+(sk*.62+np.float32([66,146,108])*.38)*gr   # the sketch's greens, moved toward the finished woods
@@ -276,11 +289,39 @@ spots.update({"cg-bridge":["The Celestia Bridge","walk","From the side of the ho
 "cg-bus":["Celestia Gardens Bus Stop","bus","On the arrival circle behind the lobby.",CGR],"cg-ride":["Celestia Gardens Pickup","car","Uber, Lyft, taxis and check-in, on the arrival circle behind the lobby.",CGR],
 "cg-lot":["Celestia Gardens Parking","park","About 380 spaces for hotel guests, a short walk from the lobby.",CGR],
 "cg-river":["The Riverside Walk","tree","A path along the river from the lobby terrace down to the boats, with the best view of the bridge.",CGR]})
+# ── Vallee Reserve. The hole pins are only words on the map: "Hole 1", "Hole 2", once you zoom in
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); os.environ.pop("GPART",None); import golf_plan as GP
+gv=lambda x,y,z=0:f(x+1250,y-60,z); VR="Vallée Reserve"; _w=GP.WATER.buffer(16)
+pins+=[["fun","vallee",1]+gv(358,176,24)]+[["spot",k,n]+gv(*v) for k,n,v in (("gf-lobby",1,(203.5,274.5,24)),("gf-pav",2,(203.5,222,13)),("gf-range",1,(66,306,13)),("gf-lounge",2,(124,306,15)),("gf-terrace",1,(354,231,6)),("gf-pro",2,(335,124,8)),("gf-carts",2,(393,124,7)),("gf-barn",2,(396,72,10)),("gf-putt",2,(255,275)),("gf-mini",1,(70,248)),("gf-garage",1,(120,80,4)),("gf-circle",2,(258,119,12)),("gf-dock",1,(274,27,9)),("gf-half",1,(848,337,11)),("gf-snack",2,(848,291,5)),("gf-short",1,(431,-184)))]
+pins+=[["spot",k,3]+gv(x,y,4) for k,(x,y,_n) in GP.TRAM.items()]
+spots.update({"gf-lobby":["The Lobby","in","The round glass dome over the main hall, with giant chandeliers right under it. The Range, the lounge and the walkway to the clubhouse all start here.",VR],
+"gf-pav":["The Grand Pavilion","walk","The long walk in: a glass roof with gold ribs, tall pillars, and pools with fountains on both sides. Half of it is outdoors.",VR],
+"gf-range":["The Range","golf","Three floors of climate-controlled bays, 180 in all, that open to a field of glowing targets. Food and drinks come right to your bay. Open 10 AM to midnight.",VR],
+"gf-lounge":["The Lounge","dine","Steaks, sushi and a full bar on the roof of The Range, looking out over the targets.",VR],
+"gf-terrace":["The Terrace","dine","The glass restaurant between the clubhouse and the 18th green, with tables outside all the way around.",VR],
+"gf-pro":["The Pro Shop","shop","Clubs, clothes and fittings, right off the arrival circle.",VR],
+"gf-carts":["Golf Cart Rentals","car","Pick up your cart here. It is a few steps from the first tee.",VR],
+"gf-barn":["The Cart Barn","car","A giant shed with four long green roofs where the whole fleet gets parked, washed and charged.",VR],
+"gf-putt":["The Putting Green","golf","Seven flags to practice on, right next to the first tee.",VR],
+"gf-mini":["Vallée Mini Golf","golf","Eighteen little gold-trimmed holes around a pond.",VR],
+"gf-garage":["Vallée Reserve Garage","park","About 1,500 spaces on two low levels around a palm garden. A tram stop is right outside.",VR],
+"gf-circle":["Arrival Circle and Valet","car","Drop-off and valet, around a fountain with a giant golden golf ball on its tee.",VR],
+"gf-dock":["Vallée Landing","boat","Water taxis across the lagoon to the parks and the other hotels.",VR],
+"gf-half":["The Halfway House","dine","Lunch and cold drinks in the middle of the course, with a glass dome and a shady terrace.",VR],
+"gf-snack":["The Snack Bar","dine","Quick bites and drinks between holes.",VR],
+"gf-short":["The Short Course","golf",f"A second course with nine short holes, par 27 and about {round(sum(GP.SYD.values()),-1)} yards. It is made to be quick, and it starts right behind the cart barn.",VR]})
+for k,(x,y,n_) in GP.TRAM.items(): spots[k]=["Tram Stop: "+n_,"bus","Mini trams and golf carts stop here all day and take you around the club and the courses for free.",VR]
+def holetxt(h,yd,par):
+    P=list(h["l"].coords); a,b=P[0],P[-1]; m=h["l"].interpolate(.5,normalized=True); c=(b[0]-a[0])*(m.y-a[1])-(b[1]-a[1])*(m.x-a[0]); d=c/math.dist(a,b); t=[f"Par {par}, {yd} yards."]   # on a map with y going down, a middle that sits to the right of the straight line means the hole bends left
+    if par>3: t.append("It runs almost straight." if abs(d)<9 else f"It bends to the {'left' if d>0 else 'right'}.")
+    n=len(h["sand"]); w=_w.intersects(GP.U([h["fair"],h["fringe"]])) or GP.WATER.intersects(h["l"]); t.append(f"{ {1:'One bunker',2:'Two bunkers',3:'Three bunkers',4:'Four bunkers',5:'Five bunkers',6:'Six bunkers',7:'Seven bunkers'}[n]}"+(" and water in play." if w else ".")); return " ".join(t)
+for k,h in GP.HO.items(): x,y=h["l"].coords[-1]; pins.append(["hole",f"vh{k}",3]+gv(x,y,-3)); spots[f"vh{k}"]=[f"Hole {k}","golf",holetxt(h,GP.YD[k],GP.PAR[k]),"Vallée Reserve, 18-hole course"]
+for k,h in GP.SH.items(): x,y=h["l"].coords[-1]; pins.append(["hole",f"vs{k}",3]+gv(x,y,-2)); spots[f"vs{k}"]=[f"Hole {k}","golf",holetxt(h,GP.SYD[k],3),"Vallée Reserve, Short Course"]
 # every spot goes in one filter: Guest Amenities, Transportation, or something to see
-KIND={"help":"amen","pool":"amen","in":"amen","flag":"amen","bus":"tran","boat":"tran","car":"tran","park":"tran","walk":"tran","seat":"see","light":"see","fount":"see","tree":"see","ball":"see","grill":"see","star":"see"}
+KIND={"golf":"see","shop":"shop","dine":"dine","help":"amen","pool":"amen","in":"amen","flag":"amen","bus":"tran","boat":"tran","car":"tran","park":"tran","walk":"tran","seat":"see","light":"see","fount":"see","tree":"see","ball":"see","grill":"see","star":"see"}
 for p_ in pins:
     if p_[0]=="spot": p_[0]="see" if p_[1]=="az-stage" else KIND[spots[p_[1]][1]]
 q=lambda o:json.dumps(o,ensure_ascii=False)
-places=[[HB]+f(342,-240),["The Mariner"]+f(250,-430),["Ironworks Factory"]+f(-50,-330),["Azure Palms"]+f(-180,60),["Lunar Dunes"]+f(230,115),["Lunar Dunes"]+f(230,350),["ESPN Sports Resort"]+eh(-80,980),["ESPN Stadium"]+e(-352,860),["The Hub"]+f(-94,452),["Omni Stonegate"]+fe(1214+OX,470),["Element Earth"]+fe(735,560),["Liberty Square"]+fe(735,255),["1940s Paris"]+fe(560,350),["Tundra Forest"]+fe(520,540),["Eldermore"]+fe(500,430),["Great North"]+fe(560,240),["Fiesta Plaza"]+fe(950,270),["Wonder Gardens"]+fe(940,385),["Element Water"]+fw(262,240),["Blackwater Bay"]+fw(130,420),["Tempest Ridge"]+fw(130,180),["Copper Harbor"]+fw(380,370),["Abyssal Point"]+fw(388,130),["Element Fire"]+ff(120,330),["Ashfall City"]+ff(105,250),["Ignition Labs"]+ff(70,500),["Celestial Park"]+fc(200,190),["Celestia Gardens"]+fc(480,220)]
+places=[[HB]+f(342,-240),["The Mariner"]+f(250,-430),["Ironworks Factory"]+f(-50,-330),["Azure Palms"]+f(-180,60),["Lunar Dunes"]+f(230,115),["Lunar Dunes"]+f(230,350),["ESPN Sports Resort"]+eh(-80,980),["ESPN Stadium"]+e(-352,860),["The Hub"]+f(-94,452),["Omni Stonegate"]+fe(1214+OX,470),["Element Earth"]+fe(735,560),["Liberty Square"]+fe(735,255),["1940s Paris"]+fe(560,350),["Tundra Forest"]+fe(520,540),["Eldermore"]+fe(500,430),["Great North"]+fe(560,240),["Fiesta Plaza"]+fe(950,270),["Wonder Gardens"]+fe(940,385),["Element Water"]+fw(262,240),["Blackwater Bay"]+fw(130,420),["Tempest Ridge"]+fw(130,180),["Copper Harbor"]+fw(380,370),["Abyssal Point"]+fw(388,130),["Element Fire"]+ff(120,330),["Ashfall City"]+ff(105,250),["Ignition Labs"]+ff(70,500),["Celestial Park"]+fc(200,190),["Celestia Gardens"]+fc(480,220)]; places+=[[VR]+gv(*q) for q in ((320,170),(560,300),(880,300),(640,20),(560,620),(900,600),(880,-100),(430,-110),(120,440))]
 D="images/map/"; j=json.dumps
 open(f"{REPO}/maps.js","w").write('/* The resort map: the whole resort blurred (base), with the finished places on top cut into tiles at three sizes, and where the pins go (0 to 1 across and down).\n   Made by tools/map/pins.py after a render. Pin: [type, id, priority, x, y]. dine, shop and hotel ids match data.js. */\nwindow.EA_MAPS = {\n  resort: { name: "Elemental Jacksonville Resort", dir: '+j(D)+', base: '+j(D+f"base-{BN}.webp")+', thumb: '+j(D+f"thumb-{TN}.webp")+f', bg: "{bg}", tile: {T}, ppm: {S:.4f},\n    w: {round(WW*S)}, h: {round(WH*S)}, ox: {round((X0-WX)*S)}, oy: {round((Y0-WY)*S)}, fw: {W}, fh: {H}, tx: [4, 2, 1],\n    tiles: '+j(tiles)+",\n    start: "+q(f(500,330))+", wide: "+q(f(480,330))+", wideW: 7644"+",\n    places: "+q(places)+",\n    pins: [\n      "+",\n      ".join(q(p) for p in pins)+"\n    ],\n    lands: "+q({k:v[0] for k,v in LANDS.items()})+",\n    zones: "+q([[c_,[v_ for x_,y_ in json.load(open(f"{SRC}/zones.json"))[k_] for v_ in f(x_,y_)]] for k_,c_ in (("earth","#2ee65c"),("water","#2482ff"),("fire","#ff3a2c"))])+",\n    spots: {\n      "+",\n      ".join(q(k)+": "+q(v) for k,v in spots.items())+"\n    } }\n};\n"); print(n,"tiles",len(pins),"pins",W,H,bg)
